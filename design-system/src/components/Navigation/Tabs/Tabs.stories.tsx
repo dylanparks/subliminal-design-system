@@ -31,18 +31,19 @@ const meta: Meta<typeof Tabs> = {
           '',
           '**Keyboard navigation:** `ArrowLeft` / `ArrowRight` to move between tabs, `Home` / `End` to jump to first / last.',
           '',
-          '**Static variant:** Pass `propStatic` to `<Tabs>` when the tab strip sits on a dark or gradient surface.',
+          '**Static variant:** Pass `isStatic` to `<Tabs>` when the tab strip sits on a dark or gradient surface.',
         ].join('\n'),
       },
     },
   },
   argTypes: {
+    propStatic: { table: { disable: true } },
     value:        { table: { disable: true } },
     defaultValue: { table: { disable: true } },
     onChange:     { table: { disable: true } },
     children:     { table: { disable: true } },
     className:    { table: { disable: true } },
-    propStatic: {
+    isStatic: {
       control: 'boolean',
       description: 'White-palette variant for dark or gradient backgrounds.',
       table: { defaultValue: { summary: 'false' } },
@@ -221,7 +222,7 @@ export const StaticVariant: Story = {
       padding: 24,
       borderRadius: 'var(--sds-radius-medium)',
     }}>
-      <Tabs defaultValue="overview" propStatic>
+      <Tabs defaultValue="overview" isStatic>
         <TabList aria-label="Product sections">
           <Tab value="overview">Overview</Tab>
           <Tab value="specs">Specs</Tab>
@@ -245,7 +246,7 @@ export const StaticVariant: Story = {
   ),
   parameters: {
     docs: {
-      description: { story: 'Pass `propStatic` to `<Tabs>` when the tab strip sits on a dark or gradient surface. Uses white-based interactive tokens for labels and indicator.' },
+      description: { story: 'Pass `isStatic` to `<Tabs>` when the tab strip sits on a dark or gradient surface. Uses white-based interactive tokens for labels and indicator.' },
     },
   },
 };
@@ -370,7 +371,7 @@ export const AllVariants: Story = {
           borderRadius: 'var(--sds-radius-medium)',
         }}>
           <p style={{ ...labelStyle, color: 'var(--sds-neutral-content-static-secondary)' }}>Static variant</p>
-          <Tabs defaultValue="a" propStatic>
+          <Tabs defaultValue="a" isStatic>
             <TabList aria-label="Static variant">
               <Tab value="a">Overview</Tab>
               <Tab value="b">Specs</Tab>

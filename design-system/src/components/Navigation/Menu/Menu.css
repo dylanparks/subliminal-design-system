@@ -184,8 +184,6 @@
 .sds-menu-item--disabled {
   cursor: not-allowed;
   opacity: 0.45;
-  /* Pointer events still fire (for cursor), but we guard in the handler */
-  pointer-events: none;
 }
 
 /*

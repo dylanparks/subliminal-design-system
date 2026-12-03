@@ -14,6 +14,7 @@ const meta: Meta<typeof ProgressBar> = {
     },
   },
   argTypes: {
+    validationMessage: { table: { disable: true } },
     value: {
       control: { type: 'range', min: 0, max: 100, step: 1 },
       description: 'Progress value (0–100). Pass `null` for indeterminate.',
@@ -33,7 +34,7 @@ const meta: Meta<typeof ProgressBar> = {
       control: 'boolean',
       table: { defaultValue: { summary: 'false' } },
     },
-    validationMessage: {
+    message: {
       control: 'text',
     },
     min:       { table: { disable: true } },
@@ -71,11 +72,11 @@ export const Indeterminate: Story = {
 };
 
 export const Error: Story = {
-  args: { error: true, label: 'Upload failed', showValue: true, validationMessage: 'Upload failed. Please try again.' },
+  args: { error: true, label: 'Upload failed', showValue: true, message: 'Upload failed. Please try again.' },
 };
 
 export const Success: Story = {
-  args: { success: true, value: 100, label: 'Upload complete', showValue: true, validationMessage: 'File uploaded successfully.' },
+  args: { success: true, value: 100, label: 'Upload complete', showValue: true, message: 'File uploaded successfully.' },
 };
 
 export const NoLabel: Story = {

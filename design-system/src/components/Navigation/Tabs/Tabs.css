@@ -149,7 +149,6 @@
 .sds-tab--disabled {
   color: var(--sds-interactive-secondary-hollow-content-disabled);
   cursor: not-allowed;
-  pointer-events: none;
 }
 
 .sds-tab:focus-visible {

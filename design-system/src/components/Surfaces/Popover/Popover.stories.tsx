@@ -105,7 +105,7 @@ export const HoverMode: Story = {
         icon={<InfoIcon size={16} />}
         label="Info"
         showLabel={false}
-        disableTooltip
+        showTooltip={false}
       />
     </Popover>
   ),

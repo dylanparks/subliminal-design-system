@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Tag } from './Tag';
-import type { TagType } from './Tag';
+import type { TagStatus } from './Tag';
 import { CircleIcon } from '../../../icons';
 
 const DemoIcon = ({ size }: { size: number }) => <CircleIcon size={size} />;
@@ -13,27 +13,28 @@ const meta: Meta<typeof Tag> = {
     docs: {
       description: {
         component:
-          'Non-interactive label used to categorise or annotate content. Supports six semantic types, solid and outline fill styles, two sizes, and an optional decorative icon.',
+          'Non-interactive label used to categorise or annotate content. Supports six semantic statuses, filled and hollow fill styles, two sizes, and an optional decorative icon.',
       },
     },
   },
   argTypes: {
     label:        { control: 'text' },
     size:         { control: 'radio', options: ['large', 'small'] },
-    fillStyle:    { control: 'radio', options: ['solid', 'outline'] },
-    type:         { control: 'select', options: ['primary', 'neutral', 'informational', 'success', 'warning', 'error'] },
+    fillStyle:    { control: 'radio', options: ['filled', 'hollow'] },
+    status:       { control: 'select', options: ['primary', 'neutral', 'informational', 'success', 'warning', 'error'] },
     iconPosition: { control: 'radio', options: ['start', 'end'] },
     isStatic:     { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
     icon:         { table: { disable: true } },
     role:         { table: { disable: true } },
     className:    { table: { disable: true } },
     'aria-label': { table: { disable: true } },
+    type:         { table: { disable: true } },
   },
   args: {
     label:        'Label',
     size:         'large',
-    fillStyle:    'solid',
-    type:         'primary',
+    fillStyle:    'filled',
+    status:       'primary',
     iconPosition: 'start',
     isStatic:     false,
   },
@@ -46,27 +47,27 @@ type Story = StoryObj<typeof Tag>;
 
 export const Playground: Story = {};
 
-// ─── All types ────────────────────────────────────────────────────────────────
+// ─── All statuses ──────────────────────────────────────────────────────────────
 
-const ALL_TYPES: TagType[] = ['primary', 'neutral', 'informational', 'success', 'warning', 'error'];
+const ALL_STATUSES: TagStatus[] = ['primary', 'neutral', 'informational', 'success', 'warning', 'error'];
 
-export const AllTypesSolid: Story = {
-  name: 'All Types — Solid',
+export const AllStatusesFilled: Story = {
+  name: 'All Statuses — Filled',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-      {ALL_TYPES.map((type) => (
-        <Tag key={type} label={type} type={type} fillStyle="solid" />
+      {ALL_STATUSES.map((status) => (
+        <Tag key={status} label={status} status={status} fillStyle="filled" />
       ))}
     </div>
   ),
 };
 
-export const AllTypesOutline: Story = {
-  name: 'All Types — Outline',
+export const AllStatusesHollow: Story = {
+  name: 'All Statuses — Hollow',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-      {ALL_TYPES.map((type) => (
-        <Tag key={type} label={type} type={type} fillStyle="outline" />
+      {ALL_STATUSES.map((status) => (
+        <Tag key={status} label={status} status={status} fillStyle="hollow" />
       ))}
     </div>
   ),
@@ -90,11 +91,11 @@ export const WithIconStart: Story = {
   name: 'Icon — Start',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-      {ALL_TYPES.map((type) => (
+      {ALL_STATUSES.map((status) => (
         <Tag
-          key={type}
-          label={type}
-          type={type}
+          key={status}
+          label={status}
+          status={status}
           icon={<DemoIcon size={20} />}
           iconPosition="start"
         />
@@ -107,11 +108,11 @@ export const WithIconEnd: Story = {
   name: 'Icon — End',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-      {ALL_TYPES.map((type) => (
+      {ALL_STATUSES.map((status) => (
         <Tag
-          key={type}
-          label={type}
-          type={type}
+          key={status}
+          label={status}
+          status={status}
           icon={<DemoIcon size={20} />}
           iconPosition="end"
         />
@@ -124,11 +125,11 @@ export const SmallWithIcon: Story = {
   name: 'Small — With Icon',
   render: () => (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-      {ALL_TYPES.map((type) => (
+      {ALL_STATUSES.map((status) => (
         <Tag
-          key={type}
-          label={type}
-          type={type}
+          key={status}
+          label={status}
+          status={status}
           size="small"
           icon={<DemoIcon size={16} />}
         />
@@ -155,9 +156,9 @@ export const StaticOnMedia: Story = {
         borderRadius:    12,
       }}
     >
-      <Tag label="Solid" isStatic fillStyle="solid" />
-      <Tag label="Outline" isStatic fillStyle="outline" />
-      <Tag label="With icon" isStatic fillStyle="solid" icon={<DemoIcon size={20} />} />
+      <Tag label="Filled" isStatic fillStyle="filled" />
+      <Tag label="Hollow" isStatic fillStyle="hollow" />
+      <Tag label="With icon" isStatic fillStyle="filled" icon={<DemoIcon size={20} />} />
     </div>
   ),
 };

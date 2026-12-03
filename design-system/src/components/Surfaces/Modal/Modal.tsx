@@ -30,7 +30,9 @@ export interface ModalProps {
   /** CSS object-position for the header image (e.g. 'center top', '50% 20%'). Defaults to 'center'. */
   imagePosition?: string;
   size?: 'medium' | 'small';
-  /** When false the X button, backdrop click, and ESC key are all disabled — use for forced confirmations. */
+  /** When false the X button, backdrop click, and ESC key are all disabled — use for forced confirmations. @default true */
+  dismissible?: boolean;
+  /** @deprecated Use `dismissible`. */
   dismissable?: boolean;
   className?: string;
   id?: string;
@@ -51,10 +53,12 @@ export function Modal({
   imageAlt = '',
   imagePosition = 'center',
   size = 'medium',
-  dismissable = true,
+  dismissible: dismissibleProp,
+  dismissable,
   className,
   id,
 }: ModalProps) {
+  const dismissible = dismissibleProp ?? dismissable ?? true;
   const dialogRef  = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
   const uid         = useId();
@@ -81,11 +85,11 @@ export function Modal({
 
   const handleCancel = (e: React.SyntheticEvent) => {
     e.preventDefault();
-    if (dismissable) onClose();
+    if (dismissible) onClose();
   };
 
   const handleDialogClick = (e: React.MouseEvent<HTMLDialogElement>) => {
-    if (dismissable && e.target === dialogRef.current) onClose();
+    if (dismissible && e.target === dialogRef.current) onClose();
   };
 
   const hasActions = Boolean(actions || primaryAction || secondaryAction);
@@ -114,7 +118,7 @@ export function Modal({
         {isImageVariant && imageSrc && (
           <div className="sds-modal__image-wrapper">
             <img src={imageSrc} alt={imageAlt} className="sds-modal__image" style={{ objectPosition: imagePosition }} />
-            {dismissable && (
+            {dismissible && (
               <button
                 type="button"
                 className="sds-modal__dismiss sds-modal__dismiss--on-image"
@@ -137,7 +141,7 @@ export function Modal({
                 </p>
               )}
             </div>
-            {!isImageVariant && dismissable && (
+            {!isImageVariant && dismissible && (
               <button
                 type="button"
                 className="sds-modal__dismiss"

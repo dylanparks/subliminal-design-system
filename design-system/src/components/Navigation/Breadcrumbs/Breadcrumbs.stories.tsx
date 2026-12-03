@@ -28,12 +28,13 @@ const meta: Meta<typeof Breadcrumbs> = {
           '**Overflow:** Pass `maxItems` to collapse the middle crumbs into an ellipsis button.',
           'When activated, the button opens a dropdown revealing the hidden items.',
           '',
-          '**Static variant:** Pass `propStatic` when the breadcrumb sits on a dark or gradient surface.',
+          '**Static variant:** Pass `isStatic` when the breadcrumb sits on a dark or gradient surface.',
         ].join('\n'),
       },
     },
   },
   argTypes: {
+    propStatic: { table: { disable: true } },
     items:     { table: { disable: true } },
     className: { table: { disable: true } },
     'aria-label': {
@@ -44,7 +45,7 @@ const meta: Meta<typeof Breadcrumbs> = {
       control: { type: 'number', min: 2 },
       description: 'Collapse middle items when total exceeds this count.',
     },
-    propStatic: {
+    isStatic: {
       control: 'boolean',
       description: 'White-palette variant for dark or gradient backgrounds.',
       table: { defaultValue: { summary: 'false' } },
@@ -137,7 +138,7 @@ export const WithOverflow: Story = {
 
 export const StaticVariant: Story = {
   name: 'Static variant',
-  args: { items: threeItems, propStatic: true },
+  args: { items: threeItems, isStatic: true },
   decorators: [
     (Story) => (
       <div style={{
@@ -151,7 +152,7 @@ export const StaticVariant: Story = {
   ],
   parameters: {
     docs: {
-      description: { story: 'Pass `propStatic` when the breadcrumb sits on a dark or gradient surface. Uses white-based tokens for links and separators.' },
+      description: { story: 'Pass `isStatic` when the breadcrumb sits on a dark or gradient surface. Uses white-based tokens for links and separators.' },
     },
   },
 };
@@ -160,7 +161,7 @@ export const StaticVariant: Story = {
 
 export const StaticWithOverflow: Story = {
   name: 'Static variant with overflow',
-  args: { items: manyItems, maxItems: 4, propStatic: true },
+  args: { items: manyItems, maxItems: 4, isStatic: true },
   decorators: [
     (Story) => (
       <div style={{

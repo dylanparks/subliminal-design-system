@@ -106,8 +106,8 @@ describe('ProgressCircle — size and variant', () => {
     expect(screen.getByRole('progressbar')).toHaveClass('sds-progress-circle--large');
   });
 
-  it('applies the static modifier class when propStatic is true', () => {
-    render(<ProgressCircle propStatic aria-label="Loading" />);
+  it('applies the static modifier class when isStatic is true', () => {
+    render(<ProgressCircle isStatic aria-label="Loading" />);
     expect(screen.getByRole('progressbar')).toHaveClass('sds-progress-circle--static');
   });
 

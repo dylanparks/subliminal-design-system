@@ -6,6 +6,45 @@ All notable changes to the Subliminal Design System are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+#### Disabled cursor on FileUpload, ButtonGroup, Tabs, Accordion and Menu
+- Disabled FileUpload zones, ButtonGroup items, Tabs, Accordion triggers and Menu items now show the
+  `not-allowed` cursor, like every other component. Their CSS paired `cursor: not-allowed` with
+  `pointer-events: none`, which hides the cursor.
+- A disabled FileUpload now also disables its Upload button (it stayed focusable and was announced as
+  enabled) and no longer shows the drag-over ring when a file is dragged over it.
+- A disabled Menu item in a `configure` menu can no longer be dragged.
+
+### Deprecated
+
+#### One name per prop across components
+The old names still work and are marked `@deprecated`; they will be removed in a later release.
+
+| Component | Old | New |
+|---|---|---|
+| ProgressCircle, Divider, Breadcrumbs, Tabs | `propStatic` | `isStatic` |
+| CheckboxIndicator, RadioIndicator, ToggleIndicator | `onMedia` | `isStatic` |
+| CheckboxIndicator | `selection` | `checked` + `indeterminate` |
+| RadioIndicator | `selected` | `checked` |
+| CheckboxGroup, RadioGroup | `onValueChange` | `onChange` |
+| CheckboxGroup, RadioGroup | `errorMessage` | `message` |
+| ProgressBar | `validationMessage` | `message` |
+| FileUpload | `errorMessage`, `hint` | `message` (error color when `error`) |
+| Tag | `type` | `status` |
+| Tag | `fillStyle="solid" \| "outline"` | `fillStyle="filled" \| "hollow"` |
+| StatusLight | `variant` | `status` |
+| StatusLight | `'informative'` | `'informational'` |
+| Modal, Notification | `dismissable` | `dismissible` |
+| ButtonGroup | `mode="single" \| "multi"` | `selectionMode="single" \| "multiple"` |
+| Pagination | `page`, `defaultPage` | `value`, `defaultValue` |
+| Button | `disableTooltip` | `showTooltip` (default `true`) |
+| Tooltip | `side="left" \| "right"` | `side="start" \| "end"` (follows the reading direction) |
+
+- CSS class renames: `.sds-tag--solid` / `.sds-tag--outline` are now `.sds-tag--filled` / `.sds-tag--hollow`,
+  and `.sds-status-light__dot--informative` is now `.sds-status-light__dot--informational`. Update any
+  stylesheet that targets the old classes.
+
 ### Changed
 
 #### FileUpload matches Figma's File Upload set

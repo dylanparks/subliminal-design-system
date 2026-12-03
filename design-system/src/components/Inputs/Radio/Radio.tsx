@@ -174,7 +174,7 @@ export function Radio({
 
       <span className="sds-radio__indicator-wrap" aria-hidden="true">
         <RadioIndicator
-          selected={resolvedChecked}
+          checked={resolvedChecked}
           size={size}
           disabled={resolvedDisabled}
           error={error}

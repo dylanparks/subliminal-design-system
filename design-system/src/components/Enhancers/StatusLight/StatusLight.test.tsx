@@ -33,11 +33,11 @@ describe('StatusLight — rendering', () => {
 // ─── Variants ─────────────────────────────────────────────────────────────────
 
 describe('StatusLight — variants', () => {
-  const variants = ['default', 'error', 'success', 'warning', 'informative', 'disabled'] as const;
+  const variants = ['default', 'error', 'success', 'warning', 'informational', 'disabled'] as const;
 
   variants.forEach(variant => {
     it(`applies variant class for "${variant}"`, () => {
-      const { container } = render(<StatusLight variant={variant}><div /></StatusLight>);
+      const { container } = render(<StatusLight status={variant}><div /></StatusLight>);
       const dot = container.querySelector('.sds-status-light__dot');
       expect(dot).toHaveClass(`sds-status-light__dot--${variant}`);
     });

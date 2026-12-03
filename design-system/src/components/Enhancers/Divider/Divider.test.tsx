@@ -28,8 +28,8 @@ describe('Divider', () => {
     expect(screen.getByRole('separator')).not.toHaveClass('sds-divider--vertical');
   });
 
-  it('applies the static modifier class when propStatic is true', () => {
-    render(<Divider propStatic />);
+  it('applies the static modifier class when isStatic is true', () => {
+    render(<Divider isStatic />);
     expect(screen.getByRole('separator')).toHaveClass('sds-divider--static');
   });
 
