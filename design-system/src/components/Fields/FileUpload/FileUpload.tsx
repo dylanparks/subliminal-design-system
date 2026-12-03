@@ -29,6 +29,10 @@ export interface FileUploadProps {
   onDropAccepted?: (files: File[]) => void;
   /** Called with files that failed validation, each paired with their errors */
   onDropRejected?: (rejections: FileRejection[]) => void;
+  /** `medium` is a compact single row (icon, title and button side by side); `large` stacks them. @default 'large' */
+  size?: 'medium' | 'large';
+  /** Slot below the drop zone for the uploading list (`FileUploadItem`s) */
+  uploadList?: ReactNode;
   /** Drop zone content — defaults to built-in prompt if omitted */
   children?: ReactNode;
 }
@@ -80,6 +84,8 @@ export function FileUpload({
   hint,
   onDropAccepted,
   onDropRejected,
+  size      = 'large',
+  uploadList,
   children,
 }: FileUploadProps) {
   const inputRef   = useRef<HTMLInputElement>(null);
@@ -162,7 +168,7 @@ export function FileUpload({
   const showFooter = !!(hint || errorMessage);
 
   return (
-    <div className={['sds-file-upload', disabled && 'sds-file-upload--disabled'].filter(Boolean).join(' ')}>
+    <div className={['sds-file-upload', `sds-file-upload--${size}`, disabled && 'sds-file-upload--disabled'].filter(Boolean).join(' ')}>
       <div
         className={zoneClasses}
         aria-disabled={disabled}
@@ -189,7 +195,7 @@ export function FileUpload({
           <div className="sds-file-upload__prompt">
             <div className="sds-file-upload__prompt-upload-section">
               <UploadIcon size={36} className="sds-file-upload__prompt-icon" />
-              <span className="sds-file-upload__prompt-title sds-text--subtitle-medium">Drag & Drop your file</span>
+              <span className="sds-file-upload__prompt-title sds-text--subtitle-medium">Drag & drop your file</span>
             </div>
             <Button
               variant="primary"
@@ -201,6 +207,8 @@ export function FileUpload({
           </div>
         )}
       </div>
+
+      {uploadList && <div className="sds-file-upload__list">{uploadList}</div>}
 
       {showFooter && (
         <div className="sds-file-upload__footer">

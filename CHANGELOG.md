@@ -8,6 +8,14 @@ All notable changes to the Subliminal Design System are documented here.
 
 ### Changed
 
+#### FileUpload matches Figma's File Upload set
+- New `size` prop: `large` (default, stacked and centred) and `medium` (one compact row, icon and title
+  left, Upload button right). New `uploadList` slot renders items under the drop zone (10px below for
+  Medium, 16px for Large; 16px between items).
+- `FileUploadItem`: filename left and size right ("5.6 KB / 7.6 KB" while uploading), then the bar and the
+  error message; the remove button is a 20px trash icon (new `DeleteIcon`) in a ghost xsmall button.
+- Prompt title now reads "Drag & drop your file" as in Figma.
+
 #### Site chrome and legal pages (logo, footer, Terms of Service, 404)
 - The header shows the Subliminal Design System logo (the mark, "SUBLIMINAL", and "Design System" beneath;
   Figma › Page Blocks › Company Logo, 139×28, inline SVG so it follows light and dark mode) in a 60px bar,

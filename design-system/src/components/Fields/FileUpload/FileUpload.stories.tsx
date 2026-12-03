@@ -17,6 +17,8 @@ const meta: Meta<typeof FileUpload> = {
     },
   },
   argTypes: {
+    size:         { control: 'inline-radio', options: ['medium', 'large'], table: { defaultValue: { summary: 'large' } } },
+    uploadList:   { table: { disable: true } },
     accept:       { control: 'text' },
     multiple:     { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
     maxSize:      { control: 'number' },
@@ -48,6 +50,22 @@ export default meta;
 type Story = StoryObj<typeof FileUpload>;
 
 export const DropZone: Story = {};
+
+export const Medium: Story = {
+  args: { size: 'medium' },
+};
+
+export const MediumWithUploadList: Story = {
+  args: {
+    size: 'medium',
+    uploadList: (
+      <>
+        <FileUploadItem file={new File(['x'.repeat(7800)], 'hero-image.png', { type: 'image/png' })} progress={74} status="uploading" onRemove={() => {}} />
+        <FileUploadItem file={new File(['x'.repeat(7800)], 'data-export.csv', { type: 'text/csv' })} status="error" errorMessage="Upload failed: file size must be less than 100 KB" onRemove={() => {}} />
+      </>
+    ),
+  },
+};
 
 export const WithHint: Story = {
   args: { hint: 'Accepted formats: PNG, JPG, PDF — max 10 MB each' },
