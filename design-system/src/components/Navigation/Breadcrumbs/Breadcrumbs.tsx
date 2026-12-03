@@ -27,7 +27,10 @@ export interface BreadcrumbsProps {
   /**
    * Static variant — for use on dark or gradient backgrounds.
    * Switches the color palette to white-based tokens.
+   * @default false
    */
+  isStatic?: boolean;
+  /** @deprecated Use `isStatic`. */
   propStatic?: boolean;
   className?: string;
   /** Accessible name for the breadcrumb navigation landmark. @default 'Breadcrumb' */
@@ -39,10 +42,12 @@ export interface BreadcrumbsProps {
 export function Breadcrumbs({
   items,
   maxItems,
-  propStatic = false,
+  isStatic: isStaticProp,
+  propStatic,
   className,
   'aria-label': ariaLabel = 'Breadcrumb',
 }: BreadcrumbsProps) {
+  const isStatic = isStaticProp ?? propStatic ?? false;
   const overflowRef = useRef<HTMLButtonElement>(null);
   const [overflowOpen, setOverflowOpen] = useState(false);
 
@@ -56,7 +61,7 @@ export function Breadcrumbs({
       aria-label={ariaLabel}
       className={[
         'sds-breadcrumbs',
-        propStatic && 'sds-breadcrumbs--static',
+        isStatic && 'sds-breadcrumbs--static',
         className,
       ].filter(Boolean).join(' ')}
     >

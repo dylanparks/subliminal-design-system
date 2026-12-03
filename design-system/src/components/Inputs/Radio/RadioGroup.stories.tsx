@@ -12,17 +12,19 @@ const meta: Meta<typeof RadioGroup> = {
     docs: {
       description: {
         component:
-          'Layout container and state manager for a set of Radio items. Provide `defaultValue` (uncontrolled) or `value` + `onValueChange` (controlled) to let the group own selection — each Radio only needs a `value` prop. Arrow-key navigation between radios is handled natively by the browser.',
+          'Layout container and state manager for a set of Radio items. Provide `defaultValue` (uncontrolled) or `value` + `onChange` (controlled) to let the group own selection — each Radio only needs a `value` prop. Arrow-key navigation between radios is handled natively by the browser.',
       },
     },
   },
   argTypes: {
+    errorMessage: { table: { disable: true } },
+    onValueChange: { table: { disable: true } },
     error: {
       control: 'boolean',
       description: 'Whether the group is in an error state.',
       table: { defaultValue: { summary: 'false' } },
     },
-    errorMessage: {
+    message: {
       control: 'text',
       description: 'Validation message shown when `error` is true.',
     },
@@ -41,14 +43,14 @@ const meta: Meta<typeof RadioGroup> = {
     children:     { table: { disable: true } },
     value:        { table: { disable: true } },
     defaultValue: { table: { disable: true } },
-    onValueChange:{ table: { disable: true } },
+    onChange:{ table: { disable: true } },
     name:         { table: { disable: true } },
     required:     { table: { disable: true } },
     className:    { table: { disable: true } },
   },
   args: {
     error:        false,
-    errorMessage: 'Please select an option.',
+    message: 'Please select an option.',
     disabled:     false,
     size:         'large',
   },
@@ -91,7 +93,7 @@ export const Default: Story = {
 export const Error: Story = {
   args: {
     error:        true,
-    errorMessage: 'Please select an option.',
+    message: 'Please select an option.',
   },
   render: (args) => (
     <RadioGroup {...args} defaultValue="" label={<GroupLabel text="Select an option" />}>

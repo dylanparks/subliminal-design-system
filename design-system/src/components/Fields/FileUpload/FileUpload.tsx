@@ -19,11 +19,13 @@ export interface FileUploadProps {
   maxFiles?: number;
   /** Prevents interaction */
   disabled?: boolean;
-  /** Error state — red border */
+  /** Error state — red border, and `message` shows in the error color */
   error?: boolean;
-  /** Error message shown below the drop zone */
+  /** Helper / validation message shown below the drop zone */
+  message?: string;
+  /** @deprecated Use `message` with `error`. */
   errorMessage?: string;
-  /** Hint text shown below the drop zone */
+  /** @deprecated Use `message`. */
   hint?: string;
   /** Called with files that passed all validation rules */
   onDropAccepted?: (files: File[]) => void;
@@ -80,6 +82,7 @@ export function FileUpload({
   maxFiles,
   disabled  = false,
   error     = false,
+  message,
   errorMessage,
   hint,
   onDropAccepted,
@@ -122,12 +125,14 @@ export function FileUpload({
 
   const handleDragEnter = useCallback((e: React.DragEvent) => {
     e.preventDefault();
+    if (disabled) return;
     dragCount.current += 1;
     if (dragCount.current === 1) setIsDragOver(true);
-  }, []);
+  }, [disabled]);
 
   const handleDragLeave = useCallback((e: React.DragEvent) => {
     e.preventDefault();
+    if (dragCount.current === 0) return;
     dragCount.current -= 1;
     if (dragCount.current === 0) setIsDragOver(false);
   }, []);
@@ -165,7 +170,8 @@ export function FileUpload({
     .filter(Boolean)
     .join(' ');
 
-  const showFooter = !!(hint || errorMessage);
+  const resolvedMessage = message ?? errorMessage ?? hint;
+  const isErrorMessage  = error || (message === undefined && !!errorMessage);
 
   return (
     <div className={['sds-file-upload', `sds-file-upload--${size}`, disabled && 'sds-file-upload--disabled'].filter(Boolean).join(' ')}>
@@ -202,6 +208,7 @@ export function FileUpload({
               fillStyle="filled"
               size="xsmall"
               label="Upload"
+              disabled={disabled}
               onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}
             />
           </div>
@@ -210,10 +217,13 @@ export function FileUpload({
 
       {uploadList && <div className="sds-file-upload__list">{uploadList}</div>}
 
-      {showFooter && (
+      {resolvedMessage && (
         <div className="sds-file-upload__footer">
-          {errorMessage && <span className="sds-file-upload__error-message sds-text--content-small">{errorMessage}</span>}
-          {!errorMessage && hint && <span className="sds-file-upload__hint sds-text--content-small">{hint}</span>}
+          <span
+            className={`${isErrorMessage ? 'sds-file-upload__error-message' : 'sds-file-upload__hint'} sds-text--content-small`}
+          >
+            {resolvedMessage}
+          </span>
         </div>
       )}
     </div>

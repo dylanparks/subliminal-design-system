@@ -16,6 +16,7 @@ const meta: Meta<typeof Notification> = {
     ],
   },
   argTypes: {
+    dismissable: { table: { disable: true } },
     status: {
       control: { type: 'select' },
       options: ['informational', 'success', 'warning', 'error'],
@@ -39,7 +40,7 @@ export const StackedInformational: Story = {
     layout:      'stacked',
     title:       'System update scheduled',
     description: 'Maintenance is scheduled for Sunday at 2:00 AM. Expect up to 15 minutes of downtime.',
-    dismissable: true,
+    dismissible: true,
   },
 };
 
@@ -50,7 +51,7 @@ export const StackedSuccess: Story = {
     layout:      'stacked',
     title:       'Changes saved successfully',
     description: 'Your profile has been updated and changes are now live.',
-    dismissable: true,
+    dismissible: true,
   },
 };
 
@@ -61,7 +62,7 @@ export const StackedWarning: Story = {
     layout:      'stacked',
     title:       'Storage almost full',
     description: 'You have used 90% of your available storage. Free up space to avoid interruptions.',
-    dismissable: true,
+    dismissible: true,
   },
 };
 
@@ -72,7 +73,7 @@ export const StackedError: Story = {
     layout:      'stacked',
     title:       'Payment failed',
     description: 'We were unable to process your payment. Please check your billing details and try again.',
-    dismissable: true,
+    dismissible: true,
   },
 };
 
@@ -84,7 +85,7 @@ export const InlineInformational: Story = {
     status:      'informational',
     layout:      'inline',
     title:       'A new version of the app is available.',
-    dismissable: true,
+    dismissible: true,
   },
 };
 
@@ -94,7 +95,7 @@ export const InlineSuccess: Story = {
     status:      'success',
     layout:      'inline',
     title:       'Your subscription is active.',
-    dismissable: true,
+    dismissible: true,
   },
 };
 
@@ -104,7 +105,7 @@ export const InlineWarning: Story = {
     status:      'warning',
     layout:      'inline',
     title:       'Your session will expire in 5 minutes.',
-    dismissable: false,
+    dismissible: false,
     actions:     [{ label: 'Stay signed in', onClick: noop }],
   },
 };
@@ -115,7 +116,7 @@ export const InlineError: Story = {
     status:      'error',
     layout:      'inline',
     title:       'Unable to connect to the server.',
-    dismissable: false,
+    dismissible: false,
     actions:     [{ label: 'Retry', onClick: noop }],
   },
 };
@@ -128,7 +129,7 @@ export const WithoutDescription: Story = {
     status:      'informational',
     layout:      'stacked',
     title:       'Reminder: your trial ends in 3 days.',
-    dismissable: true,
+    dismissible: true,
   },
 };
 
@@ -139,19 +140,19 @@ export const WithoutActions: Story = {
     layout:      'stacked',
     title:       'Email verified',
     description: 'Your email address has been confirmed.',
-    dismissable: true,
+    dismissible: true,
     actions:     undefined,
   },
 };
 
 export const NonDismissable: Story = {
-  name: 'Stacked / Non-dismissable',
+  name: 'Stacked / Non-dismissible',
   args: {
     status:      'error',
     layout:      'stacked',
     title:       'Account suspended',
     description: 'Your account has been temporarily suspended. Contact support to resolve this.',
-    dismissable: false,
+    dismissible: false,
     actions:     [{ label: 'Contact support', onClick: noop }],
   },
 };
@@ -163,6 +164,6 @@ export const Playground: Story = {
     layout:      'stacked',
     title:       'Notification title',
     description: 'Notification body description text that provides additional context.',
-    dismissable: true,
+    dismissible: true,
   },
 };

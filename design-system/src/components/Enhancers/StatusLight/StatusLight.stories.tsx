@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { StatusLight, type StatusLightVariant, type StatusLightPosition } from './StatusLight';
+import { StatusLight, type StatusLightStatus, type StatusLightPosition } from './StatusLight';
 
 const meta: Meta<typeof StatusLight> = {
   title:      'Enhancers/StatusLight',
@@ -7,9 +7,10 @@ const meta: Meta<typeof StatusLight> = {
   tags:       ['autodocs'],
   parameters: { layout: 'centered' },
   argTypes: {
-    variant: {
+    variant: { table: { disable: true } },
+    status: {
       control: { type: 'select' },
-      options: ['default', 'error', 'success', 'warning', 'informative', 'disabled'] satisfies StatusLightVariant[],
+      options: ['default', 'error', 'success', 'warning', 'informational', 'disabled'] satisfies StatusLightStatus[],
     },
     position: {
       control: { type: 'select' },
@@ -47,7 +48,7 @@ function Avatar({ name = 'AB' }: { name?: string }) {
 
 export const Playground: Story = {
   name: 'Playground',
-  args: { variant: 'success', position: 'bottom-end', label: 'Online' },
+  args: { status: 'success', position: 'bottom-end', label: 'Online' },
   render: (args) => (
     <StatusLight {...args}>
       <Avatar />
@@ -57,8 +58,8 @@ export const Playground: Story = {
 
 // ─── All variants ─────────────────────────────────────────────────────────────
 
-const VARIANTS: StatusLightVariant[] = [
-  'default', 'error', 'success', 'warning', 'informative', 'disabled',
+const VARIANTS: StatusLightStatus[] = [
+  'default', 'error', 'success', 'warning', 'informational', 'disabled',
 ];
 
 export const AllVariants: Story = {
@@ -67,7 +68,7 @@ export const AllVariants: Story = {
     <div style={{ display: 'flex', gap: 24, alignItems: 'center', padding: 16 }}>
       {VARIANTS.map(v => (
         <div key={v} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-          <StatusLight variant={v} position="bottom-end">
+          <StatusLight status={v} position="bottom-end">
             <Avatar name={v.slice(0, 2).toUpperCase()} />
           </StatusLight>
           <span className="sds-text--content-xsmall" style={{ color: 'var(--sds-neutral-content-subtle)', textTransform: 'capitalize' }}>
@@ -91,7 +92,7 @@ export const AllPositions: Story = {
     <div style={{ display: 'flex', gap: 32, alignItems: 'center', padding: 24 }}>
       {POSITIONS.map(p => (
         <div key={p} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-          <StatusLight variant="success" position={p}>
+          <StatusLight status="success" position={p}>
             <Avatar name="AB" />
           </StatusLight>
           <span className="sds-text--content-xsmall" style={{ color: 'var(--sds-neutral-content-subtle)' }}>
@@ -108,7 +109,7 @@ export const AllPositions: Story = {
 export const RectangularChild: Story = {
   name: 'Rectangular child',
   render: () => (
-    <StatusLight variant="error" position="top-end" label="3 notifications">
+    <StatusLight status="error" position="top-end" label="3 notifications">
       <div
         style={{
           width:        80,

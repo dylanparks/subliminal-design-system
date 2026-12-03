@@ -17,12 +17,13 @@ const meta: Meta<typeof ProgressCircle> = {
           '',
           '**Determinate** (`value={number}`): fills a percentage arc for trackable progress.',
           '',
-          '**Static variant**: pass `propStatic` when the circle sits on a dark or gradient surface.',
+          '**Static variant**: pass `isStatic` when the circle sits on a dark or gradient surface.',
         ].join('\n'),
       },
     },
   },
   argTypes: {
+    propStatic: { table: { disable: true } },
     value: {
       control: { type: 'number', min: 0, max: 100 },
       description: 'Progress value (0–100). Omit or pass `null` for indeterminate.',
@@ -31,7 +32,7 @@ const meta: Meta<typeof ProgressCircle> = {
       control: 'radio',
       options: ['xsmall', 'small', 'medium', 'large'],
     },
-    propStatic: {
+    isStatic: {
       control: 'boolean',
       description: 'White-palette variant for dark or gradient backgrounds.',
       table: { defaultValue: { summary: 'false' } },
@@ -112,14 +113,14 @@ export const StaticVariant: Story = {
       borderRadius: 'var(--sds-radius-medium)',
       background:   'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
     }}>
-      <ProgressCircle size="xsmall" propStatic aria-label="Loading" />
-      <ProgressCircle size="small"  propStatic aria-label="Loading" />
-      <ProgressCircle size="medium" propStatic aria-label="Loading" />
-      <ProgressCircle size="large"  propStatic aria-label="Loading" />
+      <ProgressCircle size="xsmall" isStatic aria-label="Loading" />
+      <ProgressCircle size="small"  isStatic aria-label="Loading" />
+      <ProgressCircle size="medium" isStatic aria-label="Loading" />
+      <ProgressCircle size="large"  isStatic aria-label="Loading" />
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'Pass `propStatic` when the spinner sits on a dark or gradient surface. Uses white-based tokens.' } },
+    docs: { description: { story: 'Pass `isStatic` when the spinner sits on a dark or gradient surface. Uses white-based tokens.' } },
   },
 };
 
@@ -136,10 +137,10 @@ export const StaticDeterminate: Story = {
       borderRadius: 'var(--sds-radius-medium)',
       background:   'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
     }}>
-      <ProgressCircle size="xsmall" value={65} propStatic aria-label="65%" />
-      <ProgressCircle size="small"  value={65} propStatic aria-label="65%" />
-      <ProgressCircle size="medium" value={65} propStatic aria-label="65%" />
-      <ProgressCircle size="large"  value={65} propStatic aria-label="65%" />
+      <ProgressCircle size="xsmall" value={65} isStatic aria-label="65%" />
+      <ProgressCircle size="small"  value={65} isStatic aria-label="65%" />
+      <ProgressCircle size="medium" value={65} isStatic aria-label="65%" />
+      <ProgressCircle size="large"  value={65} isStatic aria-label="65%" />
     </div>
   ),
   parameters: {

@@ -5,7 +5,9 @@ import './RadioIndicator.css';
 export type RadioIndicatorSize = 'medium' | 'large';
 
 export interface RadioIndicatorProps {
-  /** Whether the radio is selected. @default false */
+  /** Whether the radio is checked. @default false */
+  checked?: boolean;
+  /** @deprecated Use `checked`. */
   selected?: boolean;
   /** Visual size of the indicator. @default 'large' */
   size?: RadioIndicatorSize;
@@ -13,6 +15,8 @@ export interface RadioIndicatorProps {
    * Inverts the color scheme for use on media/image backgrounds.
    * @default false
    */
+  isStatic?: boolean;
+  /** @deprecated Use `isStatic`. */
   onMedia?: boolean;
   /** Renders the disabled visual appearance */
   disabled?: boolean;
@@ -33,18 +37,22 @@ export interface RadioIndicatorProps {
  * from the parent component (Radio, etc.).
  */
 export function RadioIndicator({
-  selected = false,
+  checked,
+  selected,
   size = 'large',
-  onMedia = false,
+  isStatic,
+  onMedia,
   disabled = false,
   error = false,
   className,
 }: RadioIndicatorProps) {
+  const isChecked = checked ?? selected ?? false;
+  const isOnMedia = isStatic ?? onMedia ?? false;
   const classes = [
     'sds-radio-indicator',
     size === 'medium' && 'sds-radio-indicator--medium',
-    selected          && 'sds-radio-indicator--selected',
-    onMedia           && 'sds-radio-indicator--on-media',
+    isChecked         && 'sds-radio-indicator--selected',
+    isOnMedia         && 'sds-radio-indicator--on-media',
     disabled          && 'sds-radio-indicator--disabled',
     error             && 'sds-radio-indicator--error',
     className,

@@ -13,6 +13,8 @@ export interface ToggleIndicatorProps {
    * Inverts the color scheme for use on media/image backgrounds.
    * @default false
    */
+  isStatic?: boolean;
+  /** @deprecated Use `isStatic`. */
   onMedia?: boolean;
   /** Renders the disabled visual appearance */
   disabled?: boolean;
@@ -33,15 +35,17 @@ export interface ToggleIndicatorProps {
 export function ToggleIndicator({
   checked = false,
   size = 'large',
-  onMedia = false,
+  isStatic,
+  onMedia,
   disabled = false,
   className,
 }: ToggleIndicatorProps) {
+  const isOnMedia = isStatic ?? onMedia ?? false;
   const classes = [
     'sds-toggle-indicator',
     size === 'medium' && 'sds-toggle-indicator--medium',
     checked           && 'sds-toggle-indicator--checked',
-    onMedia           && 'sds-toggle-indicator--on-media',
+    isOnMedia         && 'sds-toggle-indicator--on-media',
     disabled          && 'sds-toggle-indicator--disabled',
     className,
   ]

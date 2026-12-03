@@ -9,7 +9,7 @@ const meta: Meta<typeof Tooltip> = {
   argTypes: {
     side: {
       control: 'radio',
-      options: ['top', 'bottom', 'left', 'right'],
+      options: ['top', 'bottom', 'start', 'end'],
     },
     delay:    { control: { type: 'number', min: 0 } },
     disabled: { control: 'boolean' },
@@ -54,12 +54,12 @@ export const AllSides: Story = {
       </Tooltip>
       <span />
 
-      <Tooltip content="Tooltip on left" side="left" delay={0}>
-        <button type="button">Left</button>
+      <Tooltip content="Tooltip on start" side="start" delay={0}>
+        <button type="button">Start</button>
       </Tooltip>
       <span />
-      <Tooltip content="Tooltip on right" side="right" delay={0}>
-        <button type="button">Right</button>
+      <Tooltip content="Tooltip on end" side="end" delay={0}>
+        <button type="button">End</button>
       </Tooltip>
 
       <span />

@@ -14,19 +14,25 @@ const meta: Meta<typeof CheckboxIndicator> = {
     },
   },
   argTypes: {
-    selection: {
-      control: 'select',
-      options: ['unselected', 'selected', 'indeterminate'],
-      description: 'Selection state of the indicator.',
-      table: { defaultValue: { summary: 'unselected' } },
+    checked: {
+      control: 'boolean',
+      description: 'Filled background with a checkmark.',
+      table: { defaultValue: { summary: 'false' } },
     },
+    indeterminate: {
+      control: 'boolean',
+      description: 'Filled background with a dash. Takes precedence over `checked`.',
+      table: { defaultValue: { summary: 'false' } },
+    },
+    selection: { table: { disable: true } },
+    onMedia:   { table: { disable: true } },
     size: {
       control: 'select',
       options: ['large', 'medium'],
       description: 'Visual size of the indicator.',
       table: { defaultValue: { summary: 'large' } },
     },
-    onMedia: {
+    isStatic: {
       control: 'boolean',
       description: 'Inverts the color scheme for placement on image/media backgrounds.',
       table: { defaultValue: { summary: 'false' } },
@@ -43,9 +49,10 @@ const meta: Meta<typeof CheckboxIndicator> = {
     },
   },
   args: {
-    selection: 'unselected',
-    size:      'large',
-    onMedia:   false,
+    checked:       false,
+    indeterminate: false,
+    size:          'large',
+    isStatic:      false,
     disabled:  false,
     error:     false,
   },

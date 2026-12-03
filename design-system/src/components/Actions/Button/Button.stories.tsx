@@ -6,6 +6,7 @@ const meta: Meta<typeof Button> = {
   component: Button,
   title: 'Actions/Button',
   argTypes: {
+    disableTooltip: { table: { disable: true } },
     variant: {
       control: 'select',
       options: ['primary', 'secondary', 'static', 'negative'],
