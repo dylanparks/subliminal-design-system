@@ -3,7 +3,7 @@ import type { FileStatus } from './FileUpload.types';
 import { ProgressBar } from '../../DataDisplay/ProgressBar/ProgressBar';
 import { Button } from '../../Actions/Button/Button';
 import {
-  CloseIcon, ErrorIcon, ImageFileIcon, VideoFileIcon, AudioFileIcon, PdfFileIcon, ZipFileIcon,
+  DeleteIcon, ErrorIcon, ImageFileIcon, VideoFileIcon, AudioFileIcon, PdfFileIcon, ZipFileIcon,
   TextFileIcon, DocumentFileIcon, SpreadsheetFileIcon, GenericFileIcon,
 } from '../../../icons';
 
@@ -61,6 +61,7 @@ export function FileUploadItem({
 }: FileUploadItemProps) {
   const isError   = status === 'error';
   const isSuccess = status === 'success';
+  const isUploading = progress !== undefined && !isError && !isSuccess;
 
   const rootClasses = [
     'sds-file-upload-item',
@@ -80,10 +81,14 @@ export function FileUploadItem({
       <div className="sds-file-upload-item__body">
         <div className="sds-file-upload-item__label-group">
           <span className="sds-file-upload-item__name sds-text--subtitle-small" title={file.name}>{file.name}</span>
-          <span className="sds-file-upload-item__size sds-text--content-small">{formatFileSize(file.size)}</span>
+          <span className="sds-file-upload-item__size sds-text--content-small">
+            {isUploading
+              ? `${formatFileSize((file.size * Math.min(Math.max(progress ?? 0, 0), 100)) / 100)} / ${formatFileSize(file.size)}`
+              : formatFileSize(file.size)}
+          </span>
         </div>
 
-        {progress !== undefined && !isError && !isSuccess && (
+        {isUploading && (
           <ProgressBar value={progress} aria-label={file.name} />
         )}
 
@@ -99,9 +104,9 @@ export function FileUploadItem({
         <Button
           variant="secondary"
           fillStyle="ghost"
-          size="small"
+          size="xsmall"
           aria-label="Remove file"
-          icon={<CloseIcon size={16} />}
+          icon={<DeleteIcon size={20} />}
           onClick={() => onRemove(file)}
         />
       )}

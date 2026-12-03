@@ -7,20 +7,22 @@ const meta: Meta<typeof Pagination> = {
   title: 'Navigation/Pagination',
   parameters: { layout: 'centered' },
   argTypes: {
+    page: { table: { disable: true } },
+    defaultPage: { table: { disable: true } },
     variant: {
       control: 'radio',
       options: ['default', 'compact'],
     },
     count:        { control: { type: 'number', min: 1 } },
-    defaultPage:  { control: { type: 'number', min: 1 } },
+    defaultValue:  { control: { type: 'number', min: 1 } },
     siblingCount: { control: { type: 'number', min: 0, max: 3 } },
     boundaryCount:{ control: { type: 'number', min: 0, max: 3 } },
-    page:         { control: false },
+    value:         { control: false },
     onChange:     { control: false },
   },
   args: {
     count:        10,
-    defaultPage:  1,
+    defaultValue:  1,
     variant:      'default',
     siblingCount:  1,
     boundaryCount: 1,
@@ -37,35 +39,35 @@ export const Default: Story = {};
 // ─── Compact ──────────────────────────────────────────────────────────────────
 
 export const Compact: Story = {
-  args: { variant: 'compact', defaultPage: 3, count: 10 },
+  args: { variant: 'compact', defaultValue: 3, count: 10 },
 };
 
 // ─── Many pages ───────────────────────────────────────────────────────────────
 
 export const ManyPages: Story = {
   name: 'Many pages — ellipsis',
-  args: { count: 27, defaultPage: 14 },
+  args: { count: 27, defaultValue: 14 },
 };
 
 // ─── First page ───────────────────────────────────────────────────────────────
 
 export const FirstPage: Story = {
   name: 'First page (prev disabled)',
-  args: { count: 10, defaultPage: 1 },
+  args: { count: 10, defaultValue: 1 },
 };
 
 // ─── Last page ────────────────────────────────────────────────────────────────
 
 export const LastPage: Story = {
   name: 'Last page (next disabled)',
-  args: { count: 10, defaultPage: 10 },
+  args: { count: 10, defaultValue: 10 },
 };
 
 // ─── Few pages (no ellipsis) ──────────────────────────────────────────────────
 
 export const FewPages: Story = {
   name: 'Few pages — no ellipsis',
-  args: { count: 5, defaultPage: 3 },
+  args: { count: 5, defaultValue: 3 },
 };
 
 // ─── Controlled ───────────────────────────────────────────────────────────────
@@ -76,7 +78,7 @@ export const Controlled: Story = {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
         <span style={{ fontFamily: 'sans-serif', fontSize: 14 }}>Current page: {page}</span>
-        <Pagination {...args} page={page} onChange={setPage} />
+        <Pagination {...args} value={page} onChange={setPage} />
       </div>
     );
   },
@@ -89,8 +91,8 @@ export const AllVariants: Story = {
   name: 'All variants',
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 24 }}>
-      <Pagination count={10} defaultPage={5} variant="default" />
-      <Pagination count={10} defaultPage={5} variant="compact" />
+      <Pagination count={10} defaultValue={5} variant="default" />
+      <Pagination count={10} defaultValue={5} variant="compact" />
     </div>
   ),
   parameters: { controls: { disable: true } },

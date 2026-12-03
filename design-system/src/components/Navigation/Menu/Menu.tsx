@@ -537,7 +537,7 @@ export function MenuItem({
       // Configure: click is handled exclusively by the toggle button
       onClick={!isConfigure ? handleClick : undefined}
       onKeyDown={handleKeyDown}
-      draggable={isConfigure}
+      draggable={isConfigure && !disabled}
       onDragStart={isConfigure ? onDragStart : undefined}
       onDragEnd={isConfigure ? handleDragEndInternal : undefined}
       onDragOver={isConfigure ? handleDragOverInternal : undefined}
@@ -548,7 +548,7 @@ export function MenuItem({
       {isSingleSelect && <SingleSelectCheckmark selected={selected} />}
       {isMultiSelect  && (
         <CheckboxIndicator
-          selection={selected ? 'selected' : 'unselected'}
+          checked={selected}
           size="medium"
           disabled={disabled}
         />

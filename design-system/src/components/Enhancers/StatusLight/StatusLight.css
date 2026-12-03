@@ -52,5 +52,5 @@
 .sds-status-light__dot--error       { background-color: var(--sds-status-error-content-default); }
 .sds-status-light__dot--success     { background-color: var(--sds-status-success-content-default); }
 .sds-status-light__dot--warning     { background-color: var(--sds-status-warning-content-subtle); }
-.sds-status-light__dot--informative { background-color: var(--sds-status-informative-content-default); }
+.sds-status-light__dot--informational { background-color: var(--sds-status-informative-content-default); }
 .sds-status-light__dot--disabled    { background-color: var(--sds-neutral-stroke-elevated); }

@@ -20,7 +20,7 @@ A single `<button>` element containing, in DOM order:
 3. **Icon slot** again — rendered last when `iconPosition="end"`.
 
 When the button is icon-only (an icon is provided and the label is hidden or absent) and a
-`label` exists, the `<button>` is wrapped in a [`Tooltip`](../../design-system/src/components/Enhancers/Tooltip/Tooltip.tsx) that shows `label` as its content, unless `disableTooltip` is set.
+`label` exists, the `<button>` is wrapped in a [`Tooltip`](../../design-system/src/components/Enhancers/Tooltip/Tooltip.tsx) that shows `label` as its content, unless `showTooltip` is `false`.
 
 ## Props
 
@@ -38,7 +38,7 @@ When the button is icon-only (an icon is provided and the label is hidden or abs
 | `className` | `string` | — | Additional class names, appended after SDS classes |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button `type` |
 | `aria-label` | `string` | — | Explicit accessible name; overrides the icon-only auto `aria-label` |
-| `disableTooltip` | `boolean` | `false` | Opt out of the automatic tooltip on icon-only buttons |
+| `showTooltip` | `boolean` | `true` | Show the automatic tooltip on icon-only buttons |
 
 ## Variants
 
@@ -88,7 +88,7 @@ export).
 - ✅ Do pass a `label` even on icon-only buttons — it drives both the accessible name and the tooltip.
 - ✅ Do reserve `filled` for the primary action in a given context, `hollow` for secondary emphasis, and `ghost` for low-emphasis/tertiary actions.
 - ✅ Do use `variant="negative"` only for destructive actions (delete, remove, revoke).
-- 🚫 Don't set `disableTooltip` on an icon-only button unless the accessible name is already conveyed some other way (e.g. adjacent visible text via `aria-labelledby` upstream) — without it, sighted mouse users lose all affordance for what the button does.
+- 🚫 Don't set `showTooltip={false}` on an icon-only button unless the accessible name is already conveyed some other way (e.g. adjacent visible text via `aria-labelledby` upstream) — without it, sighted mouse users lose all affordance for what the button does.
 - 🚫 Don't override `.sds-button` colors with custom CSS — switch `variant`/`fillStyle` instead so disabled/hover/active/focus states stay correct together.
 - 🚫 Don't put interactive elements (links, other buttons) inside `icon`— the icon slot is `aria-hidden`.
 

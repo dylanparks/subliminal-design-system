@@ -10,6 +10,7 @@ const meta: Meta<typeof Modal> = {
   parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],
   argTypes: {
+    dismissable: { table: { disable: true } },
     size: {
       control: { type: 'radio' },
       options: ['medium', 'small'],
@@ -42,7 +43,7 @@ export const Default: Story = {
     size:            'medium',
     title:           'Confirm your action',
     description:     'This will permanently delete your account and all associated data. This action cannot be undone.',
-    dismissable:     true,
+    dismissible:     true,
     primaryAction:   { label: 'Delete account', onClick: noop },
     secondaryAction: { label: 'Cancel',          onClick: noop },
   },
@@ -55,7 +56,7 @@ export const Small: Story = {
     size:            'small',
     title:           'Save changes?',
     description:     'You have unsaved changes. Would you like to save before leaving?',
-    dismissable:     true,
+    dismissible:     true,
     primaryAction:   { label: 'Save',    onClick: noop },
     secondaryAction: { label: 'Discard', onClick: noop },
   },
@@ -70,7 +71,7 @@ export const ImageMedium: Story = {
     size:            'medium',
     title:           'Upgrade your plan',
     description:     'Get access to premium features and unlimited storage with our Pro plan.',
-    dismissable:     true,
+    dismissible:     true,
     imageSrc:        'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=207&fit=crop',
     imageAlt:        'Mountain landscape at sunset',
     primaryAction:   { label: 'Upgrade to Pro', onClick: noop },
@@ -85,7 +86,7 @@ export const ImageSmall: Story = {
     size:          'small',
     title:         'New feature',
     description:   'We just launched dark mode. Try it out in your settings.',
-    dismissable:   true,
+    dismissible:   true,
     imageSrc:      'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=380&h=200&fit=crop',
     imageAlt:      'Abstract colourful lights',
     primaryAction: { label: 'Try it now', onClick: noop },
@@ -100,7 +101,7 @@ export const NoDescription: Story = {
   args: {
     size:            'medium',
     title:           'Are you sure?',
-    dismissable:     true,
+    dismissible:     true,
     primaryAction:   { label: 'Confirm', onClick: noop },
     secondaryAction: { label: 'Cancel',  onClick: noop },
   },
@@ -113,7 +114,7 @@ export const NoActions: Story = {
     size:        'medium',
     title:       'Keyboard shortcuts',
     description: 'Use ⌘K to open the command palette, ⌘/ to focus search, and Esc to close any open panel.',
-    dismissable: true,
+    dismissible: true,
     children:    (
       <div style={{ padding: '16px', background: 'var(--sds-neutral-background-subtle)', borderRadius: 12, fontSize: 14 }}>
         Slot content goes here.
@@ -129,7 +130,7 @@ export const WithContent: Story = {
     size:            'medium',
     title:           'Edit profile',
     description:     'Update your display name and bio.',
-    dismissable:     true,
+    dismissible:     true,
     primaryAction:   { label: 'Save changes', onClick: noop },
     secondaryAction: { label: 'Cancel',        onClick: noop },
     children: (
@@ -162,13 +163,13 @@ export const WithContent: Story = {
 };
 
 export const NonDismissable: Story = {
-  name: 'Non-dismissable',
+  name: 'Non-dismissible',
   render: (args) => <ModalDemo {...args} />,
   args: {
     size:            'medium',
     title:           'Terms of service updated',
     description:     'We have updated our terms of service. You must accept them to continue using the app.',
-    dismissable:     false,
+    dismissible:     false,
     primaryAction:   { label: 'Accept',  onClick: noop },
     secondaryAction: { label: 'Sign out', onClick: noop },
   },
@@ -181,7 +182,7 @@ export const Playground: Story = {
     size:            'medium',
     title:           'Modal title',
     description:     'Support text that provides additional context for this action.',
-    dismissable:     true,
+    dismissible:     true,
     primaryAction:   { label: 'Primary action',   onClick: noop },
     secondaryAction: { label: 'Secondary action', onClick: noop },
   },

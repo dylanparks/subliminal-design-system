@@ -6,7 +6,7 @@ import './Tabs.css';
 interface TabsContextValue {
   activeValue: string;
   setActiveValue: (value: string) => void;
-  propStatic: boolean;
+  isStatic: boolean;
   instanceId: string;
 }
 
@@ -32,7 +32,10 @@ export interface TabsProps {
   /**
    * Static variant — for use on dark or gradient backgrounds.
    * Switches the color palette to white-based interactive tokens.
+   * @default false
    */
+  isStatic?: boolean;
+  /** @deprecated Use `isStatic`. */
   propStatic?: boolean;
 }
 
@@ -71,8 +74,10 @@ export function Tabs({
   onChange,
   children,
   className,
-  propStatic = false,
+  isStatic: isStaticProp,
+  propStatic,
 }: TabsProps) {
+  const isStatic = isStaticProp ?? propStatic ?? false;
   const instanceId = useId();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const isControlled = controlledValue !== undefined;
@@ -84,7 +89,7 @@ export function Tabs({
   }
 
   return (
-    <TabsContext.Provider value={{ activeValue, setActiveValue, propStatic, instanceId }}>
+    <TabsContext.Provider value={{ activeValue, setActiveValue, isStatic, instanceId }}>
       <div className={['sds-tabs', className].filter(Boolean).join(' ')}>
         {children}
       </div>
@@ -100,7 +105,7 @@ export function TabList({
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledby,
 }: TabListProps) {
-  const { propStatic, activeValue } = useTabsContext();
+  const { isStatic, activeValue } = useTabsContext();
   const ref = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -144,7 +149,7 @@ export function TabList({
       aria-labelledby={ariaLabelledby}
       className={[
         'sds-tab-list',
-        propStatic && 'sds-tab-list--static',
+        isStatic && 'sds-tab-list--static',
         className,
       ].filter(Boolean).join(' ')}
       onKeyDown={handleKeyDown}
@@ -158,7 +163,7 @@ export function TabList({
 // ─── Tab ─────────────────────────────────────────────────────────────────────
 
 export function Tab({ value, children, icon, disabled, className }: TabProps) {
-  const { activeValue, setActiveValue, propStatic, instanceId } = useTabsContext();
+  const { activeValue, setActiveValue, isStatic, instanceId } = useTabsContext();
   const isSelected = activeValue === value;
   const hasLabel = children != null;
   const hasIcon = icon != null;
@@ -182,7 +187,7 @@ export function Tab({ value, children, icon, disabled, className }: TabProps) {
         isSelected && 'sds-tab--active',
         iconOnly && 'sds-tab--icon-only',
         withIcon && 'sds-tab--with-icon',
-        propStatic && 'sds-tab--static',
+        isStatic && 'sds-tab--static',
         disabled && 'sds-tab--disabled',
         className,
       ].filter(Boolean).join(' ')}

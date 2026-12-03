@@ -45,19 +45,19 @@ describe('Notification', () => {
 
   // ─── Dismiss ─────────────────────────────────────────────────────────────────
 
-  it('renders a dismiss button when dismissable', () => {
-    render(<Notification title="Title" dismissable />);
+  it('renders a dismiss button when dismissible', () => {
+    render(<Notification title="Title" dismissible />);
     expect(screen.getByRole('button', { name: 'Dismiss notification' })).toBeInTheDocument();
   });
 
-  it('does not render a dismiss button when not dismissable', () => {
+  it('does not render a dismiss button when not dismissible', () => {
     render(<Notification title="Title" />);
     expect(screen.queryByRole('button', { name: 'Dismiss notification' })).not.toBeInTheDocument();
   });
 
   it('calls onDismiss when the dismiss button is clicked', async () => {
     const onDismiss = vi.fn();
-    render(<Notification title="Title" dismissable onDismiss={onDismiss} />);
+    render(<Notification title="Title" dismissible onDismiss={onDismiss} />);
     await userEvent.click(screen.getByRole('button', { name: 'Dismiss notification' }));
     expect(onDismiss).toHaveBeenCalledOnce();
   });

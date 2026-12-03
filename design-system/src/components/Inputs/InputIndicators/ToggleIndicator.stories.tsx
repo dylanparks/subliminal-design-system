@@ -24,11 +24,12 @@ const meta: Meta<typeof ToggleIndicator> = {
       options: ['large', 'medium'],
       table: { defaultValue: { summary: 'large' } },
     },
-    onMedia: {
+    isStatic: {
       control: 'boolean',
       description: 'Inverts the color scheme for image/media backgrounds.',
       table: { defaultValue: { summary: 'false' } },
     },
+    onMedia: { table: { disable: true } },
     disabled: {
       control: 'boolean',
       table: { defaultValue: { summary: 'false' } },
@@ -37,7 +38,7 @@ const meta: Meta<typeof ToggleIndicator> = {
   args: {
     checked:  false,
     size:     'large',
-    onMedia:  false,
+    isStatic: false,
     disabled: false,
   },
 };

@@ -172,12 +172,6 @@ export function Checkbox({
 
   // ─── Render ──────────────────────────────────────────────────────────────
 
-  const selection = resolvedIndeterminate && !resolvedChecked
-    ? 'indeterminate'
-    : resolvedChecked
-      ? 'selected'
-      : 'unselected';
-
   const rootClasses = [
     'sds-checkbox',
     size === 'medium' && 'sds-checkbox--medium',
@@ -210,7 +204,8 @@ export function Checkbox({
 
       <span className="sds-checkbox__indicator-wrap" aria-hidden="true">
         <CheckboxIndicator
-          selection={selection}
+          checked={resolvedChecked}
+          indeterminate={resolvedIndeterminate && !resolvedChecked}
           size={size}
           disabled={resolvedDisabled}
           error={error}

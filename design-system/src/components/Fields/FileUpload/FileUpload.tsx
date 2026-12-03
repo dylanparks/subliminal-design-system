@@ -19,16 +19,22 @@ export interface FileUploadProps {
   maxFiles?: number;
   /** Prevents interaction */
   disabled?: boolean;
-  /** Error state — red border */
+  /** Error state — red border, and `message` shows in the error color */
   error?: boolean;
-  /** Error message shown below the drop zone */
+  /** Helper / validation message shown below the drop zone */
+  message?: string;
+  /** @deprecated Use `message` with `error`. */
   errorMessage?: string;
-  /** Hint text shown below the drop zone */
+  /** @deprecated Use `message`. */
   hint?: string;
   /** Called with files that passed all validation rules */
   onDropAccepted?: (files: File[]) => void;
   /** Called with files that failed validation, each paired with their errors */
   onDropRejected?: (rejections: FileRejection[]) => void;
+  /** `medium` is a compact single row (icon, title and button side by side); `large` stacks them. @default 'large' */
+  size?: 'medium' | 'large';
+  /** Slot below the drop zone for the uploading list (`FileUploadItem`s) */
+  uploadList?: ReactNode;
   /** Drop zone content — defaults to built-in prompt if omitted */
   children?: ReactNode;
 }
@@ -76,10 +82,13 @@ export function FileUpload({
   maxFiles,
   disabled  = false,
   error     = false,
+  message,
   errorMessage,
   hint,
   onDropAccepted,
   onDropRejected,
+  size      = 'large',
+  uploadList,
   children,
 }: FileUploadProps) {
   const inputRef   = useRef<HTMLInputElement>(null);
@@ -116,12 +125,14 @@ export function FileUpload({
 
   const handleDragEnter = useCallback((e: React.DragEvent) => {
     e.preventDefault();
+    if (disabled) return;
     dragCount.current += 1;
     if (dragCount.current === 1) setIsDragOver(true);
-  }, []);
+  }, [disabled]);
 
   const handleDragLeave = useCallback((e: React.DragEvent) => {
     e.preventDefault();
+    if (dragCount.current === 0) return;
     dragCount.current -= 1;
     if (dragCount.current === 0) setIsDragOver(false);
   }, []);
@@ -159,10 +170,11 @@ export function FileUpload({
     .filter(Boolean)
     .join(' ');
 
-  const showFooter = !!(hint || errorMessage);
+  const resolvedMessage = message ?? errorMessage ?? hint;
+  const isErrorMessage  = error || (message === undefined && !!errorMessage);
 
   return (
-    <div className={['sds-file-upload', disabled && 'sds-file-upload--disabled'].filter(Boolean).join(' ')}>
+    <div className={['sds-file-upload', `sds-file-upload--${size}`, disabled && 'sds-file-upload--disabled'].filter(Boolean).join(' ')}>
       <div
         className={zoneClasses}
         aria-disabled={disabled}
@@ -189,23 +201,29 @@ export function FileUpload({
           <div className="sds-file-upload__prompt">
             <div className="sds-file-upload__prompt-upload-section">
               <UploadIcon size={36} className="sds-file-upload__prompt-icon" />
-              <span className="sds-file-upload__prompt-title sds-text--subtitle-medium">Drag & Drop your file</span>
+              <span className="sds-file-upload__prompt-title sds-text--subtitle-medium">Drag & drop your file</span>
             </div>
             <Button
               variant="primary"
               fillStyle="filled"
               size="xsmall"
               label="Upload"
+              disabled={disabled}
               onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}
             />
           </div>
         )}
       </div>
 
-      {showFooter && (
+      {uploadList && <div className="sds-file-upload__list">{uploadList}</div>}
+
+      {resolvedMessage && (
         <div className="sds-file-upload__footer">
-          {errorMessage && <span className="sds-file-upload__error-message sds-text--content-small">{errorMessage}</span>}
-          {!errorMessage && hint && <span className="sds-file-upload__hint sds-text--content-small">{hint}</span>}
+          <span
+            className={`${isErrorMessage ? 'sds-file-upload__error-message' : 'sds-file-upload__hint'} sds-text--content-small`}
+          >
+            {resolvedMessage}
+          </span>
         </div>
       )}
     </div>

@@ -125,7 +125,6 @@
 .sds-button-group__item:disabled,
 .sds-button-group__item[aria-disabled='true'] {
   cursor: not-allowed;
-  pointer-events: none;
 }
 
 .sds-button-group__item--active:disabled,

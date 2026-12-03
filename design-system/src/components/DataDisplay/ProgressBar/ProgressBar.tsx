@@ -21,6 +21,8 @@ export interface ProgressBarProps {
   /** Success state — green fill */
   success?: boolean;
   /** Validation message shown below the bar (only visible when error or success) */
+  message?: string;
+  /** @deprecated Use `message`. */
   validationMessage?: string;
   /** Accessible name for the progressbar — does not render visually */
   'aria-label'?: string;
@@ -38,10 +40,12 @@ export function ProgressBar({
   showValue = false,
   error = false,
   success = false,
+  message: messageProp,
   validationMessage,
   'aria-label': ariaLabel,
   className,
 }: ProgressBarProps) {
+  const message = messageProp ?? validationMessage;
   const isIndeterminate = value === null;
   const clamped         = isIndeterminate ? 0 : Math.min(Math.max(value, min), max);
   const percent         = isIndeterminate ? 0 : Math.round(((clamped - min) / (max - min)) * 100);
@@ -56,7 +60,7 @@ export function ProgressBar({
     .filter(Boolean)
     .join(' ');
 
-  const showValidation = (error || success) && !!validationMessage;
+  const showValidation = (error || success) && !!message;
 
   return (
     <div
@@ -91,7 +95,7 @@ export function ProgressBar({
         <div className="sds-progress-bar__message">
           {error   && <ErrorIcon   size={16} />}
           {success && <SuccessIcon size={16} />}
-          <p className="sds-progress-bar__message-text sds-text--content-xsmall">{validationMessage}</p>
+          <p className="sds-progress-bar__message-text sds-text--content-xsmall">{message}</p>
         </div>
       )}
     </div>
