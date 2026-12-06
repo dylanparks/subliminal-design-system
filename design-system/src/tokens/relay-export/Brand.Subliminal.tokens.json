@@ -1272,6 +1272,22 @@
             "targetVariableSetName": "Globals"
           }
         }
+      },
+      "Code": {
+        "$type": "number",
+        "$value": 400,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:575:8",
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:438:11095",
+            "targetVariableName": "Font-weight/font-normal",
+            "targetVariableSetId": "VariableCollectionId:1:28315",
+            "targetVariableSetName": "Globals"
+          }
+        }
       }
     },
     "Letter-spacing": {
@@ -1475,6 +1491,30 @@
           "$description": "Letter spacing for Body/Interactive/Small.",
           "$extensions": {
             "com.figma.variableId": "VariableID:447:10935",
+            "com.figma.scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      },
+      "Code": {
+        "Medium": {
+          "$type": "number",
+          "$value": -0.25,
+          "$description": "Letter spacing for Code/Medium.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:575:6",
+            "com.figma.scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        },
+        "Small": {
+          "$type": "number",
+          "$value": 0,
+          "$description": "Letter spacing for Code/Small.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:575:7",
             "com.figma.scopes": [
               "LETTER_SPACING"
             ]

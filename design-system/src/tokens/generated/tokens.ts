@@ -530,6 +530,7 @@ export const typographyTokens = {
     subtitle: "var(--sds-typography-font-weight-subtitle)",
     content: "var(--sds-typography-font-weight-content)",
     interactive: "var(--sds-typography-font-weight-interactive)",
+    code: "var(--sds-typography-font-weight-code)",
   },
   "letter-spacing": {
     title: {
@@ -557,6 +558,10 @@ export const typographyTokens = {
       large: "var(--sds-typography-letter-spacing-interactive-large)",
       medium: "var(--sds-typography-letter-spacing-interactive-medium)",
       small: "var(--sds-typography-letter-spacing-interactive-small)",
+    },
+    code: {
+      medium: "var(--sds-typography-letter-spacing-code-medium)",
+      small: "var(--sds-typography-letter-spacing-code-small)",
     },
   },
   "font-size": {
@@ -586,6 +591,10 @@ export const typographyTokens = {
       medium: "var(--sds-typography-font-size-interactive-medium)",
       small: "var(--sds-typography-font-size-interactive-small)",
     },
+    code: {
+      medium: "var(--sds-typography-font-size-code-medium)",
+      small: "var(--sds-typography-font-size-code-small)",
+    },
   },
   "line-height": {
     title: {
@@ -613,6 +622,10 @@ export const typographyTokens = {
       large: "var(--sds-typography-line-height-interactive-large)",
       medium: "var(--sds-typography-line-height-interactive-medium)",
       small: "var(--sds-typography-line-height-interactive-small)",
+    },
+    code: {
+      medium: "var(--sds-typography-line-height-code-medium)",
+      small: "var(--sds-typography-line-height-code-small)",
     },
   },
 } as const;

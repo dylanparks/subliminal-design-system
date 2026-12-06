@@ -351,6 +351,7 @@
   --sds-typography-font-weight-subtitle: 700;
   --sds-typography-font-weight-content: 400;
   --sds-typography-font-weight-interactive: 800;
+  --sds-typography-font-weight-code: 400;
   --sds-typography-letter-spacing-title-huge: -0.09375rem;
   --sds-typography-letter-spacing-title-large: -0.0625rem;
   --sds-typography-letter-spacing-title-medium: -0.03125rem;
@@ -369,6 +370,8 @@
   --sds-typography-letter-spacing-interactive-large: -0.0625rem;
   --sds-typography-letter-spacing-interactive-medium: -0.03125rem;
   --sds-typography-letter-spacing-interactive-small: -0.015625rem;
+  --sds-typography-letter-spacing-code-medium: -0.015625rem;
+  --sds-typography-letter-spacing-code-small: 0;
   --sds-radius-xxsmall: 0.25rem;
   --sds-radius-xsmall: 0.5rem;
   --sds-radius-small: 0.625rem;
@@ -432,6 +435,8 @@
   --sds-typography-font-size-interactive-large: 1.25rem;
   --sds-typography-font-size-interactive-medium: 1rem;
   --sds-typography-font-size-interactive-small: 0.875rem;
+  --sds-typography-font-size-code-medium: 0.875rem;
+  --sds-typography-font-size-code-small: 0.75rem;
   --sds-typography-line-height-title-huge: 5.5rem;
   --sds-typography-line-height-title-large: 4.5rem;
   --sds-typography-line-height-title-medium: 3.5rem;
@@ -450,6 +455,8 @@
   --sds-typography-line-height-interactive-large: 2rem;
   --sds-typography-line-height-interactive-medium: 1.5rem;
   --sds-typography-line-height-interactive-small: 1.25rem;
+  --sds-typography-line-height-code-medium: 1.25rem;
+  --sds-typography-line-height-code-small: 1.125rem;
   --sds-viewport-width: 1536px;
   --sds-viewport-min-height: 864px;
   --sds-viewport-x-padding: 32px;

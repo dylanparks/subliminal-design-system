@@ -19,6 +19,13 @@ All notable changes to the Subliminal Design System are documented here.
   (the mode was renamed), Brand's Opacity set was restructured, and `Source Code Pro` joins the
   font list. Earlier Relay versions export a bound opacity as 0, so they must not be used.
 
+#### Code typography
+- New `.sds-text--code-medium` (14/20) and `.sds-text--code-small` (12/18) classes, set in
+  Source Code Pro, from Figma's `Code/Medium` and `Code/Small` text styles. In Figma these styles
+  now have their own variables: Breakpoint `Typography/Font size/Code/*` and
+  `Typography/Line height/Code/*`, and Brand `Typography/Letter-spacing/Code/*` and
+  `Typography/Font-weight/Code`, so they can be retuned apart from Content.
+
 #### PhoneField flags come from a `renderFlag` prop
 - **Breaking:** PhoneField no longer bundles react-flagpack's ~250 flag images, so it shows no
   flags by default. Pass `renderFlag` to draw them from any source (react-flagpack,

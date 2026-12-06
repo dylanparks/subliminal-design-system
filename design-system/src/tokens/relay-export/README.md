@@ -20,15 +20,9 @@ hand — change Figma and re-export.
 2. Replace every file here with the ZIP's contents.
 3. `npm run build:tokens`. It fails, listing every problem, rather than guessing.
 
-> **`text-styles.json` here wasn't produced by the plugin UI.** It is the output of Relay 0.6.0's
-> `extractTextStyles`, run against the live Figma file through the Figma MCP (2026-11-11). Replace it
-> with the real export the next time you run Relay. Without the file the build still works: it infers
-> the type classes from the Breakpoint › Font size names.
->
-> **It is also behind Figma (2026-12-06).** Figma now has `Code/Medium` and `Code/Small` styles,
-> bound to the same font sizes as `Content/Small` and `Content/XSmall`. The build allows only one
-> style per Font size variable, so the current export fails it. The other files here are the
-> 2026-12-06 export.
+> **These files weren't produced by the plugin UI.** They are the output of Relay 0.7.0's
+> extraction, run against the live Figma file through the Figma MCP (2026-12-06), and checked
+> byte-for-byte against Figma. The next real "Download All (.zip)" should be identical.
 
 ## What the build relies on
 
