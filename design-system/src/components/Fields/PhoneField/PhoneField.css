@@ -148,12 +148,47 @@
 
 /* ─── Flag container ─────────────────────────────────────────────────────────── */
 
-/* react-flagpack controls width/height via its own .flag.size-{l|m|s} classes.
-   We just need a flex wrapper to keep it from collapsing in the button. */
+/* Flex wrapper keeps the flag from collapsing in the selector button. */
 .sds-phone-field__country-flag {
   display: flex;
   align-items: center;
   flex-shrink: 0;
+}
+
+/* Flag slot around whatever renderFlag returns (selector and menu items). The slot owns the
+   size, corner radius and clipping, so any flag source — an <img>, an inline <svg>, or a
+   flag library's own component — fits the same 4:3 box. */
+.sds-phone-field__flag {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.sds-phone-field__flag--large {
+  width: 2rem;      /* 32px */
+  height: 1.5rem;   /* 24px */
+  border-radius: 2px;
+}
+
+.sds-phone-field__flag--medium {
+  width: 1.25rem;   /* 20px */
+  height: 0.9375rem; /* 15px */
+  border-radius: 1.5px;
+}
+
+/* Stretch the flag's own root (and a bare image or SVG inside it) to fill the slot. */
+.sds-phone-field__flag > *,
+.sds-phone-field__flag > * > img,
+.sds-phone-field__flag > * > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sds-phone-field__flag img,
+.sds-phone-field__flag svg {
+  object-fit: cover;
 }
 
 /* ─── Dial code text ─────────────────────────────────────────────────────────── */

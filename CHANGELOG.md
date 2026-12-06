@@ -6,7 +6,43 @@ All notable changes to the Subliminal Design System are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+#### PhoneField flags come from a `renderFlag` prop
+- **Breaking:** PhoneField no longer bundles react-flagpack's ~250 flag images, so it shows no
+  flags by default. Pass `renderFlag` to draw them from any source (react-flagpack,
+  country-flag-icons, your own images). PhoneField sizes, rounds and clips each flag to a 32×24px or
+  20×15px slot; return `null` to show no flag for a country. `renderFlag` receives
+  `{ country, flagpackCode, size, width, height }`. New exports: the `Country`,
+  `PhoneFieldFlagProps` and `PhoneFieldFlagSize` types.
+- `react-flagpack/dist/style.css` is no longer in `style.css`.
+
+#### npm package
+- Ready to publish: no longer `private`, with its own README and LICENSE, `homepage`, `bugs`,
+  `engines`, `publishConfig` and a `prepublishOnly` build.
+- `sideEffects` is now `["*.css"]`, so bundlers never drop a stylesheet import.
+- `web-vitals` and `@material-symbols/svg-400` move to devDependencies: the components don't
+  import them.
+
 ### Fixed
+
+#### Library build
+- `npm run build:lib` failed on Windows: the entry path was built with `URL.pathname`, which is
+  `/C:/…` there.
+- React's JSX runtime (`react/jsx-runtime`) was bundled into `dist/index.js` instead of coming from
+  the app's own React. Subpaths of every dependency are now external.
+- The bundle starts with `'use client'`, so the components can be imported from React Server
+  Components (Next.js App Router).
+- Typings are one bundled `dist/index.d.ts`. vite-plugin-dts 5 renamed `rollupTypes` to
+  `bundleTypes` and ignored the old name, so `dist` shipped one `.d.ts` per source file, re-exported
+  through extensionless relative paths that `moduleResolution: "node16"`/`"nodenext"` can't
+  resolve. API Extractor (which bundling needs) is now a devDependency.
+- The package drops from 1,055 files (1.5 MB) to 14 (263 kB).
+
+### Added
+
+- **CI workflow** (`.github/workflows/ci.yml`) on every pull request and push to `main`: typechecks
+  the Vite configs, runs the unit tests, builds the library and checks the package contents.
 
 #### Disabled cursor on FileUpload, ButtonGroup, Tabs, Accordion and Menu
 - Disabled FileUpload zones, ButtonGroup items, Tabs, Accordion triggers and Menu items now show the

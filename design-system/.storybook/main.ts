@@ -15,7 +15,8 @@ const config: StorybookConfig = {
     name: '@storybook/react-vite',
     options: {},
   },
-  // PhoneField bundles its flag images (see FlagImage.tsx), so nothing is served at /flags.
+  // PhoneField stories draw flags through src/storybook/FlagpackFlag.tsx, which bundles them,
+  // so nothing is served at /flags.
   staticDirs: ['../public'],
 };
 

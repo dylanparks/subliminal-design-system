@@ -88,7 +88,7 @@ to another variable in Figma changes the class.
 | `PasswordField` | ✓ | Show/hide toggle |
 | `TextArea` | ✓ | Auto-resizing, floating label, character counter |
 | `SearchField` | ✓ | Standard (`type="search"`) + Autocomplete (WAI-ARIA combobox) |
-| `PhoneField` | ✓ | Country selector (flag + dial code), timezone detection, numeric formatting, WCAG AA |
+| `PhoneField` | ✓ | Country selector (dial code, plus optional flags via `renderFlag`), timezone detection, numeric formatting, WCAG AA |
 | `SelectField` | ✓ | Dropdown built on Menu, floating label, error/success states, WCAG AA |
 | `DatePicker` | ✓ | Date / range / month / year modes, Floating UI positioning, WCAG AA |
 | `TimePicker` | ✓ | 12 h / 24 h, configurable minute intervals (1·5·10·15·30), WCAG AA |

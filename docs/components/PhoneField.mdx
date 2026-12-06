@@ -31,3 +31,4 @@ status: stub
 | `name` | `string` | — | HTML input name attribute |
 | `className` | `string` | — | Additional className forwarded to the root element |
 | `aria-label` | `string` | — | Accessible label override (falls back to label prop) |
+| `renderFlag` | `(flag: PhoneFieldFlagProps) => ReactNode` | — | Draws a country's flag in the selector and menu. PhoneField ships no flag images: it sizes, rounds and clips what you return to a 32×24px (`large`) or 20×15px (`medium`) slot. `flag` is `{ country, flagpackCode, size, width, height }`. Return `null` to show no flag for a country; without this prop, no flags are shown |

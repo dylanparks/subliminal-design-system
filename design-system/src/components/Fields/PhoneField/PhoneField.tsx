@@ -2,16 +2,12 @@ import {
   ChangeEvent,
   KeyboardEvent,
   MouseEvent,
+  ReactNode,
   useEffect,
   useId,
   useRef,
   useState,
 } from 'react';
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// Flag box styles (.flag.size-{l|m}, border, border-radius). The flag images themselves are
-// bundled via FlagImage, so the host app does not need to serve /flags.
-import 'react-flagpack/dist/style.css';
-import { FlagImage } from './FlagImage';
 import { Menu, MenuItem } from '../../Navigation/Menu/Menu';
 import { KeyboardArrowDownIcon, CloseIcon, SuccessIcon, ErrorIcon } from '../../../icons';
 import {
@@ -29,7 +25,37 @@ import './PhoneField.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
+export type { Country } from './countries';
+
 export type PhoneFieldSize = 'large' | 'medium';
+
+/** Flag slot sizes: large = 32×24px · medium = 20×15px. */
+export type PhoneFieldFlagSize = 'large' | 'medium';
+
+/** What PhoneField passes to `renderFlag` for each flag it draws. */
+export interface PhoneFieldFlagProps {
+  /** The country the flag is for. `country.code` is its ISO 3166-1 alpha-2 code. */
+  country: Country;
+  /**
+   * The country's code in Flagpack's naming. Same as `country.code` except for the few
+   * countries Flagpack names differently (for example `GB-UKM` for the United Kingdom).
+   */
+  flagpackCode: string;
+  /**
+   * The slot the flag is drawn in: `large` (32×24px) for the selector on a large field,
+   * `medium` (20×15px) for the selector on a medium field and for every menu item.
+   */
+  size: PhoneFieldFlagSize;
+  /** Slot width in px (32 or 20). */
+  width: number;
+  /** Slot height in px (24 or 15). */
+  height: number;
+}
+
+const FLAG_DIMENSIONS: Record<PhoneFieldFlagSize, { width: number; height: number }> = {
+  large:  { width: 32, height: 24 },
+  medium: { width: 20, height: 15 },
+};
 
 export interface PhoneFieldProps {
   /** Floating label shown inside the phone input section */
@@ -65,6 +91,33 @@ export interface PhoneFieldProps {
   className?: string;
   /** Accessible label override (falls back to label prop) */
   'aria-label'?: string;
+  /**
+   * Draws a country's flag in the selector and the country menu. PhoneField ships no flag
+   * images: pass your own (from react-flagpack, country-flag-icons, an `<img>` …) and
+   * PhoneField sizes, rounds and clips it to the slot. Return `null` to show no flag for a
+   * country. Without this prop, no flags are shown.
+   */
+  renderFlag?: (flag: PhoneFieldFlagProps) => ReactNode;
+}
+
+/**
+ * Wraps a consumer-drawn flag in a fixed-size, clipped slot. Returns null when there is
+ * nothing to draw, so the caller can leave the slot out entirely.
+ */
+function renderFlagSlot(
+  renderFlag: PhoneFieldProps['renderFlag'],
+  country: Country,
+  size: PhoneFieldFlagSize,
+): ReactNode {
+  if (!renderFlag) return null;
+  const flag = renderFlag({
+    country,
+    flagpackCode: getFlagCode(country.code),
+    size,
+    ...FLAG_DIMENSIONS[size],
+  });
+  if (flag === null || flag === undefined || flag === false) return null;
+  return <span className={`sds-phone-field__flag sds-phone-field__flag--${size}`}>{flag}</span>;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
@@ -83,6 +136,7 @@ export function PhoneField({
   name,
   className,
   'aria-label': ariaLabel,
+  renderFlag,
 }: PhoneFieldProps) {
 
   // ── Country initialisation ─────────────────────────────────────────────────
@@ -227,8 +281,8 @@ export function PhoneField({
     .filter(Boolean)
     .join(' ');
 
-  // Flag sizes — l=32x24px (button/large), m=20x15px (button/medium + menu items).
-  const flagSize = size === 'large' ? 'l' : 'm';
+  // The selector flag follows the field size; menu items always use the medium slot.
+  const selectedFlag = renderFlagSlot(renderFlag, selectedCountry, size);
 
   // ── Render ─────────────────────────────────────────────────────────────────
 
@@ -260,9 +314,11 @@ export function PhoneField({
           disabled={disabled}
           onClick={() => setIsMenuOpen(prev => !prev)}
         >
-          <span className="sds-phone-field__country-flag" aria-hidden="true">
-            <FlagImage code={getFlagCode(selectedCountry.code)} size={flagSize} />
-          </span>
+          {selectedFlag && (
+            <span className="sds-phone-field__country-flag" aria-hidden="true">
+              {selectedFlag}
+            </span>
+          )}
           <span className="sds-phone-field__country-dial sds-text--content-medium" aria-hidden="true">
             {selectedCountry.dialCode}
           </span>
@@ -340,7 +396,7 @@ export function PhoneField({
           <MenuItem
             key={country.code}
             selected={country.code === selectedCountry.code}
-            icon={<FlagImage code={getFlagCode(country.code)} size="m" />}
+            icon={renderFlagSlot(renderFlag, country, 'medium') ?? undefined}
             suffix={{ type: 'tag', label: country.dialCode }}
             onClick={() => handleCountrySelect(country)}
           >
