@@ -33,8 +33,18 @@ All notable changes to the Subliminal Design System are documented here.
   `dist/index.d.ts`.
 - `vite.config.ts` imports `./vite.flagpack.ts` with its extension, as Vite's planned native config
   loader requires.
+- CI type-checks all of `src` (components, stories and tests) with `tsc --noEmit`.
 
 ### Fixed
+
+#### Type errors in stories and tests
+- Under Vitest 5, jest-dom's matchers (`toBeInTheDocument` and the rest) had no types. The test
+  setup now imports `@testing-library/jest-dom/vitest`.
+- Accordion stories passed a `style` prop that Accordion doesn't take, so their width limit never
+  applied. Each story now wraps the Accordion in a container with that width.
+- FileUpload's rejection story takes its handler type from `FileUploadProps`.
+- PasswordField's `CharacterLimit` story is removed: it passed `maxLength`, which PasswordField
+  doesn't support.
 
 #### Library build
 - `npm run build:lib` failed on Windows: the entry path was built with `URL.pathname`, which is

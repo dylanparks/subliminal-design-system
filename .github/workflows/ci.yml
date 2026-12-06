@@ -75,6 +75,11 @@ jobs:
       - name: Typecheck build config
         run: npx tsc -p tsconfig.node.json --noEmit
 
+      # Everything under src: components, stories and tests. The library build only type-checks
+      # what the package exports, so this is what catches type errors in stories and tests.
+      - name: Typecheck
+        run: npx tsc --noEmit
+
       - name: Unit tests
         run: npx vitest run --project unit
 
