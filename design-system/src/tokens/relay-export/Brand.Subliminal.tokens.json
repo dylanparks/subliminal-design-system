@@ -1163,7 +1163,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:432:10918",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "FONT_FAMILY"
           ]
         }
       },
@@ -1173,7 +1173,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:432:10919",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "FONT_FAMILY"
           ]
         }
       },
@@ -1183,7 +1183,7 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:432:10920",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "FONT_FAMILY"
           ]
         }
       },
@@ -1193,7 +1193,17 @@
         "$extensions": {
           "com.figma.variableId": "VariableID:432:10921",
           "com.figma.scopes": [
-            "ALL_SCOPES"
+            "FONT_FAMILY"
+          ]
+        }
+      },
+      "Code": {
+        "$type": "string",
+        "$value": "Source Code Pro",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:532:10955",
+          "com.figma.scopes": [
+            "FONT_FAMILY"
           ]
         }
       }
@@ -1258,6 +1268,22 @@
           "com.figma.aliasData": {
             "targetVariableId": "VariableID:438:11093",
             "targetVariableName": "Font-weight/font-extrabold",
+            "targetVariableSetId": "VariableCollectionId:1:28315",
+            "targetVariableSetName": "Globals"
+          }
+        }
+      },
+      "Code": {
+        "$type": "number",
+        "$value": 400,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:575:8",
+          "com.figma.scopes": [
+            "FONT_WEIGHT"
+          ],
+          "com.figma.aliasData": {
+            "targetVariableId": "VariableID:438:11095",
+            "targetVariableName": "Font-weight/font-normal",
             "targetVariableSetId": "VariableCollectionId:1:28315",
             "targetVariableSetName": "Globals"
           }
@@ -1465,6 +1491,30 @@
           "$description": "Letter spacing for Body/Interactive/Small.",
           "$extensions": {
             "com.figma.variableId": "VariableID:447:10935",
+            "com.figma.scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        }
+      },
+      "Code": {
+        "Medium": {
+          "$type": "number",
+          "$value": -0.25,
+          "$description": "Letter spacing for Code/Medium.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:575:6",
+            "com.figma.scopes": [
+              "LETTER_SPACING"
+            ]
+          }
+        },
+        "Small": {
+          "$type": "number",
+          "$value": 0,
+          "$description": "Letter spacing for Code/Small.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:575:7",
             "com.figma.scopes": [
               "LETTER_SPACING"
             ]
@@ -1883,7 +1933,641 @@
       }
     }
   },
+  "Opacity": {
+    "Neutral": {
+      "Stroke": {
+        "Default": {
+          "$type": "number",
+          "$value": 30,
+          "$description": "Dividers and non-interactive outlines.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:563:74",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        },
+        "Static": {
+          "$type": "number",
+          "$value": 60,
+          "$description": "Static (on-colour) default stroke.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:563:75",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        }
+      },
+      "Content": {
+        "Secondary": {
+          "$type": "number",
+          "$value": 80,
+          "$description": "Secondary text.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:566:2",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        },
+        "Subtle": {
+          "$type": "number",
+          "$value": 60,
+          "$description": "Subtle text.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:566:3",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        },
+        "Static": {
+          "Secondary": {
+            "$type": "number",
+            "$value": 80,
+            "$description": "Static (on-colour) secondary text.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:566:4",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Tertiary": {
+            "$type": "number",
+            "$value": 60,
+            "$description": "Static (on-colour) tertiary text.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:566:5",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Subtle": {
+            "$type": "number",
+            "$value": 30,
+            "$description": "Static (on-colour) subtle text.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:566:6",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Interactive": {
+      "Filled": {
+        "Background": {
+          "Hover": {
+            "$type": "number",
+            "$value": 93,
+            "$description": "Filled control background, hover. Every intent.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:41",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Active": {
+            "$type": "number",
+            "$value": 82,
+            "$description": "Filled control background, pressed. Every intent.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:42",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Disabled": {
+            "$type": "number",
+            "$value": 30,
+            "$description": "Filled control background, disabled. Every intent.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:43",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          }
+        },
+        "Content": {
+          "Disabled": {
+            "$type": "number",
+            "$value": 80,
+            "$description": "Content on a filled background, disabled.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:44",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          }
+        }
+      },
+      "Hollow": {
+        "Content": {
+          "Hover": {
+            "$type": "number",
+            "$value": 93,
+            "$description": "Hollow control content, hover. Every intent.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:45",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Active": {
+            "$type": "number",
+            "$value": 82,
+            "$description": "Hollow control content, pressed. Every intent.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:46",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Disabled": {
+            "$type": "number",
+            "$value": 30,
+            "$description": "Hollow control content, disabled. Every intent.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:47",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Inactive": {
+            "Default": {
+              "$type": "number",
+              "$value": 70,
+              "$description": "Unselected control content (tabs, checkboxes, radios), resting.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:48",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Hover": {
+              "$type": "number",
+              "$value": 80,
+              "$description": "Unselected control content, hover.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:49",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Active": {
+              "$type": "number",
+              "$value": 90,
+              "$description": "Unselected control content, pressed.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:50",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Disabled": {
+              "$type": "number",
+              "$value": 30,
+              "$description": "Unselected control content, disabled.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:51",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            }
+          }
+        },
+        "Background": {
+          "Hover": {
+            "$type": "number",
+            "$value": 50,
+            "$description": "Hollow control hover wash, applied to the intent background colour.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:52",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Default": {
+            "$type": "number",
+            "$value": 0,
+            "$description": "Hollow control background, resting. Primary, Secondary, Negative; selected and unselected.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:566:7",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Disabled": {
+            "$type": "number",
+            "$value": 0,
+            "$description": "Hollow control background, disabled. Primary, Secondary, Negative; selected and unselected.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:566:8",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          }
+        },
+        "Stroke": {
+          "Default": {
+            "$type": "number",
+            "$value": 30,
+            "$description": "Hollow control stroke (Primary, Secondary, Negative), resting.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:53",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Hover": {
+            "$type": "number",
+            "$value": 40,
+            "$description": "Hollow control stroke, hover.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:54",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Active": {
+            "$type": "number",
+            "$value": 50,
+            "$description": "Hollow control stroke, pressed.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:55",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Disabled": {
+            "$type": "number",
+            "$value": 10,
+            "$description": "Hollow control stroke, disabled. Also used by unselected controls.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:56",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Inactive": {
+            "Default": {
+              "$type": "number",
+              "$value": 70,
+              "$description": "Unselected control stroke, resting.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:57",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Hover": {
+              "$type": "number",
+              "$value": 80,
+              "$description": "Unselected control stroke, hover.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:58",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Active": {
+              "$type": "number",
+              "$value": 90,
+              "$description": "Unselected control stroke, pressed.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:59",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "Static": {
+        "Hollow": {
+          "Background": {
+            "Hover": {
+              "$type": "number",
+              "$value": 5,
+              "$description": "Static (on-colour) hollow background, hover.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:60",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Active": {
+              "$type": "number",
+              "$value": 10,
+              "$description": "Static (on-colour) hollow background, pressed.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:61",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Default": {
+              "$type": "number",
+              "$value": 0,
+              "$description": "Static (on-colour) hollow background, resting.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:566:9",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Disabled": {
+              "$type": "number",
+              "$value": 0,
+              "$description": "Static (on-colour) hollow background, disabled.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:566:10",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            }
+          },
+          "Stroke": {
+            "Default": {
+              "$type": "number",
+              "$value": 50,
+              "$description": "Static (on-colour) hollow stroke, resting. Higher than Hollow/Stroke for contrast on colour.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:62",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Hover": {
+              "$type": "number",
+              "$value": 60,
+              "$description": "Static (on-colour) hollow stroke, hover.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:63",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Active": {
+              "$type": "number",
+              "$value": 70,
+              "$description": "Static (on-colour) hollow stroke, pressed.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:64",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Disabled": {
+              "$type": "number",
+              "$value": 10,
+              "$description": "Static (on-colour) hollow stroke, disabled. Also used by unselected controls.",
+              "$extensions": {
+                "com.figma.variableId": "VariableID:563:65",
+                "com.figma.scopes": [
+                  "OPACITY"
+                ]
+              }
+            },
+            "Inactive": {
+              "Default": {
+                "$type": "number",
+                "$value": 70,
+                "$description": "Static unselected control stroke, resting.",
+                "$extensions": {
+                  "com.figma.variableId": "VariableID:563:66",
+                  "com.figma.scopes": [
+                    "OPACITY"
+                  ]
+                }
+              },
+              "Hover": {
+                "$type": "number",
+                "$value": 80,
+                "$description": "Static unselected control stroke, hover.",
+                "$extensions": {
+                  "com.figma.variableId": "VariableID:563:67",
+                  "com.figma.scopes": [
+                    "OPACITY"
+                  ]
+                }
+              },
+              "Active": {
+                "$type": "number",
+                "$value": 90,
+                "$description": "Static unselected control stroke, pressed.",
+                "$extensions": {
+                  "com.figma.variableId": "VariableID:563:68",
+                  "com.figma.scopes": [
+                    "OPACITY"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "Fields": {
+        "Background": {
+          "Hover": {
+            "$type": "number",
+            "$value": 20,
+            "$description": "Field background, hover.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:69",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Active": {
+            "$type": "number",
+            "$value": 0,
+            "$description": "Field background while focused / active.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:566:11",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          }
+        },
+        "Stroke": {
+          "Hover": {
+            "$type": "number",
+            "$value": 30,
+            "$description": "Field stroke, hover.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:563:70",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          },
+          "Default": {
+            "$type": "number",
+            "$value": 0,
+            "$description": "Field stroke, resting.",
+            "$extensions": {
+              "com.figma.variableId": "VariableID:566:12",
+              "com.figma.scopes": [
+                "OPACITY"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Status": {
+      "Content": {
+        "Subtle": {
+          "$type": "number",
+          "$value": 70,
+          "$description": "Subtle status text (error, success, warning, informative).",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:563:76",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        }
+      },
+      "Stroke": {
+        "Default": {
+          "$type": "number",
+          "$value": 30,
+          "$description": "Status outlines (badges, notifications).",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:563:77",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        }
+      }
+    },
+    "Accents": {
+      "Background": {
+        "Weak": {
+          "$type": "number",
+          "$value": 10,
+          "$description": "Weak accent tint.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:563:78",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        }
+      },
+      "Stroke": {
+        "Default": {
+          "$type": "number",
+          "$value": 30,
+          "$description": "Accent outline.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:563:79",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        }
+      }
+    },
+    "Effects": {
+      "Overlay": {
+        "$type": "number",
+        "$value": 40,
+        "$description": "Modal and drawer backdrop.",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:555:36",
+          "com.figma.scopes": [
+            "OPACITY"
+          ]
+        }
+      },
+      "Dropshadow": {
+        "Default": {
+          "$type": "number",
+          "$value": 0,
+          "$description": "Control drop shadow, resting.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:566:13",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        },
+        "Hover": {
+          "$type": "number",
+          "$value": 0,
+          "$description": "Control drop shadow, hover.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:566:14",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        },
+        "Active": {
+          "$type": "number",
+          "$value": 0,
+          "$description": "Control drop shadow, pressed.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:566:15",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        },
+        "Disabled": {
+          "$type": "number",
+          "$value": 0,
+          "$description": "Control drop shadow, disabled.",
+          "$extensions": {
+            "com.figma.variableId": "VariableID:566:16",
+            "com.figma.scopes": [
+              "OPACITY"
+            ]
+          }
+        }
+      }
+    }
+  },
   "$extensions": {
-    "com.figma.modeName": "Default"
+    "com.figma.modeName": "Subliminal"
   }
 }

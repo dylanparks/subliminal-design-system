@@ -328,10 +328,6 @@
                   "type": "VARIABLE_ALIAS",
                   "id": "VariableID:395:14762"
                 },
-                "radius": {
-                  "type": "VARIABLE_ALIAS",
-                  "id": "VariableID:395:14760"
-                },
                 "offsetX": {
                   "type": "VARIABLE_ALIAS",
                   "id": "VariableID:395:14764"
@@ -339,6 +335,10 @@
                 "offsetY": {
                   "type": "VARIABLE_ALIAS",
                   "id": "VariableID:395:14763"
+                },
+                "radius": {
+                  "type": "VARIABLE_ALIAS",
+                  "id": "VariableID:395:14760"
                 }
               },
               "color": {

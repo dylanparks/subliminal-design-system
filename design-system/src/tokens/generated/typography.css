@@ -150,3 +150,19 @@
   line-height:    var(--sds-typography-line-height-interactive-small);
   letter-spacing: var(--sds-typography-letter-spacing-interactive-small);
 }
+
+.sds-text--code-medium {
+  font-family:    var(--sds-typography-font-family-code);
+  font-size:      var(--sds-typography-font-size-code-medium);
+  font-weight:    var(--sds-typography-font-weight-code);
+  line-height:    var(--sds-typography-line-height-code-medium);
+  letter-spacing: var(--sds-typography-letter-spacing-code-medium);
+}
+
+.sds-text--code-small {
+  font-family:    var(--sds-typography-font-family-code);
+  font-size:      var(--sds-typography-font-size-code-small);
+  font-weight:    var(--sds-typography-font-weight-code);
+  line-height:    var(--sds-typography-line-height-code-small);
+  letter-spacing: var(--sds-typography-letter-spacing-code-small);
+}

@@ -398,18 +398,139 @@ export const brandTokens = {
   },
 } as const;
 
+/**
+ * Brand's shared opacities, which the composed intent colours above are mixed with. Part of a
+ * theme: override one to retune every state that uses it.
+ */
+export const opacityTokens = {
+  neutral: {
+    stroke: {
+      default: "var(--sds-opacity-neutral-stroke-default)",
+      static: "var(--sds-opacity-neutral-stroke-static)",
+    },
+    content: {
+      secondary: "var(--sds-opacity-neutral-content-secondary)",
+      subtle: "var(--sds-opacity-neutral-content-subtle)",
+      static: {
+        secondary: "var(--sds-opacity-neutral-content-static-secondary)",
+        tertiary: "var(--sds-opacity-neutral-content-static-tertiary)",
+        subtle: "var(--sds-opacity-neutral-content-static-subtle)",
+      },
+    },
+  },
+  interactive: {
+    filled: {
+      background: {
+        hover: "var(--sds-opacity-interactive-filled-background-hover)",
+        active: "var(--sds-opacity-interactive-filled-background-active)",
+        disabled: "var(--sds-opacity-interactive-filled-background-disabled)",
+      },
+      content: {
+        disabled: "var(--sds-opacity-interactive-filled-content-disabled)",
+      },
+    },
+    hollow: {
+      content: {
+        hover: "var(--sds-opacity-interactive-hollow-content-hover)",
+        active: "var(--sds-opacity-interactive-hollow-content-active)",
+        disabled: "var(--sds-opacity-interactive-hollow-content-disabled)",
+        inactive: {
+          default: "var(--sds-opacity-interactive-hollow-content-inactive-default)",
+          hover: "var(--sds-opacity-interactive-hollow-content-inactive-hover)",
+          active: "var(--sds-opacity-interactive-hollow-content-inactive-active)",
+          disabled: "var(--sds-opacity-interactive-hollow-content-inactive-disabled)",
+        },
+      },
+      background: {
+        hover: "var(--sds-opacity-interactive-hollow-background-hover)",
+        default: "var(--sds-opacity-interactive-hollow-background-default)",
+        disabled: "var(--sds-opacity-interactive-hollow-background-disabled)",
+      },
+      stroke: {
+        default: "var(--sds-opacity-interactive-hollow-stroke-default)",
+        hover: "var(--sds-opacity-interactive-hollow-stroke-hover)",
+        active: "var(--sds-opacity-interactive-hollow-stroke-active)",
+        disabled: "var(--sds-opacity-interactive-hollow-stroke-disabled)",
+        inactive: {
+          default: "var(--sds-opacity-interactive-hollow-stroke-inactive-default)",
+          hover: "var(--sds-opacity-interactive-hollow-stroke-inactive-hover)",
+          active: "var(--sds-opacity-interactive-hollow-stroke-inactive-active)",
+        },
+      },
+    },
+    static: {
+      hollow: {
+        background: {
+          hover: "var(--sds-opacity-interactive-static-hollow-background-hover)",
+          active: "var(--sds-opacity-interactive-static-hollow-background-active)",
+          default: "var(--sds-opacity-interactive-static-hollow-background-default)",
+          disabled: "var(--sds-opacity-interactive-static-hollow-background-disabled)",
+        },
+        stroke: {
+          default: "var(--sds-opacity-interactive-static-hollow-stroke-default)",
+          hover: "var(--sds-opacity-interactive-static-hollow-stroke-hover)",
+          active: "var(--sds-opacity-interactive-static-hollow-stroke-active)",
+          disabled: "var(--sds-opacity-interactive-static-hollow-stroke-disabled)",
+          inactive: {
+            default: "var(--sds-opacity-interactive-static-hollow-stroke-inactive-default)",
+            hover: "var(--sds-opacity-interactive-static-hollow-stroke-inactive-hover)",
+            active: "var(--sds-opacity-interactive-static-hollow-stroke-inactive-active)",
+          },
+        },
+      },
+    },
+    fields: {
+      background: {
+        hover: "var(--sds-opacity-interactive-fields-background-hover)",
+        active: "var(--sds-opacity-interactive-fields-background-active)",
+      },
+      stroke: {
+        hover: "var(--sds-opacity-interactive-fields-stroke-hover)",
+        default: "var(--sds-opacity-interactive-fields-stroke-default)",
+      },
+    },
+  },
+  status: {
+    content: {
+      subtle: "var(--sds-opacity-status-content-subtle)",
+    },
+    stroke: {
+      default: "var(--sds-opacity-status-stroke-default)",
+    },
+  },
+  accents: {
+    background: {
+      weak: "var(--sds-opacity-accents-background-weak)",
+    },
+    stroke: {
+      default: "var(--sds-opacity-accents-stroke-default)",
+    },
+  },
+  effects: {
+    overlay: "var(--sds-opacity-effects-overlay)",
+    dropshadow: {
+      default: "var(--sds-opacity-effects-dropshadow-default)",
+      hover: "var(--sds-opacity-effects-dropshadow-hover)",
+      active: "var(--sds-opacity-effects-dropshadow-active)",
+      disabled: "var(--sds-opacity-effects-dropshadow-disabled)",
+    },
+  },
+} as const;
+
 export const typographyTokens = {
   "font-family": {
     title: "var(--sds-typography-font-family-title)",
     subtitle: "var(--sds-typography-font-family-subtitle)",
     content: "var(--sds-typography-font-family-content)",
     interactive: "var(--sds-typography-font-family-interactive)",
+    code: "var(--sds-typography-font-family-code)",
   },
   "font-weight": {
     title: "var(--sds-typography-font-weight-title)",
     subtitle: "var(--sds-typography-font-weight-subtitle)",
     content: "var(--sds-typography-font-weight-content)",
     interactive: "var(--sds-typography-font-weight-interactive)",
+    code: "var(--sds-typography-font-weight-code)",
   },
   "letter-spacing": {
     title: {
@@ -437,6 +558,10 @@ export const typographyTokens = {
       large: "var(--sds-typography-letter-spacing-interactive-large)",
       medium: "var(--sds-typography-letter-spacing-interactive-medium)",
       small: "var(--sds-typography-letter-spacing-interactive-small)",
+    },
+    code: {
+      medium: "var(--sds-typography-letter-spacing-code-medium)",
+      small: "var(--sds-typography-letter-spacing-code-small)",
     },
   },
   "font-size": {
@@ -466,6 +591,10 @@ export const typographyTokens = {
       medium: "var(--sds-typography-font-size-interactive-medium)",
       small: "var(--sds-typography-font-size-interactive-small)",
     },
+    code: {
+      medium: "var(--sds-typography-font-size-code-medium)",
+      small: "var(--sds-typography-font-size-code-small)",
+    },
   },
   "line-height": {
     title: {
@@ -493,6 +622,10 @@ export const typographyTokens = {
       large: "var(--sds-typography-line-height-interactive-large)",
       medium: "var(--sds-typography-line-height-interactive-medium)",
       small: "var(--sds-typography-line-height-interactive-small)",
+    },
+    code: {
+      medium: "var(--sds-typography-line-height-code-medium)",
+      small: "var(--sds-typography-line-height-code-small)",
     },
   },
 } as const;

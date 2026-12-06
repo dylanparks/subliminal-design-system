@@ -816,5 +816,99 @@
         }
       }
     }
+  },
+  "Code": {
+    "Medium": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Source Code Pro",
+        "fontStyle": "Regular",
+        "fontSize": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": -0.25
+        },
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE",
+        "paragraphSpacing": 0,
+        "paragraphIndent": 0
+      },
+      "$extensions": {
+        "com.figma.styleId": "S:e0163ad0134268b35699e4430d54f03f7c5b5b33,",
+        "com.subliminal.boundVariables": {
+          "fontFamily": {
+            "collection": "Brand",
+            "name": "Typography/Font-family/Code"
+          },
+          "fontSize": {
+            "collection": "Breakpoint",
+            "name": "Typography/Font size/Code/Medium"
+          },
+          "fontWeight": {
+            "collection": "Brand",
+            "name": "Typography/Font-weight/Code"
+          },
+          "lineHeight": {
+            "collection": "Breakpoint",
+            "name": "Typography/Line height/Code/Medium"
+          },
+          "letterSpacing": {
+            "collection": "Brand",
+            "name": "Typography/Letter-spacing/Code/Medium"
+          }
+        }
+      },
+      "$description": "Monospace text for code: inline Code, CodeBlock and code-typed Table cells. Matches the monospace stack in design-system/src/index.css (source-code-pro first)."
+    },
+    "Small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "Source Code Pro",
+        "fontStyle": "Regular",
+        "fontSize": 12,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        },
+        "letterSpacing": {
+          "unit": "PIXELS",
+          "value": 0
+        },
+        "textCase": "ORIGINAL",
+        "textDecoration": "NONE",
+        "paragraphSpacing": 0,
+        "paragraphIndent": 0
+      },
+      "$extensions": {
+        "com.figma.styleId": "S:744800b797425fe8b5f555de8af58c25c7793478,",
+        "com.subliminal.boundVariables": {
+          "fontFamily": {
+            "collection": "Brand",
+            "name": "Typography/Font-family/Code"
+          },
+          "fontSize": {
+            "collection": "Breakpoint",
+            "name": "Typography/Font size/Code/Small"
+          },
+          "fontWeight": {
+            "collection": "Brand",
+            "name": "Typography/Font-weight/Code"
+          },
+          "lineHeight": {
+            "collection": "Breakpoint",
+            "name": "Typography/Line height/Code/Small"
+          },
+          "letterSpacing": {
+            "collection": "Brand",
+            "name": "Typography/Letter-spacing/Code/Small"
+          }
+        }
+      },
+      "$description": "Monospace text for code: inline Code, CodeBlock and code-typed Table cells. Matches the monospace stack in design-system/src/index.css (source-code-pro first)."
+    }
   }
 }

@@ -5540,6 +5540,114 @@
       }
     }
   },
+  "Motion": {
+    "Easing": {
+      "linear": {
+        "$type": "string",
+        "$value": "0, 0, 1, 1",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:535:15984",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "accelerate-100": {
+        "$type": "string",
+        "$value": ".3, 0, 1, 1",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:535:15985",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "accelerate-200": {
+        "$type": "string",
+        "$value": ".3, 0, .8, .15",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:535:15988",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "decelerate-100": {
+        "$type": "string",
+        "$value": "0, 0, 0, 1",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:535:15986",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "decelerate-200": {
+        "$type": "string",
+        "$value": ".05, .7, .1, 1",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:535:15989",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      },
+      "ease": {
+        "$type": "string",
+        "$value": ".2, 0, 0, 1",
+        "$extensions": {
+          "com.figma.variableId": "VariableID:535:15987",
+          "com.figma.scopes": [
+            "ALL_SCOPES"
+          ]
+        }
+      }
+    },
+    "Duration": {
+      "fast-100": {
+        "$type": "number",
+        "$value": 70,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:526:10918"
+        }
+      },
+      "fast-200": {
+        "$type": "number",
+        "$value": 110,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:526:10919"
+        }
+      },
+      "moderate-100": {
+        "$type": "number",
+        "$value": 150,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:526:10920"
+        }
+      },
+      "moderate-200": {
+        "$type": "number",
+        "$value": 240,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:526:10921"
+        }
+      },
+      "slow-100": {
+        "$type": "number",
+        "$value": 400,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:526:10922"
+        }
+      },
+      "slow-200": {
+        "$type": "number",
+        "$value": 700,
+        "$extensions": {
+          "com.figma.variableId": "VariableID:526:10923"
+        }
+      }
+    }
+  },
   "$extensions": {
     "com.figma.modeName": "Value"
   }

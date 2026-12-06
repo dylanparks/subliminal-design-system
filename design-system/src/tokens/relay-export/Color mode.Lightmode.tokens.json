@@ -58,8 +58,13 @@
               }
             },
             "opacityArg": {
-              "type": "number",
-              "value": 80
+              "type": "alias",
+              "alias": {
+                "targetVariableId": "VariableID:566:2",
+                "targetVariableName": "Opacity/Neutral/Content/Secondary",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
+              }
             }
           }
         }
@@ -121,8 +126,13 @@
               }
             },
             "opacityArg": {
-              "type": "number",
-              "value": 60
+              "type": "alias",
+              "alias": {
+                "targetVariableId": "VariableID:566:3",
+                "targetVariableName": "Opacity/Neutral/Content/Subtle",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
+              }
             }
           }
         }
@@ -185,8 +195,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 80
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:566:4",
+                  "targetVariableName": "Opacity/Neutral/Content/Static/Secondary",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -221,8 +236,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 60
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:566:5",
+                  "targetVariableName": "Opacity/Neutral/Content/Static/Tertiary",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -257,8 +277,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 30
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:566:6",
+                  "targetVariableName": "Opacity/Neutral/Content/Static/Subtle",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -330,7 +355,7 @@
           "alpha": 1,
           "hex": "#E1E6F0"
         },
-        "$description": "An even larger distinguishing background color offset from the default app's background color.",
+        "$description": "An even larger distinguishing background color offset from the default app&#39;s background color.",
         "$extensions": {
           "com.figma.variableId": "VariableID:7:14469",
           "com.figma.scopes": [
@@ -400,8 +425,13 @@
               }
             },
             "opacityArg": {
-              "type": "number",
-              "value": 30
+              "type": "alias",
+              "alias": {
+                "targetVariableId": "VariableID:563:74",
+                "targetVariableName": "Opacity/Neutral/Stroke/Default",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
+              }
             }
           }
         }
@@ -470,8 +500,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 60
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:75",
+                  "targetVariableName": "Opacity/Neutral/Stroke/Static",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -505,8 +540,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 30
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:74",
+                  "targetVariableName": "Opacity/Neutral/Stroke/Default",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -629,8 +669,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 80
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:44",
+                    "targetVariableName": "Opacity/Interactive/Filled/Content/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -692,8 +737,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 93
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:41",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -727,8 +777,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 82
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:42",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -762,8 +817,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:43",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -829,8 +889,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 93
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:45",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -865,8 +930,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 82
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:46",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -901,8 +971,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:47",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -938,8 +1013,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 0
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:566:7",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Background/Default",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -973,8 +1053,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 50
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:52",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Background/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1034,8 +1119,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 0
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:566:8",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Background/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1071,8 +1161,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:53",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Default",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1106,8 +1201,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 40
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:54",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1141,8 +1241,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 50
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:55",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1176,8 +1281,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 10
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:56",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1299,8 +1409,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 80
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:44",
+                    "targetVariableName": "Opacity/Interactive/Filled/Content/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1362,8 +1477,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 93
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:41",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1397,8 +1517,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 82
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:42",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1432,8 +1557,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:43",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1499,8 +1629,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 93
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:45",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1535,8 +1670,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 82
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:46",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1571,8 +1711,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:47",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1587,7 +1732,7 @@
                   0.019607843831181526,
                   0.0235294122248888
                 ],
-                "alpha": 0.6000000238418579,
+                "alpha": 0.699999988079071,
                 "hex": "#040506"
               },
               "$description": "A secondary-level interactive content used for medium-priority links or hollow secondary-level actions ranging from buttons to checkboxes to tabs. Hollow interactive content types do not require a background or border element. Examples of where inactive is used vs default secondary hollow are instances such as inactive checkbox/radio inputs or inactive tabs that utilize no background and optionally a stroke to convey that the action is inactive.",
@@ -1608,8 +1753,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 60
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:48",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Default",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -1623,7 +1773,7 @@
                   0.019607843831181526,
                   0.0235294122248888
                 ],
-                "alpha": 0.699999988079071,
+                "alpha": 0.800000011920929,
                 "hex": "#040506"
               },
               "$description": "A secondary-level interactive content used for medium-priority links or hollow secondary-level actions ranging from buttons to checkboxes to tabs. Hollow interactive content types do not require a background or border element. Examples of where inactive is used vs default secondary hollow are instances such as inactive checkbox/radio inputs or inactive tabs that utilize no background and optionally a stroke to convey that the action is inactive.",
@@ -1644,8 +1794,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 70
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:49",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Hover",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -1659,7 +1814,7 @@
                   0.019607843831181526,
                   0.0235294122248888
                 ],
-                "alpha": 0.800000011920929,
+                "alpha": 0.8999999761581421,
                 "hex": "#040506"
               },
               "$description": "A secondary-level interactive content used for medium-priority links or hollow secondary-level actions ranging from buttons to checkboxes to tabs. Hollow interactive content types do not require a background or border element. Examples of where inactive is used vs default secondary hollow are instances such as inactive checkbox/radio inputs or inactive tabs that utilize no background and optionally a stroke to convey that the action is inactive.",
@@ -1680,8 +1835,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 80
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:50",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Active",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -1695,7 +1855,7 @@
                   0.019607843831181526,
                   0.0235294122248888
                 ],
-                "alpha": 0.20000000298023224,
+                "alpha": 0.30000001192092896,
                 "hex": "#040506"
               },
               "$description": "A secondary-level interactive content used for medium-priority links or hollow secondary-level actions ranging from buttons to checkboxes to tabs. Hollow interactive content types do not require a background or border element. Examples of where inactive is used vs default secondary hollow are instances such as inactive checkbox/radio inputs or inactive tabs that utilize no background and optionally a stroke to convey that the action is inactive.",
@@ -1716,8 +1876,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 20
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:51",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Disabled",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -1754,8 +1919,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 0
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:566:7",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Background/Default",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1789,8 +1959,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 50
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:52",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Background/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1850,8 +2025,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 0
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:566:8",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Background/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -1886,8 +2066,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 0
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:566:7",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Background/Default",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -1921,8 +2106,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 50
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:52",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Background/Hover",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -1962,7 +2152,7 @@
                   1,
                   1
                 ],
-                "alpha": 1,
+                "alpha": 0,
                 "hex": "#FFFFFF"
               },
               "$description": "A secondary-level interactive background color ONLY to be used for elements utilizing secondary-hollow-content variables. Examples of where inactive is used vs default secondary hollow are instances such as inactive checkbox/radio inputs or inactive tabs that utilize no background and optionally a stroke to convey that the action is inactive.",
@@ -1971,11 +2161,25 @@
                 "com.figma.scopes": [
                   "FRAME_FILL"
                 ],
-                "com.figma.aliasData": {
-                  "targetVariableId": "VariableID:442:10942",
-                  "targetVariableName": "Colors/Light/Background",
-                  "targetVariableSetId": "VariableCollectionId:74:26090",
-                  "targetVariableSetName": "Brand"
+                "com.figma.composedColor": {
+                  "colorArg": {
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:442:10942",
+                      "targetVariableName": "Colors/Light/Background",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
+                  },
+                  "opacityArg": {
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:566:8",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Background/Disabled",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
+                  }
                 }
               }
             }
@@ -1991,7 +2195,7 @@
                 0.019607843831181526,
                 0.0235294122248888
               ],
-              "alpha": 0.20000000298023224,
+              "alpha": 0.30000001192092896,
               "hex": "#040506"
             },
             "$description": "Used as an optional border for interactive elements that utilize secondary-hollow-content tokens. Typically applied to buttons or controls that may need a visible outline, such as the border on a secondary-level hollow button.",
@@ -2011,8 +2215,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 20
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:53",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Default",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2026,7 +2235,7 @@
                 0.019607843831181526,
                 0.0235294122248888
               ],
-              "alpha": 0.30000001192092896,
+              "alpha": 0.4000000059604645,
               "hex": "#040506"
             },
             "$description": "Used as an optional border for interactive elements that utilize secondary-hollow-content tokens. Typically applied to buttons or controls that may need a visible outline, such as the border on a secondary-level hollow button.",
@@ -2046,8 +2255,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:54",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2061,7 +2275,7 @@
                 0.019607843831181526,
                 0.0235294122248888
               ],
-              "alpha": 0.4000000059604645,
+              "alpha": 0.5,
               "hex": "#040506"
             },
             "$description": "Used as an optional border for interactive elements that utilize secondary-hollow-content tokens. Typically applied to buttons or controls that may need a visible outline, such as the border on a secondary-level hollow button.",
@@ -2081,8 +2295,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 40
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:55",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2096,7 +2315,7 @@
                 0.019607843831181526,
                 0.0235294122248888
               ],
-              "alpha": 0.05000000074505806,
+              "alpha": 0.10000000149011612,
               "hex": "#040506"
             },
             "$description": "Used as an optional border for interactive elements that utilize secondary-hollow-content tokens. Typically applied to buttons or controls that may need a visible outline, such as the border on a secondary-level hollow button.",
@@ -2116,8 +2335,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 5
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:56",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2237,7 +2461,7 @@
                   0.019607843831181526,
                   0.0235294122248888
                 ],
-                "alpha": 0.20000000298023224,
+                "alpha": 0.10000000149011612,
                 "hex": "#040506"
               },
               "$description": "Used as an optional border for interactive elements that utilize secondary-hollow-content tokens. Typically applied to buttons or controls that may need a visible outline, such as the border on a secondary-level hollow button. Examples of where inactive is used vs default secondary hollow are instances such as inactive checkbox/radio inputs or inactive tabs that utilize no background and optionally a stroke to convey that the action is inactive.",
@@ -2257,8 +2481,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 20
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:56",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Disabled",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -2381,8 +2610,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 80
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:44",
+                    "targetVariableName": "Opacity/Interactive/Filled/Content/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2424,7 +2658,7 @@
                 0.10196078568696976,
                 0.12941177189350128
               ],
-              "alpha": 0.8999999761581421,
+              "alpha": 0.9300000071525574,
               "hex": "#B21A21"
             },
             "$description": "Fill color for a negative-intent filled interactive element in a hovered state. Must always be paired with Interactive/Negative/Filled/Content/Hover.",
@@ -2444,8 +2678,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 90
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:41",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2459,7 +2698,7 @@
                 0.10196078568696976,
                 0.12941177189350128
               ],
-              "alpha": 0.800000011920929,
+              "alpha": 0.8199999928474426,
               "hex": "#B21A21"
             },
             "$description": "Fill color for a negative-intent filled interactive element in a pressed or active state. Must always be paired with Interactive/Negative/Filled/Content/Active.",
@@ -2479,8 +2718,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 80
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:42",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2494,7 +2738,7 @@
                 0.10196078568696976,
                 0.12941177189350128
               ],
-              "alpha": 0.20000000298023224,
+              "alpha": 0.30000001192092896,
               "hex": "#B21A21"
             },
             "$description": "Fill color for a negative-intent filled interactive element in a non-interactive disabled state. Must always be paired with Interactive/Negative/Filled/Content/Disabled.",
@@ -2514,8 +2758,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 20
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:43",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2581,8 +2830,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 93
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:45",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2617,8 +2871,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 82
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:46",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2653,8 +2912,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:47",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2669,7 +2933,7 @@
                   0.10196078568696976,
                   0.12941177189350128
                 ],
-                "alpha": 0.6000000238418579,
+                "alpha": 0.699999988079071,
                 "hex": "#B21A21"
               },
               "$description": "Text or icon content color for a negative-intent hollow interactive element in its inactive (non-chosen) state, such as an unselected selection control flagging a required unanswered option. Background and stroke are optional depending on the component context.",
@@ -2690,8 +2954,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 60
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:48",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Default",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -2705,7 +2974,7 @@
                   0.10196078568696976,
                   0.12941177189350128
                 ],
-                "alpha": 0.699999988079071,
+                "alpha": 0.800000011920929,
                 "hex": "#B21A21"
               },
               "$description": "Text or icon content color for a negative-intent hollow inactive interactive element being hovered. Background and stroke pairings are optional depending on the component context.",
@@ -2726,8 +2995,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 70
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:49",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Hover",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -2741,7 +3015,7 @@
                   0.10196078568696976,
                   0.12941177189350128
                 ],
-                "alpha": 0.800000011920929,
+                "alpha": 0.8999999761581421,
                 "hex": "#B21A21"
               },
               "$description": "Text or icon content color for a negative-intent hollow inactive interactive element being pressed. Background and stroke pairings are optional depending on the component context.",
@@ -2762,8 +3036,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 80
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:50",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Active",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -2798,8 +3077,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 30
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:51",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Disabled",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -2836,8 +3120,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 0
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:566:7",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Background/Default",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2871,8 +3160,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 50
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:52",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Background/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2932,8 +3226,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 0
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:566:8",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Background/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -2968,8 +3267,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 0
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:566:7",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Background/Default",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -2983,7 +3287,7 @@
                   0.9137254953384399,
                   0.9176470637321472
                 ],
-                "alpha": 0.20000000298023224,
+                "alpha": 0.5,
                 "hex": "#FCE9EA"
               },
               "$description": "Optional background fill for a negative-intent hollow inactive interactive element being hovered. Apply only when the component context requires a visible background on hover.",
@@ -3003,8 +3307,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 20
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:52",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Background/Hover",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -3018,7 +3327,7 @@
                   0.9137254953384399,
                   0.9176470637321472
                 ],
-                "alpha": 0.4000000059604645,
+                "alpha": 1,
                 "hex": "#FCE9EA"
               },
               "$description": "Optional background fill for a negative-intent hollow inactive interactive element being pressed. Apply only when the component context requires a visible background on press.",
@@ -3027,20 +3336,11 @@
                 "com.figma.scopes": [
                   "FRAME_FILL"
                 ],
-                "com.figma.composedColor": {
-                  "colorArg": {
-                    "type": "alias",
-                    "alias": {
-                      "targetVariableId": "VariableID:432:16791",
-                      "targetVariableName": "Colors/Light/Negative-background",
-                      "targetVariableSetId": "VariableCollectionId:74:26090",
-                      "targetVariableSetName": "Brand"
-                    }
-                  },
-                  "opacityArg": {
-                    "type": "number",
-                    "value": 40
-                  }
+                "com.figma.aliasData": {
+                  "targetVariableId": "VariableID:432:16791",
+                  "targetVariableName": "Colors/Light/Negative-background",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
                 }
               }
             },
@@ -3073,8 +3373,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 0
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:566:8",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Background/Disabled",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -3111,8 +3416,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:53",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Default",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3126,7 +3436,7 @@
                 0.10196078568696976,
                 0.12941177189350128
               ],
-              "alpha": 0.30000001192092896,
+              "alpha": 0.4000000059604645,
               "hex": "#B21A21"
             },
             "$description": "Optional border color for a negative-intent hollow interactive element in a hovered state. Apply only when the component uses a visible outline treatment.",
@@ -3146,8 +3456,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:54",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3161,7 +3476,7 @@
                 0.10196078568696976,
                 0.12941177189350128
               ],
-              "alpha": 0.4000000059604645,
+              "alpha": 0.5,
               "hex": "#B21A21"
             },
             "$description": "Optional border color for a negative-intent hollow interactive element in a pressed or active state. Apply only when the component uses a visible outline treatment.",
@@ -3181,8 +3496,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 40
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:55",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3196,7 +3516,7 @@
                 0.10196078568696976,
                 0.12941177189350128
               ],
-              "alpha": 0.05000000074505806,
+              "alpha": 0.10000000149011612,
               "hex": "#B21A21"
             },
             "$description": "Optional border color for a negative-intent hollow interactive element in a disabled state. Apply only when the component uses a visible outline treatment.",
@@ -3216,8 +3536,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 5
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:56",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3232,7 +3557,7 @@
                   0.10196078568696976,
                   0.12941177189350128
                 ],
-                "alpha": 0.6000000238418579,
+                "alpha": 0.699999988079071,
                 "hex": "#B21A21"
               },
               "$description": "Optional border color for a negative-intent hollow interactive element in its inactive (non-chosen) state. Apply only when the component requires a visible outline to communicate the inactive negative condition, such as a flagged but unselected selection control with a border.",
@@ -3252,8 +3577,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 60
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:57",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Inactive/Default",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -3267,7 +3597,7 @@
                   0.10196078568696976,
                   0.12941177189350128
                 ],
-                "alpha": 0.699999988079071,
+                "alpha": 0.800000011920929,
                 "hex": "#B21A21"
               },
               "$description": "Optional border color for a negative-intent hollow inactive interactive element being hovered. Apply only when the component uses a visible outline treatment.",
@@ -3287,8 +3617,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 70
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:58",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Inactive/Hover",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -3302,7 +3637,7 @@
                   0.10196078568696976,
                   0.12941177189350128
                 ],
-                "alpha": 0.800000011920929,
+                "alpha": 0.8999999761581421,
                 "hex": "#B21A21"
               },
               "$description": "Optional border color for a negative-intent hollow inactive interactive element being pressed. Apply only when the component uses a visible outline treatment.",
@@ -3322,8 +3657,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 80
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:59",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Inactive/Active",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -3357,8 +3697,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 10
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:56",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Stroke/Disabled",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -3406,7 +3751,7 @@
                 0.019607843831181526,
                 0.0235294122248888
               ],
-              "alpha": 0.8999999761581421,
+              "alpha": 1,
               "hex": "#040506"
             },
             "$description": "Used for text or icon content on filled interactive elements placed over media surfaces. Designed to maintain legibility and contrast over complex backgrounds. Must be paired with onmedia-interactive-filled-background tokens.",
@@ -3416,20 +3761,11 @@
                 "SHAPE_FILL",
                 "TEXT_FILL"
               ],
-              "com.figma.composedColor": {
-                "colorArg": {
-                  "type": "alias",
-                  "alias": {
-                    "targetVariableId": "VariableID:442:10946",
-                    "targetVariableName": "Colors/Light/Static-foreground",
-                    "targetVariableSetId": "VariableCollectionId:74:26090",
-                    "targetVariableSetName": "Brand"
-                  }
-                },
-                "opacityArg": {
-                  "type": "number",
-                  "value": 90
-                }
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:442:10946",
+                "targetVariableName": "Colors/Light/Static-foreground",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
               }
             }
           },
@@ -3442,7 +3778,7 @@
                 0.019607843831181526,
                 0.0235294122248888
               ],
-              "alpha": 0.800000011920929,
+              "alpha": 1,
               "hex": "#040506"
             },
             "$description": "Used for text or icon content on filled interactive elements placed over media surfaces. Designed to maintain legibility and contrast over complex backgrounds. Must be paired with onmedia-interactive-filled-background tokens.",
@@ -3452,20 +3788,11 @@
                 "SHAPE_FILL",
                 "TEXT_FILL"
               ],
-              "com.figma.composedColor": {
-                "colorArg": {
-                  "type": "alias",
-                  "alias": {
-                    "targetVariableId": "VariableID:442:10946",
-                    "targetVariableName": "Colors/Light/Static-foreground",
-                    "targetVariableSetId": "VariableCollectionId:74:26090",
-                    "targetVariableSetName": "Brand"
-                  }
-                },
-                "opacityArg": {
-                  "type": "number",
-                  "value": 80
-                }
+              "com.figma.aliasData": {
+                "targetVariableId": "VariableID:442:10946",
+                "targetVariableName": "Colors/Light/Static-foreground",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
               }
             }
           },
@@ -3478,7 +3805,7 @@
                 0.019607843831181526,
                 0.0235294122248888
               ],
-              "alpha": 0.30000001192092896,
+              "alpha": 0.800000011920929,
               "hex": "#040506"
             },
             "$description": "Used for text or icon content on filled interactive elements placed over media surfaces. Designed to maintain legibility and contrast over complex backgrounds. Must be paired with onmedia-interactive-filled-background tokens.",
@@ -3499,8 +3826,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:44",
+                    "targetVariableName": "Opacity/Interactive/Filled/Content/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3542,7 +3874,7 @@
                 1,
                 1
               ],
-              "alpha": 0.8999999761581421,
+              "alpha": 0.9300000071525574,
               "hex": "#FFFFFF"
             },
             "$description": "Used as the background color for interactive elements placed on top of media surfaces such as images or accent gradients. Provides strong contrast and visual presence. Should be paired with onmedia-interactive-filled-content.",
@@ -3562,8 +3894,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 90
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:41",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3577,7 +3914,7 @@
                 1,
                 1
               ],
-              "alpha": 0.800000011920929,
+              "alpha": 0.8199999928474426,
               "hex": "#FFFFFF"
             },
             "$description": "Used as the background color for interactive elements placed on top of media surfaces such as images or accent gradients. Provides strong contrast and visual presence. Should be paired with onmedia-interactive-filled-content.",
@@ -3597,8 +3934,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 80
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:42",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3632,8 +3974,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:43",
+                    "targetVariableName": "Opacity/Interactive/Filled/Background/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3678,7 +4025,7 @@
                 1,
                 1
               ],
-              "alpha": 0.8999999761581421,
+              "alpha": 0.9300000071525574,
               "hex": "#FFFFFF"
             },
             "$description": "Used for text or icon content in hollow-style interactive elements placed on media. Typically used for subtle overlays or lightweight UI interactions. Paired with onmedia-interactive-hollow-background and onmedia-interactive-hollow-stroke if needed.",
@@ -3699,8 +4046,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 90
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:45",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3714,7 +4066,7 @@
                 1,
                 1
               ],
-              "alpha": 0.800000011920929,
+              "alpha": 0.8199999928474426,
               "hex": "#FFFFFF"
             },
             "$description": "Used for text or icon content in hollow-style interactive elements placed on media. Typically used for subtle overlays or lightweight UI interactions. Paired with onmedia-interactive-hollow-background and onmedia-interactive-hollow-stroke if needed.",
@@ -3735,8 +4087,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 80
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:46",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3771,8 +4128,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 30
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:47",
+                    "targetVariableName": "Opacity/Interactive/Hollow/Content/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3787,7 +4149,7 @@
                   1,
                   1
                 ],
-                "alpha": 0.6000000238418579,
+                "alpha": 0.699999988079071,
                 "hex": "#FFFFFF"
               },
               "$description": "Used for text or icon content in hollow-style interactive elements placed on media. Typically used for subtle overlays or lightweight UI interactions. Paired with onmedia-interactive-hollow-background and onmedia-interactive-hollow-stroke if needed.",
@@ -3808,8 +4170,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 60
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:48",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Default",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -3823,7 +4190,7 @@
                   1,
                   1
                 ],
-                "alpha": 0.699999988079071,
+                "alpha": 0.800000011920929,
                 "hex": "#FFFFFF"
               },
               "$description": "Used for text or icon content in hollow-style interactive elements placed on media. Typically used for subtle overlays or lightweight UI interactions. Paired with onmedia-interactive-hollow-background and onmedia-interactive-hollow-stroke if needed.",
@@ -3844,8 +4211,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 70
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:49",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Hover",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -3859,7 +4231,7 @@
                   1,
                   1
                 ],
-                "alpha": 0.800000011920929,
+                "alpha": 0.8999999761581421,
                 "hex": "#FFFFFF"
               },
               "$description": "Used for text or icon content in hollow-style interactive elements placed on media. Typically used for subtle overlays or lightweight UI interactions. Paired with onmedia-interactive-hollow-background and onmedia-interactive-hollow-stroke if needed.",
@@ -3880,8 +4252,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 80
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:50",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Active",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -3916,8 +4293,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 30
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:51",
+                      "targetVariableName": "Opacity/Interactive/Hollow/Content/Inactive/Disabled",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -3954,8 +4336,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 0
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:566:9",
+                    "targetVariableName": "Opacity/Interactive/Static/Hollow/Background/Default",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -3989,8 +4376,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 5
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:60",
+                    "targetVariableName": "Opacity/Interactive/Static/Hollow/Background/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -4024,8 +4416,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 10
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:61",
+                    "targetVariableName": "Opacity/Interactive/Static/Hollow/Background/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -4059,8 +4456,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 0
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:566:10",
+                    "targetVariableName": "Opacity/Interactive/Static/Hollow/Background/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -4095,8 +4497,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 0
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:566:9",
+                      "targetVariableName": "Opacity/Interactive/Static/Hollow/Background/Default",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -4110,7 +4517,7 @@
                   1,
                   1
                 ],
-                "alpha": 0.10000000149011612,
+                "alpha": 0.05000000074505806,
                 "hex": "#FFFFFF"
               },
               "$description": "An optional background color for elements utilizing onmedia-interactive-hollow-content.",
@@ -4130,8 +4537,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 10
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:60",
+                      "targetVariableName": "Opacity/Interactive/Static/Hollow/Background/Hover",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -4145,7 +4557,7 @@
                   1,
                   1
                 ],
-                "alpha": 0.20000000298023224,
+                "alpha": 0.10000000149011612,
                 "hex": "#FFFFFF"
               },
               "$description": "An optional background color for elements utilizing onmedia-interactive-hollow-content.",
@@ -4165,8 +4577,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 20
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:61",
+                      "targetVariableName": "Opacity/Interactive/Static/Hollow/Background/Active",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -4200,8 +4617,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 0
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:566:10",
+                      "targetVariableName": "Opacity/Interactive/Static/Hollow/Background/Disabled",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -4238,8 +4660,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 50
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:62",
+                    "targetVariableName": "Opacity/Interactive/Static/Hollow/Stroke/Default",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -4273,8 +4700,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 60
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:63",
+                    "targetVariableName": "Opacity/Interactive/Static/Hollow/Stroke/Hover",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -4308,8 +4740,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 70
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:64",
+                    "targetVariableName": "Opacity/Interactive/Static/Hollow/Stroke/Active",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -4343,8 +4780,13 @@
                   }
                 },
                 "opacityArg": {
-                  "type": "number",
-                  "value": 10
+                  "type": "alias",
+                  "alias": {
+                    "targetVariableId": "VariableID:563:65",
+                    "targetVariableName": "Opacity/Interactive/Static/Hollow/Stroke/Disabled",
+                    "targetVariableSetId": "VariableCollectionId:74:26090",
+                    "targetVariableSetName": "Brand"
+                  }
                 }
               }
             }
@@ -4359,7 +4801,7 @@
                   1,
                   1
                 ],
-                "alpha": 0.6000000238418579,
+                "alpha": 0.699999988079071,
                 "hex": "#FFFFFF"
               },
               "$description": "An optional border color for elements utilizing onmedia-interactive-hollow-content.",
@@ -4379,8 +4821,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 60
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:66",
+                      "targetVariableName": "Opacity/Interactive/Static/Hollow/Stroke/Inactive/Default",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -4394,7 +4841,7 @@
                   1,
                   1
                 ],
-                "alpha": 0.699999988079071,
+                "alpha": 0.800000011920929,
                 "hex": "#FFFFFF"
               },
               "$description": "An optional border color for elements utilizing onmedia-interactive-hollow-content.",
@@ -4414,8 +4861,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 70
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:67",
+                      "targetVariableName": "Opacity/Interactive/Static/Hollow/Stroke/Inactive/Hover",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -4429,7 +4881,7 @@
                   1,
                   1
                 ],
-                "alpha": 0.800000011920929,
+                "alpha": 0.8999999761581421,
                 "hex": "#FFFFFF"
               },
               "$description": "An optional border color for elements utilizing onmedia-interactive-hollow-content.",
@@ -4449,8 +4901,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 80
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:68",
+                      "targetVariableName": "Opacity/Interactive/Static/Hollow/Stroke/Inactive/Active",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -4464,7 +4921,7 @@
                   1,
                   1
                 ],
-                "alpha": 0.20000000298023224,
+                "alpha": 0.10000000149011612,
                 "hex": "#FFFFFF"
               },
               "$description": "An optional border color for elements utilizing onmedia-interactive-hollow-content.",
@@ -4484,8 +4941,13 @@
                     }
                   },
                   "opacityArg": {
-                    "type": "number",
-                    "value": 20
+                    "type": "alias",
+                    "alias": {
+                      "targetVariableId": "VariableID:563:65",
+                      "targetVariableName": "Opacity/Interactive/Static/Hollow/Stroke/Disabled",
+                      "targetVariableSetId": "VariableCollectionId:74:26090",
+                      "targetVariableSetName": "Brand"
+                    }
                   }
                 }
               }
@@ -4654,8 +5116,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 20
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:69",
+                  "targetVariableName": "Opacity/Interactive/Fields/Background/Hover",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -4690,8 +5157,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 0
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:566:11",
+                  "targetVariableName": "Opacity/Interactive/Fields/Background/Active",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -4735,7 +5207,7 @@
             "alpha": 1,
             "hex": "#FCE9EA"
           },
-          "$description": "Background color applied to input-based elements when they enter a validation error state, indicating that the field's value is invalid or a required response was not provided. Must be used alongside a clear non-color error indicator (such as an error message or icon) and should be paired with Interactive/Fields/Stroke/Error for optimal accessibility, though the stroke is not strictly required if sufficient alternative error signaling is present.",
+          "$description": "Background color applied to input-based elements when they enter a validation error state, indicating that the field&#39;s value is invalid or a required response was not provided. Must be used alongside a clear non-color error indicator (such as an error message or icon) and should be paired with Interactive/Fields/Stroke/Error for optimal accessibility, though the stroke is not strictly required if sufficient alternative error signaling is present.",
           "$extensions": {
             "com.figma.variableId": "VariableID:367:14018",
             "com.figma.scopes": [
@@ -4808,8 +5280,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 0
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:566:12",
+                  "targetVariableName": "Opacity/Interactive/Fields/Stroke/Default",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -4843,8 +5320,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 30
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:70",
+                  "targetVariableName": "Opacity/Interactive/Fields/Stroke/Hover",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -4939,7 +5421,7 @@
             "alpha": 1,
             "hex": "#0C6A3B"
           },
-          "$description": "Border or outline color applied to input-based elements to reinforce that the field's value has been validated or confirmed as acceptable. Strongly recommended alongside Interactive/Fields/Background/Success; any accompanying success message text or icon should use Status/Success/Content/Default rather than a fields-specific content token, as non-interactive status content within and around field components is handled by the Status token family.",
+          "$description": "Border or outline color applied to input-based elements to reinforce that the field&#39;s value has been validated or confirmed as acceptable. Strongly recommended alongside Interactive/Fields/Background/Success; any accompanying success message text or icon should use Status/Success/Content/Default rather than a fields-specific content token, as non-interactive status content within and around field components is handled by the Status token family.",
           "$extensions": {
             "com.figma.variableId": "VariableID:368:16631",
             "com.figma.scopes": [
@@ -4995,7 +5477,7 @@
               0.10196078568696976,
               0.12941177189350128
             ],
-            "alpha": 0.800000011920929,
+            "alpha": 0.699999988079071,
             "hex": "#B21A21"
           },
           "$extensions": {
@@ -5015,8 +5497,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 80
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:76",
+                  "targetVariableName": "Opacity/Status/Content/Subtle",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -5052,8 +5539,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 30
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:77",
+                  "targetVariableName": "Opacity/Status/Stroke/Default",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -5146,8 +5638,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 70
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:76",
+                  "targetVariableName": "Opacity/Status/Content/Subtle",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -5183,8 +5680,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 30
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:77",
+                  "targetVariableName": "Opacity/Status/Stroke/Default",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -5277,8 +5779,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 70
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:76",
+                  "targetVariableName": "Opacity/Status/Content/Subtle",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -5314,8 +5821,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 30
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:77",
+                  "targetVariableName": "Opacity/Status/Stroke/Default",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -5408,8 +5920,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 70
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:76",
+                  "targetVariableName": "Opacity/Status/Content/Subtle",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -5445,8 +5962,13 @@
                 }
               },
               "opacityArg": {
-                "type": "number",
-                "value": 30
+                "type": "alias",
+                "alias": {
+                  "targetVariableId": "VariableID:563:77",
+                  "targetVariableName": "Opacity/Status/Stroke/Default",
+                  "targetVariableSetId": "VariableCollectionId:74:26090",
+                  "targetVariableSetName": "Brand"
+                }
               }
             }
           }
@@ -5543,8 +6065,13 @@
               }
             },
             "opacityArg": {
-              "type": "number",
-              "value": 30
+              "type": "alias",
+              "alias": {
+                "targetVariableId": "VariableID:563:79",
+                "targetVariableName": "Opacity/Accents/Stroke/Default",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
+              }
             }
           }
         }
@@ -5580,8 +6107,13 @@
               }
             },
             "opacityArg": {
-              "type": "number",
-              "value": 10
+              "type": "alias",
+              "alias": {
+                "targetVariableId": "VariableID:563:78",
+                "targetVariableName": "Opacity/Accents/Background/Weak",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
+              }
             }
           }
         }
@@ -5693,8 +6225,13 @@
             }
           },
           "opacityArg": {
-            "type": "number",
-            "value": 40
+            "type": "alias",
+            "alias": {
+              "targetVariableId": "VariableID:555:36",
+              "targetVariableName": "Opacity/Effects/Overlay",
+              "targetVariableSetId": "VariableCollectionId:74:26090",
+              "targetVariableSetName": "Brand"
+            }
           }
         }
       }
@@ -5756,8 +6293,13 @@
               }
             },
             "opacityArg": {
-              "type": "number",
-              "value": 0
+              "type": "alias",
+              "alias": {
+                "targetVariableId": "VariableID:566:13",
+                "targetVariableName": "Opacity/Effects/Dropshadow/Default",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
+              }
             }
           }
         }
@@ -5791,8 +6333,13 @@
               }
             },
             "opacityArg": {
-              "type": "number",
-              "value": 0
+              "type": "alias",
+              "alias": {
+                "targetVariableId": "VariableID:566:14",
+                "targetVariableName": "Opacity/Effects/Dropshadow/Hover",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
+              }
             }
           }
         }
@@ -5826,8 +6373,13 @@
               }
             },
             "opacityArg": {
-              "type": "number",
-              "value": 0
+              "type": "alias",
+              "alias": {
+                "targetVariableId": "VariableID:566:15",
+                "targetVariableName": "Opacity/Effects/Dropshadow/Active",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
+              }
             }
           }
         }
@@ -5861,8 +6413,13 @@
               }
             },
             "opacityArg": {
-              "type": "number",
-              "value": 0
+              "type": "alias",
+              "alias": {
+                "targetVariableId": "VariableID:566:16",
+                "targetVariableName": "Opacity/Effects/Dropshadow/Disabled",
+                "targetVariableSetId": "VariableCollectionId:74:26090",
+                "targetVariableSetName": "Brand"
+              }
             }
           }
         }
