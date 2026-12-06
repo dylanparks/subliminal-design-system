@@ -5,7 +5,7 @@ import '../styles/legal.css';
 const company = 'Subliminal Design System LLC';
 const address = '440 Monticello Ave Ste 1802 #625273, Norfolk, VA 23510, United States';
 const email = 'support@subliminaldesignsystem.com';
-const updated = 'November 11, 2026';
+const updated = 'December 5, 2026';
 
 // The numbered sections below, in order, for the table of contents.
 const sections = [
@@ -13,6 +13,7 @@ const sections = [
   { id: 'changes-to-the-terms', title: 'Changes to the Terms' },
   { id: 'using-the-site', title: 'Using the Site' },
   { id: 'intellectual-property-and-open-source-software', title: 'Intellectual Property and Open-Source Software' },
+  { id: 'relay-figma-plugin', title: 'Relay, our Figma Plugin' },
   { id: 'feedback', title: 'Feedback' },
   { id: 'third-party-links', title: 'Third-Party Links' },
   { id: 'disclaimers', title: 'Disclaimers' },
@@ -26,7 +27,7 @@ const sections = [
 
 <Layout
   title="Terms of Service · Subliminal Design System"
-  description="The terms for using subliminaldesignsystem.com."
+  description="The terms for using subliminaldesignsystem.com and the Relay Figma plugin."
 >
   <article class="policy">
     <header class="title-block">
@@ -36,9 +37,10 @@ const sections = [
 
     <h2 id="welcome" class="sds-text--title-small">Welcome to Our Terms of Service</h2>
     <p class="sds-text--content-large lead">
-      These Terms of Service (the “Terms”) govern your use of subliminaldesignsystem.com (the “Site”),
-      which is operated by {company} (“we,” “us,” or “our”). By using the Site you agree to the
-      Terms. If you don't agree, please don't use the Site. The Site is a documentation website. If
+      These Terms of Service (the “Terms”) govern your use of subliminaldesignsystem.com (the “Site”)
+      and of Relay, our Figma plugin (“Relay”), which are operated by {company} (“we,” “us,” or
+      “our”). By using the Site or Relay you agree to the Terms. If you don't agree, please don't
+      use them. The Site is a documentation website. If
       we add accounts, a newsletter, or paid features, additional terms will apply to them, and we
       will publish those terms before the features launch.
     </p>
@@ -55,9 +57,10 @@ const sections = [
     <h2 id="acceptance-of-terms" class="sds-text--title-xsmall">1. Acceptance of Terms</h2>
     <p class="sds-text--content-medium">
       By accessing or using the Site you confirm that you have read and agree to these Terms and to
-      our <a href="/privacy">Privacy Policy</a>. You must be at least 16 years old to use the Site.
-      If you use the Site on behalf of an organization, you confirm that you are allowed to accept
-      these Terms for it.
+      our <a href="/privacy">Privacy Policy</a>. You must be at least 16 years old to use the Site
+      or Relay. If you use either on behalf of an organization, you confirm that you are allowed to
+      accept these Terms for it. Relay asks you to accept these Terms, and to confirm you have read
+      the Privacy Policy, before it will run.
     </p>
 
     <h2 id="changes-to-the-terms" class="sds-text--title-xsmall">2. Changes to the Terms</h2>
@@ -96,23 +99,66 @@ const sections = [
       Font License 1.1.
     </p>
 
-    <h2 id="feedback" class="sds-text--title-xsmall">5. Feedback</h2>
+    <h2 id="relay-figma-plugin" class="sds-text--title-xsmall">5. Relay, our Figma Plugin</h2>
+    <p class="sds-text--content-medium">
+      Relay exports the variables and text styles in a Figma file as token files, can send them to a
+      GitHub repository you choose, and can import such files back into a Figma file. These terms
+      apply to it in addition to the rest of the Terms.
+    </p>
+    <ul class="sds-text--content-medium">
+      <li>
+        <strong>Licence.</strong> Relay's source code is licensed under the MIT License in its
+        public repository. That licence governs your rights to the code, and nothing here limits
+        them. Section 4 applies to our name and logo.
+      </li>
+      <li>
+        <strong>Your files and repositories.</strong> You are responsible for the Figma files you
+        run Relay on and the repositories you send files to, including having the right to export,
+        import, and publish their contents and choosing who can see them.
+      </li>
+      <li>
+        <strong>Your GitHub token.</strong> You are responsible for creating, scoping, storing, and
+        revoking it. Keep it secret: we will never ask you for it. We recommend a fine-grained token
+        limited to one repository, with Contents set to Read and write. If you choose to remember
+        it, Relay stores it unencrypted on your device for 30 days, so do that only on a device you
+        control.
+      </li>
+      <li>
+        <strong>What Relay changes.</strong> Sync creates commits on the repository, branch, and
+        folder you choose. Import creates and updates collections, modes, and variables in the open
+        Figma file, and may overwrite existing ones. Review what you are about to sync or import,
+        and use Figma's version history and your repository's history to undo a change. Relay lists
+        what it could not import.
+      </li>
+      <li>
+        <strong>Acceptance and updates.</strong> Relay asks you to accept the current Terms and
+        confirm you have read the current Privacy Policy before it runs, and again after an update
+        that changes either one. If you decline, Relay closes. We may change, update, or stop
+        supporting Relay at any time.
+      </li>
+      <li>
+        <strong>Figma and GitHub.</strong> Relay depends on services we don't own or control. Their
+        terms and privacy policies apply to your use of them, and we are not responsible for them.
+      </li>
+    </ul>
+
+    <h2 id="feedback" class="sds-text--title-xsmall">6. Feedback</h2>
     <p class="sds-text--content-medium">
       If you send us suggestions or feedback, we may use them without limit and without owing you
       anything, and without any obligation to keep them confidential. Please don't send us anything
       you want to keep private.
     </p>
 
-    <h2 id="third-party-links" class="sds-text--title-xsmall">6. Third-Party Links</h2>
+    <h2 id="third-party-links" class="sds-text--title-xsmall">7. Third-Party Links</h2>
     <p class="sds-text--content-medium">
       The Site may link to websites and services that we don't own or control. We are not responsible
       for them, and linking to one is not an endorsement. Their own terms and privacy policies apply
       to your use of them.
     </p>
 
-    <h2 id="disclaimers" class="sds-text--title-xsmall">7. Disclaimers</h2>
+    <h2 id="disclaimers" class="sds-text--title-xsmall">8. Disclaimers</h2>
     <p class="sds-text--content-medium">
-      The Site and everything on it are provided “as is” and “as available,” without warranties of
+      The Site, Relay, and everything on them are provided “as is” and “as available,” without warranties of
       any kind, whether express or implied, including warranties of merchantability, fitness for a
       particular purpose, non-infringement, accuracy, and uninterrupted or error-free operation.
       Design guidance, tokens, and examples are provided for information only: you are responsible
@@ -120,25 +166,25 @@ const sections = [
       your own products.
     </p>
 
-    <h2 id="limitation-of-liability" class="sds-text--title-xsmall">8. Limitation of Liability</h2>
+    <h2 id="limitation-of-liability" class="sds-text--title-xsmall">9. Limitation of Liability</h2>
     <p class="sds-text--content-medium">
       To the fullest extent the law allows, we are not liable for any indirect, incidental, special,
       consequential, or punitive damages, or for lost profits, revenue, data, or goodwill, arising
-      out of or related to your use of the Site, even if we have been told they are possible. To the
-      fullest extent the law allows, our total liability for all claims relating to the Site will not
+      out of or related to your use of the Site or Relay, even if we have been told they are possible. To the
+      fullest extent the law allows, our total liability for all claims relating to the Site or Relay will not
       exceed US$100. Nothing in these Terms limits liability that cannot lawfully be limited, such as
       liability for fraud, or for death or personal injury caused by negligence, and nothing in them
       takes away consumer rights that cannot be waived in your country.
     </p>
 
-    <h2 id="suspension-and-termination" class="sds-text--title-xsmall">9. Suspension and Termination</h2>
+    <h2 id="suspension-and-termination" class="sds-text--title-xsmall">10. Suspension and Termination</h2>
     <p class="sds-text--content-medium">
       We may suspend or restrict access to the Site at any time, for example if we think these Terms
-      have been broken or to protect the Site's security, and we may change or discontinue the Site.
-      Sections 4, 5, 7, 8, 10, and 11 continue to apply after your use of the Site ends.
+      have been broken or to protect the Site's security, and we may change or discontinue the Site or Relay.
+      Sections 4, 6, 8, 9, 11, and 12 continue to apply after your use of the Site or Relay ends.
     </p>
 
-    <h2 id="governing-law-and-disputes" class="sds-text--title-xsmall">10. Governing Law and Disputes</h2>
+    <h2 id="governing-law-and-disputes" class="sds-text--title-xsmall">11. Governing Law and Disputes</h2>
     <p class="sds-text--content-medium">
       These Terms are governed by the laws of the Commonwealth of Virginia, United States, without
       regard to its conflict-of-law rules. Any dispute arising out of or relating to these Terms or
@@ -148,15 +194,16 @@ const sections = [
       in the courts of that country.
     </p>
 
-    <h2 id="general" class="sds-text--title-xsmall">11. General</h2>
+    <h2 id="general" class="sds-text--title-xsmall">12. General</h2>
     <p class="sds-text--content-medium">
-      These Terms and our Privacy Policy are the whole agreement between you and us about the Site.
+      These Terms and our Privacy Policy are the whole agreement between you and us about the Site
+      and Relay.
       If a part of them is found to be unenforceable, the rest stays in effect. If we don't enforce a
       part of them, that is not a waiver of it. We may assign these Terms in connection with a sale or
       reorganization of the business; you may not assign them without our consent.
     </p>
 
-    <h2 id="contact-us" class="sds-text--title-xsmall">12. Contact Us</h2>
+    <h2 id="contact-us" class="sds-text--title-xsmall">13. Contact Us</h2>
     <p class="sds-text--content-medium">
       If you have a question about these Terms, contact us at{' '}
       <a href={`mailto:${email}`}>{email}</a>, or write to:

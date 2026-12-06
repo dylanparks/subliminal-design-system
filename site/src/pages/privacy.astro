@@ -5,12 +5,13 @@ import '../styles/legal.css';
 const company = 'Subliminal Design System LLC';
 const address = '440 Monticello Ave Ste 1802 #625273, Norfolk, VA 23510, United States';
 const email = 'support@subliminaldesignsystem.com';
-const updated = 'November 11, 2026';
+const updated = 'December 5, 2026';
 
 // The numbered sections below, in order, for the table of contents.
 const sections = [
   { id: 'definitions', title: 'Definitions' },
   { id: 'what-we-collect', title: 'What we collect' },
+  { id: 'relay-figma-plugin', title: 'Relay, our Figma plugin' },
   { id: 'why-we-use-it', title: 'Why we use it' },
   { id: 'who-we-share-it-with', title: 'Who we share it with' },
   { id: 'international-transfers', title: 'International transfers' },
@@ -27,7 +28,7 @@ const sections = [
 
 <Layout
   title="Privacy Policy · Subliminal Design System"
-  description="How Subliminal Design System LLC handles personal data on subliminaldesignsystem.com."
+  description="How Subliminal Design System LLC handles personal data on subliminaldesignsystem.com and in the Relay Figma plugin."
 >
   <article class="policy">
     <header class="title-block">
@@ -39,7 +40,8 @@ const sections = [
     <p class="sds-text--content-medium">
       This Privacy Policy (the “Policy”) explains how {company} (the “Company,” “we,” “us,” or
       “our”) processes Personal Data about people who visit subliminaldesignsystem.com (the “Site”)
-      or contact us, and what rights you have. We act as the Controller of that Personal Data. We
+      or contact us, and what rights you have. We act as the Controller of that Personal Data. It
+      also explains what Relay, our Figma plugin (“Relay”), stores and sends when you use it. We
       are based in the United States and the Site is available worldwide.
     </p>
 
@@ -68,7 +70,7 @@ const sections = [
     <h2 id="what-we-collect" class="sds-text--title-xsmall">2. What we collect</h2>
     <p class="sds-text--content-medium">
       The Site is a static documentation website. It has no accounts, no sign-up forms, and no
-      payments. This is all we collect or store:
+      payments. This is all the Site collects or stores (Relay is covered in the next section):
     </p>
     <ul class="sds-text--content-medium">
       <li>
@@ -94,7 +96,63 @@ const sections = [
       or newsletters. If that changes, we will update this Policy before it does.
     </p>
 
-    <h2 id="why-we-use-it" class="sds-text--title-xsmall">3. Why we use it</h2>
+    <h2 id="relay-figma-plugin" class="sds-text--title-xsmall">3. Relay, our Figma plugin</h2>
+    <p class="sds-text--content-medium">
+      Relay is a Figma plugin we publish. It exports the variables and text styles in your Figma
+      file as token files, and can import such files back. It runs inside Figma, on your device. We
+      do not run a server for Relay, it has no accounts, and it has no analytics, advertising, or
+      tracking tools. We do not receive any of the data described in this section, so it is not
+      part of the Personal Data we process as Controller. We describe it so you know exactly what
+      Relay does:
+    </p>
+    <ul class="sds-text--content-medium">
+      <li>
+        <strong>What Relay reads.</strong> When you open its Sync, Download, or Import screens,
+        Relay reads the variables and text styles of the Figma file it is running in, and processes
+        them on your device to build the token files. For Import, it reads the file you choose.
+      </li>
+      <li>
+        <strong>Where it goes.</strong> Only if you use Sync does anything leave your device. Relay
+        then sends the token files for the repository, branch, and folder you chose, directly from
+        your device to GitHub (api.github.com) using your own GitHub token. It is not sent to us, and
+        Relay is limited to contacting that one address. What GitHub does with it is covered by
+        GitHub's own terms and privacy statement, and who can see it depends on your repository's
+        settings. Download saves files to your device and sends nothing.
+      </li>
+      <li>
+        <strong>Your GitHub token.</strong> By default Relay holds your token in memory only, and
+        it is gone when you close Relay. If you tick “Remember my token on this device,” Relay saves
+        it in Figma's plugin storage on that device for 30 days and then deletes it. Relay does not
+        encrypt it, so only tick the box on a device you control. You can delete it sooner by
+        removing that sync under Settings. We recommend a fine-grained token limited to one
+        repository, with Contents set to Read and write, which you can revoke on GitHub at any time.
+      </li>
+      <li>
+        <strong>Saved syncs.</strong> To offer them next time, Relay keeps each sync's owner,
+        repository, branch, and folder (never the token, unless you chose to remember it) in the
+        same Figma plugin storage. Removing a sync deletes it and its token.
+      </li>
+      <li>
+        <strong>Your choices and your acceptance.</strong> Relay keeps your language and
+        reduced-motion settings in the plugin's own browser storage, and a record of which version
+        of this Policy and of our Terms of Service you accepted, and when, in Figma's plugin
+        storage, so it can ask you again if they change.
+      </li>
+      <li>
+        <strong>Diagnostics.</strong> The Diagnostics screen shows a report about your file's
+        variable collections on your screen. It is not sent anywhere unless you copy it and share
+        it with us yourself.
+      </li>
+    </ul>
+    <p class="sds-text--content-medium">
+      Figma provides the storage Relay uses and distributes the plugin, and Figma's own terms and
+      privacy policy cover that. We cannot see what is stored, so we cannot look up, correct, or
+      delete it for you; you can delete it yourself as described above, or by removing the plugin
+      and clearing its data in Figma. If you send us files or reports when you ask for support,
+      the “Messages you send us” part of Section 2 applies to them.
+    </p>
+
+    <h2 id="why-we-use-it" class="sds-text--title-xsmall">4. Why we use it</h2>
     <p class="sds-text--content-medium">
       We use Personal Data to deliver and secure the Site, and to read and reply to messages you
       send us. Where the law of your country requires a legal basis, ours is our legitimate interest
@@ -105,7 +163,7 @@ const sections = [
       on your consent, you can withdraw it at any time.
     </p>
 
-    <h2 id="who-we-share-it-with" class="sds-text--title-xsmall">4. Who we share it with</h2>
+    <h2 id="who-we-share-it-with" class="sds-text--title-xsmall">5. Who we share it with</h2>
     <p class="sds-text--content-medium">
       We share Personal Data only with service providers that process it on our behalf and under
       their agreements with us: Cloudflare, Inc. (hosting, content delivery, and security for the
@@ -115,7 +173,7 @@ const sections = [
       share it for advertising across other companies' sites or apps.</strong>
     </p>
 
-    <h2 id="international-transfers" class="sds-text--title-xsmall">5. International transfers</h2>
+    <h2 id="international-transfers" class="sds-text--title-xsmall">6. International transfers</h2>
     <p class="sds-text--content-medium">
       We are in the United States, and our providers process data in the United States and in other
       countries where they operate. If you are in the European Economic Area, the United Kingdom, or
@@ -124,7 +182,7 @@ const sections = [
       Clauses, the UK Addendum, or a provider's certification under the Data Privacy Framework.
     </p>
 
-    <h2 id="how-long-we-keep-it" class="sds-text--title-xsmall">6. How long we keep it</h2>
+    <h2 id="how-long-we-keep-it" class="sds-text--title-xsmall">7. How long we keep it</h2>
     <p class="sds-text--content-medium">
       Request data held by Cloudflare is kept for the period set out in Cloudflare's own policies.
       Emails you send us are kept for as long as we need them to respond and keep reasonable business
@@ -133,7 +191,7 @@ const sections = [
       further use until it can be deleted.
     </p>
 
-    <h2 id="security" class="sds-text--title-xsmall">7. Security</h2>
+    <h2 id="security" class="sds-text--title-xsmall">8. Security</h2>
     <p class="sds-text--content-medium">
       We use appropriate technical and organizational measures to protect the Personal Data we
       process, designed to provide a level of security appropriate to the risk. The Site is served
@@ -141,7 +199,7 @@ const sections = [
       concern about the security of your Personal Data, please contact us immediately.
     </p>
 
-    <h2 id="your-rights" class="sds-text--title-xsmall">8. Your rights</h2>
+    <h2 id="your-rights" class="sds-text--title-xsmall">9. Your rights</h2>
     <p class="sds-text--content-medium">
       Depending on where you live, you may have some or all of these rights over your Personal Data.
       We apply them to everyone, wherever you are, to the extent we can.
@@ -168,35 +226,36 @@ const sections = [
     <p class="sds-text--content-medium">
       To use any of these rights, email <a href={`mailto:${email}`}>{email}</a>. We may need to
       confirm your identity first, and we will respond within the time the law requires, normally 30
-      to 45 days.
+      to 45 days. These rights apply to the Personal Data we hold. Data that Relay stores on your
+      device stays under your control, as described in Section 3.
     </p>
 
-    <h2 id="children" class="sds-text--title-xsmall">9. Children</h2>
+    <h2 id="children" class="sds-text--title-xsmall">10. Children</h2>
     <p class="sds-text--content-medium">
       The Site is not directed at children under 16, and we do not knowingly collect Personal Data
       from them. If you believe a child has sent us Personal Data, contact us and we will delete it.
     </p>
 
-    <h2 id="do-not-track-and-global-privacy-control" class="sds-text--title-xsmall">10. “Do Not Track” and Global Privacy Control</h2>
+    <h2 id="do-not-track-and-global-privacy-control" class="sds-text--title-xsmall">11. “Do Not Track” and Global Privacy Control</h2>
     <p class="sds-text--content-medium">
       Because the Site does not track you across websites or use advertising or analytics tools,
       there is nothing for these browser signals to switch off, and we honor them.
     </p>
 
-    <h2 id="links-to-other-sites" class="sds-text--title-xsmall">11. Links to other sites</h2>
+    <h2 id="links-to-other-sites" class="sds-text--title-xsmall">12. Links to other sites</h2>
     <p class="sds-text--content-medium">
       The Site may link to other websites, such as code repositories. They have their own privacy
       practices, which this Policy does not cover.
     </p>
 
-    <h2 id="changes-to-this-policy" class="sds-text--title-xsmall">12. Changes to this Policy</h2>
+    <h2 id="changes-to-this-policy" class="sds-text--title-xsmall">13. Changes to this Policy</h2>
     <p class="sds-text--content-medium">
       We keep this Policy under regular review and may update this page at any time. The date at the
       top shows when it last changed. If we make a material change, we will say so clearly on the
       Site.
     </p>
 
-    <h2 id="contact-us" class="sds-text--title-xsmall">13. Contact us</h2>
+    <h2 id="contact-us" class="sds-text--title-xsmall">14. Contact us</h2>
     <p class="sds-text--content-medium">
       If you have any question or concern about this Policy, contact us at{' '}
       <a href={`mailto:${email}`}>{email}</a>, or write to:
