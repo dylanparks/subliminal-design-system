@@ -21,6 +21,35 @@ defaults:
     working-directory: design-system
 
 jobs:
+  lint-and-format:
+    name: Lint and format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      # Fails on any file Prettier would change. Fix locally with `npm run format`.
+      - name: Prettier
+        run: npm run format:check
+
+      # Fails on errors only; warnings (React Compiler readiness rules) are reported, not fatal.
+      - name: ESLint
+        run: npm run lint
+
   test-and-build:
     name: Unit tests and library build
     runs-on: ubuntu-latest
