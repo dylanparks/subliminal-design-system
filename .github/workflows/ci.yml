@@ -64,3 +64,31 @@ jobs:
           grep -q 'from "react/jsx-runtime"' dist/index.js || { echo "::error::react/jsx-runtime is bundled instead of imported"; exit 1; }
           if grep -qE "from ['\"]\./" dist/index.d.ts; then echo "::error::dist/index.d.ts is not bundled (relative imports)"; exit 1; fi
           npm pack --dry-run
+
+  story-tests:
+    name: Story tests (smoke and a11y)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        working-directory: .
+        run: npm ci --legacy-peer-deps
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      # Renders every story in headless Chromium through @storybook/addon-vitest. A story fails
+      # if it throws, if its play function fails, or on an axe violation (a11y.test is 'error'
+      # in .storybook/preview.ts; stories with known violations opt out with 'todo').
+      - name: Story tests
+        run: npx vitest run --project storybook

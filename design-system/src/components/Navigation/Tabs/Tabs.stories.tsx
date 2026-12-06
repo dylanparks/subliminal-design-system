@@ -10,6 +10,9 @@ const meta: Meta<typeof Tabs> = {
   component: Tabs,
   title: 'Navigation/Tabs',
   parameters: {
+    // Known a11y violation, reported but not yet fixed: icon-only tabs have no accessible name (button-name), and tabs point aria-controls at panels that are not rendered (aria-valid-attr-value).
+    // 'todo' keeps it out of the CI gate; remove this once fixed.
+    a11y: { test: 'todo' },
     layout: 'padded',
     docs: {
       description: {
