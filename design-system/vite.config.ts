@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
-import { flagpackAlias } from './vite.flagpack';
+import { flagpackAlias } from './vite.flagpack.ts';
 
 export default defineConfig({
   plugins: [react()],

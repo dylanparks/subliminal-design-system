@@ -43,12 +43,12 @@ export default defineConfig({
     sourcemap: true,
     cssCodeSplit: false,
     lib: {
-      // fileURLToPath, not URL.pathname: on Windows .pathname is "/C:/…", which Rollup can't resolve.
+      // fileURLToPath, not URL.pathname: on Windows .pathname is "/C:/…", which the bundler can't resolve.
       entry: fileURLToPath(new URL('./src/lib.ts', import.meta.url)),
       formats: ['es'],
       fileName: 'index',
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: isExternal,
       output: {
         // Every component uses hooks or event handlers, so mark the bundle as client code for

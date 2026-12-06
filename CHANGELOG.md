@@ -24,6 +24,16 @@ All notable changes to the Subliminal Design System are documented here.
 - `web-vitals` and `@material-symbols/svg-400` move to devDependencies: the components don't
   import them.
 
+#### Build and test toolchain
+- Vite 6 → 8 (Rolldown) with `@vitejs/plugin-react` 4 → 6, and Vitest 4 → 5.1 (`vitest`,
+  `@vitest/browser`, `@vitest/browser-playwright`, `@vitest/coverage-v8`). Storybook 10.6 already
+  supports both, so it stays.
+- The library build uses `build.rolldownOptions` (Vite 8's name for `rollupOptions`). Its output is
+  unchanged: the `'use client'` banner, external dependencies and their subpaths, and one bundled
+  `dist/index.d.ts`.
+- `vite.config.ts` imports `./vite.flagpack.ts` with its extension, as Vite's planned native config
+  loader requires.
+
 ### Fixed
 
 #### Library build
