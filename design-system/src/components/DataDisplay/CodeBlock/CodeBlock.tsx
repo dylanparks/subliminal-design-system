@@ -398,7 +398,11 @@ function CodeScroller({
           keyboard users can scroll it (WCAG 2.1.1, axe scrollable-region-focusable). */}
       <div
         ref={ref}
-        className="sds-code-block__code"
+        className={
+          fades.left
+            ? 'sds-code-block__code sds-code-block__code--scrolled'
+            : 'sds-code-block__code'
+        }
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a named, scrollable region must be keyboard-reachable
         tabIndex={0}
         role="region"

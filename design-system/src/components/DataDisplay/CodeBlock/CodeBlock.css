@@ -247,6 +247,13 @@
   user-select: none;
 }
 
+/* Scrolled along: the gutter's end padding fades out, as the block's edges do, so code
+   passing under the line numbers fades in rather than being cut off. */
+.sds-code-block__code--scrolled .sds-code-block__gutter {
+  /* A mask, not a gradient fill, so diff-tinted rows fade too. Only the padding is masked. */
+  mask-image: linear-gradient(to right, #000 calc(100% - 1rem), transparent);
+}
+
 /* Spacing sits on each number, so a diff tint runs unbroken from number to code. */
 .sds-code-block__gutter > span {
   padding-inline: 1rem;
