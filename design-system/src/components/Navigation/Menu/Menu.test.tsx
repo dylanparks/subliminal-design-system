@@ -312,7 +312,8 @@ describe('MenuItem — suffix', () => {
     await user.click(screen.getByTestId('trigger'));
     expect(screen.getByText('42')).toBeInTheDocument();
     const item = screen.getByRole('menuitemradio');
-    expect(within(item).getByText('42').closest('.sds-menu-item__suffix--tag')).toBeInTheDocument();
+    const tag = within(item).getByText('42').closest('.sds-menu-item__suffix--tag');
+    expect(tag).toHaveClass('sds-tag', 'sds-tag--small', 'sds-tag--filled', 'sds-tag--neutral');
   });
 
   it('renders a text suffix', async () => {

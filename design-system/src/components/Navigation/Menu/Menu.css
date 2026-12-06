@@ -7,7 +7,7 @@
  *         --sds-effects-focus-ring, --sds-effects-dropshadow-elevated, --sds-effects-elevated-shadow-*,
  *         --sds-radius-*
  * Typography: body-content-medium (item — declared on .sds-menu-item directly),
- *             sds-text--subtitle-small (suffix--tag), sds-text--content-small (suffix--text)
+ *             sds-text--content-small (suffix--text); the tag suffix is a small neutral Tag
  *
  * Subcomponents:
  *   .sds-menu            → floating list container (portal-rendered, position: fixed)
@@ -247,14 +247,7 @@
   align-items: center;
 }
 
-/* Tag: pill-shaped badge with a count or label */
-.sds-menu-item__suffix--tag {
-  background-color: var(--sds-neutral-background-subtle);
-  color: var(--sds-neutral-content-secondary);
-  padding: 0.125rem 0.375rem;
-  border-radius: var(--sds-radius-large); /* full pill */
-  white-space: nowrap;
-}
+/* Tag: rendered by the Tag component (small, filled, neutral); it owns its own styles */
 
 /* Text: keyboard shortcut or secondary label */
 .sds-menu-item__suffix--text {
