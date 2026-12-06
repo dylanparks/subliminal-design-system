@@ -4,22 +4,58 @@ name: Chromatic
 permissions:
   contents: read
 
+# The free plan has 5,000 billed snapshots a month, and a full build is ~430 (every story in light
+# and dark). So this only runs when something Storybook renders can have changed, never on drafts,
+# and never snapshots Dependabot PRs.
 on:
   push:
     branches:
       - main
+    # Keep in step with the pull_request list below.
+    paths:
+      - 'design-system/src/**'
+      - 'design-system/.storybook/**'
+      - 'design-system/public/**'
+      - 'design-system/package.json'
+      - 'design-system/vite.config.ts'
+      - 'design-system/tsconfig.json'
+      - 'design-system/chromatic.config.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/chromatic.yml'
   pull_request:
     branches:
       - main
+    # ready_for_review: a draft that becomes ready gets its first build then.
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'design-system/src/**'
+      - 'design-system/.storybook/**'
+      - 'design-system/public/**'
+      - 'design-system/package.json'
+      - 'design-system/vite.config.ts'
+      - 'design-system/tsconfig.json'
+      - 'design-system/chromatic.config.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/chromatic.yml'
+
+# A new push to a pull request cancels its build that hasn't started uploading yet. Builds on main
+# always finish: they are the baselines pull requests are compared against.
+concurrency:
+  group: chromatic-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   chromatic:
     name: Run Chromatic
+    if: github.event_name == 'push' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          # TurboSnap compares against the last build's commit, so it needs the full history.
           fetch-depth: 0
 
       - name: Setup Node
@@ -39,3 +75,11 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           workingDir: design-system
           exitOnceUploaded: true
+          # TurboSnap (also set in chromatic.config.json): only stories whose files changed get a
+          # full snapshot; the rest are copied at 1/5 of the cost, and a build that touches no UI
+          # file is free. A change to .storybook/preview.ts or anything it imports (including a
+          # dependency in node_modules) still re-snapshots every story.
+          onlyChanged: true
+          # Dependency bumps only change the lockfile, which would force a full build. Chromatic
+          # marks these commits as passed without taking any snapshots.
+          skip: 'dependabot/**'

@@ -34,6 +34,16 @@ All notable changes to the Subliminal Design System are documented here.
 - `vite.config.ts` imports `./vite.flagpack.ts` with its extension, as Vite's planned native config
   loader requires.
 
+#### Chromatic fits the free plan's snapshot limit
+- The Chromatic workflow only runs when a file Storybook renders from changes (`design-system/src`,
+  `.storybook`, `public`, the Vite and TypeScript configs, `package.json` and the lockfile). CI,
+  README and CHANGELOG changes no longer use snapshots.
+- Draft pull requests aren't built; the first build runs when the PR is marked ready. A new push to a
+  pull request cancels its build that hasn't started yet. Builds on `main` always finish.
+- Dependabot branches are skipped (`skip: 'dependabot/**'`): Chromatic marks them as passed without
+  taking snapshots. A lockfile change otherwise forces a full rebuild of every story in both modes.
+- TurboSnap (`onlyChanged`) is now set in the workflow as well as `chromatic.config.json`.
+
 ### Fixed
 
 #### Library build
