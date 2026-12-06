@@ -255,8 +255,10 @@
 }
 
 /* Spacing sits on each number, so a diff tint runs unbroken from number to code. */
+/* The end padding is 1.5rem: 0.5rem stays solid after the numbers, and the 1rem fade
+   (--scrolled, above) sits beyond it, so code fading in never reaches the numbers. */
 .sds-code-block__gutter > span {
-  padding-inline: 1rem;
+  padding-inline: 1rem 1.5rem;
 }
 
 /* Sized to its longest line (no shrinking), so the scroll area ends past it plus the code
