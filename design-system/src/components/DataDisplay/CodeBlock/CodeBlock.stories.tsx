@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, screen, userEvent, within } from 'storybook/test';
 import { CodeBlock } from './CodeBlock';
 import { Code } from '../Code/Code';
 
@@ -77,6 +77,10 @@ export const WithTabs: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('tab', { name: 'pnpm' }));
     await expect(canvas.getByRole('region', { name: 'pnpm' })).toHaveTextContent('pnpm add');
+    // The result shows in the copy button's tooltip (portalled to the body). The test browser
+    // may refuse clipboard access, so either outcome counts.
+    await userEvent.click(canvas.getByRole('button', { name: 'Copy code' }));
+    await expect(await screen.findByRole('tooltip')).toHaveTextContent(/Copied|Copy failed/);
   },
 };
 

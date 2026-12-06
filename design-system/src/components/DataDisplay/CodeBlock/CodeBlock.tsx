@@ -98,8 +98,12 @@ function CopyButton({
         fillStyle="ghost"
         size="xsmall"
         className="sds-code-block__copy"
-        label={status === 'copied' ? copiedLabel : copyLabel}
+        label={
+          status === 'copied' ? copiedLabel : status === 'failed' ? copyFailedLabel : copyLabel
+        }
         showLabel={false}
+        // Confirm the result in the tooltip, including on touch screens with no hover.
+        tooltipOpen={status === 'idle' ? undefined : true}
         icon={status === 'copied' ? <CheckIcon size={20} /> : <ContentCopyIcon size={20} />}
         onClick={copy}
       />

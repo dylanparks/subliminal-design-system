@@ -25,6 +25,10 @@ reduced-motion handling.
   region that is focusable only when it overflows. Replaces the planned entry.
 - **Drawer** — native `<dialog>` side panel from the `start` or `end` edge, 400px/320px, bottom
   sheet with swipe-to-close below MD, 250ms enter/exit.
+- **Copy feedback:** CodeBlock's copy button confirms the result in its tooltip ("Copied" /
+  "Copy failed") for 2 seconds, on touch screens too. Built on two new props: Tooltip `open`
+  (hold it open regardless of hover and focus; Escape still dismisses) and Button
+  `tooltipOpen` (passes it to an icon-only button's tooltip).
 - New icons: `ArrowOutwardIcon`, `ArrowUpwardIcon`, `ArrowDownwardIcon`, `UnfoldMoreIcon`,
   `ContentCopyIcon`.
 

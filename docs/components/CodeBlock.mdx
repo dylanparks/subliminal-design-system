@@ -57,7 +57,7 @@ With `tabs`, each tab's body is a `TabPanel` from `Tabs`.
 |---|---|
 | `Default` | Plain snippet, copy button in the corner |
 | `WithTitle` | Title header and line numbers |
-| `WithTabs` | npm / pnpm / yarn tabs (play test: switching and copy) |
+| `WithTabs` | npm / pnpm / yarn tabs (play test: switching tabs, copy feedback tooltip) |
 | `LongLines` | Horizontal scroll; the region is keyboard-focusable |
 | `InlineCode` | The inline `Code` component |
 | `RightToLeft` | Header mirrors, code stays left-to-right |
@@ -89,8 +89,10 @@ With `tabs`, each tab's body is a `TabPanel` from `Tabs`.
 
 - The `<pre>` is a focusable, named `region`, so keyboard users can scroll long lines (WCAG 2.1.1).
 - Line numbers are `aria-hidden` so screen readers read only the code.
-- The copy button is an icon-only `Button` with an accessible name; the result is announced
-  through a `role="status"` live region and the label resets after 2 seconds.
+- The copy button is an icon-only `Button` with an accessible name and a tooltip. After a copy,
+  the tooltip is held open showing "Copied" (or "Copy failed") for 2 seconds, so the result is
+  visible on touch screens too; Escape dismisses it. The result is also announced through a
+  `role="status"` live region, and the label resets after 2 seconds.
 - Tabs follow the `Tabs` keyboard model (arrow keys, Home/End).
 - The body is `dir="ltr"` in right-to-left pages; the header (title, tabs, copy button) follows
   the page direction.

@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { CodeBlock } from './CodeBlock';
@@ -60,6 +60,13 @@ describe('CodeBlock', () => {
     expect(writeText).toHaveBeenCalledWith(snippet);
     expect(await screen.findByRole('status')).toHaveTextContent('Copied');
     expect(screen.getByRole('button', { name: 'Copied' })).toBeInTheDocument();
+  });
+
+  it('confirms the copy in a tooltip, even without hover or focus (touch)', async () => {
+    setupUser();
+    render(<CodeBlock code={snippet} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Copy code' }));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Copied');
   });
 
   it('announces a failed copy', async () => {

@@ -49,6 +49,13 @@ export interface TooltipProps {
   delay?: number;
   /** Suppress the tooltip entirely. */
   disabled?: boolean;
+  /**
+   * Show the tooltip regardless of hover and focus, for example to confirm an action
+   * ("Copied") on touch screens and in browsers that don't focus a clicked button. Escape
+   * still dismisses it. When it goes back to `undefined` the tooltip closes, unless the
+   * trigger is still hovered or focused. `false` closes it.
+   */
+  open?: boolean;
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -120,6 +127,7 @@ export function Tooltip({
   side = 'top',
   delay = 600,
   disabled = false,
+  open,
 }: TooltipProps) {
   const dir = useDirection();
   const physicalSide: Side =
@@ -201,7 +209,9 @@ export function Tooltip({
     setMounted(true);
   }
 
-  function closeTooltip() {
+  /** `force` closes a tooltip held open by the `open` prop (Escape). */
+  function closeTooltip(force = false) {
+    if (open && !force) return;
     clearTimeout(openTimer.current);
     setVisible(false);
     closeTimer.current = setTimeout(() => setMounted(false), EXIT_MS);
@@ -239,8 +249,31 @@ export function Tooltip({
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLElement>) {
-    if (e.key === 'Escape') closeTooltip();
+    if (e.key === 'Escape') closeTooltip(true);
   }
+
+  // ── Controlled open ─────────────────────────────────────────────────────────
+  const heldOpen = useRef(false);
+  useEffect(() => {
+    if (disabled) return;
+    if (open) {
+      heldOpen.current = true;
+      clearTimeout(openTimer.current);
+      clearTimeout(closeTimer.current);
+      // Already mounted (hovered or focused): just make sure it's showing.
+      if (popupRef.current) setVisible(true);
+      else setMounted(true);
+      return;
+    }
+    if (!heldOpen.current) return;
+    heldOpen.current = false;
+    const t = triggerRef.current;
+    const stillWanted =
+      open === undefined && t !== null && (t.matches(':hover') || t === document.activeElement);
+    if (!stillWanted) closeTooltip(true);
+    // Reacts to `open` only; the handlers read the latest props.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, disabled]);
 
   // ── Clone child to inject ref + aria + events ───────────────────────────────
 

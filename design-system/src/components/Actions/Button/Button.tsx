@@ -27,6 +27,11 @@ export interface ButtonProps {
   showTooltip?: boolean;
   /** @deprecated Use `showTooltip={false}`. */
   disableTooltip?: boolean;
+  /**
+   * Hold the icon-only tooltip open, for example to confirm an action: set `label` to
+   * "Copied" and `tooltipOpen` to true for a moment. See Tooltip's `open`.
+   */
+  tooltipOpen?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
@@ -45,6 +50,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     'aria-label': ariaLabel,
     showTooltip,
     disableTooltip,
+    tooltipOpen,
   }: ButtonProps,
   ref,
 ) {
@@ -97,7 +103,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   if (iconOnly && label && tooltipEnabled) {
     return (
-      <Tooltip content={label} disabled={disabled}>
+      <Tooltip content={label} disabled={disabled} open={tooltipOpen}>
         {btn}
       </Tooltip>
     );
