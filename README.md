@@ -213,6 +213,9 @@ npm run build:tokens
 npm run build-storybook
 ```
 
+From the repo root, `npm run format` applies Prettier and `npm run lint` runs ESLint. CI fails on
+any unformatted file or lint error.
+
 ## Project Structure
 
 ```

@@ -39,10 +39,10 @@ All notable changes to the Subliminal Design System are documented here.
   resolve. API Extractor (which bundling needs) is now a devDependency.
 - The package drops from 1,055 files (1.5 MB) to 14 (263 kB).
 
-### Added
-
-- **CI workflow** (`.github/workflows/ci.yml`) on every pull request and push to `main`: typechecks
-  the Vite configs, runs the unit tests, builds the library and checks the package contents.
+#### SelectField and PhoneField `aria-controls`
+- SelectField's combobox trigger had no `aria-controls`, and PhoneField's pointed at an id the menu
+  never had, so screen readers couldn't follow either trigger to its menu. Both now point at the
+  menu's id.
 
 #### Disabled cursor on FileUpload, ButtonGroup, Tabs, Accordion and Menu
 - Disabled FileUpload zones, ButtonGroup items, Tabs, Accordion triggers and Menu items now show the
@@ -51,6 +51,16 @@ All notable changes to the Subliminal Design System are documented here.
 - A disabled FileUpload now also disables its Upload button (it stayed focusable and was announced as
   enabled) and no longer shows the drag-over ring when a file is dragged over it.
 - A disabled Menu item in a `configure` menu can no longer be dragged.
+
+### Added
+
+- **Menu `id` prop**, so the control that opens a menu can point at it with `aria-controls`.
+  Generated when omitted, as before.
+- **CI workflow** (`.github/workflows/ci.yml`) on every pull request and push to `main`: Prettier and
+  ESLint, a typecheck of the Vite configs, the unit tests, the library build and a check of the
+  package contents.
+- **Prettier, ESLint and EditorConfig** at the repo root (`npm run format`, `npm run lint`). The whole
+  repo was reformatted once; that commit is listed in `.git-blame-ignore-revs`.
 
 ### Deprecated
 
