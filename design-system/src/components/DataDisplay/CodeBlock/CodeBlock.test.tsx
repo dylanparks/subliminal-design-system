@@ -36,7 +36,9 @@ describe('CodeBlock', () => {
     expect(region).toHaveAttribute('tabindex', '0');
     expect(region).toHaveAttribute('data-language', 'tsx');
     expect(region.textContent).toBe(snippet);
-    expect(region.closest('.sds-code-block__body')).toHaveAttribute('dir', 'ltr');
+    expect(region.closest('.sds-code-block__code')).toHaveAttribute('dir', 'ltr');
+    // The body and header follow the page, so the copy button sits on its end edge.
+    expect(region.closest('.sds-code-block__body')).not.toHaveAttribute('dir');
   });
 
   it('shows line numbers hidden from screen readers', () => {
@@ -47,9 +49,16 @@ describe('CodeBlock', () => {
     expect(gutter.children).toHaveLength(3);
   });
 
+  it('lets the title follow the page direction, isolating its own text', () => {
+    render(<CodeBlock code={snippet} title="الطرفية" />);
+    const title = screen.getByText('الطرفية');
+    expect(title.tagName).toBe('BDI');
+    expect(title.closest('.sds-code-block__title')).not.toHaveAttribute('dir');
+  });
+
   it('uses the title as the header and the region name', () => {
     render(<CodeBlock code={snippet} title="Save.tsx" />);
-    expect(screen.getByText('Save.tsx')).toHaveClass('sds-code-block__title');
+    expect(screen.getByText('Save.tsx').closest('.sds-code-block__title')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Save.tsx' })).toBeInTheDocument();
   });
 

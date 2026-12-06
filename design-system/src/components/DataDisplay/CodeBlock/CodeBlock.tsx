@@ -135,26 +135,29 @@ function CodeBody({
   const lineCount = code.replace(/\n$/, '').split('\n').length;
 
   return (
-    // Code reads left to right in every language, so the body never mirrors.
-    <div className="sds-code-block__body" dir="ltr">
-      {showLineNumbers && (
-        <div className="sds-code-block__gutter sds-text--code-medium" aria-hidden="true">
-          {Array.from({ length: lineCount }, (_, i) => (
-            <span key={i}>{i + 1}</span>
-          ))}
-        </div>
-      )}
-      {/* Focusable so keyboard users can scroll long lines (WCAG 2.1.1, axe scrollable-region-focusable). */}
-      <pre
-        className="sds-code-block__pre sds-text--code-medium"
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a named, scrollable region must be keyboard-reachable
-        tabIndex={0}
-        role="region"
-        aria-label={label}
-        data-language={language}
-      >
-        <code>{renderCode ? renderCode(code, language) : code}</code>
-      </pre>
+    // The body follows the page, so the copy button sits at its end edge. The code (with its
+    // line numbers) reads left to right in every language and never mirrors.
+    <div className="sds-code-block__body">
+      <div className="sds-code-block__code" dir="ltr">
+        {showLineNumbers && (
+          <div className="sds-code-block__gutter sds-text--code-medium" aria-hidden="true">
+            {Array.from({ length: lineCount }, (_, i) => (
+              <span key={i}>{i + 1}</span>
+            ))}
+          </div>
+        )}
+        {/* Focusable so keyboard users can scroll long lines (WCAG 2.1.1, axe scrollable-region-focusable). */}
+        <pre
+          className="sds-code-block__pre sds-text--code-medium"
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a named, scrollable region must be keyboard-reachable
+          tabIndex={0}
+          role="region"
+          aria-label={label}
+          data-language={language}
+        >
+          <code>{renderCode ? renderCode(code, language) : code}</code>
+        </pre>
+      </div>
       {copy}
     </div>
   );
@@ -244,8 +247,9 @@ export function CodeBlock({
     <div className={classes}>
       {title && (
         <div className="sds-code-block__header">
-          <span className="sds-code-block__title sds-text--code-small" dir="ltr">
-            {title}
+          {/* Starts on the page's start edge; bdi keeps a Latin file name reading correctly. */}
+          <span className="sds-code-block__title sds-text--code-small">
+            <bdi>{title}</bdi>
           </span>
           {copyFor(code)}
         </div>

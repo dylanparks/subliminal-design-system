@@ -108,10 +108,38 @@ export const InlineCode: Story = {
 export const RightToLeft: Story = {
   name: 'Right-to-left page',
   globals: { direction: 'rtl' },
-  args: {
-    title: 'Save.tsx',
-    showLineNumbers: true,
-    copyLabel: 'نسخ الرمز',
-    copiedLabel: 'تم النسخ',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Code always reads left to right, line numbers included. The header follows the page: ' +
+          'the title starts on the right and the copy button sits at the end, on the left.',
+      },
+    },
+  },
+  render: () => {
+    const terminal = ['pnpm add ai @ai-sdk/react zod', 'pnpm dev'].join('\n');
+    const labels = {
+      copyLabel: 'نسخ الرمز',
+      copiedLabel: 'تم النسخ',
+      copyFailedLabel: 'تعذّر النسخ',
+    };
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <p className="sds-text--content-medium" style={{ margin: 0 }}>
+          ثبّت الحزم ثم شغّل خادم التطوير.
+        </p>
+        <CodeBlock {...labels} title="الطرفية" code={terminal} />
+        <CodeBlock {...labels} title="Save.tsx" showLineNumbers code={snippet} language="tsx" />
+        <CodeBlock
+          {...labels}
+          tabs={[
+            { value: 'npm', label: 'npm', code: 'npm i subliminal-design-system' },
+            { value: 'pnpm', label: 'pnpm', code: 'pnpm add subliminal-design-system' },
+          ]}
+        />
+        <CodeBlock {...labels} code="pnpm dev" />
+      </div>
+    );
   },
 };

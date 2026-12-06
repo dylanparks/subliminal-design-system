@@ -17,10 +17,11 @@ similar.
 ```
 <div class="sds-code-block">
   header (optional)        — title text, or a TabList of equivalent snippets; copy button at the end
-  body (dir="ltr")
-    gutter (aria-hidden)   — line numbers, when showLineNumbers
-    <pre tabindex="0" role="region" aria-label=…><code>…</code></pre>
-  copy button              — top end corner when there's no header
+  body                     — follows the page direction
+    code (dir="ltr")       — never mirrored
+      gutter (aria-hidden) — line numbers, when showLineNumbers
+      <pre tabindex="0" role="region" aria-label=…><code>…</code></pre>
+    copy button            — end edge when there's no header
   status (sr-only)         — role="status": "Copied" / "Copy failed"
 </div>
 ```
@@ -60,7 +61,7 @@ With `tabs`, each tab's body is a `TabPanel` from `Tabs`.
 | `WithTabs` | npm / pnpm / yarn tabs (play test: switching tabs, copy feedback tooltip) |
 | `LongLines` | Horizontal scroll; the region is keyboard-focusable |
 | `InlineCode` | The inline `Code` component |
-| `RightToLeft` | Header mirrors, code stays left-to-right |
+| `RightToLeft` | Arabic title, file name, tabs and no-header blocks: header and copy button follow the page, code and line numbers stay left-to-right |
 
 ## Token dependencies
 
@@ -73,7 +74,7 @@ With `tabs`, each tab's body is a `TabPanel` from `Tabs`.
 **Shape** — `--sds-radius-cards-small`, `--sds-radius-xsmall`,
 `--sds-border-thickness-neutral-{surface,divider}`.
 
-**Typography** — `sds-text--code-medium` (code and gutter), `sds-text--code-small` (title, left-to-right).
+**Typography** — `sds-text--code-medium` (code and gutter), `sds-text--code-small` (title).
 
 **Motion** — inherited from `Button` and `Tabs` only.
 
@@ -94,8 +95,11 @@ With `tabs`, each tab's body is a `TabPanel` from `Tabs`.
   visible on touch screens too; Escape dismisses it. The result is also announced through a
   `role="status"` live region, and the label resets after 2 seconds.
 - Tabs follow the `Tabs` keyboard model (arrow keys, Home/End).
-- The body is `dir="ltr"` in right-to-left pages; the header (title, tabs, copy button) follows
-  the page direction.
+- Right-to-left pages: code always reads left to right (`dir="ltr"` on the code and line
+  numbers, which stay on its left). Everything else follows the page: the title starts on the
+  right, tabs run right to left, and the copy button sits at the end (left), with or without a
+  header. The title is wrapped in `<bdi>`, so an Arabic label or a Latin file name each read
+  correctly.
 - Target: WCAG 2.2 AA.
 
 ## Usage in Figma

@@ -13,7 +13,8 @@
  *   .sds-code-block--header-{none|title|tabs}
  *   .sds-code-block__header          → title or Tabs + copy button, divider below
  *   .sds-code-block__title           → file name
- *   .sds-code-block__body            → dir="ltr" row: gutter + pre + copy (no header)
+ *   .sds-code-block__body            → row in the page direction: code + copy (no header)
+ *   .sds-code-block__code            → dir="ltr": gutter + pre, never mirrored
  *   .sds-code-block__gutter          → line numbers (aria-hidden)
  *   .sds-code-block__pre             → focusable, horizontally scrolling code region
  *   .sds-code-block__copy            → secondary ghost xsmall icon-only Button
@@ -60,7 +61,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--sds-neutral-content-secondary);
-  /* Inside a right-to-left page the title still starts on the header's start edge. */
+  /* Follows the page: right-aligned in right-to-left pages, like the rest of the header. */
   text-align: start;
 }
 
@@ -75,6 +76,14 @@
   align-items: flex-start;
   gap: 1rem;
   padding: 1rem;
+}
+
+.sds-code-block__code {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
 }
 
 .sds-code-block__gutter {
