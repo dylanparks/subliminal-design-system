@@ -25,6 +25,13 @@ reduced-motion handling.
   region that is focusable only when it overflows. Replaces the planned entry.
 - **Drawer** — native `<dialog>` side panel from the `start` or `end` edge, 400px/320px, bottom
   sheet with swipe-to-close below MD, 250ms enter/exit.
+- **CodeBlock variants:** `variant="error"` for failed output, `diff` for unified diffs
+  (tinted rows, `+`/`−` markers kept out of copies, translatable "Added"/"Removed" labels for
+  screen readers) and `maxHeight` for long output. The header divider is gone (as in Figma),
+  line numbers use the tertiary colour for AA contrast and stay pinned while scrolling
+  sideways. Code scrolls into the block's padding and fades out at any edge with more beyond it
+  (the block's background, 100% → 0%, as shadcn does). The native scrollbar is replaced by
+  Menu's custom one on both axes, with its cursors (`pointer` track, `grab`/`grabbing` thumb).
 - **Copy feedback:** CodeBlock's copy button confirms the result in its tooltip ("Copied" /
   "Copy failed") for 2 seconds, on touch screens too. Built on two new props: Tooltip `open`
   (hold it open regardless of hover and focus; Escape still dismisses) and Button

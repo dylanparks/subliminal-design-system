@@ -36,7 +36,7 @@ describe('CodeBlock', () => {
     expect(region).toHaveAttribute('tabindex', '0');
     expect(region).toHaveAttribute('data-language', 'tsx');
     expect(region.textContent).toBe(snippet);
-    expect(region.closest('.sds-code-block__code')).toHaveAttribute('dir', 'ltr');
+    expect(region.closest('.sds-code-block__scroller')).toHaveAttribute('dir', 'ltr');
     // The body and header follow the page, so the copy button sits on its end edge.
     expect(region.closest('.sds-code-block__body')).not.toHaveAttribute('dir');
   });
@@ -115,5 +115,65 @@ describe('CodeBlock', () => {
     expect(onTabChange).toHaveBeenCalledWith('pnpm');
     await user.click(screen.getByRole('button', { name: 'Copy code' }));
     expect(writeText).toHaveBeenCalledWith('pnpm add sds');
+  });
+
+  describe('variants', () => {
+    const diff = [' const a = 1;', '-const b = 2;', '+const b = 3;', ''].join('\n');
+
+    it('applies the error variant', () => {
+      const { container } = render(
+        <CodeBlock code="TypeError: x is undefined" title="Error" variant="error" />,
+      );
+      expect(container.firstElementChild).toHaveClass('sds-code-block--error');
+    });
+
+    it('renders a diff with hidden markers and spoken labels', () => {
+      const { container } = render(
+        <CodeBlock
+          code={diff}
+          diff
+          showLineNumbers
+          addedLabel="Añadida"
+          removedLabel="Eliminada"
+        />,
+      );
+      const lines = container.querySelectorAll('.sds-code-block__pre .sds-code-block__line');
+      expect(lines).toHaveLength(3);
+      expect(lines[1]).toHaveClass('sds-code-block__line--removed');
+      expect(lines[2]).toHaveClass('sds-code-block__line--added');
+      expect(lines[2]).toHaveTextContent('Añadida: +const b = 3;');
+      expect(lines[1].querySelector('.sds-code-block__marker')).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      );
+      expect(lines[1].querySelector('.sds-code-block__marker')).toHaveTextContent('−');
+      // Context lines lose their one-space prefix.
+      expect(lines[0]).toHaveTextContent(/^const a = 1;$/);
+      const gutter = container.querySelectorAll('.sds-code-block__gutter span');
+      expect(gutter[2]).toHaveClass('sds-code-block__line--added');
+    });
+
+    it('copies the new version of a diff, without markers', async () => {
+      const user = setupUser();
+      render(<CodeBlock code={diff} diff />);
+      await user.click(screen.getByRole('button', { name: 'Copy code' }));
+      expect(writeText).toHaveBeenCalledWith(['const a = 1;', 'const b = 3;'].join('\n'));
+    });
+
+    it('passes per-line highlighting through for a diff', () => {
+      render(
+        <CodeBlock
+          code={diff}
+          diff
+          renderCode={(code) => code.split('\n').map((l, i) => <mark key={i}>{l}</mark>)}
+        />,
+      );
+      expect(screen.getAllByText(/const/, { selector: 'mark' })).toHaveLength(3);
+    });
+
+    it('caps the scroll region with maxHeight', () => {
+      render(<CodeBlock code={snippet} maxHeight={120} />);
+      expect(screen.getByRole('region', { name: 'Code' })).toHaveStyle({ maxHeight: '120px' });
+    });
   });
 });

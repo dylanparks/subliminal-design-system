@@ -42,6 +42,8 @@ const meta: Meta<typeof CodeBlock> = {
     tabs: { table: { disable: true } },
     className: { table: { disable: true } },
     onTabChange: { table: { disable: true } },
+    variant: { control: 'inline-radio', options: ['default', 'error'] },
+    maxHeight: { control: 'text' },
   },
   decorators: [
     (Story) => (
@@ -90,6 +92,52 @@ export const LongLines: Story = {
     code: `const tokens = ['--sds-interactive-primary-filled-background-default', '--sds-interactive-primary-filled-background-hover', '--sds-interactive-primary-filled-background-active'];`,
     showLineNumbers: true,
   },
+};
+
+export const ErrorVariant: Story = {
+  name: 'Error',
+  args: {
+    variant: 'error',
+    title: 'Error',
+    language: undefined,
+    code: [
+      "TypeError: Cannot read properties of undefined (reading 'map')",
+      '    at Pagination (Pagination.tsx:42:18)',
+      '    at renderWithHooks (react-dom.development.js:16305:18)',
+    ].join('\n'),
+  },
+};
+
+export const Diff: Story = {
+  args: {
+    diff: true,
+    title: 'Button.tsx',
+    showLineNumbers: true,
+    code: [
+      " import { Button } from 'subliminal-design-system';",
+      '',
+      ' export function Save() {',
+      '-  return <Button>Save</Button>;',
+      '+  return <Button variant="primary" label="Save changes" />;',
+      ' }',
+    ].join('\n'),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    // The change is spoken, not just tinted.
+    await expect(canvas.getByText(/Removed:/)).toBeInTheDocument();
+    await expect(canvas.getByText(/Added:/)).toBeInTheDocument();
+  },
+};
+
+const logLines = Array.from(
+  { length: 40 },
+  (_, i) => `[${String(i).padStart(2, '0')}:00] build step ${i + 1} finished`,
+);
+
+export const MaxHeight: Story = {
+  name: 'Max height',
+  args: { title: 'build.log', showLineNumbers: true, maxHeight: 240, code: logLines.join('\n') },
 };
 
 export const InlineCode: Story = {

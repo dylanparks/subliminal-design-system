@@ -9,18 +9,23 @@ status: stable
 # CodeBlock
 
 A multi-line code snippet with a copy button, an optional title or tabs, and optional line
-numbers. It doesn't highlight syntax itself: pass `renderCode` to plug in Shiki, Prism or
-similar.
+numbers. An `error` variant tints it for failed output, `diff` shows added and removed lines,
+and `maxHeight` caps long output. It doesn't highlight syntax itself: pass `renderCode` to plug
+in Shiki, Prism or similar.
 
 ## Anatomy
 
 ```
 <div class="sds-code-block">
-  header (optional)        — title text, or a TabList of equivalent snippets; copy button at the end
+  header (optional)        — title text, or a TabList of equivalent snippets; copy button at the end (no divider)
   body                     — follows the page direction
-    code (dir="ltr")       — never mirrored
-      gutter (aria-hidden) — line numbers, when showLineNumbers
-      <pre tabindex="0" role="region" aria-label=…><code>…</code></pre>
+    scroller (dir="ltr")  — grid: code area + custom scrollbar tracks (aria-hidden) + edge fades
+      code (tabindex="0", role="region", aria-label=…)
+                           — one scroll area padded 16px, never mirrored; maxHeight caps it
+      gutter (aria-hidden) — line numbers, when showLineNumbers; pinned while scrolling sideways
+      <pre><code>…</code></pre>
+                           — with diff: one row per line, "+"/"−" marker (aria-hidden) and an
+                             sr-only "Added: " / "Removed: " label
     copy button            — end edge when there's no header
   status (sr-only)         — role="status": "Copied" / "Copy failed"
 </div>
@@ -40,17 +45,23 @@ With `tabs`, each tab's body is a `TabPanel` from `Tabs`.
 | `onTabChange` | `(value: string) => void` | — | Fires when the user picks a tab |
 | `title` | `string` | — | File name or caption in the header |
 | `showLineNumbers` | `boolean` | `false` | Line number gutter |
+| `variant` | `'default' \| 'error'` | `'default'` | `error` tints the block for errors and failed output. Name it in `title` too |
+| `diff` | `boolean` | `false` | Read `code` as a unified diff: `+` added, `-` removed, space unchanged |
+| `addedLabel` | `string` | `'Added'` | Read before added lines by screen readers. Translate it |
+| `removedLabel` | `string` | `'Removed'` | Read before removed lines by screen readers. Translate it |
+| `maxHeight` | `number \| string` | — | Caps the code area (`320`, `'20rem'`); taller code scrolls inside, line numbers with it |
 | `copyable` | `boolean` | `true` | Show the copy button |
 | `copyLabel` | `string` | `'Copy code'` | Copy button label and tooltip |
 | `copiedLabel` | `string` | `'Copied'` | Label and announcement after copying |
 | `copyFailedLabel` | `string` | `'Copy failed'` | Announced when the clipboard can't be written |
-| `renderCode` | `(code, language) => ReactNode` | — | Render highlighted lines yourself. Copy still copies the raw string |
+| `renderCode` | `(code, language) => ReactNode` | — | Render highlighted lines yourself. Copy still copies the raw string (for `diff`, the new version). With `diff`, return one node per line to keep highlighting |
 | `aria-label` | `string` | `title`, tab label, then `'Code'` | Name of the scrollable code region |
 | `className` | `string` | — | Extra root class |
 
 ## Variants
 
-**Matrix examples:** header — none, `title`, `tabs` (3 cells) × `showLineNumbers` on/off.
+**Matrix examples:** header — none, `title`, `tabs` (3 cells) × `showLineNumbers` on/off;
+`variant` — `default`, `error` (2 cells, title header).
 
 **Story-based examples:**
 
@@ -60,19 +71,35 @@ With `tabs`, each tab's body is a `TabPanel` from `Tabs`.
 | `WithTitle` | Title header and line numbers |
 | `WithTabs` | npm / pnpm / yarn tabs (play test: switching tabs, copy feedback tooltip) |
 | `LongLines` | Horizontal scroll; the region is keyboard-focusable |
+| `ErrorVariant` | `variant="error"` with an "Error" title and a stack trace |
+| `Diff` | `diff` with line numbers: tinted rows, `+`/`−` markers (play test: spoken labels) |
+| `MaxHeight` | 40-line log capped at 240px; numbers and code scroll together |
 | `InlineCode` | The inline `Code` component |
 | `RightToLeft` | Arabic title, file name, tabs and no-header blocks: header and copy button follow the page, code and line numbers stay left-to-right |
 
 ## Token dependencies
 
 **Color** — `--sds-neutral-background-offset` (surface), `--sds-neutral-content-primary`
-(code), `--sds-neutral-content-secondary` (title), `--sds-neutral-content-subtle` (gutter),
-`--sds-neutral-stroke-default` (border, header divider).
+(code), `--sds-neutral-content-secondary` (title), `--sds-neutral-content-tertiary` (line
+numbers, for AA contrast), `--sds-neutral-stroke-default` (border),
+`--sds-neutral-content-{subtle,secondary}` (scrollbar thumb, hover).
+Error variant: `--sds-status-error-{background,stroke,content}-default`. Diff:
+`--sds-status-success-{background,content}-default` (added),
+`--sds-status-error-{background,content}-default` (removed).
 
 **Effects** — `--sds-effect-interactive-element-focus-box-shadow` (focused code region).
 
 **Shape** — `--sds-radius-cards-small`, `--sds-radius-xsmall`,
-`--sds-border-thickness-neutral-{surface,divider}`.
+`--sds-radius-round` (scrollbar thumb), `--sds-border-thickness-neutral-surface`.
+
+**Scrollbar** — the same custom scrollbar as Menu and TimePicker (native one hidden): a 12px track
+per overflowing axis with a 6px round thumb, `pointer` on the track (click to jump), `grab` /
+`grabbing` on the thumb (drag), subtle → secondary on hover over 120ms.
+
+**Edge fades** — the code area runs to the block's edges with its 16px padding inside, so code
+scrolls into the padding. Each edge with more code beyond it fades: a gradient of the block's own
+background token (offset, or the error background) from 100% at the edge to 0% over the padding,
+like shadcn's `scroll-fade`. Fades ease in over 120ms; off with reduced motion.
 
 **Typography** — `sds-text--code-medium` (code and gutter), `sds-text--code-small` (title).
 
@@ -84,11 +111,16 @@ With `tabs`, each tab's body is a `TabPanel` from `Tabs`.
 - ✅ Do pass `tab`/`onTabChange` from shared state if every block on the page should follow the reader's choice.
 - ✅ Do translate the three copy labels in localised apps.
 - 🚫 Don't put a prompt (`$ `) inside `code` — users copy it with the command.
+- ✅ Do use `maxHeight` for logs and long output so the page doesn't stretch.
 - 🚫 Don't use it for one identifier in a sentence — use `Code`.
 
 ## Accessibility
 
-- The `<pre>` is a focusable, named `region`, so keyboard users can scroll long lines (WCAG 2.1.1).
+- The code area is a focusable, named `region`, so keyboard users can scroll long lines and
+  capped output (WCAG 2.1.1).
+- Diff lines don't rely on colour (WCAG 1.4.1): each has a `+`/`−` marker, and screen readers
+  hear "Added:" / "Removed:" before it. Markers and labels stay out of a selection and the copy.
+- The error variant is a tint; put "Error" (or similar) in `title` so it's named, too.
 - Line numbers are `aria-hidden` so screen readers read only the code.
 - The copy button is an icon-only `Button` with an accessible name and a tooltip. After a copy,
   the tooltip is held open showing "Copied" (or "Copy failed") for 2 seconds, so the result is
