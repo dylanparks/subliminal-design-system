@@ -1,7 +1,6 @@
 {
   "name": "subliminal-design-system",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Accessible, themeable React components backed by a Figma-driven design token pipeline.",
   "license": "MIT",
@@ -9,6 +8,10 @@
     "type": "git",
     "url": "git+https://github.com/dylanparks/subliminal-design-system.git",
     "directory": "design-system"
+  },
+  "homepage": "https://github.com/dylanparks/subliminal-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/dylanparks/subliminal-design-system/issues"
   },
   "keywords": [
     "design-system",
@@ -18,7 +21,9 @@
     "accessibility",
     "design-tokens"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "files": [
     "dist",
     "build-tokens.mjs",
@@ -42,10 +47,8 @@
   },
   "dependencies": {
     "@floating-ui/dom": "^1.7.6",
-    "@material-symbols/svg-400": "^0.42.3",
     "adm-zip": "^0.6.1",
-    "libphonenumber-js": "^1.12.40",
-    "web-vitals": "^2.1.4"
+    "libphonenumber-js": "^1.12.40"
   },
   "peerDependencies": {
     "react": "^19.1.0",
@@ -65,7 +68,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "chromatic": "node --env-file=.env.local run-chromatic.mjs",
-    "build:tokens": "node build-tokens.mjs"
+    "build:tokens": "node build-tokens.mjs",
+    "prepublishOnly": "npm run build:lib"
   },
   "browserslist": {
     "production": [
@@ -81,6 +85,7 @@
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.1.1",
+    "@material-symbols/svg-400": "^0.42.3",
     "@playwright/test": "^1.59.1",
     "@storybook/addon-a11y": "^10.3.5",
     "@storybook/addon-docs": "^10.3.5",
@@ -110,6 +115,13 @@
     "typescript": "^5",
     "vite": "^6",
     "vite-plugin-dts": "^5.0.3",
-    "vitest": "^4.1.4"
+    "vitest": "^4.1.4",
+    "web-vitals": "^2.1.4"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

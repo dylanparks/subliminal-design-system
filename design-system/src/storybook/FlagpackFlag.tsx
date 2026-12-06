@@ -1,14 +1,21 @@
 import { useEffect, useState } from 'react';
+// Flag box styles (.flag.size-{l|m}, border, border-radius).
+import 'react-flagpack/dist/style.css';
+import type { PhoneFieldFlagProps } from '../components/Fields/PhoneField/PhoneField';
 
-// ─── Bundled flag assets ──────────────────────────────────────────────────────
+// ─── Flagpack flags for Storybook and tests ───────────────────────────────────
+//
+// Not part of the published library: PhoneField ships no flag images and takes them through its
+// `renderFlag` prop. This file is the example adapter the stories and tests plug in, backed by
+// react-flagpack (a devDependency).
 //
 // react-flagpack's own <Flag> renders <img src="/flags/{size}/{code}.svg">, which only works if
-// the host app serves those files at /flags. Instead, PhoneField imports the SVGs as modules so
-// they ship with the component and work wherever it is imported.
+// the host app serves those files at /flags. Storybook serves nothing there, so this imports the
+// SVGs as modules instead.
 //
 // `@sds-flagpack-flags` is a Vite alias for react-flagpack/dist/flags (see vite.flagpack.ts).
 // The glob is lazy: each flag is its own tiny chunk, loaded only when that flag is rendered,
-// so importing PhoneField never pulls in all ~500 SVGs up front. Only the sizes PhoneField uses
+// so a story never pulls in all ~500 SVGs up front. Only the sizes PhoneField uses
 // (l, m) and the codes it can produce (ISO alpha-2, plus GB-UKM — see getFlagCode) are included.
 
 export type FlagSize = 'l' | 'm';
@@ -80,4 +87,9 @@ export function FlagImage({ code, size }: FlagImageProps) {
       {src && <img src={src} alt="" />}
     </span>
   );
+}
+
+/** `renderFlag` for PhoneField, drawing react-flagpack's flags. */
+export function renderFlagpackFlag({ flagpackCode, size }: PhoneFieldFlagProps) {
+  return <FlagImage code={flagpackCode} size={size === 'large' ? 'l' : 'm'} />;
 }

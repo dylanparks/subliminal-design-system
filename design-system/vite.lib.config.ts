@@ -2,18 +2,20 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import dts from 'vite-plugin-dts';
 import { readFileSync } from 'node:fs';
-import { flagpackAlias } from './vite.flagpack';
+import { fileURLToPath } from 'node:url';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8'));
 
-// Never bundle anything a consumer's own node_modules should provide — react/react-dom
-// (peerDependencies) and every real npm dependency (@floating-ui/dom, libphonenumber-js,
-// @material-symbols/svg-400, adm-zip). react-flagpack is a devDependency:
-// PhoneField's flag SVGs and flag CSS are bundled into dist (see vite.flagpack.ts).
-const external = [
+// Never bundle anything a consumer's own node_modules should provide: react/react-dom
+// (peerDependencies) and every real npm dependency (@floating-ui/dom, libphonenumber-js, …).
+// Subpath imports count too — the automatic JSX runtime is `react/jsx-runtime`, and bundling it
+// would pin the components to the React build we compiled against instead of the app's own.
+const externalPackages = [
   ...Object.keys(pkg.dependencies ?? {}),
   ...Object.keys(pkg.peerDependencies ?? {}),
 ];
+const isExternal = (id: string) =>
+  externalPackages.some(name => id === name || id.startsWith(`${name}/`));
 
 export default defineConfig({
   plugins: [
@@ -22,7 +24,6 @@ export default defineConfig({
       entryRoot: 'src',
       include: [
         'src/lib.ts',
-        'src/vite-env.d.ts', // vite/client types (import.meta.glob in PhoneField/FlagImage.tsx)
         'src/components/**/*.{ts,tsx}',
         'src/mode/**/*.{ts,tsx}',
         'src/utilities/**/*.{ts,tsx}',
@@ -33,9 +34,6 @@ export default defineConfig({
       insertTypesEntry: true,
     }),
   ],
-  resolve: {
-    alias: flagpackAlias,
-  },
   publicDir: false, // don't copy the CRA demo app's public/ (favicon, manifest.json, etc.)
   build: {
     outDir: 'dist',
@@ -43,12 +41,19 @@ export default defineConfig({
     sourcemap: true,
     cssCodeSplit: false,
     lib: {
-      entry: new URL('./src/lib.ts', import.meta.url).pathname,
+      // fileURLToPath, not URL.pathname: on Windows .pathname is "/C:/…", which Rollup can't resolve.
+      entry: fileURLToPath(new URL('./src/lib.ts', import.meta.url)),
       formats: ['es'],
       fileName: 'index',
     },
     rollupOptions: {
-      external,
+      external: isExternal,
+      output: {
+        // Every component uses hooks or event handlers, so mark the bundle as client code for
+        // React Server Components frameworks (Next.js App Router). Without it, importing any
+        // component from a Server Component fails.
+        banner: "'use client';",
+      },
     },
   },
 });
