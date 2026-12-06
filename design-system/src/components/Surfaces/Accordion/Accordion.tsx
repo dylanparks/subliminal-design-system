@@ -30,7 +30,8 @@ const AccordionItemContext = createContext<AccordionItemContextValue | null>(nul
 
 function useAccordionItemContext() {
   const ctx = useContext(AccordionItemContext);
-  if (!ctx) throw new Error('<AccordionTrigger> and <AccordionPanel> must be inside <AccordionItem>');
+  if (!ctx)
+    throw new Error('<AccordionTrigger> and <AccordionPanel> must be inside <AccordionItem>');
   return ctx;
 }
 
@@ -96,18 +97,17 @@ export function Accordion({
 
   function toggle(value: string) {
     const next = openValues.includes(value)
-      ? openValues.filter(v => v !== value)
-      : multiple ? [...openValues, value] : [value];
+      ? openValues.filter((v) => v !== value)
+      : multiple
+        ? [...openValues, value]
+        : [value];
     if (!isControlled) setInternalValues(next);
     onChange?.(next);
   }
 
   return (
     <AccordionContext.Provider value={{ openValues, toggle, size }}>
-      <div
-        className={['sds-accordion', className].filter(Boolean).join(' ')}
-        data-accordion
-      >
+      <div className={['sds-accordion', className].filter(Boolean).join(' ')} data-accordion>
         {children}
       </div>
     </AccordionContext.Provider>
@@ -126,18 +126,22 @@ export function AccordionItem({
   const uid = useId();
   const isOpen = openValues.includes(value);
   const triggerId = `${uid}trigger`;
-  const panelId   = `${uid}panel`;
+  const panelId = `${uid}panel`;
 
   return (
-    <AccordionItemContext.Provider value={{ value, isOpen, isDisabled: disabled, triggerId, panelId }}>
+    <AccordionItemContext.Provider
+      value={{ value, isOpen, isDisabled: disabled, triggerId, panelId }}
+    >
       <div
         className={[
           'sds-accordion-item',
           `sds-accordion-item--${size}`,
-          isOpen     && 'sds-accordion-item--open',
-          disabled   && 'sds-accordion-item--disabled',
+          isOpen && 'sds-accordion-item--open',
+          disabled && 'sds-accordion-item--disabled',
           className,
-        ].filter(Boolean).join(' ')}
+        ]
+          .filter(Boolean)
+          .join(' ')}
       >
         {children}
       </div>
@@ -158,7 +162,7 @@ export function AccordionTrigger({ icon, children, className }: AccordionTrigger
     const root = e.currentTarget.closest('[data-accordion]');
     if (!root) return;
     const triggers = Array.from(
-      root.querySelectorAll<HTMLButtonElement>('[data-accordion-trigger]:not(:disabled)')
+      root.querySelectorAll<HTMLButtonElement>('[data-accordion-trigger]:not(:disabled)'),
     );
     const idx = triggers.indexOf(e.currentTarget);
     if (idx === -1) return;
@@ -167,12 +171,13 @@ export function AccordionTrigger({ icon, children, className }: AccordionTrigger
     else if (e.key === 'ArrowUp') next = (idx - 1 + triggers.length) % triggers.length;
     else if (e.key === 'Home') next = 0;
     else if (e.key === 'End') next = triggers.length - 1;
-    if (next !== -1) { e.preventDefault(); triggers[next].focus(); }
+    if (next !== -1) {
+      e.preventDefault();
+      triggers[next].focus();
+    }
   }
 
-  const titleClass = size === 'medium'
-    ? 'sds-text--subtitle-large'
-    : 'sds-text--subtitle-medium';
+  const titleClass = size === 'medium' ? 'sds-text--subtitle-large' : 'sds-text--subtitle-medium';
 
   return (
     <button
@@ -192,9 +197,7 @@ export function AccordionTrigger({ icon, children, className }: AccordionTrigger
             {icon}
           </span>
         )}
-        <span className={`sds-accordion-trigger__title ${titleClass}`}>
-          {children}
-        </span>
+        <span className={`sds-accordion-trigger__title ${titleClass}`}>{children}</span>
       </span>
       <span
         className="sds-accordion-trigger__chevron"
@@ -213,25 +216,19 @@ export function AccordionPanel({ children, className }: AccordionPanelProps) {
   const { size } = useAccordionContext();
   const { isOpen, panelId, triggerId } = useAccordionItemContext();
 
-  const contentClass = size === 'medium'
-    ? 'sds-text--content-medium'
-    : 'sds-text--content-small';
+  const contentClass = size === 'medium' ? 'sds-text--content-medium' : 'sds-text--content-small';
 
   return (
     <div
       id={panelId}
       role="region"
       aria-labelledby={triggerId}
-      className={[
-        'sds-accordion-panel',
-        isOpen && 'sds-accordion-panel--open',
-        className,
-      ].filter(Boolean).join(' ')}
+      className={['sds-accordion-panel', isOpen && 'sds-accordion-panel--open', className]
+        .filter(Boolean)
+        .join(' ')}
     >
       <div className="sds-accordion-panel__inner">
-        <div className={`sds-accordion-panel__content ${contentClass}`}>
-          {children}
-        </div>
+        <div className={`sds-accordion-panel__content ${contentClass}`}>{children}</div>
       </div>
     </div>
   );

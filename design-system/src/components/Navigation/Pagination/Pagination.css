@@ -117,15 +117,17 @@
 /* ─── Sliding indicator ──────────────────────────────────────────────────────── */
 
 .sds-pagination__indicator {
-  position:         absolute;
-  bottom:           0;
-  left:             var(--indicator-left, 0);
-  width:            var(--indicator-width, 0px);
-  height:           2px;
-  border-radius:    0.0625rem 0.0625rem 0 0;
+  position: absolute;
+  bottom: 0;
+  left: var(--indicator-left, 0);
+  width: var(--indicator-width, 0px);
+  height: 2px;
+  border-radius: 0.0625rem 0.0625rem 0 0;
   background-color: var(--sds-interactive-secondary-hollow-content-default);
-  transition:       left 200ms ease, width 200ms ease;
-  pointer-events:   none;
+  transition:
+    left 200ms ease,
+    width 200ms ease;
+  pointer-events: none;
 }
 
 /* ─── Ellipsis ───────────────────────────────────────────────────────────────── */

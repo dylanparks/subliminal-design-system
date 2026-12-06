@@ -6,7 +6,13 @@ import { SearchField } from './SearchField';
 const meta: Meta<typeof SearchField> = {
   component: SearchField,
   title: 'Fields/SearchField',
-  decorators: [(Story) => <div style={{ maxWidth: '38rem', width: '100%' }}><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: '38rem', width: '100%' }}>
+        <Story />
+      </div>
+    ),
+  ],
   argTypes: {
     size: {
       control: 'select',
@@ -16,23 +22,23 @@ const meta: Meta<typeof SearchField> = {
       control: 'select',
       options: ['standard', 'autocomplete'],
     },
-    disabled:  { control: 'boolean' },
-    error:     { control: 'boolean' },
-    success:   { control: 'boolean' },
-    showIcon:  { control: 'boolean' },
-    suggestions:        { table: { disable: true } },
+    disabled: { control: 'boolean' },
+    error: { control: 'boolean' },
+    success: { control: 'boolean' },
+    showIcon: { control: 'boolean' },
+    suggestions: { table: { disable: true } },
     onSuggestionSelect: { table: { disable: true } },
-    onChange:           { table: { disable: true } },
-    onSearch:           { table: { disable: true } },
+    onChange: { table: { disable: true } },
+    onSearch: { table: { disable: true } },
   },
   args: {
-    label:    'Search',
-    size:     'large',
-    type:     'standard',
+    label: 'Search',
+    size: 'large',
+    type: 'standard',
     showIcon: true,
     disabled: false,
-    error:    false,
-    success:  false,
+    error: false,
+    success: false,
   },
 };
 
@@ -87,9 +93,10 @@ export const Autocomplete: Story = {
   render: (args) => {
     const [value, setValue] = useState('');
 
-    const suggestions = value.length > 0
-      ? ALL_SUGGESTIONS.filter(s => s.toLowerCase().includes(value.toLowerCase()))
-      : [];
+    const suggestions =
+      value.length > 0
+        ? ALL_SUGGESTIONS.filter((s) => s.toLowerCase().includes(value.toLowerCase()))
+        : [];
 
     return (
       <div style={{ width: '360px' }}>
@@ -109,24 +116,22 @@ export const Autocomplete: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.type(canvas.getByRole('combobox'), 'c');
-    await waitFor(() =>
-      expect(canvas.getByRole('listbox')).toBeVisible()
-    );
+    await waitFor(() => expect(canvas.getByRole('listbox')).toBeVisible());
   },
   parameters: { chromatic: { delay: 200 } },
 };
 
 export const Error: Story = {
   args: {
-    value:   'Invalid query',
+    value: 'Invalid query',
     message: 'No results found. Try a different term.',
-    error:   true,
+    error: true,
   },
 };
 
 export const Success: Story = {
   args: {
-    value:   'Dylan',
+    value: 'Dylan',
     message: '3 results found.',
     success: true,
   },

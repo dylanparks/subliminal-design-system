@@ -9,7 +9,7 @@ const meta: Meta<typeof CheckboxIndicator> = {
     docs: {
       description: {
         component:
-          'A purely visual tick-box indicator used inside Checkbox and multi-select MenuItem components. Interactive states (hover, focus ring, pressed) are driven by the parent component\'s CSS — this component only responds to prop-driven state modifiers.',
+          "A purely visual tick-box indicator used inside Checkbox and multi-select MenuItem components. Interactive states (hover, focus ring, pressed) are driven by the parent component's CSS — this component only responds to prop-driven state modifiers.",
       },
     },
   },
@@ -25,7 +25,7 @@ const meta: Meta<typeof CheckboxIndicator> = {
       table: { defaultValue: { summary: 'false' } },
     },
     selection: { table: { disable: true } },
-    onMedia:   { table: { disable: true } },
+    onMedia: { table: { disable: true } },
     size: {
       control: 'select',
       options: ['large', 'medium'],
@@ -49,12 +49,12 @@ const meta: Meta<typeof CheckboxIndicator> = {
     },
   },
   args: {
-    checked:       false,
+    checked: false,
     indeterminate: false,
-    size:          'large',
-    isStatic:      false,
-    disabled:  false,
-    error:     false,
+    size: 'large',
+    isStatic: false,
+    disabled: false,
+    error: false,
   },
 };
 

@@ -13,7 +13,7 @@ import { Menu, MenuItem, MenuDivider } from './Menu';
 function renderMenu(props: Partial<Parameters<typeof Menu>[0]> = {}, items?: React.ReactNode) {
   function Wrapper() {
     const [open, setOpen] = useState(false);
-    const anchorRef       = useRef<HTMLButtonElement>(null);
+    const anchorRef = useRef<HTMLButtonElement>(null);
 
     return (
       <>
@@ -21,7 +21,7 @@ function renderMenu(props: Partial<Parameters<typeof Menu>[0]> = {}, items?: Rea
           ref={anchorRef}
           aria-haspopup="menu"
           aria-expanded={open}
-          onClick={() => setOpen(v => !v)}
+          onClick={() => setOpen((v) => !v)}
           data-testid="trigger"
         >
           Open
@@ -122,14 +122,19 @@ describe('MenuItem — single-select rendering', () => {
     const user = userEvent.setup();
     renderMenu({}, <MenuItem disabled>Disabled</MenuItem>);
     await user.click(screen.getByTestId('trigger'));
-    expect(screen.getByRole('menuitemradio', { name: 'Disabled' })).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('menuitemradio', { name: 'Disabled' })).toHaveAttribute(
+      'aria-disabled',
+      'true',
+    );
   });
 
   it('does not set aria-disabled on enabled items', async () => {
     const user = userEvent.setup();
     renderMenu({}, <MenuItem>Enabled</MenuItem>);
     await user.click(screen.getByTestId('trigger'));
-    expect(screen.getByRole('menuitemradio', { name: 'Enabled' })).not.toHaveAttribute('aria-disabled');
+    expect(screen.getByRole('menuitemradio', { name: 'Enabled' })).not.toHaveAttribute(
+      'aria-disabled',
+    );
   });
 
   it('applies sds-menu-item class', async () => {
@@ -274,7 +279,7 @@ describe('MenuItem — configure mode', () => {
   });
 
   it('calls onClick when the toggle is clicked', async () => {
-    const user    = userEvent.setup();
+    const user = userEvent.setup();
     const onClick = vi.fn();
     renderMenu({ type: 'configure' }, <MenuItem onClick={onClick}>Item</MenuItem>);
     await user.click(screen.getByTestId('trigger'));
@@ -316,7 +321,9 @@ describe('MenuItem — suffix', () => {
     await user.click(screen.getByTestId('trigger'));
     expect(screen.getByText('⌘K')).toBeInTheDocument();
     const item = screen.getByRole('menuitemradio');
-    expect(within(item).getByText('⌘K').closest('.sds-menu-item__suffix--text')).toBeInTheDocument();
+    expect(
+      within(item).getByText('⌘K').closest('.sds-menu-item__suffix--text'),
+    ).toBeInTheDocument();
   });
 
   it('renders an icon suffix', async () => {
@@ -339,7 +346,7 @@ describe('MenuItem — suffix', () => {
 
 describe('MenuItem — click interaction', () => {
   it('calls onClick when an enabled single-select item is clicked', async () => {
-    const user    = userEvent.setup();
+    const user = userEvent.setup();
     const onClick = vi.fn();
     renderMenu({}, <MenuItem onClick={onClick}>Item</MenuItem>);
     await user.click(screen.getByTestId('trigger'));
@@ -348,9 +355,14 @@ describe('MenuItem — click interaction', () => {
   });
 
   it('does not call onClick when a disabled item is clicked', async () => {
-    const user    = userEvent.setup();
+    const user = userEvent.setup();
     const onClick = vi.fn();
-    renderMenu({}, <MenuItem onClick={onClick} disabled>Item</MenuItem>);
+    renderMenu(
+      {},
+      <MenuItem onClick={onClick} disabled>
+        Item
+      </MenuItem>,
+    );
     await user.click(screen.getByTestId('trigger'));
     const item = screen.getByRole('menuitemradio');
     item.click(); // direct DOM click bypasses pointer-events:none
@@ -380,8 +392,15 @@ describe('MenuItem — click interaction', () => {
 describe('Menu — keyboard navigation', () => {
   beforeEach(() => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      top: 100, bottom: 132, left: 50, right: 150,
-      width: 100, height: 32, x: 50, y: 100, toJSON: () => ({}),
+      top: 100,
+      bottom: 132,
+      left: 50,
+      right: 150,
+      width: 100,
+      height: 32,
+      x: 50,
+      y: 100,
+      toJSON: () => ({}),
     });
   });
 
@@ -463,7 +482,7 @@ describe('Menu — keyboard navigation', () => {
   });
 
   it('activates the focused item on Enter and auto-closes', async () => {
-    const user    = userEvent.setup();
+    const user = userEvent.setup();
     const onClick = vi.fn();
     renderMenu({}, <MenuItem onClick={onClick}>Item</MenuItem>);
     await user.click(screen.getByTestId('trigger'));
@@ -473,7 +492,7 @@ describe('Menu — keyboard navigation', () => {
   });
 
   it('activates the focused item on Space and auto-closes', async () => {
-    const user    = userEvent.setup();
+    const user = userEvent.setup();
     const onClick = vi.fn();
     renderMenu({}, <MenuItem onClick={onClick}>Item</MenuItem>);
     await user.click(screen.getByTestId('trigger'));
@@ -490,7 +509,7 @@ describe('Menu — keyboard navigation', () => {
         <MenuItem>Alpha</MenuItem>
         <MenuItem disabled>Beta (disabled)</MenuItem>
         <MenuItem>Gamma</MenuItem>
-      </>
+      </>,
     );
     await user.click(screen.getByTestId('trigger'));
     const items = screen.getAllByRole('menuitemradio');
@@ -506,8 +525,15 @@ describe('Menu — keyboard navigation', () => {
 describe('Menu — focus management', () => {
   beforeEach(() => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      top: 100, bottom: 132, left: 50, right: 150,
-      width: 100, height: 32, x: 50, y: 100, toJSON: () => ({}),
+      top: 100,
+      bottom: 132,
+      left: 50,
+      right: 150,
+      width: 100,
+      height: 32,
+      x: 50,
+      y: 100,
+      toJSON: () => ({}),
     });
   });
 
@@ -528,8 +554,15 @@ describe('Menu — focus management', () => {
 describe('Menu — outside click', () => {
   beforeEach(() => {
     vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      top: 100, bottom: 132, left: 50, right: 150,
-      width: 100, height: 32, x: 50, y: 100, toJSON: () => ({}),
+      top: 100,
+      bottom: 132,
+      left: 50,
+      right: 150,
+      width: 100,
+      height: 32,
+      x: 50,
+      y: 100,
+      toJSON: () => ({}),
     });
   });
 
@@ -592,7 +625,7 @@ describe('Menu — accessibility', () => {
     const user = userEvent.setup();
     const { container } = renderMenu();
     await user.click(screen.getByTestId('trigger'));
-    const portaled = Array.from(document.body.children).filter(el => el !== container);
+    const portaled = Array.from(document.body.children).filter((el) => el !== container);
     expect(portaled).toHaveLength(1);
     expect(portaled[0]).toHaveClass('sds-menu');
     expect(portaled[0]).toContainElement(screen.getByRole('menu'));

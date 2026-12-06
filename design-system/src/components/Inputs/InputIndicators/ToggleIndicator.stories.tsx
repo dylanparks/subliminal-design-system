@@ -9,7 +9,7 @@ const meta: Meta<typeof ToggleIndicator> = {
     docs: {
       description: {
         component:
-          'Purely visual toggle track and thumb used inside the Toggle component. Interactive states (hover, focus ring, pressed) are driven by the parent component\'s CSS.',
+          "Purely visual toggle track and thumb used inside the Toggle component. Interactive states (hover, focus ring, pressed) are driven by the parent component's CSS.",
       },
     },
   },
@@ -36,8 +36,8 @@ const meta: Meta<typeof ToggleIndicator> = {
     },
   },
   args: {
-    checked:  false,
-    size:     'large',
+    checked: false,
+    size: 'large',
     isStatic: false,
     disabled: false,
   },

@@ -1,11 +1,4 @@
-import React, {
-  KeyboardEvent,
-  useEffect,
-  useId,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import React, { KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { createPortal } from 'react-dom';
 import {
@@ -74,13 +67,33 @@ export interface DatePickerProps {
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 
 const MONTH_NAMES = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
 const MONTH_SHORT = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
 ];
 
 function today(): CalendarDate {
@@ -99,7 +112,9 @@ function dateToMs(d: CalendarDate) {
 
 function isBetween(d: CalendarDate, start: CalendarDate | null, end: CalendarDate | null) {
   if (!start || !end) return false;
-  const t = dateToMs(d), s = dateToMs(start), e = dateToMs(end);
+  const t = dateToMs(d),
+    s = dateToMs(start),
+    e = dateToMs(end);
   return t > Math.min(s, e) && t < Math.max(s, e);
 }
 
@@ -109,18 +124,19 @@ function daysInMonth(year: number, month: number) {
 
 function buildDayGrid(year: number, month: number): CalendarDate[] {
   const firstDow = new Date(year, month - 1, 1).getDay();
-  const days     = daysInMonth(year, month);
+  const days = daysInMonth(year, month);
   const cells: CalendarDate[] = [];
 
   const prevMonth = month === 1 ? 12 : month - 1;
-  const prevYear  = month === 1 ? year - 1 : year;
-  const prevDays  = daysInMonth(prevYear, prevMonth);
-  for (let i = firstDow - 1; i >= 0; i--) cells.push({ year: prevYear, month: prevMonth, day: prevDays - i });
+  const prevYear = month === 1 ? year - 1 : year;
+  const prevDays = daysInMonth(prevYear, prevMonth);
+  for (let i = firstDow - 1; i >= 0; i--)
+    cells.push({ year: prevYear, month: prevMonth, day: prevDays - i });
 
   for (let d = 1; d <= days; d++) cells.push({ year, month, day: d });
 
   const nextMonth = month === 12 ? 1 : month + 1;
-  const nextYear  = month === 12 ? year + 1 : year;
+  const nextYear = month === 12 ? year + 1 : year;
   let nd = 1;
   while (cells.length < 42) cells.push({ year: nextYear, month: nextMonth, day: nd++ });
 
@@ -146,24 +162,41 @@ function formatYear(d: CalendarDate | null | undefined): string {
 // object so the single switch block is shared across all three grid modes.
 
 interface GridNav {
-  right:  () => void;
-  left:   () => void;
-  down:   () => void;
-  up:     () => void;
+  right: () => void;
+  left: () => void;
+  down: () => void;
+  up: () => void;
   select: () => void;
-  close:  () => void;
+  close: () => void;
 }
 
 function makeGridKeyDown(nav: GridNav) {
   return (e: KeyboardEvent<HTMLDivElement>) => {
     switch (e.key) {
-      case 'ArrowRight': e.preventDefault(); nav.right();  break;
-      case 'ArrowLeft':  e.preventDefault(); nav.left();   break;
-      case 'ArrowDown':  e.preventDefault(); nav.down();   break;
-      case 'ArrowUp':    e.preventDefault(); nav.up();     break;
+      case 'ArrowRight':
+        e.preventDefault();
+        nav.right();
+        break;
+      case 'ArrowLeft':
+        e.preventDefault();
+        nav.left();
+        break;
+      case 'ArrowDown':
+        e.preventDefault();
+        nav.down();
+        break;
+      case 'ArrowUp':
+        e.preventDefault();
+        nav.up();
+        break;
       case 'Enter':
-      case ' ':          e.preventDefault(); nav.select(); break;
-      case 'Tab':        nav.close();        break;
+      case ' ':
+        e.preventDefault();
+        nav.select();
+        break;
+      case 'Tab':
+        nav.close();
+        break;
     }
   };
 }
@@ -172,11 +205,11 @@ function makeGridKeyDown(nav: GridNav) {
 // Shared prev-title-next header used by all three panel types.
 
 interface CalendarHeaderProps {
-  title:     React.ReactNode;
+  title: React.ReactNode;
   prevLabel: string;
   nextLabel: string;
-  onPrev:    () => void;
-  onNext:    () => void;
+  onPrev: () => void;
+  onNext: () => void;
 }
 
 function CalendarHeader({ title, prevLabel, nextLabel, onPrev, onNext }: CalendarHeaderProps) {
@@ -224,15 +257,22 @@ interface DayGridProps {
 }
 
 function DayGridPanel({
-  viewYear, viewMonth,
-  selected, rangeStart, rangeEnd, hoverDate, isRange,
-  onSelect, onHover,
-  focusedDate, onFocusDate,
+  viewYear,
+  viewMonth,
+  selected,
+  rangeStart,
+  rangeEnd,
+  hoverDate,
+  isRange,
+  onSelect,
+  onHover,
+  focusedDate,
+  onFocusDate,
   onGridKeyDown,
   panelLabel,
 }: DayGridProps) {
-  const cells       = useMemo(() => buildDayGrid(viewYear, viewMonth), [viewYear, viewMonth]);
-  const t           = today();
+  const cells = useMemo(() => buildDayGrid(viewYear, viewMonth), [viewYear, viewMonth]);
+  const t = today();
   const effectiveEnd = isRange && rangeStart && !rangeEnd ? hoverDate : rangeEnd;
 
   const rows: CalendarDate[][] = [];
@@ -247,8 +287,15 @@ function DayGridPanel({
     >
       <thead>
         <tr className="sds-datepicker__weekdays">
-          {WEEKDAYS.map(d => (
-            <th key={d} scope="col" className="sds-datepicker__weekday sds-text--content-small" abbr={d}>{d}</th>
+          {WEEKDAYS.map((d) => (
+            <th
+              key={d}
+              scope="col"
+              className="sds-datepicker__weekday sds-text--content-small"
+              abbr={d}
+            >
+              {d}
+            </th>
           ))}
         </tr>
       </thead>
@@ -256,36 +303,42 @@ function DayGridPanel({
         {rows.map((row, rowIdx) => (
           <tr key={rowIdx}>
             {row.map((cell, cellIdx) => {
-              const isOutside    = cell.month !== viewMonth;
-              const isTodayCell  = sameDate(cell, t);
-              const isSelected   = isRange ? sameDate(cell, rangeStart) || sameDate(cell, rangeEnd) : sameDate(cell, selected);
+              const isOutside = cell.month !== viewMonth;
+              const isTodayCell = sameDate(cell, t);
+              const isSelected = isRange
+                ? sameDate(cell, rangeStart) || sameDate(cell, rangeEnd)
+                : sameDate(cell, selected);
               const isRangeStart = isRange && sameDate(cell, rangeStart);
-              const isRangeEnd   = isRange && sameDate(cell, rangeEnd ?? effectiveEnd);
-              const inRange      = isRange && isBetween(cell, rangeStart ?? null, effectiveEnd ?? null);
-              const isFocused    = sameDate(cell, focusedDate);
+              const isRangeEnd = isRange && sameDate(cell, rangeEnd ?? effectiveEnd);
+              const inRange = isRange && isBetween(cell, rangeStart ?? null, effectiveEnd ?? null);
+              const isFocused = sameDate(cell, focusedDate);
 
               return (
                 <td
                   key={cellIdx}
-                  aria-selected={(isSelected || isRangeStart || isRangeEnd) ? true : undefined}
+                  aria-selected={isSelected || isRangeStart || isRangeEnd ? true : undefined}
                   className={[
                     'sds-datepicker__day-cell',
-                    inRange                       && 'sds-datepicker__day-cell--in-range',
-                    isRangeStart && !isRangeEnd   && 'sds-datepicker__day-cell--range-start',
-                    isRangeEnd   && !isRangeStart && 'sds-datepicker__day-cell--range-end',
-                  ].filter(Boolean).join(' ')}
+                    inRange && 'sds-datepicker__day-cell--in-range',
+                    isRangeStart && !isRangeEnd && 'sds-datepicker__day-cell--range-start',
+                    isRangeEnd && !isRangeStart && 'sds-datepicker__day-cell--range-end',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
                 >
                   <button
                     type="button"
                     tabIndex={isFocused ? 0 : -1}
                     className={[
                       'sds-datepicker__day-btn',
-                      isOutside                      && 'sds-datepicker__day-btn--outside',
-                      isTodayCell                    && 'sds-datepicker__day-btn--today',
-                      isSelected && !isTodayCell     && 'sds-datepicker__day-btn--active',
-                      isRangeStart                   && 'sds-datepicker__day-btn--range-start',
-                      isRangeEnd                     && 'sds-datepicker__day-btn--range-end',
-                    ].filter(Boolean).join(' ')}
+                      isOutside && 'sds-datepicker__day-btn--outside',
+                      isTodayCell && 'sds-datepicker__day-btn--today',
+                      isSelected && !isTodayCell && 'sds-datepicker__day-btn--active',
+                      isRangeStart && 'sds-datepicker__day-btn--range-start',
+                      isRangeEnd && 'sds-datepicker__day-btn--range-end',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
                     aria-label={`${cell.day} ${MONTH_NAMES[cell.month - 1]} ${cell.year}`}
                     onMouseEnter={() => onHover?.(cell)}
                     onMouseLeave={() => onHover?.(null)}
@@ -307,8 +360,8 @@ function DayGridPanel({
 // ─── Component ─────────────────────────────────────────────────────────────
 
 export function DatePicker({
-  mode         = 'date',
-  label        = 'Date',
+  mode = 'date',
+  label = 'Date',
   value,
   defaultValue,
   startValue,
@@ -317,52 +370,53 @@ export function DatePicker({
   defaultEndValue,
   onChange,
   onRangeChange,
-  size         = 'large',
-  allowClear   = true,
-  disabled     = false,
-  error        = false,
-  success      = false,
+  size = 'large',
+  allowClear = true,
+  disabled = false,
+  error = false,
+  success = false,
   message,
   className,
 }: DatePickerProps) {
-
   // ── Value state ───────────────────────────────────────────────────────────
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<CalendarDate | null>(defaultValue ?? null);
   const currentValue = isControlled ? (value ?? null) : internalValue;
 
   const isRangeControlled = startValue !== undefined || endValue !== undefined;
-  const [internalStart, setInternalStart] = useState<CalendarDate | null>(defaultStartValue ?? null);
-  const [internalEnd,   setInternalEnd]   = useState<CalendarDate | null>(defaultEndValue   ?? null);
+  const [internalStart, setInternalStart] = useState<CalendarDate | null>(
+    defaultStartValue ?? null,
+  );
+  const [internalEnd, setInternalEnd] = useState<CalendarDate | null>(defaultEndValue ?? null);
   const currentStart = isRangeControlled ? (startValue ?? null) : internalStart;
-  const currentEnd   = isRangeControlled ? (endValue   ?? null) : internalEnd;
+  const currentEnd = isRangeControlled ? (endValue ?? null) : internalEnd;
 
   // ── Popover + calendar view state ─────────────────────────────────────────
   const [isOpen, setIsOpen] = useState(false);
   const t = today();
 
   const initialView = currentValue ?? currentStart ?? t;
-  const [viewYear,       setViewYear]       = useState(initialView.year);
-  const [viewMonth,      setViewMonth]      = useState(initialView.month);
+  const [viewYear, setViewYear] = useState(initialView.year);
+  const [viewMonth, setViewMonth] = useState(initialView.month);
   const [yearBlockStart, setYearBlockStart] = useState(Math.floor(initialView.year / 12) * 12);
-  const [hoverDate,      setHoverDate]      = useState<CalendarDate | null>(null);
+  const [hoverDate, setHoverDate] = useState<CalendarDate | null>(null);
   const [rangePickingStart, setRangePickingStart] = useState<CalendarDate | null>(null);
-  const [focusedDate,    setFocusedDate]    = useState<CalendarDate | null>(null);
-  const [popoverStyle,   setPopoverStyle]   = useState<React.CSSProperties>({});
-  const [ready,          setReady]          = useState(false);
+  const [focusedDate, setFocusedDate] = useState<CalendarDate | null>(null);
+  const [popoverStyle, setPopoverStyle] = useState<React.CSSProperties>({});
+  const [ready, setReady] = useState(false);
 
   // ── Refs ──────────────────────────────────────────────────────────────────
-  const wrapperRef      = useRef<HTMLDivElement>(null);
-  const popoverRef      = useRef<HTMLDivElement>(null);
-  const triggerRef      = useRef<HTMLButtonElement>(null);
-  const statusRef       = useRef<HTMLSpanElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const statusRef = useRef<HTMLSpanElement>(null);
   const shouldFocusGrid = useRef(false);
-  const fieldId         = useId();
-  const supportId       = `${fieldId}-support`;
+  const fieldId = useId();
+  const supportId = `${fieldId}-support`;
 
   // ── Derived ───────────────────────────────────────────────────────────────
-  const isFilled    = mode === 'range' ? !!(currentStart || currentEnd) : !!currentValue;
-  const showError   = error   && !disabled;
+  const isFilled = mode === 'range' ? !!(currentStart || currentEnd) : !!currentValue;
+  const showError = error && !disabled;
   const showSuccess = success && !disabled && !error;
   const showSupport = !disabled && !!message;
 
@@ -388,19 +442,21 @@ export function DatePicker({
   useEffect(() => {
     if (!isOpen) return;
     const prev = document.activeElement as HTMLElement | null;
-    return () => { prev?.focus(); };
+    return () => {
+      prev?.focus();
+    };
   }, [isOpen]);
 
   // ── Positioning — Floating UI autoUpdate ─────────────────────────────────
   useEffect(() => {
     if (!isOpen || !wrapperRef.current || !popoverRef.current) return;
-    const anchor     = wrapperRef.current;
+    const anchor = wrapperRef.current;
     const floatingEl = popoverRef.current;
 
     const cleanup = autoUpdate(anchor, floatingEl, () => {
       computePosition(anchor, floatingEl, {
         placement: 'bottom-start',
-        strategy:  'fixed',
+        strategy: 'fixed',
         middleware: [offset(4), flip({ padding: 8 }), shift({ padding: 8 })],
       }).then(({ x, y }) => {
         setPopoverStyle({ position: 'fixed', top: y, left: x });
@@ -425,9 +481,11 @@ export function DatePicker({
   useEffect(() => {
     if (!isOpen || !shouldFocusGrid.current || !popoverRef.current) return;
     shouldFocusGrid.current = false;
-    popoverRef.current.querySelector<HTMLElement>(
-      '.sds-datepicker__day-btn[tabindex="0"], .sds-datepicker__grid-btn[tabindex="0"]'
-    )?.focus();
+    popoverRef.current
+      .querySelector<HTMLElement>(
+        '.sds-datepicker__day-btn[tabindex="0"], .sds-datepicker__grid-btn[tabindex="0"]',
+      )
+      ?.focus();
   }, [focusedDate, isOpen]);
 
   // ── Close on outside pointerdown / resize ────────────────────────────────
@@ -437,7 +495,8 @@ export function DatePicker({
       if (
         popoverRef.current?.contains(e.target as Node) ||
         wrapperRef.current?.contains(e.target as Node)
-      ) return;
+      )
+        return;
       closePopover();
     }
     document.addEventListener('pointerdown', onPointerDown);
@@ -457,12 +516,20 @@ export function DatePicker({
   function handleRangeSelect(d: CalendarDate) {
     if (!rangePickingStart) {
       setRangePickingStart(d);
-      if (!isRangeControlled) { setInternalStart(d); setInternalEnd(null); }
+      if (!isRangeControlled) {
+        setInternalStart(d);
+        setInternalEnd(null);
+      }
       onRangeChange?.(d, null);
     } else {
-      const [s, e] = dateToMs(d) >= dateToMs(rangePickingStart)
-        ? [rangePickingStart, d] : [d, rangePickingStart];
-      if (!isRangeControlled) { setInternalStart(s); setInternalEnd(e); }
+      const [s, e] =
+        dateToMs(d) >= dateToMs(rangePickingStart)
+          ? [rangePickingStart, d]
+          : [d, rangePickingStart];
+      if (!isRangeControlled) {
+        setInternalStart(s);
+        setInternalEnd(e);
+      }
       onRangeChange?.(s, e);
       announce(`${formatDate(s)} to ${formatDate(e)} selected.`);
       setRangePickingStart(null);
@@ -489,13 +556,18 @@ export function DatePicker({
   function announce(text: string) {
     if (!statusRef.current) return;
     statusRef.current.textContent = '';
-    requestAnimationFrame(() => { if (statusRef.current) statusRef.current.textContent = text; });
+    requestAnimationFrame(() => {
+      if (statusRef.current) statusRef.current.textContent = text;
+    });
   }
 
   function handleClear(e: React.MouseEvent) {
     e.stopPropagation();
     if (mode === 'range') {
-      if (!isRangeControlled) { setInternalStart(null); setInternalEnd(null); }
+      if (!isRangeControlled) {
+        setInternalStart(null);
+        setInternalEnd(null);
+      }
       onRangeChange?.(null, null);
     } else {
       if (!isControlled) setInternalValue(null);
@@ -507,15 +579,21 @@ export function DatePicker({
 
   // ── View navigation ───────────────────────────────────────────────────────
   function prevMonth() {
-    if (viewMonth === 1) { setViewMonth(12); setViewYear(y => y - 1); } else setViewMonth(m => m - 1);
+    if (viewMonth === 1) {
+      setViewMonth(12);
+      setViewYear((y) => y - 1);
+    } else setViewMonth((m) => m - 1);
   }
   function nextMonth() {
-    if (viewMonth === 12) { setViewMonth(1); setViewYear(y => y + 1); } else setViewMonth(m => m + 1);
+    if (viewMonth === 12) {
+      setViewMonth(1);
+      setViewYear((y) => y + 1);
+    } else setViewMonth((m) => m + 1);
   }
-  const prevYear      = () => setViewYear(y => y - 1);
-  const nextYear      = () => setViewYear(y => y + 1);
-  const prevYearBlock = () => setYearBlockStart(s => s - 12);
-  const nextYearBlock = () => setYearBlockStart(s => s + 12);
+  const prevYear = () => setViewYear((y) => y - 1);
+  const nextYear = () => setViewYear((y) => y + 1);
+  const prevYearBlock = () => setYearBlockStart((s) => s - 12);
+  const nextYearBlock = () => setYearBlockStart((s) => s + 12);
 
   // ── Keyboard: focused-cell shift helpers ─────────────────────────────────
   function shiftFocusedDay(delta: number) {
@@ -532,9 +610,9 @@ export function DatePicker({
 
   function shiftFocusedMonth(delta: number) {
     if (!focusedDate) return;
-    const total      = (focusedDate.month - 1) + delta;
-    const nextMonth  = ((total % 12) + 12) % 12 + 1;
-    const nextYear   = focusedDate.year + Math.floor(total / 12);
+    const total = focusedDate.month - 1 + delta;
+    const nextMonth = (((total % 12) + 12) % 12) + 1;
+    const nextYear = focusedDate.year + Math.floor(total / 12);
     shouldFocusGrid.current = true;
     setFocusedDate({ year: nextYear, month: nextMonth, day: 1 });
     if (nextYear !== viewYear) setViewYear(nextYear);
@@ -545,36 +623,38 @@ export function DatePicker({
     const nextYear = focusedDate.year + delta;
     shouldFocusGrid.current = true;
     setFocusedDate({ year: nextYear, month: 1, day: 1 });
-    if (nextYear < yearBlockStart)           setYearBlockStart(s => s - 12);
-    else if (nextYear >= yearBlockStart + 12) setYearBlockStart(s => s + 12);
+    if (nextYear < yearBlockStart) setYearBlockStart((s) => s - 12);
+    else if (nextYear >= yearBlockStart + 12) setYearBlockStart((s) => s + 12);
   }
 
   // ── Grid key handlers (one switch block shared via makeGridKeyDown) ───────
-  const dateGridKeyDown  = makeGridKeyDown({
-    right:  () => shiftFocusedDay(1),
-    left:   () => shiftFocusedDay(-1),
-    down:   () => shiftFocusedDay(7),
-    up:     () => shiftFocusedDay(-7),
-    select: () => focusedDate && (mode === 'range' ? handleRangeSelect(focusedDate) : handleDateSelect(focusedDate)),
-    close:  closePopover,
+  const dateGridKeyDown = makeGridKeyDown({
+    right: () => shiftFocusedDay(1),
+    left: () => shiftFocusedDay(-1),
+    down: () => shiftFocusedDay(7),
+    up: () => shiftFocusedDay(-7),
+    select: () =>
+      focusedDate &&
+      (mode === 'range' ? handleRangeSelect(focusedDate) : handleDateSelect(focusedDate)),
+    close: closePopover,
   });
 
   const monthGridKeyDown = makeGridKeyDown({
-    right:  () => shiftFocusedMonth(1),
-    left:   () => shiftFocusedMonth(-1),
-    down:   () => shiftFocusedMonth(3),
-    up:     () => shiftFocusedMonth(-3),
+    right: () => shiftFocusedMonth(1),
+    left: () => shiftFocusedMonth(-1),
+    down: () => shiftFocusedMonth(3),
+    up: () => shiftFocusedMonth(-3),
     select: () => focusedDate && handleMonthSelect(focusedDate.month),
-    close:  closePopover,
+    close: closePopover,
   });
 
-  const yearGridKeyDown  = makeGridKeyDown({
-    right:  () => shiftFocusedYear(1),
-    left:   () => shiftFocusedYear(-1),
-    down:   () => shiftFocusedYear(3),
-    up:     () => shiftFocusedYear(-3),
+  const yearGridKeyDown = makeGridKeyDown({
+    right: () => shiftFocusedYear(1),
+    left: () => shiftFocusedYear(-1),
+    down: () => shiftFocusedYear(3),
+    up: () => shiftFocusedYear(-3),
     select: () => focusedDate && handleYearSelect(focusedDate.year),
-    close:  closePopover,
+    close: closePopover,
   });
 
   // ── Trigger keyboard ──────────────────────────────────────────────────────
@@ -583,14 +663,17 @@ export function DatePicker({
       e.preventDefault();
       openPopover();
     }
-    if (isOpen && e.key === 'Escape') { e.preventDefault(); closePopover(); }
+    if (isOpen && e.key === 'Escape') {
+      e.preventDefault();
+      closePopover();
+    }
   }
 
   // ── Trigger label ─────────────────────────────────────────────────────────
   function triggerLabel(): string {
-    if (mode === 'date')  return formatDate(currentValue);
+    if (mode === 'date') return formatDate(currentValue);
     if (mode === 'month') return formatMonth(currentValue);
-    if (mode === 'year')  return formatYear(currentValue);
+    if (mode === 'year') return formatYear(currentValue);
     if (!currentStart && !currentEnd) return '';
     return `${formatDate(currentStart)} – ${formatDate(currentEnd)}`;
   }
@@ -599,14 +682,16 @@ export function DatePicker({
   const rootClasses = [
     'sds-datepicker',
     `sds-datepicker--${size}`,
-    isFilled               && 'sds-datepicker--filled',
-    isOpen                 && 'sds-datepicker--open',
-    disabled               && 'sds-datepicker--disabled',
+    isFilled && 'sds-datepicker--filled',
+    isOpen && 'sds-datepicker--open',
+    disabled && 'sds-datepicker--disabled',
     allowClear && !disabled && 'sds-datepicker--clearable',
-    showError              && 'sds-datepicker--error',
-    showSuccess            && 'sds-datepicker--success',
+    showError && 'sds-datepicker--error',
+    showSuccess && 'sds-datepicker--success',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   // ── Popover content ───────────────────────────────────────────────────────
   function renderCalendarPanel() {
@@ -656,7 +741,7 @@ export function DatePicker({
     }
 
     if (mode === 'month') {
-      const monthRows = [0, 4, 8].map(start => MONTH_SHORT.slice(start, start + 4));
+      const monthRows = [0, 4, 8].map((start) => MONTH_SHORT.slice(start, start + 4));
       return (
         <div className="sds-datepicker__panel">
           <CalendarHeader
@@ -676,16 +761,27 @@ export function DatePicker({
               {monthRows.map((row, rowIdx) => (
                 <tr key={rowIdx}>
                   {row.map((name, colIdx) => {
-                    const month      = rowIdx * 4 + colIdx + 1;
-                    const isSelected = currentValue?.year === viewYear && currentValue?.month === month;
-                    const isCurrent  = t.year === viewYear && t.month === month;
-                    const isFocused  = focusedDate?.year === viewYear && focusedDate?.month === month;
+                    const month = rowIdx * 4 + colIdx + 1;
+                    const isSelected =
+                      currentValue?.year === viewYear && currentValue?.month === month;
+                    const isCurrent = t.year === viewYear && t.month === month;
+                    const isFocused =
+                      focusedDate?.year === viewYear && focusedDate?.month === month;
                     return (
-                      <td key={month} aria-selected={isSelected ? true : undefined} className="sds-datepicker__grid-cell">
+                      <td
+                        key={month}
+                        aria-selected={isSelected ? true : undefined}
+                        className="sds-datepicker__grid-cell"
+                      >
                         <button
                           type="button"
                           tabIndex={isFocused ? 0 : -1}
-                          className={['sds-datepicker__grid-btn', isCurrent && 'sds-datepicker__grid-btn--current'].filter(Boolean).join(' ')}
+                          className={[
+                            'sds-datepicker__grid-btn',
+                            isCurrent && 'sds-datepicker__grid-btn--current',
+                          ]
+                            .filter(Boolean)
+                            .join(' ')}
                           aria-label={`${MONTH_NAMES[month - 1]} ${viewYear}`}
                           onClick={() => handleMonthSelect(month)}
                         >
@@ -704,7 +800,7 @@ export function DatePicker({
 
     // year mode
     const years = Array.from({ length: 12 }, (_, i) => yearBlockStart + i);
-    const yearRows = [0, 4, 8].map(start => years.slice(start, start + 4));
+    const yearRows = [0, 4, 8].map((start) => years.slice(start, start + 4));
     return (
       <div className="sds-datepicker__panel">
         <CalendarHeader
@@ -723,16 +819,25 @@ export function DatePicker({
           <tbody>
             {yearRows.map((row, rowIdx) => (
               <tr key={rowIdx}>
-                {row.map(year => {
+                {row.map((year) => {
                   const isSelected = currentValue?.year === year;
-                  const isCurrent  = t.year === year;
-                  const isFocused  = focusedDate?.year === year;
+                  const isCurrent = t.year === year;
+                  const isFocused = focusedDate?.year === year;
                   return (
-                    <td key={year} aria-selected={isSelected ? true : undefined} className="sds-datepicker__grid-cell">
+                    <td
+                      key={year}
+                      aria-selected={isSelected ? true : undefined}
+                      className="sds-datepicker__grid-cell"
+                    >
                       <button
                         type="button"
                         tabIndex={isFocused ? 0 : -1}
-                        className={['sds-datepicker__grid-btn', isCurrent && 'sds-datepicker__grid-btn--current'].filter(Boolean).join(' ')}
+                        className={[
+                          'sds-datepicker__grid-btn',
+                          isCurrent && 'sds-datepicker__grid-btn--current',
+                        ]
+                          .filter(Boolean)
+                          .join(' ')}
                         aria-label={String(year)}
                         onClick={() => handleYearSelect(year)}
                       >
@@ -753,7 +858,6 @@ export function DatePicker({
 
   return (
     <div className={rootClasses}>
-
       <div ref={wrapperRef} className="sds-datepicker__wrapper">
         <button
           ref={triggerRef}
@@ -765,19 +869,32 @@ export function DatePicker({
           aria-label={isFilled ? `${label}: ${triggerLabel()}` : label}
           aria-describedby={showSupport ? supportId : undefined}
           onKeyDown={handleTriggerKeyDown}
-          onClick={() => isOpen ? closePopover() : openPopover()}
+          onClick={() => (isOpen ? closePopover() : openPopover())}
         >
           <div className="sds-datepicker__inner">
-            <span className="sds-datepicker__label sds-text--content-medium" aria-hidden="true">{label}</span>
+            <span className="sds-datepicker__label sds-text--content-medium" aria-hidden="true">
+              {label}
+            </span>
             {/* Value — always in DOM, visibility via CSS on --filled */}
             {mode === 'range' ? (
-              <div className="sds-datepicker__value sds-datepicker__value--range sds-text--content-medium" aria-hidden="true">
-                <span className="sds-datepicker__range-date sds-text--content-medium">{formatDate(currentStart)}</span>
-                <span className="sds-datepicker__range-sep" aria-hidden="true"><ArrowForwardIcon size={14} /></span>
-                <span className="sds-datepicker__range-date sds-text--content-medium">{formatDate(currentEnd)}</span>
+              <div
+                className="sds-datepicker__value sds-datepicker__value--range sds-text--content-medium"
+                aria-hidden="true"
+              >
+                <span className="sds-datepicker__range-date sds-text--content-medium">
+                  {formatDate(currentStart)}
+                </span>
+                <span className="sds-datepicker__range-sep" aria-hidden="true">
+                  <ArrowForwardIcon size={14} />
+                </span>
+                <span className="sds-datepicker__range-date sds-text--content-medium">
+                  {formatDate(currentEnd)}
+                </span>
               </div>
             ) : (
-              <span className="sds-datepicker__value sds-text--content-medium" aria-hidden="true">{triggerLabel()}</span>
+              <span className="sds-datepicker__value sds-text--content-medium" aria-hidden="true">
+                {triggerLabel()}
+              </span>
             )}
           </div>
         </button>
@@ -805,39 +922,53 @@ export function DatePicker({
         </span>
       </div>
 
-      {isOpen && createPortal(
-        <>
-          <div className="sds-datepicker__backdrop" onClick={closePopover} aria-hidden="true" />
-          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the dialog handles Escape and keeps Tab inside its own controls */}
-          <div
-            ref={popoverRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label={label}
-            tabIndex={-1}
-            className={[
-              'sds-datepicker__popover',
-              ready               && 'sds-datepicker__popover--ready',
-              mode === 'range'    && 'sds-datepicker__popover--range',
-            ].filter(Boolean).join(' ')}
-            style={popoverStyle}
-            onKeyDown={e => { if (e.key === 'Escape') { e.preventDefault(); closePopover(); } }}
-          >
-            {renderCalendarPanel()}
-          </div>
-        </>,
-        document.body,
-      )}
+      {isOpen &&
+        createPortal(
+          <>
+            <div className="sds-datepicker__backdrop" onClick={closePopover} aria-hidden="true" />
+            {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the dialog handles Escape and keeps Tab inside its own controls */}
+            <div
+              ref={popoverRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label={label}
+              tabIndex={-1}
+              className={[
+                'sds-datepicker__popover',
+                ready && 'sds-datepicker__popover--ready',
+                mode === 'range' && 'sds-datepicker__popover--range',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              style={popoverStyle}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  e.preventDefault();
+                  closePopover();
+                }
+              }}
+            >
+              {renderCalendarPanel()}
+            </div>
+          </>,
+          document.body,
+        )}
 
       {showSupport && (
         <div id={supportId} className="sds-datepicker__support">
-          {showError   && <ErrorIcon size={16} />}
+          {showError && <ErrorIcon size={16} />}
           {showSuccess && <SuccessIcon size={16} />}
           <p className="sds-datepicker__message sds-text--content-small">{message}</p>
         </div>
       )}
 
-      <span ref={statusRef} role="status" aria-live="polite" aria-atomic="true" className="sds-sr-only" />
+      <span
+        ref={statusRef}
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="sds-sr-only"
+      />
     </div>
   );
 }

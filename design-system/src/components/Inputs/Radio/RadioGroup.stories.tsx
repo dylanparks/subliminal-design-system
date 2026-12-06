@@ -39,20 +39,20 @@ const meta: Meta<typeof RadioGroup> = {
       description: 'Controls vertical gap between items.',
       table: { defaultValue: { summary: 'large' } },
     },
-    label:        { table: { disable: true } },
-    children:     { table: { disable: true } },
-    value:        { table: { disable: true } },
+    label: { table: { disable: true } },
+    children: { table: { disable: true } },
+    value: { table: { disable: true } },
     defaultValue: { table: { disable: true } },
-    onChange:{ table: { disable: true } },
-    name:         { table: { disable: true } },
-    required:     { table: { disable: true } },
-    className:    { table: { disable: true } },
+    onChange: { table: { disable: true } },
+    name: { table: { disable: true } },
+    required: { table: { disable: true } },
+    className: { table: { disable: true } },
   },
   args: {
-    error:        false,
+    error: false,
     message: 'Please select an option.',
-    disabled:     false,
-    size:         'large',
+    disabled: false,
+    size: 'large',
   },
 };
 
@@ -63,14 +63,17 @@ type Story = StoryObj<typeof RadioGroup>;
 
 function GroupLabel({ text }: { text: string }) {
   return (
-    <span style={{
-      fontFamily:    'var(--sds-typography-font-family-subtitle)',
-      fontWeight:    'var(--sds-typography-font-weight-subtitle)' as React.CSSProperties['fontWeight'],
-      fontSize:      'var(--sds-typography-font-size-subtitle-medium)',
-      lineHeight:    'var(--sds-typography-line-height-subtitle-medium)',
-      letterSpacing: 'var(--sds-typography-letter-spacing-subtitle-medium)',
-      color:         'var(--sds-neutral-content-primary)',
-    }}>
+    <span
+      style={{
+        fontFamily: 'var(--sds-typography-font-family-subtitle)',
+        fontWeight:
+          'var(--sds-typography-font-weight-subtitle)' as React.CSSProperties['fontWeight'],
+        fontSize: 'var(--sds-typography-font-size-subtitle-medium)',
+        lineHeight: 'var(--sds-typography-line-height-subtitle-medium)',
+        letterSpacing: 'var(--sds-typography-letter-spacing-subtitle-medium)',
+        color: 'var(--sds-neutral-content-primary)',
+      }}
+    >
       {text}
     </span>
   );
@@ -92,7 +95,7 @@ export const Default: Story = {
 
 export const Error: Story = {
   args: {
-    error:        true,
+    error: true,
     message: 'Please select an option.',
   },
   render: (args) => (

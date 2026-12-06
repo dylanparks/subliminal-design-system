@@ -54,7 +54,7 @@ describe('SearchField', () => {
   });
 
   it.each([
-    ['large',  'sds-search-field--large'],
+    ['large', 'sds-search-field--large'],
     ['medium', 'sds-search-field--medium'],
   ] as const)('applies %s size class', (size, expectedClass) => {
     const { container } = render(<SearchField size={size} />);
@@ -312,9 +312,7 @@ describe('SearchField', () => {
 
     it('shows suggestions when focused and suggestions are provided', async () => {
       const user = userEvent.setup();
-      render(
-        <SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="H" />
-      );
+      render(<SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="H" />);
       await user.click(screen.getByRole('combobox'));
       expect(screen.getByRole('listbox')).toBeInTheDocument();
     });
@@ -327,9 +325,7 @@ describe('SearchField', () => {
 
     it('renders each suggestion as a role="option"', async () => {
       const user = userEvent.setup();
-      render(
-        <SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />
-      );
+      render(<SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />);
       await user.click(screen.getByRole('combobox'));
       const listbox = screen.getByRole('listbox');
       const options = within(listbox).getAllByRole('option');
@@ -346,9 +342,7 @@ describe('SearchField', () => {
 
     it('sets aria-expanded="true" when list is open', async () => {
       const user = userEvent.setup();
-      render(
-        <SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />
-      );
+      render(<SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />);
       await user.click(screen.getByRole('combobox'));
       expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'true');
     });
@@ -357,9 +351,7 @@ describe('SearchField', () => {
 
     it('opens the list and moves to the first option on ArrowDown', async () => {
       const user = userEvent.setup();
-      render(
-        <SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />
-      );
+      render(<SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />);
       await user.click(screen.getByRole('combobox'));
       await user.keyboard('{ArrowDown}');
       expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'true');
@@ -369,9 +361,7 @@ describe('SearchField', () => {
 
     it('opens the list and moves to the last option on ArrowUp', async () => {
       const user = userEvent.setup();
-      render(
-        <SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />
-      );
+      render(<SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />);
       await user.click(screen.getByRole('combobox'));
       await user.keyboard('{ArrowUp}');
       const options = screen.getAllByRole('option');
@@ -380,9 +370,7 @@ describe('SearchField', () => {
 
     it('wraps from last to first option on ArrowDown', async () => {
       const user = userEvent.setup();
-      render(
-        <SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />
-      );
+      render(<SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />);
       await user.click(screen.getByRole('combobox'));
       // Navigate to last item then one more
       for (let i = 0; i <= SUGGESTIONS.length; i++) {
@@ -394,9 +382,7 @@ describe('SearchField', () => {
 
     it('sets aria-activedescendant to the active option id', async () => {
       const user = userEvent.setup();
-      render(
-        <SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />
-      );
+      render(<SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />);
       const input = screen.getByRole('combobox');
       await user.click(input);
       await user.keyboard('{ArrowDown}');
@@ -407,9 +393,7 @@ describe('SearchField', () => {
 
     it('clears aria-activedescendant when list closes', async () => {
       const user = userEvent.setup();
-      render(
-        <SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />
-      );
+      render(<SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />);
       const input = screen.getByRole('combobox');
       await user.click(input);
       await user.keyboard('{ArrowDown}');
@@ -428,7 +412,7 @@ describe('SearchField', () => {
           suggestions={SUGGESTIONS}
           defaultValue="a"
           onSuggestionSelect={handleSelect}
-        />
+        />,
       );
       await user.click(screen.getByRole('combobox'));
       await user.keyboard('{ArrowDown}');
@@ -445,7 +429,7 @@ describe('SearchField', () => {
           suggestions={SUGGESTIONS}
           defaultValue="cat"
           onSearch={handleSearch}
-        />
+        />,
       );
       await user.click(screen.getByRole('combobox'));
       await user.keyboard('{Enter}');
@@ -454,9 +438,7 @@ describe('SearchField', () => {
 
     it('closes the list after selecting a suggestion', async () => {
       const user = userEvent.setup();
-      render(
-        <SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />
-      );
+      render(<SearchField type="autocomplete" suggestions={SUGGESTIONS} defaultValue="a" />);
       await user.click(screen.getByRole('combobox'));
       await user.keyboard('{ArrowDown}');
       await user.keyboard('{Enter}');
@@ -472,7 +454,7 @@ describe('SearchField', () => {
           suggestions={SUGGESTIONS}
           onChange={handleChange}
           defaultValue="a"
-        />
+        />,
       );
       await user.click(screen.getByRole('combobox'));
       await user.keyboard('{ArrowDown}');
@@ -491,7 +473,7 @@ describe('SearchField', () => {
           suggestions={SUGGESTIONS}
           defaultValue="a"
           onSuggestionSelect={handleSelect}
-        />
+        />,
       );
       await user.click(screen.getByRole('combobox'));
       await user.keyboard('{ArrowDown}');
@@ -520,7 +502,7 @@ describe('SearchField', () => {
           suggestions={SUGGESTIONS}
           defaultValue="a"
           onSuggestionSelect={handleSelect}
-        />
+        />,
       );
       await user.click(screen.getByRole('combobox'));
       await user.click(screen.getAllByRole('option')[1]); // Goldfish

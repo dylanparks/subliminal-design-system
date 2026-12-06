@@ -37,11 +37,11 @@
 /* ─── Item ───────────────────────────────────────────────────────────────────── */
 
 .sds-accordion-item {
-  position:      relative;
+  position: relative;
   border-radius: var(--sds-radius-medium);
-  overflow:      hidden;
-  background:    transparent;
-  transition:    background-color 120ms ease;
+  overflow: hidden;
+  background: transparent;
+  transition: background-color 120ms ease;
 }
 
 /* Hover/active — only when the trigger is being interacted with */
@@ -56,21 +56,21 @@
 /* ─── Trigger ────────────────────────────────────────────────────────────────── */
 
 .sds-accordion-trigger {
-  display:    flex;
+  display: flex;
   align-items: center;
-  width:      100%;
-  gap:        0.5rem;
-  border:     none;
+  width: 100%;
+  gap: 0.5rem;
+  border: none;
   background: transparent;
-  cursor:     pointer;
-  outline:    none;
+  cursor: pointer;
+  outline: none;
   text-align: left;
-  color:      var(--sds-interactive-secondary-hollow-content-default);
+  color: var(--sds-interactive-secondary-hollow-content-default);
   transition: color 120ms ease;
 }
 
 .sds-accordion-trigger:focus-visible {
-  box-shadow:    var(--sds-effect-interactive-element-focus-box-shadow);
+  box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
   border-radius: var(--sds-radius-medium);
 }
 
@@ -97,54 +97,54 @@
 /* ─── Trigger — disabled ─────────────────────────────────────────────────────── */
 
 .sds-accordion-item--disabled .sds-accordion-trigger {
-  color:          var(--sds-interactive-secondary-hollow-content-disabled);
-  cursor:         not-allowed;
+  color: var(--sds-interactive-secondary-hollow-content-disabled);
+  cursor: not-allowed;
 }
 
 /* ─── Trigger start (icon + title) ──────────────────────────────────────────── */
 
 .sds-accordion-trigger__start {
-  display:     flex;
+  display: flex;
   align-items: center;
-  gap:         0.25rem;
-  flex:        1;
-  min-width:   0;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 0;
 }
 
 /* ─── Icon ───────────────────────────────────────────────────────────────────── */
 
 .sds-accordion-trigger__icon {
-  display:         flex;
-  align-items:     center;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  flex-shrink:     0;
-  overflow:        hidden;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .sds-accordion-item--small .sds-accordion-trigger__icon {
-  width:  1rem;
+  width: 1rem;
   height: 1rem;
 }
 
 .sds-accordion-item--medium .sds-accordion-trigger__icon {
-  width:  1.25rem;
+  width: 1.25rem;
   height: 1.25rem;
 }
 
 /* ─── Title ──────────────────────────────────────────────────────────────────── */
 
 .sds-accordion-trigger__title {
-  flex:      1;
+  flex: 1;
   min-width: 0;
 }
 
 /* ─── Chevron ────────────────────────────────────────────────────────────────── */
 
 .sds-accordion-trigger__chevron {
-  display:     flex;
+  display: flex;
   align-items: center;
   flex-shrink: 0;
-  transition:  transform 250ms ease;
+  transition: transform 250ms ease;
 }
 
 .sds-accordion-item--open .sds-accordion-trigger__chevron {
@@ -155,9 +155,9 @@
 
 /* grid-template-rows trick: 0fr collapses to zero height, 1fr expands to content height */
 .sds-accordion-panel {
-  display:            grid;
+  display: grid;
   grid-template-rows: 0fr;
-  transition:         grid-template-rows 250ms ease;
+  transition: grid-template-rows 250ms ease;
 }
 
 .sds-accordion-panel--open {

@@ -39,19 +39,19 @@ const meta: Meta<typeof CheckboxGroup> = {
       description: 'Controls vertical gap between items.',
       table: { defaultValue: { summary: 'large' } },
     },
-    label:        { table: { disable: true } },
-    children:     { table: { disable: true } },
-    value:        { table: { disable: true } },
+    label: { table: { disable: true } },
+    children: { table: { disable: true } },
+    value: { table: { disable: true } },
     defaultValue: { table: { disable: true } },
-    onChange:{ table: { disable: true } },
-    allValues:    { table: { disable: true } },
-    className:    { table: { disable: true } },
+    onChange: { table: { disable: true } },
+    allValues: { table: { disable: true } },
+    className: { table: { disable: true } },
   },
   args: {
-    error:        false,
+    error: false,
     message: 'Please select at least one option.',
-    disabled:     false,
-    size:         'large',
+    disabled: false,
+    size: 'large',
   },
 };
 
@@ -63,14 +63,17 @@ type Story = StoryObj<typeof CheckboxGroup>;
 
 function GroupLabel({ text }: { text: string }) {
   return (
-    <span style={{
-      fontFamily:    'var(--sds-typography-font-family-subtitle)',
-      fontWeight:    'var(--sds-typography-font-weight-subtitle)' as React.CSSProperties['fontWeight'],
-      fontSize:      'var(--sds-typography-font-size-subtitle-medium)',
-      lineHeight:    'var(--sds-typography-line-height-subtitle-medium)',
-      letterSpacing: 'var(--sds-typography-letter-spacing-subtitle-medium)',
-      color:         'var(--sds-neutral-content-primary)',
-    }}>
+    <span
+      style={{
+        fontFamily: 'var(--sds-typography-font-family-subtitle)',
+        fontWeight:
+          'var(--sds-typography-font-weight-subtitle)' as React.CSSProperties['fontWeight'],
+        fontSize: 'var(--sds-typography-font-size-subtitle-medium)',
+        lineHeight: 'var(--sds-typography-line-height-subtitle-medium)',
+        letterSpacing: 'var(--sds-typography-letter-spacing-subtitle-medium)',
+        color: 'var(--sds-neutral-content-primary)',
+      }}
+    >
       {text}
     </span>
   );
@@ -81,8 +84,18 @@ function GroupLabel({ text }: { text: string }) {
 export const Default: Story = {
   render: (args) => (
     <CheckboxGroup {...args} defaultValue={[]} label={<GroupLabel text="Select options" />}>
-      <Checkbox value="a" label="Option A" description="Description for option A" size={args.size} />
-      <Checkbox value="b" label="Option B" description="Description for option B" size={args.size} />
+      <Checkbox
+        value="a"
+        label="Option A"
+        description="Description for option A"
+        size={args.size}
+      />
+      <Checkbox
+        value="b"
+        label="Option B"
+        description="Description for option B"
+        size={args.size}
+      />
       <Checkbox value="c" label="Option C" size={args.size} />
     </CheckboxGroup>
   ),
@@ -92,7 +105,7 @@ export const Default: Story = {
 
 export const Error: Story = {
   args: {
-    error:        true,
+    error: true,
     message: 'Please select at least one option.',
   },
   render: (args) => (
@@ -110,8 +123,18 @@ export const Disabled: Story = {
   args: { disabled: true },
   render: (args) => (
     <CheckboxGroup {...args} defaultValue={['a']} label={<GroupLabel text="Select options" />}>
-      <Checkbox value="a" label="Option A" description="Description for option A" size={args.size} />
-      <Checkbox value="b" label="Option B" description="Description for option B" size={args.size} />
+      <Checkbox
+        value="a"
+        label="Option A"
+        description="Description for option A"
+        size={args.size}
+      />
+      <Checkbox
+        value="b"
+        label="Option B"
+        description="Description for option B"
+        size={args.size}
+      />
       <Checkbox value="c" label="Option C" size={args.size} />
     </CheckboxGroup>
   ),
@@ -128,8 +151,18 @@ export const WithParent: Story = {
       label={<GroupLabel text="Select options" />}
     >
       <Checkbox parent label="Select all" size={args.size} />
-      <Checkbox value="a" label="Option A" description="Description for option A" size={args.size} />
-      <Checkbox value="b" label="Option B" description="Description for option B" size={args.size} />
+      <Checkbox
+        value="a"
+        label="Option A"
+        description="Description for option A"
+        size={args.size}
+      />
+      <Checkbox
+        value="b"
+        label="Option B"
+        description="Description for option B"
+        size={args.size}
+      />
       <Checkbox value="c" label="Option C" size={args.size} />
     </CheckboxGroup>
   ),

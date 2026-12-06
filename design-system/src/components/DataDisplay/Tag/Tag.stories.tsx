@@ -7,7 +7,7 @@ const DemoIcon = ({ size }: { size: number }) => <CircleIcon size={size} />;
 
 const meta: Meta<typeof Tag> = {
   component: Tag,
-  title:     'DataDisplay/Tag',
+  title: 'DataDisplay/Tag',
   parameters: {
     // Known a11y violation, reported but not yet fixed: informational tag text fails color contrast (#008caa: 3.62:1 on #e1faff filled, 3.93:1 on #ffffff hollow).
     // 'todo' keeps it out of the CI gate; remove this once fixed.
@@ -21,25 +21,28 @@ const meta: Meta<typeof Tag> = {
     },
   },
   argTypes: {
-    label:        { control: 'text' },
-    size:         { control: 'radio', options: ['large', 'small'] },
-    fillStyle:    { control: 'radio', options: ['filled', 'hollow'] },
-    status:       { control: 'select', options: ['primary', 'neutral', 'informational', 'success', 'warning', 'error'] },
+    label: { control: 'text' },
+    size: { control: 'radio', options: ['large', 'small'] },
+    fillStyle: { control: 'radio', options: ['filled', 'hollow'] },
+    status: {
+      control: 'select',
+      options: ['primary', 'neutral', 'informational', 'success', 'warning', 'error'],
+    },
     iconPosition: { control: 'radio', options: ['start', 'end'] },
-    isStatic:     { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
-    icon:         { table: { disable: true } },
-    role:         { table: { disable: true } },
-    className:    { table: { disable: true } },
+    isStatic: { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
+    icon: { table: { disable: true } },
+    role: { table: { disable: true } },
+    className: { table: { disable: true } },
     'aria-label': { table: { disable: true } },
-    type:         { table: { disable: true } },
+    type: { table: { disable: true } },
   },
   args: {
-    label:        'Label',
-    size:         'large',
-    fillStyle:    'filled',
-    status:       'primary',
+    label: 'Label',
+    size: 'large',
+    fillStyle: 'filled',
+    status: 'primary',
     iconPosition: 'start',
-    isStatic:     false,
+    isStatic: false,
   },
 };
 
@@ -52,7 +55,14 @@ export const Playground: Story = {};
 
 // ─── All statuses ──────────────────────────────────────────────────────────────
 
-const ALL_STATUSES: TagStatus[] = ['primary', 'neutral', 'informational', 'success', 'warning', 'error'];
+const ALL_STATUSES: TagStatus[] = [
+  'primary',
+  'neutral',
+  'informational',
+  'success',
+  'warning',
+  'error',
+];
 
 export const AllStatusesFilled: Story = {
   name: 'All Statuses — Filled',
@@ -151,12 +161,12 @@ export const StaticOnMedia: Story = {
   render: () => (
     <div
       style={{
-        display:         'flex',
-        flexWrap:        'wrap',
-        gap:             8,
-        padding:         16,
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 8,
+        padding: 16,
         backgroundColor: '#1a2540',
-        borderRadius:    12,
+        borderRadius: 12,
       }}
     >
       <Tag label="Filled" isStatic fillStyle="filled" />

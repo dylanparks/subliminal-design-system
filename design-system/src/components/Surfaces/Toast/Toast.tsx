@@ -16,35 +16,30 @@ import './Toast.css';
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 export type ToastPosition =
-  | 'bottom-end'
-  | 'bottom-center'
-  | 'bottom-start'
-  | 'top-end'
-  | 'top-center'
-  | 'top-start';
+  'bottom-end' | 'bottom-center' | 'bottom-start' | 'top-end' | 'top-center' | 'top-start';
 
 export interface ToastAction {
-  label:    string;
+  label: string;
   onClick?: () => void;
   /** @default 'filled' for first action, 'hollow' for subsequent */
   variant?: 'filled' | 'hollow';
-  icon?:    ReactNode;
+  icon?: ReactNode;
 }
 
 export interface ToastOptions {
   /** Short heading — required. */
-  title:             ReactNode;
+  title: ReactNode;
   /** Supporting text below the title. */
-  description?:      ReactNode;
+  description?: ReactNode;
   /**
    * Milliseconds before auto-dismissing. Pass `0` to persist indefinitely.
    * @default 5000
    */
-  duration?:         number;
+  duration?: number;
   /** Show the × dismiss button. @default true */
-  showCloseButton?:  boolean;
+  showCloseButton?: boolean;
   /** Up to 2 action buttons. Clicking any action also dismisses the toast. */
-  actions?:          ToastAction[];
+  actions?: ToastAction[];
 }
 
 interface ToastItem extends ToastOptions {
@@ -52,16 +47,16 @@ interface ToastItem extends ToastOptions {
 }
 
 interface ToastContextValue {
-  add:        (options: ToastOptions) => string;
-  dismiss:    (id: string) => void;
+  add: (options: ToastOptions) => string;
+  dismiss: (id: string) => void;
   dismissAll: () => void;
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const DEFAULT_DURATION  = 5000;
-const EXIT_MS           = 200;
-const EXPAND_DURATION   = 200; // matches CSS transition duration
+const DEFAULT_DURATION = 5000;
+const EXIT_MS = 200;
+const EXPAND_DURATION = 200; // matches CSS transition duration
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 
@@ -85,10 +80,7 @@ export function useToast(): ToastContextValue {
 
 function PeekCard({ depth }: { depth: 1 | 2 }) {
   return (
-    <div
-      className={`sds-toast sds-toast--peek sds-toast--peek-${depth}`}
-      aria-hidden="true"
-    >
+    <div className={`sds-toast sds-toast--peek sds-toast--peek-${depth}`} aria-hidden="true">
       <div className="sds-toast__card" />
     </div>
   );
@@ -97,22 +89,22 @@ function PeekCard({ depth }: { depth: 1 | 2 }) {
 // ─── FrontCard (fully interactive, visible toast) ────────────────────────────
 
 interface FrontCardProps {
-  toast:     ToastItem;
-  isTop:     boolean;
+  toast: ToastItem;
+  isTop: boolean;
   onDismiss: () => void;
 }
 
 function FrontCard({ toast, isTop, onDismiss }: FrontCardProps) {
-  const [visible,  setVisible]  = useState(false);
-  const timerRef                 = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const remainingRef             = useRef(toast.duration ?? DEFAULT_DURATION);
-  const startTimeRef             = useRef<number | null>(null);
-  const isPersist                = toast.duration === 0;
+  const [visible, setVisible] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const remainingRef = useRef(toast.duration ?? DEFAULT_DURATION);
+  const startTimeRef = useRef<number | null>(null);
+  const isPersist = toast.duration === 0;
 
   function startTimer() {
     if (isPersist || remainingRef.current <= 0) return;
     startTimeRef.current = Date.now();
-    timerRef.current     = setTimeout(handleDismiss, remainingRef.current);
+    timerRef.current = setTimeout(handleDismiss, remainingRef.current);
   }
 
   function pauseTimer() {
@@ -120,7 +112,7 @@ function FrontCard({ toast, isTop, onDismiss }: FrontCardProps) {
     clearTimeout(timerRef.current);
     if (startTimeRef.current !== null) {
       remainingRef.current -= Date.now() - startTimeRef.current;
-      startTimeRef.current  = null;
+      startTimeRef.current = null;
     }
   }
 
@@ -137,13 +129,14 @@ function FrontCard({ toast, isTop, onDismiss }: FrontCardProps) {
       cancelAnimationFrame(raf);
       clearTimeout(timerRef.current);
     };
-  // startTimer captures refs, safe to omit
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // startTimer captures refs, safe to omit
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const showClose  = toast.showCloseButton !== false;
+  const showClose = toast.showCloseButton !== false;
   const hasActions = Array.isArray(toast.actions) && toast.actions.length > 0;
-  const hasDesc    = toast.description !== undefined && toast.description !== null && toast.description !== '';
+  const hasDesc =
+    toast.description !== undefined && toast.description !== null && toast.description !== '';
 
   return (
     <div
@@ -152,15 +145,15 @@ function FrontCard({ toast, isTop, onDismiss }: FrontCardProps) {
         'sds-toast--front',
         isTop ? 'sds-toast--top' : 'sds-toast--bottom',
         visible && 'sds-toast--visible',
-      ].filter(Boolean).join(' ')}
+      ]
+        .filter(Boolean)
+        .join(' ')}
       onMouseEnter={pauseTimer}
       onMouseLeave={startTimer}
     >
       <div className="sds-toast__card" role="status" aria-live="polite">
         <div className="sds-toast__header">
-          <span className="sds-toast__title sds-text--subtitle-medium">
-            {toast.title}
-          </span>
+          <span className="sds-toast__title sds-text--subtitle-medium">{toast.title}</span>
           {showClose && (
             <button
               type="button"
@@ -174,9 +167,7 @@ function FrontCard({ toast, isTop, onDismiss }: FrontCardProps) {
         </div>
 
         {hasDesc && (
-          <p className="sds-toast__description sds-text--content-small">
-            {toast.description}
-          </p>
+          <p className="sds-toast__description sds-text--content-small">{toast.description}</p>
         )}
 
         {hasActions && (
@@ -208,7 +199,7 @@ function FrontCard({ toast, isTop, onDismiss }: FrontCardProps) {
 // ─── ToastProvider ────────────────────────────────────────────────────────────
 
 export interface ToastProviderProps {
-  children:  ReactNode;
+  children: ReactNode;
   /**
    * Screen corner/edge where toasts appear.
    * @default 'bottom-end'
@@ -217,19 +208,19 @@ export interface ToastProviderProps {
 }
 
 export function ToastProvider({ children, position = 'bottom-end' }: ToastProviderProps) {
-  const [toasts,      setToasts]      = useState<ToastItem[]>([]);
-  const [isExpanded,  setIsExpanded]  = useState(false);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [isCollapsing, setIsCollapsing] = useState(false);
   const collapseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const add = useCallback((options: ToastOptions): string => {
     const id = generateId();
-    setToasts(prev => [...prev, { ...options, id }]);
+    setToasts((prev) => [...prev, { ...options, id }]);
     return id;
   }, []);
 
   const dismiss = useCallback((id: string) => {
-    setToasts(prev => prev.filter(t => t.id !== id));
+    setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
   const dismissAll = useCallback(() => {
@@ -248,7 +239,7 @@ export function ToastProvider({ children, position = 'bottom-end' }: ToastProvid
   // Clean up on unmount.
   useEffect(() => () => clearTimeout(collapseTimer.current), []);
 
-  const isTop    = position.startsWith('top');
+  const isTop = position.startsWith('top');
   const reversed = [...toasts].reverse(); // index 0 = most recent (front)
 
   // Expanded column order: newest nearest the viewport edge.
@@ -274,9 +265,15 @@ export function ToastProvider({ children, position = 'bottom-end' }: ToastProvid
     }, EXPAND_DURATION);
   }
 
-  function handleMouseEnter() { expand(); }
-  function handleMouseLeave() { beginCollapse(); }
-  function handleFocus()      { expand(); }
+  function handleMouseEnter() {
+    expand();
+  }
+  function handleMouseLeave() {
+    beginCollapse();
+  }
+  function handleFocus() {
+    expand();
+  }
   function handleBlur(e: FocusEvent<HTMLDivElement>) {
     if (!e.currentTarget.contains(e.relatedTarget as Node)) beginCollapse();
   }
@@ -297,16 +294,18 @@ export function ToastProvider({ children, position = 'bottom-end' }: ToastProvid
               className={[
                 'sds-toast-stack',
                 `sds-toast-stack--${isTop ? 'top' : 'bottom'}`,
-                isExpanded  && 'sds-toast-stack--expanded',
+                isExpanded && 'sds-toast-stack--expanded',
                 isCollapsing && 'sds-toast-stack--collapsing',
-              ].filter(Boolean).join(' ')}
+              ]
+                .filter(Boolean)
+                .join(' ')}
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
               onFocus={handleFocus}
               onBlur={handleBlur}
             >
               {isExpanded ? (
-                expandedOrder.map(toast => (
+                expandedOrder.map((toast) => (
                   <FrontCard
                     key={toast.id}
                     toast={toast}

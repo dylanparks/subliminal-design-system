@@ -65,7 +65,8 @@ export const Uncontrolled: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Uncontrolled — initial value set via `defaultValue`. The component manages its own state.',
+        story:
+          'Uncontrolled — initial value set via `defaultValue`. The component manages its own state.',
       },
     },
   },
@@ -94,7 +95,7 @@ export const AllRatings: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'flex-start' }}>
       <RatingInput label="Initial (0)" value={null} />
-      <RatingInput label="1 star"  value={1} />
+      <RatingInput label="1 star" value={1} />
       <RatingInput label="2 stars" value={2} />
       <RatingInput label="3 stars" value={3} />
       <RatingInput label="4 stars" value={4} />
@@ -109,7 +110,7 @@ export const Disabled: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'flex-start' }}>
       <RatingInput label="No rating (disabled)" value={null} disabled />
-      <RatingInput label="3 stars (disabled)"   value={3}    disabled />
+      <RatingInput label="3 stars (disabled)" value={3} disabled />
     </div>
   ),
 };
@@ -121,7 +122,8 @@ export const NoLabel: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'When no visible `label` is provided, pass `aria-label` to name the group for assistive technology.',
+        story:
+          'When no visible `label` is provided, pass `aria-label` to name the group for assistive technology.',
       },
     },
   },
@@ -134,7 +136,8 @@ export const CustomMax: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'The `max` prop controls the number of stars. Each star announces "N out of max stars".',
+        story:
+          'The `max` prop controls the number of stars. Each star announces "N out of max stars".',
       },
     },
   },

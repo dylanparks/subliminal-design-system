@@ -27,7 +27,13 @@
  */
 
 import {
-  BRAND_COLLECTION, BREAKPOINT_COLLECTION, readCollection, readTextStyles, segment, tidy, relayProblem,
+  BRAND_COLLECTION,
+  BREAKPOINT_COLLECTION,
+  readCollection,
+  readTextStyles,
+  segment,
+  tidy,
+  relayProblem,
 } from './build-token-export.mjs';
 
 /** Used after every font family, so a font that fails to load falls back to something sensible. */
@@ -79,7 +85,9 @@ export function buildScaleLayer(dir) {
   // ── Brand: theme-level numbers and font families ──
   const brandFiles = readCollection(dir, BRAND_COLLECTION);
   if (brandFiles.length !== 1) {
-    throw new Error(`Expected exactly one ${BRAND_COLLECTION} file in ${dir}, found ${brandFiles.length}.`);
+    throw new Error(
+      `Expected exactly one ${BRAND_COLLECTION} file in ${dir}, found ${brandFiles.length}.`,
+    );
   }
 
   const brandVars = new Map(); // CSS name → { value, path }
@@ -89,13 +97,20 @@ export function buildScaleLayer(dir) {
   for (const { path, token } of brandFiles[0].tokens) {
     if (token.$type === 'color') continue; // the colour layer's job
     const where = `${brandFiles[0].file} › ${path.join('/')}`;
-    if (relayProblem(token)) { errors.push(`${where}: Relay couldn't read this value. Re-export.`); continue; }
+    if (relayProblem(token)) {
+      errors.push(`${where}: Relay couldn't read this value. Re-export.`);
+      continue;
+    }
 
     let value;
     if (token.$type === 'number' && typeof token.$value === 'number') {
       value = numberValue(path, token.$value);
       if (isWeight(path)) weights.add(Math.round(token.$value));
-    } else if (token.$type === 'string' && typeof token.$value === 'string' && /family/i.test(path.join('/'))) {
+    } else if (
+      token.$type === 'string' &&
+      typeof token.$value === 'string' &&
+      /family/i.test(path.join('/'))
+    ) {
       value = fontFamilyValue(token.$value);
       families.add(token.$value);
     } else {
@@ -111,16 +126,22 @@ export function buildScaleLayer(dir) {
     let width = null;
     for (const { path, token } of m.tokens) {
       const where = `${m.file} › ${path.join('/')}`;
-      if (relayProblem(token)) { errors.push(`${where}: Relay couldn't read this value. Re-export.`); continue; }
+      if (relayProblem(token)) {
+        errors.push(`${where}: Relay couldn't read this value. Re-export.`);
+        continue;
+      }
       if (token.$type !== 'number' || typeof token.$value !== 'number') {
-        errors.push(`${where}: Breakpoint tokens must be numbers, got ${token.$type} ${JSON.stringify(token.$value)}`);
+        errors.push(
+          `${where}: Breakpoint tokens must be numbers, got ${token.$type} ${JSON.stringify(token.$value)}`,
+        );
         continue;
       }
       if (path.join('/') === 'Viewport/Width') width = token.$value;
 
       vars.set(cssName(path), { value: numberValue(path, token.$value), path });
     }
-    if (width === null) errors.push(`${m.file}: no Viewport/Width — it sets where this breakpoint applies`);
+    if (width === null)
+      errors.push(`${m.file}: no Viewport/Width — it sets where this breakpoint applies`);
     return { ...m, vars, width };
   });
   if (modes.length === 0) errors.push(`No ${BREAKPOINT_COLLECTION} files in ${dir}`);
@@ -129,13 +150,15 @@ export function buildScaleLayer(dir) {
   modes.sort((a, b) => b.width - a.width);
   for (let i = 1; i < modes.length; i++) {
     for (const name of modes[0].vars.keys()) {
-      if (!modes[i].vars.has(name)) errors.push(`${modes[i].file}: missing ${name}, which ${modes[0].file} defines`);
+      if (!modes[i].vars.has(name))
+        errors.push(`${modes[i].file}: missing ${name}, which ${modes[0].file} defines`);
     }
   }
 
   // ── No two tokens may claim the same CSS name ──
   for (const name of brandVars.keys()) {
-    if (modes[0]?.vars.has(name)) errors.push(`${name} is produced by both ${BRAND_COLLECTION} and ${BREAKPOINT_COLLECTION}`);
+    if (modes[0]?.vars.has(name))
+      errors.push(`${name} is produced by both ${BRAND_COLLECTION} and ${BREAKPOINT_COLLECTION}`);
   }
 
   // ── Typography classes: every property must exist, or the build fails ──
@@ -151,8 +174,11 @@ export function buildScaleLayer(dir) {
   }
   const usedStyles = new Set();
   const FIELD_PROPS = {
-    fontFamily: 'font-family', fontSize: 'font-size', fontWeight: 'font-weight',
-    lineHeight: 'line-height', letterSpacing: 'letter-spacing',
+    fontFamily: 'font-family',
+    fontSize: 'font-size',
+    fontWeight: 'font-weight',
+    lineHeight: 'line-height',
+    letterSpacing: 'letter-spacing',
   };
 
   const classes = [];
@@ -163,7 +189,9 @@ export function buildScaleLayer(dir) {
     if (textStyles) {
       const styleName = stylesBySize.get(name);
       if (!styleName) {
-        errors.push(`.sds-text--${category}-${size}: no Figma text style uses ${path.join('/')} for its font size.`);
+        errors.push(
+          `.sds-text--${category}-${size}: no Figma text style uses ${path.join('/')} for its font size.`,
+        );
         continue;
       }
       usedStyles.add(styleName);
@@ -171,13 +199,21 @@ export function buildScaleLayer(dir) {
       const missing = [];
       for (const [field, prop] of Object.entries(FIELD_PROPS)) {
         const ref = textStyles.get(styleName).bound[field];
-        if (!ref) { missing.push(`${field} (no variable bound)`); continue; }
+        if (!ref) {
+          missing.push(`${field} (no variable bound)`);
+          continue;
+        }
         const varName = cssName(ref.name.split('/'));
-        if (!has(varName)) { missing.push(`${field} (${ref.collection} › ${ref.name} isn't in the export)`); continue; }
+        if (!has(varName)) {
+          missing.push(`${field} (${ref.collection} › ${ref.name} isn't in the export)`);
+          continue;
+        }
         props[prop] = varName;
       }
       if (missing.length) {
-        errors.push(`Text style "${styleName}" (.sds-text--${category}-${size}): ${missing.join(', ')}. Every type style needs all five properties.`);
+        errors.push(
+          `Text style "${styleName}" (.sds-text--${category}-${size}): ${missing.join(', ')}. Every type style needs all five properties.`,
+        );
         continue;
       }
     } else {
@@ -190,32 +226,44 @@ export function buildScaleLayer(dir) {
       };
       const missing = Object.values(props).filter((v) => !has(v));
       if (missing.length) {
-        errors.push(`.sds-text--${category}-${size} has no ${missing.join(', ')}. Every type style needs all five properties.`);
+        errors.push(
+          `.sds-text--${category}-${size} has no ${missing.join(', ')}. Every type style needs all five properties.`,
+        );
         continue;
       }
     }
     classes.push(
       `.sds-text--${category}-${size} {\n` +
-      Object.entries(props).map(([prop, v]) => `  ${`${prop}:`.padEnd(15)} var(${v});`).join('\n') +
-      '\n}',
+        Object.entries(props)
+          .map(([prop, v]) => `  ${`${prop}:`.padEnd(15)} var(${v});`)
+          .join('\n') +
+        '\n}',
     );
   }
   for (const styleName of textStyles?.keys() ?? []) {
-    if (!usedStyles.has(styleName) && stylesBySize.has(cssName(textStyles.get(styleName).bound.fontSize?.name.split('/') ?? []))) {
-      errors.push(`Text style "${styleName}" is bound to a font size no type class is built from (${textStyles.get(styleName).bound.fontSize.name}). Is it a Breakpoint › Font size variable?`);
+    if (
+      !usedStyles.has(styleName) &&
+      stylesBySize.has(cssName(textStyles.get(styleName).bound.fontSize?.name.split('/') ?? []))
+    ) {
+      errors.push(
+        `Text style "${styleName}" is bound to a font size no type class is built from (${textStyles.get(styleName).bound.fontSize.name}). Is it a Breakpoint › Font size variable?`,
+      );
     }
   }
 
   if (errors.length > 0) {
-    throw new Error(`The scale layer can't be built from ${dir}:\n${errors.map((e) => `  • ${e}`).join('\n')}`);
+    throw new Error(
+      `The scale layer can't be built from ${dir}:\n${errors.map((e) => `  • ${e}`).join('\n')}`,
+    );
   }
 
   // ── CSS ──
-  const block = (selector, vars, indent = '') => [
-    `${indent}${selector} {`,
-    ...[...vars].map(([name, { value }]) => `${indent}  ${name}: ${value};`),
-    `${indent}}`,
-  ].join('\n');
+  const block = (selector, vars, indent = '') =>
+    [
+      `${indent}${selector} {`,
+      ...[...vars].map(([name, { value }]) => `${indent}  ${name}: ${value};`),
+      `${indent}}`,
+    ].join('\n');
 
   const parts = [
     '/* ─── Brand: radius, size, border thickness, typography ─────────────────────',
@@ -237,7 +285,9 @@ export function buildScaleLayer(dir) {
   // layout needs room sooner. That's the point of em breakpoints.
   for (let i = 1; i < modes.length; i++) {
     const below = +(modes[i - 1].width / REM_BASE).toFixed(6);
-    const diff = [...modes[i].vars].filter(([name, { value }]) => modes[i - 1].vars.get(name)?.value !== value);
+    const diff = [...modes[i].vars].filter(
+      ([name, { value }]) => modes[i - 1].vars.get(name)?.value !== value,
+    );
     if (diff.length === 0) continue;
     parts.push(
       '',

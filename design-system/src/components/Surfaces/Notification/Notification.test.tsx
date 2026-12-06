@@ -78,7 +78,7 @@ describe('Notification', () => {
           { label: 'Primary', onClick: vi.fn() },
           { label: 'Secondary', onClick: vi.fn() },
         ]}
-      />
+      />,
     );
     expect(screen.getByRole('button', { name: 'Primary' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Secondary' })).toBeInTheDocument();

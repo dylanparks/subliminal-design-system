@@ -47,9 +47,9 @@ describe('TextField', () => {
   });
 
   it.each([
-    ['large',  'sds-text-field--large'],
+    ['large', 'sds-text-field--large'],
     ['medium', 'sds-text-field--medium'],
-    ['small',  'sds-text-field--small'],
+    ['small', 'sds-text-field--small'],
   ] as const)('applies %s size class', (size, expectedClass) => {
     const { container } = render(<TextField size={size} />);
     expect(container.firstChild).toHaveClass(expectedClass);
@@ -182,14 +182,14 @@ describe('TextField', () => {
   it('adds char-count--at class when value equals maxLength', () => {
     const { container } = render(<TextField value="hello" maxLength={5} />);
     expect(container.querySelector('.sds-text-field__char-count')).toHaveClass(
-      'sds-text-field__char-count--at'
+      'sds-text-field__char-count--at',
     );
   });
 
   it('adds char-count--over class when value exceeds maxLength', () => {
     const { container } = render(<TextField value="toolongvalue" maxLength={5} />);
     expect(container.querySelector('.sds-text-field__char-count')).toHaveClass(
-      'sds-text-field__char-count--over'
+      'sds-text-field__char-count--over',
     );
   });
 
@@ -232,7 +232,7 @@ describe('TextField', () => {
     const input = screen.getByRole('textbox');
     const describedBy = input.getAttribute('aria-describedby') ?? '';
     const ids = describedBy.split(' ');
-    const hintEl = document.getElementById(ids.find(id => id.endsWith('-limit-hint'))!);
+    const hintEl = document.getElementById(ids.find((id) => id.endsWith('-limit-hint'))!);
     expect(hintEl).toHaveTextContent('50 character maximum');
   });
 

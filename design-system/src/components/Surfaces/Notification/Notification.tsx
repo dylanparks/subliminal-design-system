@@ -34,9 +34,9 @@ export interface NotificationProps {
 
 const STATUS_ICON: Record<NotificationStatus, ReactNode> = {
   informational: <InfoIcon size={20} />,
-  success:       <SuccessIcon size={20} />,
-  warning:       <WarningIcon size={20} />,
-  error:         <ErrorIcon size={20} />,
+  success: <SuccessIcon size={20} />,
+  warning: <WarningIcon size={20} />,
+  error: <ErrorIcon size={20} />,
 };
 
 // ─── Notification ─────────────────────────────────────────────────────────────
@@ -44,8 +44,8 @@ const STATUS_ICON: Record<NotificationStatus, ReactNode> = {
 export function Notification({
   title,
   description,
-  status      = 'informational',
-  layout      = 'stacked',
+  status = 'informational',
+  layout = 'stacked',
   dismissible: dismissibleProp,
   dismissable,
   onDismiss,
@@ -65,29 +65,36 @@ export function Notification({
     .filter(Boolean)
     .join(' ');
 
-  const actionButtons = actions && actions.length > 0 ? (
-    <div className="sds-notification__actions">
-      <Button
-        variant="secondary"
-        fillStyle="filled"
-        size="small"
-        label={actions[0].label}
-        onClick={actions[0].onClick}
-      />
-      {actions[1] && (
+  const actionButtons =
+    actions && actions.length > 0 ? (
+      <div className="sds-notification__actions">
         <Button
           variant="secondary"
-          fillStyle="hollow"
+          fillStyle="filled"
           size="small"
-          label={actions[1].label}
-          onClick={actions[1].onClick}
+          label={actions[0].label}
+          onClick={actions[0].onClick}
         />
-      )}
-    </div>
-  ) : null;
+        {actions[1] && (
+          <Button
+            variant="secondary"
+            fillStyle="hollow"
+            size="small"
+            label={actions[1].label}
+            onClick={actions[1].onClick}
+          />
+        )}
+      </div>
+    ) : null;
 
   return (
-    <div id={id} role={ariaRole} aria-live={ariaRole === 'alert' ? 'assertive' : 'polite'} aria-atomic="true" className={classes}>
+    <div
+      id={id}
+      role={ariaRole}
+      aria-live={ariaRole === 'alert' ? 'assertive' : 'polite'}
+      aria-atomic="true"
+      className={classes}
+    >
       <span className="sds-notification__icon" aria-hidden="true">
         {STATUS_ICON[status]}
       </span>
@@ -95,7 +102,9 @@ export function Notification({
       <div className="sds-notification__body">
         <span className="sds-notification__title sds-text--subtitle-medium">{title}</span>
         {description && (
-          <span className="sds-notification__description sds-text--content-medium">{description}</span>
+          <span className="sds-notification__description sds-text--content-medium">
+            {description}
+          </span>
         )}
         {layout === 'stacked' && actionButtons}
       </div>

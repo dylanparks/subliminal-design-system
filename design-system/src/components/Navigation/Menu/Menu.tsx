@@ -12,11 +12,7 @@ import {
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { createPortal } from 'react-dom';
 import './Menu.css';
-import {
-  CheckIcon,
-  ChevronRightIcon,
-  DragHandleIcon,
-} from '../../../icons';
+import { CheckIcon, ChevronRightIcon, DragHandleIcon } from '../../../icons';
 import { CheckboxIndicator } from '../../Inputs/InputIndicators/CheckboxIndicator';
 import { ToggleIndicator } from '../../Inputs/InputIndicators/ToggleIndicator';
 
@@ -116,17 +112,17 @@ interface MenuContextValue {
   onClose: () => void;
 }
 
-const MenuContext = createContext<MenuContextValue>({ menuType: 'single-select', onClose: () => {} });
+const MenuContext = createContext<MenuContextValue>({
+  menuType: 'single-select',
+  onClose: () => {},
+});
 
 // ─── SingleSelectCheckmark ────────────────────────────────────────────────────
 
 function SingleSelectCheckmark({ selected }: { selected: boolean }) {
   return (
     <span
-      className={[
-        'sds-menu-item__checkmark',
-        selected && 'sds-menu-item__checkmark--selected',
-      ]
+      className={['sds-menu-item__checkmark', selected && 'sds-menu-item__checkmark--selected']
         .filter(Boolean)
         .join(' ')}
       aria-hidden="true"
@@ -148,7 +144,10 @@ function MenuItemSuffixView({ suffix }: { suffix: MenuSuffix }) {
   }
   if (suffix.type === 'text') {
     return (
-      <span className="sds-menu-item__suffix sds-menu-item__suffix--text sds-text--content-small" aria-hidden="true">
+      <span
+        className="sds-menu-item__suffix sds-menu-item__suffix--text sds-text--content-small"
+        aria-hidden="true"
+      >
         {suffix.label}
       </span>
     );
@@ -174,17 +173,17 @@ interface MenuCoords {
 function getFocusableItems(container: HTMLElement): HTMLElement[] {
   return Array.from(
     container.querySelectorAll<HTMLElement>(
-      '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemcheckbox"]:not([aria-disabled="true"]), [role="menuitemradio"]:not([aria-disabled="true"])'
-    )
+      '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemcheckbox"]:not([aria-disabled="true"]), [role="menuitemradio"]:not([aria-disabled="true"])',
+    ),
   );
 }
 
 // ─── Scrollbar state ──────────────────────────────────────────────────────────
 
 interface ScrollbarState {
-  visible:  boolean;
-  height:   number;
-  top:      number;
+  visible: boolean;
+  height: number;
+  top: number;
 }
 
 // ─── Menu ─────────────────────────────────────────────────────────────────────
@@ -207,10 +206,10 @@ export function Menu({
   const menuRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const generatedId = useId();
-  const menuId  = id ?? generatedId;
+  const menuId = id ?? generatedId;
 
-  const [coords,    setCoords]    = useState<MenuCoords>({ top: 0, left: 0 });
-  const [ready,     setReady]     = useState(false);
+  const [coords, setCoords] = useState<MenuCoords>({ top: 0, left: 0 });
+  const [ready, setReady] = useState(false);
   const [scrollbar, setScrollbar] = useState<ScrollbarState>({ visible: false, height: 0, top: 0 });
 
   // ── Custom scrollbar ────────────────────────────────────────────────────────
@@ -219,16 +218,16 @@ export function Menu({
     if (!el) return;
     const { scrollTop, scrollHeight, clientHeight } = el;
     if (scrollHeight <= clientHeight) {
-      setScrollbar(s => s.visible ? { visible: false, height: 0, top: 0 } : s);
+      setScrollbar((s) => (s.visible ? { visible: false, height: 0, top: 0 } : s));
       return;
     }
-    const ratio           = clientHeight / scrollHeight;
+    const ratio = clientHeight / scrollHeight;
     const indicatorHeight = Math.max(ratio * clientHeight, 24);
-    const trackPadding    = 8;
-    const trackHeight     = clientHeight - trackPadding;
-    const indicatorRange  = trackHeight - indicatorHeight;
-    const scrollRange     = scrollHeight - clientHeight;
-    const indicatorTop    = 4 + (scrollTop / scrollRange) * indicatorRange;
+    const trackPadding = 8;
+    const trackHeight = clientHeight - trackPadding;
+    const indicatorRange = trackHeight - indicatorHeight;
+    const scrollRange = scrollHeight - clientHeight;
+    const indicatorTop = 4 + (scrollTop / scrollRange) * indicatorRange;
     setScrollbar({ visible: true, height: indicatorHeight, top: indicatorTop });
   }
 
@@ -239,7 +238,7 @@ export function Menu({
     const el = listRef.current;
     if (!el) return;
 
-    const startY         = e.clientY;
+    const startY = e.clientY;
     const startScrollTop = el.scrollTop;
 
     (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
@@ -247,8 +246,8 @@ export function Menu({
     function onPointerMove(ev: PointerEvent) {
       const { scrollHeight, clientHeight } = el!;
       const indicatorHeight = Math.max((clientHeight / scrollHeight) * clientHeight, 24);
-      const indicatorRange  = (clientHeight - 8) - indicatorHeight;
-      const scrollRange     = scrollHeight - clientHeight;
+      const indicatorRange = clientHeight - 8 - indicatorHeight;
+      const scrollRange = scrollHeight - clientHeight;
       if (indicatorRange <= 0) return;
       el!.scrollTop = startScrollTop + (ev.clientY - startY) * (scrollRange / indicatorRange);
     }
@@ -256,18 +255,18 @@ export function Menu({
     function onPointerUp(ev: PointerEvent) {
       (e.currentTarget as HTMLDivElement)?.releasePointerCapture(ev.pointerId);
       document.removeEventListener('pointermove', onPointerMove);
-      document.removeEventListener('pointerup',   onPointerUp);
+      document.removeEventListener('pointerup', onPointerUp);
     }
 
     document.addEventListener('pointermove', onPointerMove);
-    document.addEventListener('pointerup',   onPointerUp);
+    document.addEventListener('pointerup', onPointerUp);
   }
 
   function handleTrackPointerDown(e: React.PointerEvent<HTMLDivElement>) {
     if ((e.target as HTMLElement).classList.contains('sds-menu__scrollbar-indicator')) return;
     const el = listRef.current;
     if (!el) return;
-    const rect       = e.currentTarget.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect();
     const clickRatio = (e.clientY - rect.top) / rect.height;
     el.scrollTo({ top: clickRatio * (el.scrollHeight - el.clientHeight), behavior: 'smooth' });
   }
@@ -304,7 +303,7 @@ export function Menu({
     }
 
     updateScrollbar();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
   // ── Positioning — Floating UI autoUpdate ────────────────────────────────────
@@ -317,7 +316,7 @@ export function Menu({
     const cleanup = autoUpdate(anchorEl, floatingEl, () => {
       computePosition(anchorEl, floatingEl, {
         placement: 'bottom-start',
-        strategy:  'fixed',
+        strategy: 'fixed',
         middleware: [offset(4), flip({ padding: 8 }), shift({ padding: 8 })],
       }).then(({ x, y }) => {
         setCoords({ top: y, left: x });
@@ -351,7 +350,7 @@ export function Menu({
   // ── Keyboard navigation ──────────────────────────────────────────────────────
   function handleKeyDown(e: KeyboardEvent<HTMLUListElement>) {
     if (!listRef.current) return;
-    const items   = getFocusableItems(listRef.current);
+    const items = getFocusableItems(listRef.current);
     const current = items.indexOf(document.activeElement as HTMLElement);
 
     switch (e.key) {
@@ -393,15 +392,9 @@ export function Menu({
     <MenuContext.Provider value={{ menuType: type, onClose }}>
       <div
         ref={menuRef}
-        className={[
-          'sds-menu',
-          ready && 'sds-menu--ready',
-          className,
-        ]
-          .filter(Boolean)
-          .join(' ')}
+        className={['sds-menu', ready && 'sds-menu--ready', className].filter(Boolean).join(' ')}
         style={{
-          top:  coords.top,
+          top: coords.top,
           left: coords.left,
           ...(width !== undefined && { width }),
         }}
@@ -436,7 +429,7 @@ export function Menu({
         )}
       </div>
     </MenuContext.Provider>,
-    document.body
+    document.body,
   );
 }
 
@@ -445,8 +438,8 @@ export function Menu({
 export function MenuItem({
   children,
   onClick,
-  selected   = false,
-  disabled   = false,
+  selected = false,
+  disabled = false,
   icon,
   suffix,
   className,
@@ -460,10 +453,10 @@ export function MenuItem({
   const { menuType, onClose } = useContext(MenuContext);
   const labelId = useId();
 
-  const isAction       = menuType === 'action';
+  const isAction = menuType === 'action';
   const isSingleSelect = menuType === 'single-select';
-  const isMultiSelect  = menuType === 'multi-select';
-  const isConfigure    = menuType === 'configure';
+  const isMultiSelect = menuType === 'multi-select';
+  const isConfigure = menuType === 'configure';
 
   // WAI-ARIA role:
   //   menuitemradio    — single-select (mutually exclusive, aria-checked indicates state)
@@ -473,10 +466,10 @@ export function MenuItem({
 
   const rootClasses = [
     'sds-menu-item',
-    isAction                        && 'sds-menu-item--action',
-    isConfigure                     && 'sds-menu-item--configure',
+    isAction && 'sds-menu-item--action',
+    isConfigure && 'sds-menu-item--configure',
     selected && !(isConfigure && !toggleable) && 'sds-menu-item--selected',
-    disabled                        && 'sds-menu-item--disabled',
+    disabled && 'sds-menu-item--disabled',
     className,
   ]
     .filter(Boolean)
@@ -507,7 +500,8 @@ export function MenuItem({
   function handleDragOverInternal(e: DragEvent<HTMLLIElement>) {
     e.preventDefault(); // Required to allow drop
     const rect = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.dataset.dropPosition = e.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+    e.currentTarget.dataset.dropPosition =
+      e.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
     onDragOver?.(e);
   }
 
@@ -527,7 +521,7 @@ export function MenuItem({
 
   function handleDragEndInternal(e: DragEvent<HTMLLIElement>) {
     // Clear any lingering indicator — handles cancelled drags where dragLeave never fired
-    document.querySelectorAll<HTMLElement>('[data-drop-position]').forEach(el => {
+    document.querySelectorAll<HTMLElement>('[data-drop-position]').forEach((el) => {
       delete el.dataset.dropPosition;
     });
     onDragEnd?.(e);
@@ -554,14 +548,8 @@ export function MenuItem({
     >
       {/* ── Leading indicator ─────────────────────────────────────────────── */}
       {isSingleSelect && <SingleSelectCheckmark selected={selected} />}
-      {isMultiSelect  && (
-        <CheckboxIndicator
-          checked={selected}
-          size="medium"
-          disabled={disabled}
-        />
-      )}
-      {isConfigure    && (
+      {isMultiSelect && <CheckboxIndicator checked={selected} size="medium" disabled={disabled} />}
+      {isConfigure && (
         <span className="sds-menu-item__drag-handle" aria-hidden="true">
           <DragHandleIcon size={20} />
         </span>
@@ -575,7 +563,9 @@ export function MenuItem({
       )}
 
       {/* ── Label ─────────────────────────────────────────────────────────── */}
-      <span id={labelId} className="sds-menu-item__content">{children}</span>
+      <span id={labelId} className="sds-menu-item__content">
+        {children}
+      </span>
 
       {/* ── Suffix ────────────────────────────────────────────────────────── */}
       {suffix && <MenuItemSuffixView suffix={suffix} />}
@@ -610,9 +600,6 @@ export function MenuItem({
  */
 export function MenuDivider({ className }: { className?: string }) {
   return (
-    <li
-      role="separator"
-      className={['sds-menu-divider', className].filter(Boolean).join(' ')}
-    />
+    <li role="separator" className={['sds-menu-divider', className].filter(Boolean).join(' ')} />
   );
 }

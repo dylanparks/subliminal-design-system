@@ -56,13 +56,10 @@ describe('Button', () => {
     ['static', 'filled', 'sds-button--static-filled'],
     ['static', 'hollow', 'sds-button--static-hollow'],
     ['static', 'ghost', 'sds-button--static-ghost'],
-  ] as const)(
-    'applies %s %s class correctly',
-    (variant, fillStyle, expectedClass) => {
-      render(<Button label="Test" variant={variant} fillStyle={fillStyle} />);
-      expect(screen.getByRole('button')).toHaveClass(expectedClass);
-    }
-  );
+  ] as const)('applies %s %s class correctly', (variant, fillStyle, expectedClass) => {
+    render(<Button label="Test" variant={variant} fillStyle={fillStyle} />);
+    expect(screen.getByRole('button')).toHaveClass(expectedClass);
+  });
 
   it.each([
     ['xsmall', 'sds-button--xsmall'],
@@ -130,9 +127,7 @@ describe('Button', () => {
   });
 
   it('renders icon after label when iconPosition is end', () => {
-    render(
-      <Button label="Test" icon={<svg data-testid="icon" />} iconPosition="end" />
-    );
+    render(<Button label="Test" icon={<svg data-testid="icon" />} iconPosition="end" />);
     const btn = screen.getByRole('button');
     const children = btn.querySelectorAll('.sds-button__icon, .sds-button__label');
     expect(children[0]).toHaveClass('sds-button__label');
@@ -145,13 +140,7 @@ describe('Button', () => {
   });
 
   it('uses label as aria-label for icon-only buttons', () => {
-    render(
-      <Button
-        label="Close"
-        showLabel={false}
-        icon={<svg data-testid="icon" />}
-      />
-    );
+    render(<Button label="Close" showLabel={false} icon={<svg data-testid="icon" />} />);
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
   });
 

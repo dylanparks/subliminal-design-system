@@ -31,14 +31,19 @@ export const TEXT_STYLES_FILE = 'text-styles.json';
 export function readTextStyles(dir) {
   const file = join(dir, TEXT_STYLES_FILE);
   let json;
-  try { json = JSON.parse(readFileSync(file, 'utf8')); } catch (err) {
+  try {
+    json = JSON.parse(readFileSync(file, 'utf8'));
+  } catch (err) {
     if (err.code === 'ENOENT') return null;
     throw new Error(`${TEXT_STYLES_FILE} isn't valid JSON: ${err.message}`, { cause: err });
   }
   const styles = new Map();
   for (const { path, token } of leaves(json)) {
     if (token.$type !== 'typography') continue;
-    styles.set(path.join('/'), { path, bound: token.$extensions?.['com.subliminal.boundVariables'] ?? {} });
+    styles.set(path.join('/'), {
+      path,
+      bound: token.$extensions?.['com.subliminal.boundVariables'] ?? {},
+    });
   }
   return styles;
 }
@@ -47,7 +52,8 @@ export function readTextStyles(dir) {
 export function leaves(obj, path = [], out = []) {
   for (const [key, value] of Object.entries(obj)) {
     if (path.length === 0 && key === '$extensions') continue;
-    if (value && typeof value === 'object' && '$value' in value) out.push({ path: [...path, key], token: value });
+    if (value && typeof value === 'object' && '$value' in value)
+      out.push({ path: [...path, key], token: value });
     else if (value && typeof value === 'object') leaves(value, [...path, key], out);
   }
   return out;
@@ -66,8 +72,9 @@ export function readCollection(dir, collection) {
 /** True when `dir` holds a Brand-layer export (as opposed to the legacy 12-collection files). */
 export function hasBrandLayerExport(dir) {
   try {
-    return [BRAND_COLLECTION, COLOR_MODE_COLLECTION, BREAKPOINT_COLLECTION]
-      .every((c) => readCollection(dir, c).length > 0);
+    return [BRAND_COLLECTION, COLOR_MODE_COLLECTION, BREAKPOINT_COLLECTION].every(
+      (c) => readCollection(dir, c).length > 0,
+    );
   } catch {
     return false;
   }
@@ -75,11 +82,18 @@ export function hasBrandLayerExport(dir) {
 
 /** One Figma path segment as a CSS identifier: "Font size" → "font-size", "XLarge" → "xlarge". */
 export const segment = (s) =>
-  s.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
 
 /** Drop float32 noise: 0.20000000298023224 → 0.2, 93 → 93. */
 export const tidy = (n) => +Number(n).toFixed(4);
 
 /** A Relay problem marker means the plugin couldn't read the value — never guess at one. */
 export const relayProblem = (token) =>
-  Boolean(token.$extensions?.['com.subliminal.unreadableValue'] || token.$extensions?.['com.subliminal.unsupportedExpression']);
+  Boolean(
+    token.$extensions?.['com.subliminal.unreadableValue'] ||
+    token.$extensions?.['com.subliminal.unsupportedExpression'],
+  );

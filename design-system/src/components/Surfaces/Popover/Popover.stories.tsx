@@ -10,10 +10,10 @@ const meta: Meta<typeof Popover> = {
   tags: ['autodocs'],
   parameters: { layout: 'centered' },
   argTypes: {
-    side:           { control: { type: 'radio' }, options: ['top', 'bottom', 'start', 'end'] },
-    openOnHover:    { control: 'boolean' },
-    showCloseButton:{ control: 'boolean' },
-    disabled:       { control: 'boolean' },
+    side: { control: { type: 'radio' }, options: ['top', 'bottom', 'start', 'end'] },
+    openOnHover: { control: 'boolean' },
+    showCloseButton: { control: 'boolean' },
+    disabled: { control: 'boolean' },
   },
 };
 
@@ -21,7 +21,7 @@ export default meta;
 type Story = StoryObj<typeof Popover>;
 
 const TITLE = 'Popover title';
-const DESC  = 'This is additional context or detail that helps the user understand something.';
+const DESC = 'This is additional context or detail that helps the user understand something.';
 
 // ─── Default ──────────────────────────────────────────────────────────────────
 
@@ -40,7 +40,14 @@ export const Default: Story = {
 export const Placements: Story = {
   name: 'Placements',
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, auto)', gap: 16, placeItems: 'center' }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(3, auto)',
+        gap: 16,
+        placeItems: 'center',
+      }}
+    >
       <span />
       <Popover title={TITLE} description={DESC} side="top">
         <Button variant="secondary" fillStyle="hollow" size="small" label="Top" />
@@ -119,10 +126,16 @@ export const CustomContent: Story = {
     <Popover
       content={
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <span className="sds-text--subtitle-medium" style={{ color: 'var(--sds-neutral-content-primary)' }}>
+          <span
+            className="sds-text--subtitle-medium"
+            style={{ color: 'var(--sds-neutral-content-primary)' }}
+          >
             Upgrade plan
           </span>
-          <span className="sds-text--content-small" style={{ color: 'var(--sds-neutral-content-secondary)' }}>
+          <span
+            className="sds-text--content-small"
+            style={{ color: 'var(--sds-neutral-content-secondary)' }}
+          >
             You've reached the limit for your current plan.
           </span>
           <div style={{ marginTop: 4 }}>
@@ -178,13 +191,7 @@ export const Controlled: Story = {
         <p style={{ fontSize: 13, color: 'var(--sds-neutral-content-secondary)', margin: 0 }}>
           Open: {open ? 'true' : 'false'}
         </p>
-        <Popover
-          title={TITLE}
-          description={DESC}
-          open={open}
-          onOpenChange={setOpen}
-          side="bottom"
-        >
+        <Popover title={TITLE} description={DESC} open={open} onOpenChange={setOpen} side="bottom">
           <Button variant="secondary" fillStyle="hollow" label="Toggle" />
         </Popover>
       </div>

@@ -6,11 +6,14 @@ vi.mock('@floating-ui/dom', () => ({
   computePosition: vi.fn(() =>
     Promise.resolve({ x: 0, y: 0, placement: 'top', middlewareData: { arrow: { x: 10 } } }),
   ),
-  autoUpdate: vi.fn((_a, _b, update) => { update(); return () => {}; }),
+  autoUpdate: vi.fn((_a, _b, update) => {
+    update();
+    return () => {};
+  }),
   offset: vi.fn(),
-  flip:   vi.fn(),
-  shift:  vi.fn(),
-  arrow:  vi.fn(),
+  flip: vi.fn(),
+  shift: vi.fn(),
+  arrow: vi.fn(),
 }));
 
 // Include rAF in fake timers so the visibility animation step fires
@@ -35,7 +38,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={0}>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
@@ -46,7 +49,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={600}>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.mouseEnter(trigger());
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
@@ -59,7 +62,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={600}>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.mouseEnter(trigger());
     act(() => vi.advanceTimersByTime(300));
@@ -70,7 +73,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={600}>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.mouseEnter(trigger());
     act(() => vi.advanceTimersByTime(300));
@@ -83,7 +86,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={0}>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.mouseEnter(trigger());
     act(() => vi.advanceTimersByTime(0));
@@ -101,7 +104,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={600}>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.focus(trigger());
     await act(async () => {});
@@ -112,7 +115,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={0}>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.focus(trigger());
     await act(async () => {});
@@ -129,7 +132,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={0}>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.focus(trigger());
     await act(async () => {});
@@ -146,7 +149,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={0} disabled>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.mouseEnter(trigger());
     act(() => vi.advanceTimersByTime(600));
@@ -157,7 +160,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={0} disabled>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.focus(trigger());
     act(() => vi.advanceTimersByTime(0));
@@ -170,7 +173,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={0}>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.focus(trigger());
     await act(async () => {});
@@ -182,7 +185,7 @@ describe('Tooltip', () => {
     render(
       <Tooltip content="Save document" delay={0}>
         <button type="button">Save</button>
-      </Tooltip>
+      </Tooltip>,
     );
     fireEvent.focus(trigger());
     await act(async () => {});
@@ -199,8 +202,10 @@ describe('Tooltip', () => {
     const onFocus = vi.fn();
     render(
       <Tooltip content="Save document" delay={0}>
-        <button type="button" onFocus={onFocus}>Save</button>
-      </Tooltip>
+        <button type="button" onFocus={onFocus}>
+          Save
+        </button>
+      </Tooltip>,
     );
     fireEvent.focus(trigger());
     await act(async () => {});
@@ -212,8 +217,10 @@ describe('Tooltip', () => {
     const onMouseLeave = vi.fn();
     render(
       <Tooltip content="Save document" delay={0}>
-        <button type="button" onMouseLeave={onMouseLeave}>Save</button>
-      </Tooltip>
+        <button type="button" onMouseLeave={onMouseLeave}>
+          Save
+        </button>
+      </Tooltip>,
     );
     fireEvent.mouseEnter(trigger());
     act(() => vi.advanceTimersByTime(0));

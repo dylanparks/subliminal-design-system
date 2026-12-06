@@ -30,7 +30,7 @@ export interface ButtonGroupProps {
 
 const sizeTypographyClass: Record<ButtonGroupSize, string> = {
   xsmall: 'sds-text--interactive-small',
-  small:  'sds-text--interactive-medium',
+  small: 'sds-text--interactive-medium',
   medium: 'sds-text--interactive-medium',
 };
 
@@ -119,7 +119,9 @@ export function ButtonGroup({
         return (
           <button
             key={item.value}
-            ref={(el) => { itemRefs.current[index] = el; }}
+            ref={(el) => {
+              itemRefs.current[index] = el;
+            }}
             type="button"
             role={isSingle ? 'radio' : 'checkbox'}
             aria-checked={isActive}
@@ -141,9 +143,7 @@ export function ButtonGroup({
                 {item.icon}
               </span>
             )}
-            {hasLabel && (
-              <span className="sds-button-group__label">{item.label}</span>
-            )}
+            {hasLabel && <span className="sds-button-group__label">{item.label}</span>}
             {hasIcon && item.iconPosition === 'end' && (
               <span className="sds-button-group__icon" aria-hidden="true">
                 {item.icon}

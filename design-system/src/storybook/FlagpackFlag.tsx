@@ -20,10 +20,10 @@ import type { PhoneFieldFlagProps } from '../components/Fields/PhoneField/PhoneF
 
 export type FlagSize = 'l' | 'm';
 
-const loaders = import.meta.glob<string>(
-  '@sds-flagpack-flags/{l,m}/{[A-Z][A-Z],GB-UKM}.svg',
-  { query: '?url', import: 'default' },
-);
+const loaders = import.meta.glob<string>('@sds-flagpack-flags/{l,m}/{[A-Z][A-Z],GB-UKM}.svg', {
+  query: '?url',
+  import: 'default',
+});
 
 const loaderByKey = new Map<string, () => Promise<string>>();
 for (const [file, load] of Object.entries(loaders)) {
@@ -32,7 +32,7 @@ for (const [file, load] of Object.entries(loaders)) {
 }
 
 const resolved = new Map<string, string>();
-const pending  = new Map<string, Promise<string | undefined>>();
+const pending = new Map<string, Promise<string | undefined>>();
 
 /** Whether a bundled flag exists for this flagpack code and size. */
 export function hasFlag(code: string, size: FlagSize): boolean {
@@ -49,7 +49,10 @@ export function loadFlagUrl(code: string, size: FlagSize): Promise<string | unde
   if (!promise) {
     const load = loaderByKey.get(key);
     promise = load
-      ? load().then(url => { resolved.set(key, url); return url; })
+      ? load().then((url) => {
+          resolved.set(key, url);
+          return url;
+        })
       : Promise.resolve(undefined);
     promise.finally(() => pending.delete(key));
     pending.set(key, promise);
@@ -78,8 +81,12 @@ export function FlagImage({ code, size }: FlagImageProps) {
   useEffect(() => {
     let live = true;
     setSrc(resolved.get(key));
-    loadFlagUrl(code, size).then(url => { if (live) setSrc(url); });
-    return () => { live = false; };
+    loadFlagUrl(code, size).then((url) => {
+      if (live) setSrc(url);
+    });
+    return () => {
+      live = false;
+    };
   }, [key, code, size]);
 
   return (

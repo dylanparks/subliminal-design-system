@@ -52,25 +52,26 @@
   flex-direction: row;
   align-items: center;
   width: 100%;
-  border: var(--sds-border-thickness-field-medium) solid var(--sds-interactive-fields-stroke-default);
+  border: var(--sds-border-thickness-field-medium) solid
+    var(--sds-interactive-fields-stroke-default);
   background-color: var(--sds-interactive-fields-background-default);
   box-sizing: border-box;
   cursor: text;
   transition:
     background-color 120ms ease,
-    border-color     120ms ease;
+    border-color 120ms ease;
 }
 
 /* Hover */
 .sds-search-field__wrapper:hover {
   background-color: var(--sds-interactive-fields-background-hover);
-  border-color:     var(--sds-interactive-fields-stroke-hover);
+  border-color: var(--sds-interactive-fields-stroke-hover);
 }
 
 /* Focused */
 .sds-search-field__wrapper:focus-within {
   background-color: var(--sds-interactive-fields-background-active);
-  border-color:     var(--sds-interactive-fields-stroke-active);
+  border-color: var(--sds-interactive-fields-stroke-active);
 }
 
 /* Error */
@@ -78,7 +79,7 @@
 .sds-search-field--error .sds-search-field__wrapper:hover,
 .sds-search-field--error .sds-search-field__wrapper:focus-within {
   background-color: var(--sds-status-error-background-default);
-  border-color:     var(--sds-status-error-stroke-default);
+  border-color: var(--sds-status-error-stroke-default);
 }
 
 /* Success */
@@ -86,13 +87,13 @@
 .sds-search-field--success .sds-search-field__wrapper:hover,
 .sds-search-field--success .sds-search-field__wrapper:focus-within {
   background-color: var(--sds-status-success-background-default);
-  border-color:     var(--sds-status-success-stroke-default);
+  border-color: var(--sds-status-success-stroke-default);
 }
 
 /* Disabled */
 .sds-search-field--disabled .sds-search-field__wrapper {
   background-color: var(--sds-interactive-fields-background-disabled);
-  border-color:     var(--sds-interactive-fields-stroke-disabled);
+  border-color: var(--sds-interactive-fields-stroke-disabled);
   pointer-events: none;
   position: relative;
 }
@@ -176,16 +177,16 @@
   left: 0;
   right: 0;
   transform: translateY(-50%);
-  color:          var(--sds-interactive-fields-content-suggested);
+  color: var(--sds-interactive-fields-content-suggested);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: inherit;
   transition:
-    top            160ms cubic-bezier(0.4, 0, 0.2, 1),
-    transform      160ms cubic-bezier(0.4, 0, 0.2, 1),
-    font-size      160ms cubic-bezier(0.4, 0, 0.2, 1),
-    line-height    160ms cubic-bezier(0.4, 0, 0.2, 1),
+    top 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    font-size 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    line-height 160ms cubic-bezier(0.4, 0, 0.2, 1),
     letter-spacing 160ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -194,8 +195,8 @@
 .sds-search-field--large.sds-search-field--filled .sds-search-field__label {
   top: 0.625rem;
   transform: translateY(0);
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
@@ -204,15 +205,15 @@
 .sds-search-field--medium.sds-search-field--filled .sds-search-field__label {
   top: 0.375rem;
   transform: translateY(0);
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
 /* ─── Input ─────────────────────────────────────────────────────────────────── */
 
 .sds-search-field__input {
-  color:          var(--sds-interactive-fields-content-default);
+  color: var(--sds-interactive-fields-content-default);
   background: transparent;
   border: none;
   outline: none;
@@ -221,7 +222,7 @@
   width: 100%;
   cursor: inherit;
   transition:
-    opacity    160ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 160ms cubic-bezier(0.4, 0, 0.2, 1),
     max-height 160ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -284,9 +285,9 @@
   pointer-events: none;
   transform: translateY(-0.25rem);
   transition:
-    opacity   120ms ease,
+    opacity 120ms ease,
     transform 120ms ease,
-    color     120ms ease;
+    color 120ms ease;
 }
 
 .sds-search-field__clear:hover {
@@ -327,7 +328,7 @@
 
 .sds-search-field__message {
   margin: 0;
-  color:          var(--sds-neutral-content-tertiary);
+  color: var(--sds-neutral-content-tertiary);
 }
 
 .sds-search-field--error .sds-search-field__message {
@@ -341,8 +342,14 @@
 /* ─── Suggestion listbox ────────────────────────────────────────────────────── */
 
 @keyframes sds-search-field-listbox-enter {
-  from { opacity: 0; transform: scale(0.97); }
-  to   { opacity: 1; transform: scale(1);    }
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .sds-search-field__listbox {
@@ -359,14 +366,13 @@
   min-width: 13.75rem;
   max-height: 18.75rem;
   background-color: var(--sds-neutral-background-elevated);
-  border: var(--sds-border-thickness-neutral-elevated) solid var(--sds-interactive-fields-stroke-default);
+  border: var(--sds-border-thickness-neutral-elevated) solid
+    var(--sds-interactive-fields-stroke-default);
   border-radius: var(--sds-radius-large);
-  box-shadow:
-    calc(var(--sds-effects-elevated-shadow-x) * 1px)
+  box-shadow: calc(var(--sds-effects-elevated-shadow-x) * 1px)
     calc(var(--sds-effects-elevated-shadow-y) * 1px)
     calc(var(--sds-effects-elevated-shadow-blur) * 1px)
-    calc(var(--sds-effects-elevated-shadow-spread) * 1px)
-    var(--sds-effects-dropshadow-elevated);
+    calc(var(--sds-effects-elevated-shadow-spread) * 1px) var(--sds-effects-dropshadow-elevated);
   box-sizing: border-box;
   overflow-y: auto;
   overscroll-behavior: contain;

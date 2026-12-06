@@ -39,7 +39,16 @@ type Story = StoryObj;
 function DirectionReadout() {
   const dir = useDirection();
   return (
-    <div style={{ fontFamily: 'monospace', fontSize: 14, padding: '8px 12px', background: 'var(--sds-neutral-background-subtle, #e1e6f0)', borderRadius: 8, display: 'inline-block' }}>
+    <div
+      style={{
+        fontFamily: 'monospace',
+        fontSize: 14,
+        padding: '8px 12px',
+        background: 'var(--sds-neutral-background-subtle, #e1e6f0)',
+        borderRadius: 8,
+        display: 'inline-block',
+      }}
+    >
       useDirection() → <strong>"{dir}"</strong>
     </div>
   );
@@ -90,7 +99,8 @@ export const UseDirectionHook: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'When called outside a `<DirectionProvider>`, `useDirection()` safely returns `"ltr"` — no error thrown.',
+        story:
+          'When called outside a `<DirectionProvider>`, `useDirection()` safely returns `"ltr"` — no error thrown.',
       },
     },
   },

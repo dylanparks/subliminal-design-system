@@ -30,11 +30,11 @@
 /* ─── Outer wrapper ──────────────────────────────────────────────────────────── */
 
 .sds-popover {
-  z-index:        9000;
-  opacity:        0;
+  z-index: 9000;
+  opacity: 0;
   pointer-events: none;
   transition:
-    opacity   150ms ease,
+    opacity 150ms ease,
     transform 150ms ease;
 }
 
@@ -45,45 +45,53 @@
 
 /* ── Directional enter offset ────────────────────────────────────────────────── */
 
-.sds-popover--top    { transform: translateY(4px);  }
-.sds-popover--bottom { transform: translateY(-4px); }
-.sds-popover--left   { transform: translateX(4px);  }
-.sds-popover--right  { transform: translateX(-4px); }
+.sds-popover--top {
+  transform: translateY(4px);
+}
+.sds-popover--bottom {
+  transform: translateY(-4px);
+}
+.sds-popover--left {
+  transform: translateX(4px);
+}
+.sds-popover--right {
+  transform: translateX(-4px);
+}
 
 .sds-popover--visible {
-  opacity:        1;
+  opacity: 1;
   pointer-events: auto;
-  transform:      translate(0, 0);
+  transform: translate(0, 0);
 }
 
 /* ─── Popup card ─────────────────────────────────────────────────────────────── */
 
 .sds-popover__popup {
-  position:      relative;
-  width:         14.375rem;
-  padding:       0.75rem 1rem;
+  position: relative;
+  width: 14.375rem;
+  padding: 0.75rem 1rem;
   border-radius: var(--sds-radius-xsmall);
-  background:    var(--sds-neutral-background-elevated);
-  outline:       var(--sds-border-thickness-neutral-elevated) solid var(--sds-neutral-stroke-elevated);
-  box-shadow:    var(--sds-effect-static-element-elevated-box-shadow);
+  background: var(--sds-neutral-background-elevated);
+  outline: var(--sds-border-thickness-neutral-elevated) solid var(--sds-neutral-stroke-elevated);
+  box-shadow: var(--sds-effect-static-element-elevated-box-shadow);
 }
 
 /* ─── Close button ───────────────────────────────────────────────────────────── */
 
 .sds-popover__close {
-  position:         absolute;
-  top:              0.5rem;
+  position: absolute;
+  top: 0.5rem;
   inset-inline-end: 0.5rem;
-  display:     flex;
+  display: flex;
   align-items: center;
-  padding:     0.25rem;
-  border:      none;
-  background:  transparent;
-  cursor:      pointer;
-  color:       var(--sds-interactive-secondary-hollow-content-default);
+  padding: 0.25rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--sds-interactive-secondary-hollow-content-default);
   border-radius: var(--sds-radius-xxsmall);
-  transition:  color 120ms ease;
-  outline:     none;
+  transition: color 120ms ease;
+  outline: none;
 }
 
 .sds-popover__close:hover {
@@ -97,21 +105,21 @@
 /* ─── Body (title + description) ─────────────────────────────────────────────── */
 
 .sds-popover__body {
-  display:        flex;
+  display: flex;
   flex-direction: column;
-  gap:            0.125rem;
+  gap: 0.125rem;
   /* Leave room for close button when it's present */
   padding-inline-end: 1.25rem;
 }
 
 .sds-popover__title {
   display: block;
-  color:   var(--sds-neutral-content-primary);
+  color: var(--sds-neutral-content-primary);
 }
 
 .sds-popover__description {
   display: block;
-  color:   var(--sds-neutral-content-secondary);
+  color: var(--sds-neutral-content-secondary);
 }
 
 /* When only a close button exists (no body), still fill the close button area */
@@ -131,10 +139,9 @@
 }
 
 .sds-popover__caret-stroke {
-  fill:             none;
-  stroke:           var(--sds-neutral-stroke-elevated);
-  stroke-width:     1;
-  stroke-linejoin:  round;
-  stroke-linecap:   round;
+  fill: none;
+  stroke: var(--sds-neutral-stroke-elevated);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
-

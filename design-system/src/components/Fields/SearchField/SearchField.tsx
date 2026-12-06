@@ -1,12 +1,4 @@
-import {
-  ChangeEvent,
-  KeyboardEvent,
-  MouseEvent,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import { ChangeEvent, KeyboardEvent, MouseEvent, useEffect, useId, useRef, useState } from 'react';
 import { SearchIcon, CloseIcon, ErrorIcon, SuccessIcon, CheckIcon } from '../../../icons';
 import './SearchField.css';
 
@@ -66,51 +58,51 @@ export interface SearchFieldProps {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function SearchField({
-  label            = 'Search',
-  placeholder      = 'Search…',
+  label = 'Search',
+  placeholder = 'Search…',
   value,
   defaultValue,
   onChange,
   onSearch,
-  size             = 'large',
-  type             = 'standard',
-  suggestions      = [],
+  size = 'large',
+  type = 'standard',
+  suggestions = [],
   onSuggestionSelect,
-  showIcon         = true,
-  disabled         = false,
-  error            = false,
-  success          = false,
+  showIcon = true,
+  disabled = false,
+  error = false,
+  success = false,
   message,
   name,
   className,
   'aria-label': ariaLabel,
 }: SearchFieldProps) {
   const [internalValue, setInternalValue] = useState(defaultValue ?? '');
-  const [isOpen, setIsOpen]               = useState(false);
-  const [activeIndex, setActiveIndex]     = useState(-1);
-  const [liveText, setLiveText]           = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const [liveText, setLiveText] = useState('');
 
-  const inputRef     = useRef<HTMLInputElement>(null);
-  const listboxRef   = useRef<HTMLUListElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listboxRef = useRef<HTMLUListElement>(null);
   // Prevents the list from reopening immediately after the user dismisses it
   // via Escape or selects a suggestion (both re-focus the input).
-  const suppressRef  = useRef(false);
+  const suppressRef = useRef(false);
   const liveTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const inputId   = useId();
+  const inputId = useId();
   const listboxId = useId();
   const messageId = useId();
 
   const isAutocomplete = type === 'autocomplete';
-  const isControlled   = value !== undefined;
-  const currentValue   = isControlled ? value : internalValue;
-  const isFilled       = currentValue.length > 0;
+  const isControlled = value !== undefined;
+  const currentValue = isControlled ? value : internalValue;
+  const isFilled = currentValue.length > 0;
 
   // Derived: the listbox is visible only when isOpen AND there are suggestions.
   // Using a derived boolean means aria-expanded always reflects actual popup state.
   const isListOpen = isAutocomplete && isOpen && suggestions.length > 0;
 
-  const showError   = error   && !disabled;
+  const showError = error && !disabled;
   const showSuccess = success && !disabled && !error;
   const showMessage = !disabled && !!message;
 
@@ -119,9 +111,9 @@ export function SearchField({
   const rootClasses = [
     'sds-search-field',
     `sds-search-field--${size}`,
-    isFilled    && 'sds-search-field--filled',
-    disabled    && 'sds-search-field--disabled',
-    showError   && 'sds-search-field--error',
+    isFilled && 'sds-search-field--filled',
+    disabled && 'sds-search-field--disabled',
+    showError && 'sds-search-field--error',
     showSuccess && 'sds-search-field--success',
     className,
   ]
@@ -131,9 +123,7 @@ export function SearchField({
   // ── Active option ID (for aria-activedescendant) ───────────────────────────
 
   const activeOptionId =
-    isListOpen && activeIndex >= 0
-      ? `${listboxId}-option-${activeIndex}`
-      : undefined;
+    isListOpen && activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined;
 
   // ── Clear activeIndex when the list closes ─────────────────────────────────
 
@@ -168,9 +158,7 @@ export function SearchField({
     liveTimerRef.current = setTimeout(() => {
       const count = suggestions.length;
       setLiveText(
-        count > 0
-          ? `${count} result${count === 1 ? '' : 's'} available.`
-          : 'No results available.',
+        count > 0 ? `${count} result${count === 1 ? '' : 's'} available.` : 'No results available.',
       );
     }, 1400);
 
@@ -229,7 +217,7 @@ export function SearchField({
             setIsOpen(true);
             setActiveIndex(0);
           } else if (isOpen && len > 0) {
-            setActiveIndex(prev => (prev + 1) % len);
+            setActiveIndex((prev) => (prev + 1) % len);
           }
           return;
         }
@@ -240,7 +228,7 @@ export function SearchField({
             setIsOpen(true);
             setActiveIndex(len - 1);
           } else if (isOpen && len > 0) {
-            setActiveIndex(prev => (prev <= 0 ? len - 1 : prev - 1));
+            setActiveIndex((prev) => (prev <= 0 ? len - 1 : prev - 1));
           }
           return;
         }
@@ -310,20 +298,17 @@ export function SearchField({
 
   return (
     <div className={rootClasses}>
-
       {/*
         Anchor provides the CSS positioning context for the suggestion listbox
         so it can be absolutely placed directly below the wrapper without
         affecting the outer flex layout.
       */}
       <div className="sds-search-field__anchor">
-
         {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events -- mouse shortcut: clicking the field's padding focuses the input, which keyboard users reach directly */}
         <div
           className="sds-search-field__wrapper"
           onClick={!disabled ? () => inputRef.current?.focus() : undefined}
         >
-
           {showIcon && (
             <span className="sds-search-field__icon">
               <SearchIcon />
@@ -418,43 +403,45 @@ export function SearchField({
             className="sds-search-field__listbox"
             hidden={!isListOpen}
           >
-            {isListOpen && suggestions.map((suggestion, index) => (
-              // eslint-disable-next-line jsx-a11y/click-events-have-key-events -- active-descendant listbox: focus stays on the input, which handles the arrow keys and Enter
-              <li
-                key={suggestion}
-                id={`${listboxId}-option-${index}`}
-                role="option"
-                // aria-selected follows the active descendant (WAI-ARIA APG
-                // list-autocomplete; GOV.UK accessible-autocomplete), so AT
-                // announces the option under the keyboard as "selected". The
-                // committed value is already exposed as the input's value; its
-                // checkmark below is a visual-only (aria-hidden) affordance.
-                aria-selected={activeIndex === index}
-                className={[
-                  'sds-menu-item',
-                  suggestion === currentValue && 'sds-menu-item--selected',
-                  activeIndex === index       && 'sds-menu-item--active',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => selectSuggestion(suggestion)}
-              >
-                <span
+            {isListOpen &&
+              suggestions.map((suggestion, index) => (
+                // eslint-disable-next-line jsx-a11y/click-events-have-key-events -- active-descendant listbox: focus stays on the input, which handles the arrow keys and Enter
+                <li
+                  key={suggestion}
+                  id={`${listboxId}-option-${index}`}
+                  role="option"
+                  // aria-selected follows the active descendant (WAI-ARIA APG
+                  // list-autocomplete; GOV.UK accessible-autocomplete), so AT
+                  // announces the option under the keyboard as "selected". The
+                  // committed value is already exposed as the input's value; its
+                  // checkmark below is a visual-only (aria-hidden) affordance.
+                  aria-selected={activeIndex === index}
                   className={[
-                    'sds-menu-item__checkmark',
-                    suggestion === currentValue && 'sds-menu-item__checkmark--selected',
-                  ].filter(Boolean).join(' ')}
-                  aria-hidden="true"
+                    'sds-menu-item',
+                    suggestion === currentValue && 'sds-menu-item--selected',
+                    activeIndex === index && 'sds-menu-item--active',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => selectSuggestion(suggestion)}
                 >
-                  <CheckIcon size={16} />
-                </span>
-                {suggestion}
-              </li>
-            ))}
+                  <span
+                    className={[
+                      'sds-menu-item__checkmark',
+                      suggestion === currentValue && 'sds-menu-item__checkmark--selected',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    aria-hidden="true"
+                  >
+                    <CheckIcon size={16} />
+                  </span>
+                  {suggestion}
+                </li>
+              ))}
           </ul>
         )}
-
       </div>
 
       {/*
@@ -464,24 +451,18 @@ export function SearchField({
         before the user begins navigating.
       */}
       {isAutocomplete && (
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="sds-search-field__live"
-        >
+        <div role="status" aria-live="polite" aria-atomic="true" className="sds-search-field__live">
           {liveText}
         </div>
       )}
 
       {showMessage && (
         <div id={messageId} className="sds-search-field__support">
-          {showError   && <ErrorIcon size={16} />}
+          {showError && <ErrorIcon size={16} />}
           {showSuccess && <SuccessIcon size={16} />}
           <p className="sds-search-field__message sds-text--content-small">{message}</p>
         </div>
       )}
-
     </div>
   );
 }

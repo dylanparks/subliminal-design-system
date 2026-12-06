@@ -50,7 +50,7 @@ describe('Modal', () => {
     render(
       <Modal open title="Title" onClose={noop}>
         <span>Slot content</span>
-      </Modal>
+      </Modal>,
     );
     expect(screen.getByText('Slot content')).toBeInTheDocument();
   });
@@ -59,19 +59,25 @@ describe('Modal', () => {
 
   it('renders the primary action button', () => {
     render(
-      <Modal open title="Title" onClose={noop}
+      <Modal
+        open
+        title="Title"
+        onClose={noop}
         primaryAction={{ label: 'Confirm', onClick: noop }}
-      />
+      />,
     );
     expect(screen.getByRole('button', { name: 'Confirm' })).toBeInTheDocument();
   });
 
   it('renders both action buttons', () => {
     render(
-      <Modal open title="Title" onClose={noop}
-        primaryAction={{ label: 'Save',   onClick: noop }}
+      <Modal
+        open
+        title="Title"
+        onClose={noop}
+        primaryAction={{ label: 'Save', onClick: noop }}
         secondaryAction={{ label: 'Discard', onClick: noop }}
-      />
+      />,
     );
     expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Discard' })).toBeInTheDocument();
@@ -80,9 +86,7 @@ describe('Modal', () => {
   it('calls primaryAction.onClick when clicked', async () => {
     const onClick = vi.fn();
     render(
-      <Modal open title="Title" onClose={noop}
-        primaryAction={{ label: 'Submit', onClick }}
-      />
+      <Modal open title="Title" onClose={noop} primaryAction={{ label: 'Submit', onClick }} />,
     );
     await userEvent.click(screen.getByRole('button', { name: 'Submit' }));
     expect(onClick).toHaveBeenCalledOnce();
@@ -116,19 +120,26 @@ describe('Modal', () => {
 
   it('renders an image when imageSrc is provided', () => {
     render(
-      <Modal open title="Title" onClose={noop}
+      <Modal
+        open
+        title="Title"
+        onClose={noop}
         imageSrc="https://example.com/img.jpg"
         imageAlt="A scenic photo"
-      />
+      />,
     );
     expect(screen.getByAltText('A scenic photo')).toBeInTheDocument();
   });
 
   it('renders the round dismiss button over the image in image variant', () => {
     render(
-      <Modal open title="Title" onClose={noop} dismissible
+      <Modal
+        open
+        title="Title"
+        onClose={noop}
+        dismissible
         imageSrc="https://example.com/img.jpg"
-      />
+      />,
     );
     expect(screen.getByRole('button', { name: 'Close modal' })).toBeInTheDocument();
   });
@@ -163,11 +174,7 @@ describe('Modal', () => {
   });
 
   it('applies the image modifier class when imageSrc is provided', () => {
-    render(
-      <Modal open title="Title" onClose={noop}
-        imageSrc="https://example.com/img.jpg"
-      />
-    );
+    render(<Modal open title="Title" onClose={noop} imageSrc="https://example.com/img.jpg" />);
     expect(document.querySelector('.sds-modal--image')).toBeInTheDocument();
   });
 

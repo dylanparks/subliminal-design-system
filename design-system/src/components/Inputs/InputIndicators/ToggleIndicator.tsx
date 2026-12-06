@@ -44,9 +44,9 @@ export function ToggleIndicator({
   const classes = [
     'sds-toggle-indicator',
     size === 'medium' && 'sds-toggle-indicator--medium',
-    checked           && 'sds-toggle-indicator--checked',
-    isOnMedia         && 'sds-toggle-indicator--on-media',
-    disabled          && 'sds-toggle-indicator--disabled',
+    checked && 'sds-toggle-indicator--checked',
+    isOnMedia && 'sds-toggle-indicator--on-media',
+    disabled && 'sds-toggle-indicator--disabled',
     className,
   ]
     .filter(Boolean)

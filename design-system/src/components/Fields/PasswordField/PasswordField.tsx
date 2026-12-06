@@ -1,5 +1,19 @@
-import { ChangeEvent, KeyboardEvent, MouseEvent, useId, useLayoutEffect, useRef, useState } from 'react';
-import { CloseIcon, ErrorIcon, SuccessIcon, VisibilityIcon, VisibilityOffIcon } from '../../../icons';
+import {
+  ChangeEvent,
+  KeyboardEvent,
+  MouseEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
+import {
+  CloseIcon,
+  ErrorIcon,
+  SuccessIcon,
+  VisibilityIcon,
+  VisibilityOffIcon,
+} from '../../../icons';
 import './PasswordField.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -50,43 +64,43 @@ export interface PasswordFieldProps {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function PasswordField({
-  label       = 'Input label',
+  label = 'Input label',
   placeholder = 'Placeholder content',
   value,
   defaultValue,
   onChange,
-  size        = 'large',
-  disabled    = false,
-  error       = false,
-  success     = false,
+  size = 'large',
+  disabled = false,
+  error = false,
+  success = false,
   message,
   name,
-  autoComplete   = 'current-password',
+  autoComplete = 'current-password',
   className,
   'aria-label': ariaLabel,
   visible,
   defaultVisible = false,
   onVisibleChange,
 }: PasswordFieldProps) {
-  const [internalValue,   setInternalValue]   = useState(defaultValue ?? '');
+  const [internalValue, setInternalValue] = useState(defaultValue ?? '');
   const [internalVisible, setInternalVisible] = useState(defaultVisible);
-  const inputRef       = useRef<HTMLInputElement>(null);
-  const inputId        = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const inputId = useId();
   // Saved cursor position from just before the input type flips password→text.
   // text inputs expose selectionStart; password inputs do not, so we save it
   // while we still can (on hide) and restore it after re-render (on show).
   const savedCursorPos = useRef<number | null>(null);
 
-  const isControlled        = value !== undefined;
+  const isControlled = value !== undefined;
   const isVisibleControlled = visible !== undefined;
-  const currentValue        = isControlled ? value : internalValue;
-  const showPassword        = isVisibleControlled ? visible : internalVisible;
+  const currentValue = isControlled ? value : internalValue;
+  const showPassword = isVisibleControlled ? visible : internalVisible;
 
-  const isFilled        = currentValue.length > 0;
+  const isFilled = currentValue.length > 0;
   const isExternalLabel = size === 'small';
 
   // Error takes priority over success; neither applies when disabled.
-  const showError   = error && !disabled;
+  const showError = error && !disabled;
   const showSuccess = success && !disabled && !error;
 
   // Support group shown whenever there is a message and the field is not disabled.
@@ -97,9 +111,9 @@ export function PasswordField({
   const rootClasses = [
     'sds-password-field',
     `sds-password-field--${size}`,
-    isFilled    && 'sds-password-field--filled',
-    disabled    && 'sds-password-field--disabled',
-    showError   && 'sds-password-field--error',
+    isFilled && 'sds-password-field--filled',
+    disabled && 'sds-password-field--disabled',
+    showError && 'sds-password-field--error',
     showSuccess && 'sds-password-field--success',
     className,
   ]
@@ -167,10 +181,12 @@ export function PasswordField({
 
   return (
     <div className={rootClasses}>
-
       {/* External label — small size only */}
       {isExternalLabel && (
-        <label htmlFor={inputId} className="sds-password-field__label sds-password-field__label--external sds-text--content-medium">
+        <label
+          htmlFor={inputId}
+          className="sds-password-field__label sds-password-field__label--external sds-text--content-medium"
+        >
           {label}
         </label>
       )}
@@ -237,7 +253,7 @@ export function PasswordField({
 
       {showSupport && (
         <div id={`${inputId}-support`} className="sds-password-field__support">
-          {showError   && <ErrorIcon size={16} />}
+          {showError && <ErrorIcon size={16} />}
           {showSuccess && <SuccessIcon size={16} />}
           <p className="sds-password-field__message sds-text--content-small">{message}</p>
         </div>

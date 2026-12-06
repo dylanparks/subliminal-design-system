@@ -1,11 +1,4 @@
-import {
-  ChangeEvent,
-  KeyboardEvent,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react';
+import { ChangeEvent, KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { KeyboardArrowDownIcon, CloseIcon, SuccessIcon, ErrorIcon } from '../../../icons';
@@ -55,58 +48,57 @@ export interface ComboboxProps {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function Combobox({
-  label         = 'Select',
+  label = 'Select',
   value,
   defaultValue,
   onChange,
-  options       = [],
-  placeholder   = '',
-  size          = 'large',
-  disabled      = false,
-  error         = false,
-  success       = false,
+  options = [],
+  placeholder = '',
+  size = 'large',
+  disabled = false,
+  error = false,
+  success = false,
   message,
   name,
   className,
   'aria-label': ariaLabel,
 }: ComboboxProps) {
-
   // ── Value — controlled vs uncontrolled ────────────────────────────────────
-  const isControlled   = value !== undefined;
+  const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState(defaultValue ?? '');
-  const currentValue   = isControlled ? (value ?? '') : internalValue;
-  const selectedLabel  = options.find(o => o.value === currentValue)?.label ?? '';
+  const currentValue = isControlled ? (value ?? '') : internalValue;
+  const selectedLabel = options.find((o) => o.value === currentValue)?.label ?? '';
 
   // ── Input / filter state ──────────────────────────────────────────────────
-  const [inputText,   setInputText]   = useState(selectedLabel);
-  const [isOpen,      setIsOpen]      = useState(false);
+  const [inputText, setInputText] = useState(selectedLabel);
+  const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
-  const [isFocused,   setIsFocused]   = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
 
   // Sync inputText when the controlled value changes externally.
   useEffect(() => {
-    setInputText(options.find(o => o.value === currentValue)?.label ?? '');
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    setInputText(options.find((o) => o.value === currentValue)?.label ?? '');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentValue]);
 
   // ── Filtered options ──────────────────────────────────────────────────────
   // Filter when the user has typed something different from the committed label.
-  const isFiltering      = isOpen && inputText !== selectedLabel;
-  const filteredOptions  = isFiltering
-    ? options.filter(o => o.label.toLowerCase().includes(inputText.toLowerCase()))
+  const isFiltering = isOpen && inputText !== selectedLabel;
+  const filteredOptions = isFiltering
+    ? options.filter((o) => o.label.toLowerCase().includes(inputText.toLowerCase()))
     : options;
 
   // ── Derived state ─────────────────────────────────────────────────────────
   // "Filled" = a value is selected OR the user has typed something — either
   // causes the floating label to stay raised.
-  const isFilled    = currentValue.length > 0 || inputText.length > 0;
-  const showError   = error   && !disabled;
+  const isFilled = currentValue.length > 0 || inputText.length > 0;
+  const showError = error && !disabled;
   const showSuccess = success && !disabled && !error;
   const showSupport = !disabled && !!message;
 
   // ── IDs ───────────────────────────────────────────────────────────────────
-  const fieldId   = useId();
-  const inputId   = `${fieldId}-input`;
+  const fieldId = useId();
+  const inputId = `${fieldId}-input`;
   const listboxId = `${fieldId}-listbox`;
   const supportId = `${fieldId}-support`;
 
@@ -118,9 +110,9 @@ export function Combobox({
 
   // ── Refs ──────────────────────────────────────────────────────────────────
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const inputRef   = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const listboxRef = useRef<HTMLDivElement>(null);
-  const statusRef  = useRef<HTMLSpanElement>(null);
+  const statusRef = useRef<HTMLSpanElement>(null);
 
   // ── Listbox positioning ───────────────────────────────────────────────────
   // Computed synchronously in openList() so the portal renders with the correct
@@ -198,14 +190,18 @@ export function Combobox({
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
-        if (!isOpen) { openList(); setActiveIndex(0); }
-        else setActiveIndex(i => Math.min(i + 1, filteredOptions.length - 1));
+        if (!isOpen) {
+          openList();
+          setActiveIndex(0);
+        } else setActiveIndex((i) => Math.min(i + 1, filteredOptions.length - 1));
         break;
 
       case 'ArrowUp':
         e.preventDefault();
-        if (!isOpen) { openList(); setActiveIndex(filteredOptions.length - 1); }
-        else setActiveIndex(i => (i <= 0 ? filteredOptions.length - 1 : i - 1));
+        if (!isOpen) {
+          openList();
+          setActiveIndex(filteredOptions.length - 1);
+        } else setActiveIndex((i) => (i <= 0 ? filteredOptions.length - 1 : i - 1));
         break;
 
       case 'Enter':
@@ -230,11 +226,17 @@ export function Combobox({
         break;
 
       case 'Home':
-        if (isOpen) { e.preventDefault(); setActiveIndex(0); }
+        if (isOpen) {
+          e.preventDefault();
+          setActiveIndex(0);
+        }
         break;
 
       case 'End':
-        if (isOpen) { e.preventDefault(); setActiveIndex(filteredOptions.length - 1); }
+        if (isOpen) {
+          e.preventDefault();
+          setActiveIndex(filteredOptions.length - 1);
+        }
         break;
 
       case 'Tab':
@@ -250,7 +252,8 @@ export function Combobox({
       if (
         wrapperRef.current?.contains(e.target as Node) ||
         listboxRef.current?.contains(e.target as Node)
-      ) return;
+      )
+        return;
       setIsOpen(false);
       setActiveIndex(-1);
       setInputText(selectedLabel);
@@ -264,13 +267,13 @@ export function Combobox({
   // Width is matched to the wrapper so the listbox aligns flush with the field.
   useEffect(() => {
     if (!isOpen || !wrapperRef.current || !listboxRef.current) return;
-    const anchor     = wrapperRef.current;
+    const anchor = wrapperRef.current;
     const floatingEl = listboxRef.current;
 
     const cleanup = autoUpdate(anchor, floatingEl, () => {
       computePosition(anchor, floatingEl, {
         placement: 'bottom-start',
-        strategy:  'fixed',
+        strategy: 'fixed',
         middleware: [offset(4), flip({ padding: 8 }), shift({ padding: 8 })],
       }).then(({ x, y }) => {
         setListboxStyle({ position: 'fixed', top: y, left: x, width: anchor.offsetWidth });
@@ -286,13 +289,13 @@ export function Combobox({
   // so all preceding options are visible above it.
   useEffect(() => {
     if (!isOpen || !listboxRef.current || !currentValue) return;
-    const listEl     = listboxRef.current;
+    const listEl = listboxRef.current;
     const selectedEl = listEl.querySelector<HTMLElement>('.sds-menu-item--selected');
     if (!selectedEl) return;
     const listRect = listEl.getBoundingClientRect();
     const itemRect = selectedEl.getBoundingClientRect();
     listEl.scrollTop = listEl.scrollTop + itemRect.bottom - listRect.bottom;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   // ── Scroll highlighted option into view ───────────────────────────────────
@@ -305,49 +308,50 @@ export function Combobox({
   const rootClasses = [
     'sds-combobox',
     `sds-combobox--${size}`,
-    isFilled    && 'sds-combobox--filled',
-    isOpen      && 'sds-combobox--open',
-    disabled    && 'sds-combobox--disabled',
-    showError   && 'sds-combobox--error',
+    isFilled && 'sds-combobox--filled',
+    isOpen && 'sds-combobox--open',
+    disabled && 'sds-combobox--disabled',
+    showError && 'sds-combobox--error',
     showSuccess && 'sds-combobox--success',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   // ── Shared input props ────────────────────────────────────────────────────
   const inputProps = {
-    ref:          inputRef,
-    id:           inputId,
-    type:         'text' as const,
-    className:    'sds-combobox__input sds-text--content-medium',
+    ref: inputRef,
+    id: inputId,
+    type: 'text' as const,
+    className: 'sds-combobox__input sds-text--content-medium',
     // WAI-ARIA Combobox pattern (APG 1.2)
-    role:                  'combobox'  as const,
-    'aria-expanded':       isOpen,
-    'aria-haspopup':       'listbox'   as const,
-    'aria-autocomplete':   'list'      as const,
-    'aria-controls':       isOpen ? listboxId : undefined,
+    role: 'combobox' as const,
+    'aria-expanded': isOpen,
+    'aria-haspopup': 'listbox' as const,
+    'aria-autocomplete': 'list' as const,
+    'aria-controls': isOpen ? listboxId : undefined,
     'aria-activedescendant': activeDescendant,
-    'aria-invalid':        showError ? (true as const) : undefined,
-    'aria-describedby':    showSupport ? supportId : undefined,
-    value:        inputText,
+    'aria-invalid': showError ? (true as const) : undefined,
+    'aria-describedby': showSupport ? supportId : undefined,
+    value: inputText,
     // Small: placeholder always visible (external label, input always shown).
     // Large/medium: only shown while focused (floating label covers the space otherwise).
-    placeholder:  (size === 'small' || isFocused) ? placeholder : '',
-    onFocus:      () => setIsFocused(true),
-    onBlur:       () => setIsFocused(false),
+    placeholder: size === 'small' || isFocused ? placeholder : '',
+    onFocus: () => setIsFocused(true),
+    onBlur: () => setIsFocused(false),
     disabled,
-    autoComplete: 'off'   as const,
-    spellCheck:   false,
-    onChange:     handleInputChange,
-    onKeyDown:    handleKeyDown,
+    autoComplete: 'off' as const,
+    spellCheck: false,
+    onChange: handleInputChange,
+    onKeyDown: handleKeyDown,
     // Open list on click; keep focus on this input.
-    onClick:      () => openList(),
+    onClick: () => openList(),
   };
 
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
     <div className={rootClasses}>
-
       {/* Hidden input for form submission */}
       {name && <input type="hidden" name={name} value={currentValue} />}
 
@@ -371,7 +375,6 @@ export function Combobox({
           openList();
         }}
       >
-
         {/* Large / medium: floating label + input */}
         {size !== 'small' && (
           <div className="sds-combobox__inner">
@@ -388,9 +391,7 @@ export function Combobox({
         )}
 
         {/* Small: input only — label is rendered above */}
-        {size === 'small' && (
-          <input {...inputProps} aria-label={ariaLabel ?? label} />
-        )}
+        {size === 'small' && <input {...inputProps} aria-label={ariaLabel ?? label} />}
 
         {/* Clear button — shown when filled + focused, or in error/success */}
         {!disabled && (
@@ -430,74 +431,79 @@ export function Combobox({
       </div>
 
       {/* ── Listbox dropdown (portal-rendered for z-index isolation) ──────── */}
-      {isOpen && createPortal(
-        <div
-          ref={listboxRef}
-          id={listboxId}
-          role="listbox"
-          aria-label={ariaLabel ?? label}
-          className="sds-combobox__listbox"
-          style={listboxStyle}
-        >
-          {filteredOptions.length === 0 ? (
-            /*
-             * aria-live="polite" ensures screen readers announce when the
-             * filter produces no results (WCAG SC 4.1.3).
-             */
-            <div className="sds-combobox__no-options sds-text--content-medium" aria-live="polite">
-              No options found
-            </div>
-          ) : (
-            filteredOptions.map((option, index) => (
-              // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- active-descendant listbox: focus stays on the input, which handles the arrow keys and Enter
-              <div
-                key={option.value}
-                id={`${listboxId}-${option.value}`}
-                role="option"
-                // aria-selected follows the active descendant (WAI-ARIA APG
-                // editable combobox with list autocomplete), so AT announces
-                // the highlighted option as "selected". The committed value is
-                // exposed as the input's value; its checkmark below is a
-                // visual-only (aria-hidden) affordance.
-                aria-selected={index === activeIndex}
-                className={[
-                  'sds-menu-item',
-                  option.value === currentValue && 'sds-menu-item--selected',
-                  index === activeIndex         && 'sds-menu-item--active',
-                ].filter(Boolean).join(' ')}
-                // Prevent the input from losing focus when clicking an option.
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => handleSelect(option)}
-                onMouseEnter={() => setActiveIndex(index)}
-              >
-                {/*
+      {isOpen &&
+        createPortal(
+          <div
+            ref={listboxRef}
+            id={listboxId}
+            role="listbox"
+            aria-label={ariaLabel ?? label}
+            className="sds-combobox__listbox"
+            style={listboxStyle}
+          >
+            {filteredOptions.length === 0 ? (
+              /*
+               * aria-live="polite" ensures screen readers announce when the
+               * filter produces no results (WCAG SC 4.1.3).
+               */
+              <div className="sds-combobox__no-options sds-text--content-medium" aria-live="polite">
+                No options found
+              </div>
+            ) : (
+              filteredOptions.map((option, index) => (
+                // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- active-descendant listbox: focus stays on the input, which handles the arrow keys and Enter
+                <div
+                  key={option.value}
+                  id={`${listboxId}-${option.value}`}
+                  role="option"
+                  // aria-selected follows the active descendant (WAI-ARIA APG
+                  // editable combobox with list autocomplete), so AT announces
+                  // the highlighted option as "selected". The committed value is
+                  // exposed as the input's value; its checkmark below is a
+                  // visual-only (aria-hidden) affordance.
+                  aria-selected={index === activeIndex}
+                  className={[
+                    'sds-menu-item',
+                    option.value === currentValue && 'sds-menu-item--selected',
+                    index === activeIndex && 'sds-menu-item--active',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  // Prevent the input from losing focus when clicking an option.
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => handleSelect(option)}
+                  onMouseEnter={() => setActiveIndex(index)}
+                >
+                  {/*
                   Checkmark slot — always occupies a 20×20 space so label text
                   stays horizontally aligned regardless of selection state,
                   mirroring the Menu component's checkmark pattern.
                 */}
-                <span
-                  className={[
-                    'sds-menu-item__checkmark',
-                    option.value === currentValue && 'sds-menu-item__checkmark--selected',
-                  ].filter(Boolean).join(' ')}
-                  aria-hidden="true"
-                >
-                  <svg viewBox="0 -960 960 960" width="20" height="20" fill="currentColor">
-                    <path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z" />
-                  </svg>
-                </span>
-                <span className="sds-menu-item__content">{option.label}</span>
-              </div>
-            ))
-          )}
-        </div>,
-        document.body,
-      )}
+                  <span
+                    className={[
+                      'sds-menu-item__checkmark',
+                      option.value === currentValue && 'sds-menu-item__checkmark--selected',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    aria-hidden="true"
+                  >
+                    <svg viewBox="0 -960 960 960" width="20" height="20" fill="currentColor">
+                      <path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z" />
+                    </svg>
+                  </span>
+                  <span className="sds-menu-item__content">{option.label}</span>
+                </div>
+              ))
+            )}
+          </div>,
+          document.body,
+        )}
 
       {/* ── Support group — status icon + message ─────────────────────────── */}
       {showSupport && (
         <div id={supportId} className="sds-combobox__support">
-          {showError   && <ErrorIcon size={16} />}
+          {showError && <ErrorIcon size={16} />}
           {showSuccess && <SuccessIcon size={16} />}
           <p className="sds-combobox__message sds-text--content-small">{message}</p>
         </div>

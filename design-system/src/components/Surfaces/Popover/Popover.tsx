@@ -61,9 +61,9 @@ export interface PopoverProps {
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const CARET_W           = 12; // caret base width
-const CARET_H           = 6;  // caret height
-const EXIT_MS           = 150;
+const CARET_W = 12; // caret base width
+const CARET_H = 6; // caret height
+const EXIT_MS = 150;
 const HOVER_CLOSE_DELAY = 100;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -74,43 +74,51 @@ function parseSide(placement: Placement): Side {
 
 function sideToPlacement(side: PopoverSide, dir: 'ltr' | 'rtl'): Placement {
   if (side === 'start') return dir === 'rtl' ? 'right' : 'left';
-  if (side === 'end')   return dir === 'rtl' ? 'left'  : 'right';
+  if (side === 'end') return dir === 'rtl' ? 'left' : 'right';
   return side as Placement;
 }
 
 function caretStyle(side: Side, x?: number, y?: number): React.CSSProperties {
   switch (side) {
-    case 'top':    return { position: 'absolute', bottom: -CARET_H, left: x };
-    case 'bottom': return { position: 'absolute', top:    -CARET_H, left: x };
-    case 'left':   return { position: 'absolute', right:  -CARET_H, top:  y };
-    case 'right':  return { position: 'absolute', left:   -CARET_H, top:  y };
+    case 'top':
+      return { position: 'absolute', bottom: -CARET_H, left: x };
+    case 'bottom':
+      return { position: 'absolute', top: -CARET_H, left: x };
+    case 'left':
+      return { position: 'absolute', right: -CARET_H, top: y };
+    case 'right':
+      return { position: 'absolute', left: -CARET_H, top: y };
   }
 }
 
 function caretDims(side: Side): { w: number; h: number } {
-  return (side === 'left' || side === 'right')
+  return side === 'left' || side === 'right'
     ? { w: CARET_H, h: CARET_W }
     : { w: CARET_W, h: CARET_H };
 }
 
 function caretPaths(side: Side, w: number, h: number): { fill: string; stroke: string } {
   switch (side) {
-    case 'top':    return {
-      fill:   `M0,-1 L${w},-1 L${w / 2},${h} Z`,
-      stroke: `M0,0 L${w / 2},${h} L${w},0`,
-    };
-    case 'bottom': return {
-      fill:   `M0,${h + 1} L${w},${h + 1} L${w / 2},0 Z`,
-      stroke: `M0,${h} L${w / 2},0 L${w},${h}`,
-    };
-    case 'left':   return {
-      fill:   `M-1,0 L-1,${h} L${w},${h / 2} Z`,
-      stroke: `M0,0 L${w},${h / 2} L0,${h}`,
-    };
-    case 'right':  return {
-      fill:   `M${w + 1},0 L${w + 1},${h} L0,${h / 2} Z`,
-      stroke: `M${w},0 L0,${h / 2} L${w},${h}`,
-    };
+    case 'top':
+      return {
+        fill: `M0,-1 L${w},-1 L${w / 2},${h} Z`,
+        stroke: `M0,0 L${w / 2},${h} L${w},0`,
+      };
+    case 'bottom':
+      return {
+        fill: `M0,${h + 1} L${w},${h + 1} L${w / 2},0 Z`,
+        stroke: `M0,${h} L${w / 2},0 L${w},${h}`,
+      };
+    case 'left':
+      return {
+        fill: `M-1,0 L-1,${h} L${w},${h / 2} Z`,
+        stroke: `M0,0 L${w},${h / 2} L0,${h}`,
+      };
+    case 'right':
+      return {
+        fill: `M${w + 1},0 L${w + 1},${h} L0,${h / 2} Z`,
+        stroke: `M${w},0 L0,${h / 2} L${w},${h}`,
+      };
   }
 }
 
@@ -132,26 +140,26 @@ export function Popover({
 }: PopoverProps) {
   const popupId = useId();
   const titleId = useId();
-  const descId  = useId();
+  const descId = useId();
 
   const triggerRef = useRef<HTMLElement>(null);
-  const popupRef   = useRef<HTMLDivElement>(null);
-  const arrowRef   = useRef<SVGSVGElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
+  const arrowRef = useRef<SVGSVGElement>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const isControlled = controlledOpen !== undefined;
-  const isOpen       = isControlled ? controlledOpen : internalOpen;
+  const isOpen = isControlled ? controlledOpen : internalOpen;
 
-  const [mounted,    setMounted]    = useState(isOpen);
-  const [visible,    setVisible]    = useState(false);
+  const [mounted, setMounted] = useState(isOpen);
+  const [visible, setVisible] = useState(false);
   const [activeSide, setActiveSide] = useState<Side>(() =>
-    side === 'start' || side === 'end' ? 'left' : side as Side
+    side === 'start' || side === 'end' ? 'left' : (side as Side),
   );
   const [arrowPos, setArrowPos] = useState<{ x?: number; y?: number }>({});
 
-  const dir       = useDirection();
+  const dir = useDirection();
   const placement = sideToPlacement(side, dir);
 
   // ── Open/close state ────────────────────────────────────────────────────────
@@ -176,13 +184,13 @@ export function Popover({
 
   const reposition = useCallback(() => {
     const trigger = triggerRef.current;
-    const popup   = popupRef.current;
+    const popup = popupRef.current;
     const arrowEl = arrowRef.current;
     if (!trigger || !popup || !arrowEl) return;
 
     computePosition(trigger, popup, {
       placement: placement as Placement,
-      strategy:  'fixed',
+      strategy: 'fixed',
       middleware: [
         offset(CARET_H + 4),
         flip({ padding: 8 }),
@@ -192,7 +200,7 @@ export function Popover({
     }).then(({ x, y, placement: resolved, middlewareData }) => {
       if (!popup) return;
       popup.style.left = `${x}px`;
-      popup.style.top  = `${y}px`;
+      popup.style.top = `${y}px`;
       const side = parseSide(resolved);
       setActiveSide(side);
       const a = middlewareData.arrow;
@@ -203,10 +211,10 @@ export function Popover({
   useEffect(() => {
     if (!mounted) return;
     const trigger = triggerRef.current;
-    const popup   = popupRef.current;
+    const popup = popupRef.current;
     if (!trigger || !popup) return;
 
-    const rafId   = requestAnimationFrame(() => setVisible(true));
+    const rafId = requestAnimationFrame(() => setVisible(true));
     const cleanup = autoUpdate(trigger, popup, reposition);
     cleanupRef.current = cleanup;
 
@@ -236,7 +244,8 @@ export function Popover({
       if (
         popupRef.current?.contains(e.target as Node) ||
         triggerRef.current?.contains(e.target as Node)
-      ) return;
+      )
+        return;
       changeOpen(false);
     }
 
@@ -248,19 +257,22 @@ export function Popover({
     }
 
     document.addEventListener('mousedown', onMouseDown);
-    document.addEventListener('keydown',   onKeyDown);
+    document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('mousedown', onMouseDown);
-      document.removeEventListener('keydown',   onKeyDown);
+      document.removeEventListener('keydown', onKeyDown);
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted]);
 
   // Cleanup autoUpdate on unmount
-  useEffect(() => () => {
-    clearTimeout(hoverTimer.current);
-    cleanupRef.current?.();
-  }, []);
+  useEffect(
+    () => () => {
+      clearTimeout(hoverTimer.current);
+      cleanupRef.current?.();
+    },
+    [],
+  );
 
   // ── Hover handlers ──────────────────────────────────────────────────────────
 
@@ -289,7 +301,7 @@ export function Popover({
 
   // ── Trigger injection ───────────────────────────────────────────────────────
 
-  const child         = Children.only(children);
+  const child = Children.only(children);
   const existingProps = child.props as Record<string, unknown>;
 
   function compose<E>(handler: (e: E) => void, existing: unknown): (e: E) => void {
@@ -300,92 +312,100 @@ export function Popover({
   }
 
   const trigger = cloneElement(child as ReactElement<Record<string, unknown>>, {
-    ref:             triggerRef,
+    ref: triggerRef,
     'aria-expanded': isOpen,
     'aria-controls': mounted ? popupId : undefined,
     'aria-haspopup': 'dialog',
-    onClick:       compose<MouseEvent<HTMLElement>>(
-      () => { if (!disabled) changeOpen(!isOpen); },
-      existingProps.onClick,
+    onClick: compose<MouseEvent<HTMLElement>>(() => {
+      if (!disabled) changeOpen(!isOpen);
+    }, existingProps.onClick),
+    onMouseEnter: compose<MouseEvent<HTMLElement>>(
+      handleTriggerMouseEnter,
+      existingProps.onMouseEnter,
     ),
-    onMouseEnter: compose<MouseEvent<HTMLElement>>(handleTriggerMouseEnter, existingProps.onMouseEnter),
-    onMouseLeave: compose<MouseEvent<HTMLElement>>(handleTriggerMouseLeave, existingProps.onMouseLeave),
+    onMouseLeave: compose<MouseEvent<HTMLElement>>(
+      handleTriggerMouseLeave,
+      existingProps.onMouseLeave,
+    ),
   });
 
   // ── Render ──────────────────────────────────────────────────────────────────
 
   const hasTitle = Boolean(title);
-  const hasDesc  = Boolean(description);
-  const { w, h }         = caretDims(activeSide);
+  const hasDesc = Boolean(description);
+  const { w, h } = caretDims(activeSide);
   const { fill, stroke } = caretPaths(activeSide, w, h);
 
   return (
     <>
       {trigger}
-      {mounted && createPortal(
-        <div
-          ref={popupRef}
-          id={popupId}
-          role="dialog"
-          aria-labelledby={hasTitle ? titleId : undefined}
-          aria-describedby={hasDesc ? descId : undefined}
-          tabIndex={-1}
-          className={[
-            'sds-popover',
-            `sds-popover--${activeSide}`,
-            visible && 'sds-popover--visible',
-            className,
-          ].filter(Boolean).join(' ')}
-          style={{ position: 'fixed' }}
-          onMouseEnter={handlePopupMouseEnter}
-          onMouseLeave={handlePopupMouseLeave}
-        >
-          <div className="sds-popover__popup">
-            {showCloseButton && (
-              <button
-                type="button"
-                className="sds-popover__close"
-                aria-label="Close"
-                onClick={() => {
-                  changeOpen(false);
-                  triggerRef.current?.focus();
-                }}
-              >
-                <CloseIcon size={16} />
-              </button>
-            )}
-
-            {content ?? (
-              <div className="sds-popover__body">
-                {hasTitle && (
-                  <span id={titleId} className="sds-popover__title sds-text--subtitle-medium">
-                    {title}
-                  </span>
-                )}
-                {hasDesc && (
-                  <span id={descId} className="sds-popover__description sds-text--content-small">
-                    {description}
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
-
-          <svg
-            ref={arrowRef}
-            className="sds-popover__caret"
-            width={w}
-            height={h}
-            viewBox={`0 0 ${w} ${h}`}
-            aria-hidden="true"
-            style={caretStyle(activeSide, arrowPos.x, arrowPos.y)}
+      {mounted &&
+        createPortal(
+          <div
+            ref={popupRef}
+            id={popupId}
+            role="dialog"
+            aria-labelledby={hasTitle ? titleId : undefined}
+            aria-describedby={hasDesc ? descId : undefined}
+            tabIndex={-1}
+            className={[
+              'sds-popover',
+              `sds-popover--${activeSide}`,
+              visible && 'sds-popover--visible',
+              className,
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            style={{ position: 'fixed' }}
+            onMouseEnter={handlePopupMouseEnter}
+            onMouseLeave={handlePopupMouseLeave}
           >
-            <path className="sds-popover__caret-fill"   d={fill}   />
-            <path className="sds-popover__caret-stroke" d={stroke} />
-          </svg>
-        </div>,
-        document.body,
-      )}
+            <div className="sds-popover__popup">
+              {showCloseButton && (
+                <button
+                  type="button"
+                  className="sds-popover__close"
+                  aria-label="Close"
+                  onClick={() => {
+                    changeOpen(false);
+                    triggerRef.current?.focus();
+                  }}
+                >
+                  <CloseIcon size={16} />
+                </button>
+              )}
+
+              {content ?? (
+                <div className="sds-popover__body">
+                  {hasTitle && (
+                    <span id={titleId} className="sds-popover__title sds-text--subtitle-medium">
+                      {title}
+                    </span>
+                  )}
+                  {hasDesc && (
+                    <span id={descId} className="sds-popover__description sds-text--content-small">
+                      {description}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <svg
+              ref={arrowRef}
+              className="sds-popover__caret"
+              width={w}
+              height={h}
+              viewBox={`0 0 ${w} ${h}`}
+              aria-hidden="true"
+              style={caretStyle(activeSide, arrowPos.x, arrowPos.y)}
+            >
+              <path className="sds-popover__caret-fill" d={fill} />
+              <path className="sds-popover__caret-stroke" d={stroke} />
+            </svg>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

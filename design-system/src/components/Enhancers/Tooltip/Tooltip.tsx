@@ -54,7 +54,7 @@ export interface TooltipProps {
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const CARET_W = 12; // triangle base width
-const CARET_H = 6;  // triangle height
+const CARET_H = 6; // triangle height
 const EXIT_MS = 120;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -64,22 +64,22 @@ function parseSide(placement: Placement): Side {
 }
 
 // Position the SVG arrow element adjacent to the popup on the correct side.
-function caretStyle(
-  side: Side,
-  x?: number,
-  y?: number,
-): React.CSSProperties {
+function caretStyle(side: Side, x?: number, y?: number): React.CSSProperties {
   switch (side) {
-    case 'top':    return { position: 'absolute', bottom: -CARET_H, left: x };
-    case 'bottom': return { position: 'absolute', top:    -CARET_H, left: x };
-    case 'left':   return { position: 'absolute', right:  -CARET_H, top:  y };
-    case 'right':  return { position: 'absolute', left:   -CARET_H, top:  y };
+    case 'top':
+      return { position: 'absolute', bottom: -CARET_H, left: x };
+    case 'bottom':
+      return { position: 'absolute', top: -CARET_H, left: x };
+    case 'left':
+      return { position: 'absolute', right: -CARET_H, top: y };
+    case 'right':
+      return { position: 'absolute', left: -CARET_H, top: y };
   }
 }
 
 // SVG width/height — horizontal sides (top/bottom) are wider than tall; vertical sides swap.
 function caretDims(side: Side): { w: number; h: number } {
-  return (side === 'left' || side === 'right')
+  return side === 'left' || side === 'right'
     ? { w: CARET_H, h: CARET_W }
     : { w: CARET_W, h: CARET_H };
 }
@@ -89,22 +89,26 @@ function caretDims(side: Side): { w: number; h: number } {
 // outer sides — not the base — matching Base UI's ArrowOuterStroke pattern.
 function caretPaths(side: Side, w: number, h: number): { fill: string; stroke: string } {
   switch (side) {
-    case 'top':    return {
-      fill:   `M0,-1 L${w},-1 L${w / 2},${h} Z`,
-      stroke: `M0,0 L${w / 2},${h} L${w},0`,
-    };
-    case 'bottom': return {
-      fill:   `M0,${h + 1} L${w},${h + 1} L${w / 2},0 Z`,
-      stroke: `M0,${h} L${w / 2},0 L${w},${h}`,
-    };
-    case 'left':   return {
-      fill:   `M-1,0 L-1,${h} L${w},${h / 2} Z`,
-      stroke: `M0,0 L${w},${h / 2} L0,${h}`,
-    };
-    case 'right':  return {
-      fill:   `M${w + 1},0 L${w + 1},${h} L0,${h / 2} Z`,
-      stroke: `M${w},0 L0,${h / 2} L${w},${h}`,
-    };
+    case 'top':
+      return {
+        fill: `M0,-1 L${w},-1 L${w / 2},${h} Z`,
+        stroke: `M0,0 L${w / 2},${h} L${w},0`,
+      };
+    case 'bottom':
+      return {
+        fill: `M0,${h + 1} L${w},${h + 1} L${w / 2},0 Z`,
+        stroke: `M0,${h} L${w / 2},0 L${w},${h}`,
+      };
+    case 'left':
+      return {
+        fill: `M-1,0 L-1,${h} L${w},${h / 2} Z`,
+        stroke: `M0,0 L${w},${h / 2} L0,${h}`,
+      };
+    case 'right':
+      return {
+        fill: `M${w + 1},0 L${w + 1},${h} L0,${h / 2} Z`,
+        stroke: `M${w},0 L0,${h / 2} L${w},${h}`,
+      };
   }
 }
 
@@ -117,33 +121,39 @@ export function Tooltip({
   delay = 600,
   disabled = false,
 }: TooltipProps) {
-  const dir        = useDirection();
+  const dir = useDirection();
   const physicalSide: Side =
-    side === 'start' ? (dir === 'rtl' ? 'right' : 'left')
-    : side === 'end' ? (dir === 'rtl' ? 'left' : 'right')
-    : side;
-  const id         = useId();
+    side === 'start'
+      ? dir === 'rtl'
+        ? 'right'
+        : 'left'
+      : side === 'end'
+        ? dir === 'rtl'
+          ? 'left'
+          : 'right'
+        : side;
+  const id = useId();
   const triggerRef = useRef<HTMLElement>(null);
-  const popupRef   = useRef<HTMLDivElement>(null);
-  const caretRef   = useRef<SVGSVGElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
+  const caretRef = useRef<SVGSVGElement>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
-  const openTimer  = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const openTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const [mounted,     setMounted]     = useState(false);
-  const [visible,     setVisible]     = useState(false);
-  const [activeSide,  setActiveSide]  = useState<Side>(physicalSide);
+  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [activeSide, setActiveSide] = useState<Side>(physicalSide);
   const [caretOffset, setCaretOffset] = useState<{ x?: number; y?: number }>({});
 
   const reposition = useCallback(() => {
     const trigger = triggerRef.current;
-    const popup   = popupRef.current;
+    const popup = popupRef.current;
     const caretEl = caretRef.current;
     if (!trigger || !popup || !caretEl) return;
 
     computePosition(trigger, popup, {
       placement: physicalSide as Placement,
-      strategy:  'fixed',
+      strategy: 'fixed',
       middleware: [
         offset(8),
         flip({ padding: 8 }),
@@ -153,7 +163,7 @@ export function Tooltip({
     }).then(({ x, y, placement, middlewareData }) => {
       if (!popup) return;
       popup.style.left = `${x}px`;
-      popup.style.top  = `${y}px`;
+      popup.style.top = `${y}px`;
       setActiveSide(parseSide(placement));
       const a = middlewareData.arrow;
       setCaretOffset({ x: a?.x, y: a?.y });
@@ -163,10 +173,10 @@ export function Tooltip({
   useEffect(() => {
     if (!mounted) return;
     const trigger = triggerRef.current;
-    const popup   = popupRef.current;
+    const popup = popupRef.current;
     if (!trigger || !popup) return;
 
-    const rafId   = requestAnimationFrame(() => setVisible(true));
+    const rafId = requestAnimationFrame(() => setVisible(true));
     const cleanup = autoUpdate(trigger, popup, reposition);
     cleanupRef.current = cleanup;
 
@@ -177,11 +187,14 @@ export function Tooltip({
     };
   }, [mounted, reposition]);
 
-  useEffect(() => () => {
-    clearTimeout(openTimer.current);
-    clearTimeout(closeTimer.current);
-    cleanupRef.current?.();
-  }, []);
+  useEffect(
+    () => () => {
+      clearTimeout(openTimer.current);
+      clearTimeout(closeTimer.current);
+      cleanupRef.current?.();
+    },
+    [],
+  );
 
   function openTooltip() {
     clearTimeout(closeTimer.current);
@@ -221,7 +234,9 @@ export function Tooltip({
     openTooltip();
   }
 
-  function handleBlur()  { closeTooltip(); }
+  function handleBlur() {
+    closeTooltip();
+  }
 
   function handleKeyDown(e: KeyboardEvent<HTMLElement>) {
     if (e.key === 'Escape') closeTooltip();
@@ -229,7 +244,7 @@ export function Tooltip({
 
   // ── Clone child to inject ref + aria + events ───────────────────────────────
 
-  const child         = Children.only(children);
+  const child = Children.only(children);
   const existingProps = child.props as Record<string, unknown>;
 
   function compose<E>(handler: (e: E) => void, existing: unknown): (e: E) => void {
@@ -240,55 +255,58 @@ export function Tooltip({
   }
 
   const trigger = cloneElement(child as ReactElement<Record<string, unknown>>, {
-    ref:                triggerRef,
+    ref: triggerRef,
     'aria-describedby': mounted ? id : (existingProps['aria-describedby'] ?? undefined),
     onMouseEnter: compose<MouseEvent<HTMLElement>>(handleMouseEnter, existingProps.onMouseEnter),
     onMouseLeave: compose<MouseEvent<HTMLElement>>(handleMouseLeave, existingProps.onMouseLeave),
-    onFocus:      compose<FocusEvent<HTMLElement>>(handleFocus,      existingProps.onFocus),
-    onBlur:       compose<FocusEvent<HTMLElement>>(handleBlur,       existingProps.onBlur),
-    onKeyDown:    compose<KeyboardEvent<HTMLElement>>(handleKeyDown, existingProps.onKeyDown),
+    onFocus: compose<FocusEvent<HTMLElement>>(handleFocus, existingProps.onFocus),
+    onBlur: compose<FocusEvent<HTMLElement>>(handleBlur, existingProps.onBlur),
+    onKeyDown: compose<KeyboardEvent<HTMLElement>>(handleKeyDown, existingProps.onKeyDown),
   });
 
-  const { w, h }        = caretDims(activeSide);
+  const { w, h } = caretDims(activeSide);
   const { fill, stroke } = caretPaths(activeSide, w, h);
 
   return (
     <>
       {trigger}
-      {mounted && createPortal(
-        <div
-          ref={popupRef}
-          id={id}
-          role="tooltip"
-          className={[
-            'sds-tooltip',
-            `sds-tooltip--${activeSide}`,
-            visible && 'sds-tooltip--visible',
-          ].filter(Boolean).join(' ')}
-          style={{ position: 'fixed' }}
-        >
+      {mounted &&
+        createPortal(
           <div
-            className="sds-tooltip__popup"
-            onMouseEnter={handlePopupMouseEnter}
-            onMouseLeave={handlePopupMouseLeave}
+            ref={popupRef}
+            id={id}
+            role="tooltip"
+            className={[
+              'sds-tooltip',
+              `sds-tooltip--${activeSide}`,
+              visible && 'sds-tooltip--visible',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            style={{ position: 'fixed' }}
           >
-            <span className="sds-tooltip__text sds-text--content-small">{content}</span>
-          </div>
-          <svg
-            ref={caretRef}
-            className="sds-tooltip__caret"
-            width={w}
-            height={h}
-            viewBox={`0 0 ${w} ${h}`}
-            aria-hidden="true"
-            style={caretStyle(activeSide, caretOffset.x, caretOffset.y)}
-          >
-            <path className="sds-tooltip__caret-fill"   d={fill}   />
-            <path className="sds-tooltip__caret-stroke" d={stroke} />
-          </svg>
-        </div>,
-        document.body,
-      )}
+            <div
+              className="sds-tooltip__popup"
+              onMouseEnter={handlePopupMouseEnter}
+              onMouseLeave={handlePopupMouseLeave}
+            >
+              <span className="sds-tooltip__text sds-text--content-small">{content}</span>
+            </div>
+            <svg
+              ref={caretRef}
+              className="sds-tooltip__caret"
+              width={w}
+              height={h}
+              viewBox={`0 0 ${w} ${h}`}
+              aria-hidden="true"
+              style={caretStyle(activeSide, caretOffset.x, caretOffset.y)}
+            >
+              <path className="sds-tooltip__caret-fill" d={fill} />
+              <path className="sds-tooltip__caret-stroke" d={stroke} />
+            </svg>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

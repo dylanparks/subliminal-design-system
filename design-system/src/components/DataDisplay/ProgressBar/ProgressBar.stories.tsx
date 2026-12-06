@@ -40,16 +40,16 @@ const meta: Meta<typeof ProgressBar> = {
     message: {
       control: 'text',
     },
-    min:       { table: { disable: true } },
-    max:       { table: { disable: true } },
+    min: { table: { disable: true } },
+    max: { table: { disable: true } },
     className: { table: { disable: true } },
   },
   args: {
-    value:     40,
-    label:     'Uploading…',
+    value: 40,
+    label: 'Uploading…',
     showValue: false,
-    error:     false,
-    success:   false,
+    error: false,
+    success: false,
   },
   decorators: [
     (Story) => (
@@ -75,11 +75,22 @@ export const Indeterminate: Story = {
 };
 
 export const Error: Story = {
-  args: { error: true, label: 'Upload failed', showValue: true, message: 'Upload failed. Please try again.' },
+  args: {
+    error: true,
+    label: 'Upload failed',
+    showValue: true,
+    message: 'Upload failed. Please try again.',
+  },
 };
 
 export const Success: Story = {
-  args: { success: true, value: 100, label: 'Upload complete', showValue: true, message: 'File uploaded successfully.' },
+  args: {
+    success: true,
+    value: 100,
+    label: 'Upload complete',
+    showValue: true,
+    message: 'File uploaded successfully.',
+  },
 };
 
 export const NoLabel: Story = {

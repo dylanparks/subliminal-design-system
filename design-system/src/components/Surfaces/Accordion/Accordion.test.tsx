@@ -222,7 +222,7 @@ describe('Accordion — sizes', () => {
           <AccordionTrigger>Alpha</AccordionTrigger>
           <AccordionPanel>Panel A</AccordionPanel>
         </AccordionItem>
-      </Accordion>
+      </Accordion>,
     );
     expect(container.querySelector('.sds-accordion-item--medium')).toBeInTheDocument();
   });

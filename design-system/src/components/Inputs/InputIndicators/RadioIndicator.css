@@ -21,22 +21,23 @@
 
 .sds-radio-indicator {
   flex-shrink: 0;
-  display:     flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing:  border-box;
+  box-sizing: border-box;
   border-radius: 50%;
 
-  width:  var(--sds-size-custom-radio-large);
+  width: var(--sds-size-custom-radio-large);
   height: var(--sds-size-custom-radio-large);
 
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-default);
-  border: var(--sds-border-thickness-interactive-secondary-inactive) solid var(--sds-interactive-secondary-hollow-stroke-inactive-default);
+  border: var(--sds-border-thickness-interactive-secondary-inactive) solid
+    var(--sds-interactive-secondary-hollow-stroke-inactive-default);
 
   transition:
     background-color 120ms ease,
-    border-color     120ms ease,
-    box-shadow       120ms ease;
+    border-color 120ms ease,
+    box-shadow 120ms ease;
 }
 
 /* ─── Inner dot (selected state) ─────────────────────────────────────────────── */
@@ -44,7 +45,7 @@
 .sds-radio-indicator--selected::after {
   content: '';
   display: block;
-  width:  0.625rem;
+  width: 0.625rem;
   height: 0.625rem;
   border-radius: 50%;
   background-color: var(--sds-interactive-secondary-filled-content-default);
@@ -53,12 +54,12 @@
 /* ─── Medium size ────────────────────────────────────────────────────────────── */
 
 .sds-radio-indicator--medium {
-  width:  var(--sds-size-custom-radio-medium);
+  width: var(--sds-size-custom-radio-medium);
   height: var(--sds-size-custom-radio-medium);
 }
 
 .sds-radio-indicator--medium.sds-radio-indicator--selected::after {
-  width:  0.5rem;
+  width: 0.5rem;
   height: 0.5rem;
 }
 
@@ -66,7 +67,7 @@
 
 .sds-radio-indicator--selected {
   background-color: var(--sds-interactive-secondary-filled-background-default);
-  border-color:     var(--sds-interactive-secondary-filled-background-default);
+  border-color: var(--sds-interactive-secondary-filled-background-default);
 }
 
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
@@ -77,12 +78,12 @@
 
 .sds-radio-indicator--disabled:not(.sds-radio-indicator--selected) {
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-disabled);
-  border-color:     var(--sds-interactive-secondary-hollow-stroke-inactive-disabled);
+  border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-disabled);
 }
 
 .sds-radio-indicator--disabled.sds-radio-indicator--selected {
   background-color: var(--sds-interactive-secondary-filled-background-disabled);
-  border-color:     var(--sds-interactive-secondary-filled-background-disabled);
+  border-color: var(--sds-interactive-secondary-filled-background-disabled);
 }
 
 .sds-radio-indicator--disabled.sds-radio-indicator--selected::after {
@@ -93,34 +94,34 @@
 
 .sds-radio-indicator--error:not(.sds-radio-indicator--selected) {
   background-color: var(--sds-status-error-background-default);
-  border-color:     var(--sds-status-error-stroke-default);
+  border-color: var(--sds-status-error-stroke-default);
 }
 
 .sds-radio-indicator--error.sds-radio-indicator--selected {
   background-color: var(--sds-interactive-negative-filled-background-default);
-  border-color:     var(--sds-interactive-negative-filled-background-default);
+  border-color: var(--sds-interactive-negative-filled-background-default);
 }
 
 /* ─── On Media ───────────────────────────────────────────────────────────────── */
 
 .sds-radio-indicator--on-media {
-  width:  var(--sds-size-custom-radio-large);
+  width: var(--sds-size-custom-radio-large);
   height: var(--sds-size-custom-radio-large);
 }
 
 .sds-radio-indicator--medium.sds-radio-indicator--on-media {
-  width:  var(--sds-size-custom-radio-medium);
+  width: var(--sds-size-custom-radio-medium);
   height: var(--sds-size-custom-radio-medium);
 }
 
 .sds-radio-indicator--on-media:not(.sds-radio-indicator--selected) {
   background-color: var(--sds-interactive-static-hollow-background-inactive-default);
-  border-color:     var(--sds-interactive-static-hollow-stroke-inactive-default);
+  border-color: var(--sds-interactive-static-hollow-stroke-inactive-default);
 }
 
 .sds-radio-indicator--on-media.sds-radio-indicator--selected {
   background-color: var(--sds-interactive-static-filled-background-default);
-  border-color:     var(--sds-interactive-static-filled-background-default);
+  border-color: var(--sds-interactive-static-filled-background-default);
 }
 
 .sds-radio-indicator--on-media.sds-radio-indicator--selected::after {
@@ -129,12 +130,12 @@
 
 .sds-radio-indicator--on-media.sds-radio-indicator--disabled:not(.sds-radio-indicator--selected) {
   background-color: var(--sds-interactive-static-hollow-background-inactive-disabled);
-  border-color:     var(--sds-interactive-static-hollow-stroke-inactive-disabled);
+  border-color: var(--sds-interactive-static-hollow-stroke-inactive-disabled);
 }
 
 .sds-radio-indicator--on-media.sds-radio-indicator--disabled.sds-radio-indicator--selected {
   background-color: var(--sds-interactive-static-filled-background-disabled);
-  border-color:     var(--sds-interactive-static-filled-background-disabled);
+  border-color: var(--sds-interactive-static-filled-background-disabled);
 }
 
 .sds-radio-indicator--on-media.sds-radio-indicator--disabled.sds-radio-indicator--selected::after {

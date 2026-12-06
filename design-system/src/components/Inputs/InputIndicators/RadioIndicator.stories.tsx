@@ -9,7 +9,7 @@ const meta: Meta<typeof RadioIndicator> = {
     docs: {
       description: {
         component:
-          'A purely visual radio indicator used inside Radio components. Interactive states (hover, focus ring, pressed) are driven by the parent component\'s CSS — this component only responds to prop-driven state modifiers.',
+          "A purely visual radio indicator used inside Radio components. Interactive states (hover, focus ring, pressed) are driven by the parent component's CSS — this component only responds to prop-driven state modifiers.",
       },
     },
   },
@@ -20,7 +20,7 @@ const meta: Meta<typeof RadioIndicator> = {
       table: { defaultValue: { summary: 'false' } },
     },
     selected: { table: { disable: true } },
-    onMedia:  { table: { disable: true } },
+    onMedia: { table: { disable: true } },
     size: {
       control: 'select',
       options: ['large', 'medium'],
@@ -44,11 +44,11 @@ const meta: Meta<typeof RadioIndicator> = {
     },
   },
   args: {
-    checked:   false,
-    size:      'large',
-    isStatic:  false,
-    disabled:  false,
-    error:     false,
+    checked: false,
+    size: 'large',
+    isStatic: false,
+    disabled: false,
+    error: false,
   },
 };
 

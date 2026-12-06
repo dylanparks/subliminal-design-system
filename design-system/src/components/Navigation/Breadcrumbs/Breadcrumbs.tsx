@@ -53,20 +53,17 @@ export function Breadcrumbs({
 
   const shouldCollapse = maxItems !== undefined && items.length > maxItems;
   // Always keep last 3 items visible: second-to-last link, last link, current page
-  const visibleItems  = shouldCollapse ? items.slice(-3) : items;
+  const visibleItems = shouldCollapse ? items.slice(-3) : items;
   const collapsedItems = shouldCollapse ? items.slice(0, -3) : [];
 
   return (
     <nav
       aria-label={ariaLabel}
-      className={[
-        'sds-breadcrumbs',
-        isStatic && 'sds-breadcrumbs--static',
-        className,
-      ].filter(Boolean).join(' ')}
+      className={['sds-breadcrumbs', isStatic && 'sds-breadcrumbs--static', className]
+        .filter(Boolean)
+        .join(' ')}
     >
       <ol className="sds-breadcrumbs__list">
-
         {/* ── Overflow button ────────────────────────────────────────────── */}
         {shouldCollapse && (
           <>

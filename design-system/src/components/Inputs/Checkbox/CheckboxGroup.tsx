@@ -122,26 +122,24 @@ export function CheckboxGroup({
   const rootClasses = [
     'sds-checkbox-group',
     size === 'medium' && 'sds-checkbox-group--medium',
-    error             && 'sds-checkbox-group--error',
+    error && 'sds-checkbox-group--error',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <CheckboxGroupContext.Provider value={{
-      value:        resolvedValue,
-      onItemChange,
-      onAllChange,
-      groupDisabled: disabled,
-      allValues,
-      labelId:      label ? labelId : undefined,
-    }}>
-      <div
-        className={rootClasses}
-        role="group"
-        aria-labelledby={label ? labelId : undefined}
-      >
+    <CheckboxGroupContext.Provider
+      value={{
+        value: resolvedValue,
+        onItemChange,
+        onAllChange,
+        groupDisabled: disabled,
+        allValues,
+        labelId: label ? labelId : undefined,
+      }}
+    >
+      <div className={rootClasses} role="group" aria-labelledby={label ? labelId : undefined}>
         {label && (
           <div id={labelId} className="sds-checkbox-group__label-slot">
             {label}
@@ -157,9 +155,7 @@ export function CheckboxGroup({
           </div>
         )}
 
-        <div className="sds-checkbox-group__items">
-          {children}
-        </div>
+        <div className="sds-checkbox-group__items">{children}</div>
       </div>
     </CheckboxGroupContext.Provider>
   );

@@ -23,7 +23,6 @@
  * Selected, disabled states are JS-applied modifier classes.
  */
 
-
 /* ─── Menu container ────────────────────────────────────────────────────────── */
 
 /*
@@ -39,14 +38,13 @@
   display: flex;
   flex-direction: row;
   background-color: var(--sds-neutral-background-elevated);
-  border: var(--sds-border-thickness-neutral-elevated) solid var(--sds-interactive-fields-stroke-default);
+  border: var(--sds-border-thickness-neutral-elevated) solid
+    var(--sds-interactive-fields-stroke-default);
   border-radius: var(--sds-radius-large);
-  box-shadow:
-    calc(var(--sds-effects-elevated-shadow-x) * 1px)
+  box-shadow: calc(var(--sds-effects-elevated-shadow-x) * 1px)
     calc(var(--sds-effects-elevated-shadow-y) * 1px)
     calc(var(--sds-effects-elevated-shadow-blur) * 1px)
-    calc(var(--sds-effects-elevated-shadow-spread) * 1px)
-    var(--sds-effects-dropshadow-elevated);
+    calc(var(--sds-effects-elevated-shadow-spread) * 1px) var(--sds-effects-dropshadow-elevated);
   overflow: hidden;
   box-sizing: border-box;
 
@@ -63,7 +61,7 @@
   opacity: 1;
   transform: scale(1);
   transition:
-    opacity   140ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 140ms cubic-bezier(0.4, 0, 0.2, 1),
     transform 140ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -141,13 +139,13 @@
   list-style: none;
 
   /* Typography — owned here so all consumers (Menu, Combobox, TimePicker) inherit it */
-  font-family:    var(--sds-typography-font-family-content);
-  font-size:      var(--sds-typography-font-size-content-medium);
-  font-weight:    var(--sds-typography-font-weight-content);
-  line-height:    var(--sds-typography-line-height-content-medium);
+  font-family: var(--sds-typography-font-family-content);
+  font-size: var(--sds-typography-font-size-content-medium);
+  font-weight: var(--sds-typography-font-weight-content);
+  line-height: var(--sds-typography-line-height-content-medium);
   letter-spacing: var(--sds-typography-letter-spacing-content-medium);
 
-  color:           var(--sds-interactive-fields-content-default);
+  color: var(--sds-interactive-fields-content-default);
 
   /* Interaction */
   cursor: pointer;
@@ -175,8 +173,8 @@
 
 /* Selected / active state — the Interactive/Medium style (Figma): its family, weight and spacing. Size and line height already match content-medium. */
 .sds-menu-item--selected .sds-menu-item__content {
-  font-family:    var(--sds-typography-font-family-interactive);
-  font-weight:    var(--sds-typography-font-weight-interactive);
+  font-family: var(--sds-typography-font-family-interactive);
+  font-weight: var(--sds-typography-font-weight-interactive);
   letter-spacing: var(--sds-typography-letter-spacing-interactive-medium);
 }
 
@@ -204,16 +202,19 @@
  */
 
 /* Unchecked indicator: hover */
-.sds-menu-item:hover:not(.sds-menu-item--disabled) .sds-checkbox-indicator:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-menu-item:hover:not(.sds-menu-item--disabled)
+  .sds-checkbox-indicator:not(.sds-checkbox-indicator--checked):not(
+    .sds-checkbox-indicator--indeterminate
+  ) {
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-hover);
-  border-color:     var(--sds-interactive-secondary-hollow-stroke-inactive-hover);
+  border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-hover);
 }
 
 /* Checked / indeterminate indicator: hover */
 .sds-menu-item:hover:not(.sds-menu-item--disabled) .sds-checkbox-indicator--checked,
 .sds-menu-item:hover:not(.sds-menu-item--disabled) .sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-secondary-filled-background-hover);
-  border-color:     var(--sds-interactive-secondary-filled-background-hover);
+  border-color: var(--sds-interactive-secondary-filled-background-hover);
 }
 
 /* ─── Leading icon slot ─────────────────────────────────────────────────────── */
@@ -249,7 +250,7 @@
 /* Tag: pill-shaped badge with a count or label */
 .sds-menu-item__suffix--tag {
   background-color: var(--sds-neutral-background-subtle);
-  color:            var(--sds-neutral-content-secondary);
+  color: var(--sds-neutral-content-secondary);
   padding: 0.125rem 0.375rem;
   border-radius: var(--sds-radius-large); /* full pill */
   white-space: nowrap;
@@ -257,7 +258,7 @@
 
 /* Text: keyboard shortcut or secondary label */
 .sds-menu-item__suffix--text {
-  color:           var(--sds-neutral-content-tertiary);
+  color: var(--sds-neutral-content-tertiary);
   white-space: nowrap;
 }
 
@@ -329,8 +330,8 @@
 }
 
 /* Drop indicator line — shown via data-drop-position set by internal drag handlers */
-.sds-menu-item--configure[data-drop-position="before"]::before,
-.sds-menu-item--configure[data-drop-position="after"]::after {
+.sds-menu-item--configure[data-drop-position='before']::before,
+.sds-menu-item--configure[data-drop-position='after']::after {
   content: '';
   position: absolute;
   left: 0;
@@ -341,11 +342,11 @@
   z-index: 1;
 }
 
-.sds-menu-item--configure[data-drop-position="before"]::before {
+.sds-menu-item--configure[data-drop-position='before']::before {
   top: -0.0625rem;
 }
 
-.sds-menu-item--configure[data-drop-position="after"]::after {
+.sds-menu-item--configure[data-drop-position='after']::after {
   bottom: -0.0625rem;
 }
 
@@ -386,4 +387,3 @@
 .sds-menu-item__toggle-zone:focus-visible {
   box-shadow: inset 0 0 0 var(--sds-border-thickness-focus-ring) var(--sds-effects-focus-ring);
 }
-

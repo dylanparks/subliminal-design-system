@@ -42,14 +42,15 @@
   flex-direction: row;
   align-items: center;
   width: 100%;
-  border: var(--sds-border-thickness-field-medium) solid var(--sds-interactive-fields-stroke-default);
+  border: var(--sds-border-thickness-field-medium) solid
+    var(--sds-interactive-fields-stroke-default);
   background-color: var(--sds-interactive-fields-background-default);
   box-sizing: border-box;
   cursor: pointer;
   outline: none;
   transition:
     background-color 120ms ease,
-    border-color     120ms ease;
+    border-color 120ms ease;
 }
 
 .sds-timepicker:not(.sds-timepicker--disabled):not(.sds-timepicker--open)
@@ -163,10 +164,10 @@
   right: 0;
   transform: translateY(-50%);
   transition:
-    top           160ms cubic-bezier(0.4, 0, 0.2, 1),
-    transform     160ms cubic-bezier(0.4, 0, 0.2, 1),
-    font-size     160ms cubic-bezier(0.4, 0, 0.2, 1),
-    line-height   160ms cubic-bezier(0.4, 0, 0.2, 1),
+    top 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    font-size 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    line-height 160ms cubic-bezier(0.4, 0, 0.2, 1),
     letter-spacing 160ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -174,8 +175,8 @@
 .sds-timepicker--large.sds-timepicker--filled .sds-timepicker__label {
   top: 0.625rem;
   transform: translateY(0);
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
@@ -183,8 +184,8 @@
 .sds-timepicker--medium.sds-timepicker--filled .sds-timepicker__label {
   top: 0.375rem;
   transform: translateY(0);
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
@@ -207,7 +208,7 @@
   max-height: 0;
   opacity: 0;
   transition:
-    opacity    160ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 160ms cubic-bezier(0.4, 0, 0.2, 1),
     max-height 160ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -256,9 +257,9 @@
   pointer-events: none;
   transform: translateY(-0.25rem);
   transition:
-    opacity   120ms ease,
+    opacity 120ms ease,
     transform 120ms ease,
-    color     120ms ease;
+    color 120ms ease;
 }
 
 .sds-timepicker__clear:hover {
@@ -271,7 +272,6 @@
   pointer-events: auto;
   transform: translateY(0);
 }
-
 
 /* ─── Backdrop (portal-rendered) ────────────────────────────── */
 
@@ -288,14 +288,13 @@
   position: fixed;
   z-index: 1300;
   background-color: var(--sds-neutral-background-elevated);
-  border: var(--sds-border-thickness-neutral-elevated) solid var(--sds-interactive-fields-stroke-default);
+  border: var(--sds-border-thickness-neutral-elevated) solid
+    var(--sds-interactive-fields-stroke-default);
   border-radius: var(--sds-radius-large);
-  box-shadow:
-    calc(var(--sds-effects-elevated-shadow-x) * 1px)
+  box-shadow: calc(var(--sds-effects-elevated-shadow-x) * 1px)
     calc(var(--sds-effects-elevated-shadow-y) * 1px)
     calc(var(--sds-effects-elevated-shadow-blur) * 1px)
-    calc(var(--sds-effects-elevated-shadow-spread) * 1px)
-    var(--sds-effects-dropshadow-elevated);
+    calc(var(--sds-effects-elevated-shadow-spread) * 1px) var(--sds-effects-dropshadow-elevated);
   box-sizing: border-box;
   outline: none;
   display: flex;
@@ -309,7 +308,7 @@
   transform-origin: top left;
 }
 
-[dir="rtl"] .sds-timepicker__popover {
+[dir='rtl'] .sds-timepicker__popover {
   transform-origin: top right;
 }
 
@@ -318,7 +317,7 @@
   opacity: 1;
   transform: scale(1);
   transition:
-    opacity   140ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 140ms cubic-bezier(0.4, 0, 0.2, 1),
     transform 140ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 

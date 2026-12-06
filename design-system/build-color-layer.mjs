@@ -50,7 +50,12 @@
  */
 
 import {
-  BRAND_COLLECTION, COLOR_MODE_COLLECTION, readCollection, segment, tidy, relayProblem,
+  BRAND_COLLECTION,
+  COLOR_MODE_COLLECTION,
+  readCollection,
+  segment,
+  tidy,
+  relayProblem,
 } from './build-token-export.mjs';
 
 /**
@@ -59,7 +64,10 @@ import {
  * the gradient is a fixed Subliminal signature for now (decided 2026-11-08). Making it
  * rebrandable means two new Brand tokens and an empty list.
  */
-const FIXED_TO_GLOBALS = new Set(['Accents/Gradient/Primary-start', 'Accents/Gradient/Primary-end']);
+const FIXED_TO_GLOBALS = new Set([
+  'Accents/Gradient/Primary-start',
+  'Accents/Gradient/Primary-end',
+]);
 
 // ─── Naming ───────────────────────────────────────────────────────────────────
 
@@ -88,11 +96,13 @@ const channel = (c) => Math.round(c * 255);
 /** A Figma colour value as CSS: hex when opaque, rgba() otherwise. */
 function cssColor(value) {
   const [r, g, b] = value.components.map(channel);
-  if (value.alpha === 1) return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+  if (value.alpha === 1)
+    return `#${[r, g, b].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
   return `rgba(${r}, ${g}, ${b}, ${tidy(value.alpha)})`;
 }
 
-const isColor = (v) => v && typeof v === 'object' && 'colorSpace' in v && Array.isArray(v.components);
+const isColor = (v) =>
+  v && typeof v === 'object' && 'colorSpace' in v && Array.isArray(v.components);
 
 /** A CSS comment can't contain its own terminator. */
 const comment = (text) => (text ? ` /** ${text.replace(/\*\//g, '* /')} */` : '');
@@ -110,7 +120,9 @@ export function buildColorLayer(dir) {
   // ── Brand ──
   const brandFiles = readCollection(dir, BRAND_COLLECTION);
   if (brandFiles.length !== 1) {
-    throw new Error(`Expected exactly one ${BRAND_COLLECTION} file in ${dir}, found ${brandFiles.length}. Brand is mode-less by design.`);
+    throw new Error(
+      `Expected exactly one ${BRAND_COLLECTION} file in ${dir}, found ${brandFiles.length}. Brand is mode-less by design.`,
+    );
   }
 
   const brand = new Map(); // Figma name → { path, css }
@@ -119,12 +131,20 @@ export function buildColorLayer(dir) {
     const name = path.join('/');
     const where = `${brandFiles[0].file} › ${name}`;
     const bPath = brandColorPath(name);
-    if (!bPath) { errors.push(`${where}: Brand colours must live under Colors/<Light|Dark>/…`); continue; }
-    if (!isColor(token.$value)) { errors.push(`${where}: not a colour value (${JSON.stringify(token.$value).slice(0, 80)})`); continue; }
+    if (!bPath) {
+      errors.push(`${where}: Brand colours must live under Colors/<Light|Dark>/…`);
+      continue;
+    }
+    if (!isColor(token.$value)) {
+      errors.push(`${where}: not a colour value (${JSON.stringify(token.$value).slice(0, 80)})`);
+      continue;
+    }
     // A translucent Brand colour compounds with every opacity derived from it, quietly washing
     // out each state. Brand colours are opaque by contract; opacity belongs in Color mode.
     if (token.$value.alpha !== 1) {
-      errors.push(`${where}: Brand colours must be opaque (alpha is ${tidy(token.$value.alpha)}). Set the solid colour here and put the opacity in Color mode.`);
+      errors.push(
+        `${where}: Brand colours must be opaque (alpha is ${tidy(token.$value.alpha)}). Set the solid colour here and put the opacity in Color mode.`,
+      );
       continue;
     }
     brand.set(name, { path: bPath, css: cssColor(token.$value) });
@@ -137,7 +157,7 @@ export function buildColorLayer(dir) {
   if (light.length !== 1 || dark.length !== 1) {
     throw new Error(
       `Expected one light and one dark ${COLOR_MODE_COLLECTION} mode in ${dir}; found ` +
-      `${JSON.stringify(modeFiles.map((m) => m.mode))}. The dark one is recognised by "dark" in its name.`,
+        `${JSON.stringify(modeFiles.map((m) => m.mode))}. The dark one is recognised by "dark" in its name.`,
     );
   }
 
@@ -154,12 +174,17 @@ export function buildColorLayer(dir) {
       const entry = { iPath: intentPath(path), type: token.$type, description: token.$description };
 
       if (relayProblem(token)) {
-        errors.push(`${where}: Relay couldn't read this value. Re-export, or check the plugin's Diagnostics tab.`);
+        errors.push(
+          `${where}: Relay couldn't read this value. Re-export, or check the plugin's Diagnostics tab.`,
+        );
         continue;
       }
 
       if (token.$type === 'number') {
-        if (typeof token.$value !== 'number') { errors.push(`${where}: not a number (${JSON.stringify(token.$value)})`); continue; }
+        if (typeof token.$value !== 'number') {
+          errors.push(`${where}: not a number (${JSON.stringify(token.$value)})`);
+          continue;
+        }
         // Unitless on purpose: components apply units, e.g. calc(var(--…) * 1px).
         out.set(name, { ...entry, value: String(tidy(token.$value)), kind: 'number' });
         continue;
@@ -168,7 +193,10 @@ export function buildColorLayer(dir) {
         out.set(name, { ...entry, kind: 'boolean' }); // e.g. Images/Images: no CSS meaning yet
         continue;
       }
-      if (token.$type !== 'color') { errors.push(`${where}: unsupported type "${token.$type}"`); continue; }
+      if (token.$type !== 'color') {
+        errors.push(`${where}: unsupported type "${token.$type}"`);
+        continue;
+      }
 
       const composed = ext['com.figma.composedColor'];
       const alias = composed ? composed.colorArg.alias : ext['com.figma.aliasData'];
@@ -177,9 +205,16 @@ export function buildColorLayer(dir) {
       let base;
       if (alias && alias.targetVariableSetName === BRAND_COLLECTION) {
         const b = brand.get(alias.targetVariableName);
-        if (!b) { errors.push(`${where}: points at ${BRAND_COLLECTION}/${alias.targetVariableName}, which isn't an opaque Brand colour in this export`); continue; }
+        if (!b) {
+          errors.push(
+            `${where}: points at ${BRAND_COLLECTION}/${alias.targetVariableName}, which isn't an opaque Brand colour in this export`,
+          );
+          continue;
+        }
         if (b.path[0] !== palette) {
-          errors.push(`${where}: the ${palette} mode uses ${BRAND_COLLECTION}/${alias.targetVariableName}, from the other palette`);
+          errors.push(
+            `${where}: the ${palette} mode uses ${BRAND_COLLECTION}/${alias.targetVariableName}, from the other palette`,
+          );
           continue;
         }
         base = `var(${brandVar(b.path)})`;
@@ -190,14 +225,21 @@ export function buildColorLayer(dir) {
         out.set(name, { ...entry, value: cssColor(token.$value), kind: 'fixed' });
         continue;
       } else {
-        const target = alias ? `${alias.targetVariableSetName ?? '?'}/${alias.targetVariableName}` : 'a literal colour';
-        errors.push(`${where}: derives from ${target}, not from ${BRAND_COLLECTION}, so it would not change on a rebrand. Repoint it at a Brand colour, or (deliberately) add it to FIXED_TO_GLOBALS.`);
+        const target = alias
+          ? `${alias.targetVariableSetName ?? '?'}/${alias.targetVariableName}`
+          : 'a literal colour';
+        errors.push(
+          `${where}: derives from ${target}, not from ${BRAND_COLLECTION}, so it would not change on a rebrand. Repoint it at a Brand colour, or (deliberately) add it to FIXED_TO_GLOBALS.`,
+        );
         continue;
       }
 
       if (composed) {
         const opacity = composed.opacityArg?.value;
-        if (typeof opacity !== 'number') { errors.push(`${where}: composed colour has no numeric opacity`); continue; }
+        if (typeof opacity !== 'number') {
+          errors.push(`${where}: composed colour has no numeric opacity`);
+          continue;
+        }
         out.set(name, {
           ...entry,
           value: `color-mix(in srgb, ${base} var(${mixVar(entry.iPath)}, ${tidy(opacity)}%), transparent)`,
@@ -214,11 +256,15 @@ export function buildColorLayer(dir) {
   const D = resolveMode(dark[0], 'dark');
 
   // Both modes must define the same tokens, or one mode would fall back to the other's values.
-  for (const n of L.keys()) if (!D.has(n)) errors.push(`${dark[0].file}: missing ${n}, which ${light[0].file} defines`);
-  for (const n of D.keys()) if (!L.has(n)) errors.push(`${light[0].file}: missing ${n}, which ${dark[0].file} defines`);
+  for (const n of L.keys())
+    if (!D.has(n)) errors.push(`${dark[0].file}: missing ${n}, which ${light[0].file} defines`);
+  for (const n of D.keys())
+    if (!L.has(n)) errors.push(`${light[0].file}: missing ${n}, which ${dark[0].file} defines`);
 
   if (errors.length > 0) {
-    throw new Error(`The colour layer can't be built from ${dir}:\n${errors.map((e) => `  • ${e}`).join('\n')}`);
+    throw new Error(
+      `The colour layer can't be built from ${dir}:\n${errors.map((e) => `  • ${e}`).join('\n')}`,
+    );
   }
 
   // ── Combine the two modes ──
@@ -232,7 +278,10 @@ export function buildColorLayer(dir) {
     const d = D.get(name);
     const prop = cssVar(l.iPath);
 
-    if (l.kind === 'boolean') { counts.skippedBooleans++; continue; }
+    if (l.kind === 'boolean') {
+      counts.skippedBooleans++;
+      continue;
+    }
 
     if (l.kind === 'number') {
       // Numbers can't use light-dark(), which only accepts colours. They're literals, though,
@@ -245,20 +294,22 @@ export function buildColorLayer(dir) {
     }
 
     const value = l.value === d.value ? l.value : `light-dark(${l.value}, ${d.value})`;
-    const note = l.kind === 'fixed'
-      ? comment(`Fixed: does not follow Brand.${l.description ? ' ' + l.description : ''}`)
-      : comment(l.description);
+    const note =
+      l.kind === 'fixed'
+        ? comment(`Fixed: does not follow Brand.${l.description ? ' ' + l.description : ''}`)
+        : comment(l.description);
     colorLines.push(`  ${prop}: ${value};${note}`);
     counts[l.kind === 'alias' ? 'aliases' : l.kind]++;
     intentPaths.push(l.iPath);
   }
 
   const brandEntries = [...brand.values()];
-  const byPalette = (p) => brandEntries.filter((b) => b.path[0] === p).map((b) => `  ${brandVar(b.path)}: ${b.css};`);
+  const byPalette = (p) =>
+    brandEntries.filter((b) => b.path[0] === p).map((b) => `  ${brandVar(b.path)}: ${b.css};`);
 
   const css = [
     '/* ─── Brand: the default theme ──────────────────────────────────────────────',
-    ' * Figma\'s Brand collection: both palettes. A theme is a full set of these values — set them',
+    " * Figma's Brand collection: both palettes. A theme is a full set of these values — set them",
     ' * on :root to rebrand everything, or on a [data-sds-theme="<name>"] element to theme a section.',
     ' */',
     ':root {',
@@ -269,9 +320,9 @@ export function buildColorLayer(dir) {
     '',
     '/* ─── Color mode ────────────────────────────────────────────────────────────',
     ' * Intent tokens, derived from Brand. Redeclared on every [data-sds-theme] element so that',
-    ' * section\'s Brand values apply inside it. light-dark() picks the palette on the element that',
+    " * section's Brand values apply inside it. light-dark() picks the palette on the element that",
     ' * *uses* the colour, so modes and themes nest freely. Override --sds-mix-<token> (e.g. 80%)',
-    ' * on :root or a theme element to retune one state\'s opacity in both modes.',
+    " * on :root or a theme element to retune one state's opacity in both modes.",
     ' */',
     ':root, [data-sds-theme] {',
     ...colorLines,

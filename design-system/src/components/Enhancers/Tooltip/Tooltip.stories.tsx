@@ -11,14 +11,14 @@ const meta: Meta<typeof Tooltip> = {
       control: 'radio',
       options: ['top', 'bottom', 'start', 'end'],
     },
-    delay:    { control: { type: 'number', min: 0 } },
+    delay: { control: { type: 'number', min: 0 } },
     disabled: { control: 'boolean' },
-    content:  { control: 'text' },
+    content: { control: 'text' },
   },
   args: {
-    content:  'Example tooltip content',
-    side:     'top',
-    delay:    0,
+    content: 'Example tooltip content',
+    side: 'top',
+    delay: 0,
     disabled: false,
   },
   decorators: [
@@ -38,7 +38,9 @@ type Story = StoryObj<typeof Tooltip>;
 export const Default: Story = {
   render: (args) => (
     <Tooltip {...args}>
-      <button type="button" aria-label="More information">Hover me</button>
+      <button type="button" aria-label="More information">
+        Hover me
+      </button>
     </Tooltip>
   ),
 };
@@ -47,7 +49,15 @@ export const Default: Story = {
 
 export const AllSides: Story = {
   render: () => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, auto)', gap: 16, alignItems: 'center', justifyItems: 'center' }}>
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(3, auto)',
+        gap: 16,
+        alignItems: 'center',
+        justifyItems: 'center',
+      }}
+    >
       <span />
       <Tooltip content="Tooltip on top" side="top" delay={0}>
         <button type="button">Top</button>
@@ -76,7 +86,10 @@ export const AllSides: Story = {
 
 export const LongContent: Story = {
   render: (args) => (
-    <Tooltip {...args} content="This is a longer tooltip label that wraps across multiple lines to show the max-width constraint in action.">
+    <Tooltip
+      {...args}
+      content="This is a longer tooltip label that wraps across multiple lines to show the max-width constraint in action."
+    >
       <button type="button">Hover for long tooltip</button>
     </Tooltip>
   ),
@@ -93,7 +106,17 @@ export const IconButton: Story = {
       <button
         type="button"
         aria-label="Edit item"
-        style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, border: 'none', borderRadius: 8, background: 'transparent', cursor: 'pointer' }}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: 36,
+          height: 36,
+          border: 'none',
+          borderRadius: 8,
+          background: 'transparent',
+          cursor: 'pointer',
+        }}
       >
         <PlaceholderIcon />
       </button>

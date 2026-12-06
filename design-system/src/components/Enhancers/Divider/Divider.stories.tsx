@@ -47,11 +47,23 @@ export const Horizontal: Story = {
   decorators: [
     (Story) => (
       <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <p style={{ margin: 0, fontFamily: 'var(--sds-typography-font-family-content)', color: 'var(--sds-neutral-content-primary)' }}>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: 'var(--sds-typography-font-family-content)',
+            color: 'var(--sds-neutral-content-primary)',
+          }}
+        >
           Section above
         </p>
         <Story />
-        <p style={{ margin: 0, fontFamily: 'var(--sds-typography-font-family-content)', color: 'var(--sds-neutral-content-primary)' }}>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: 'var(--sds-typography-font-family-content)',
+            color: 'var(--sds-neutral-content-primary)',
+          }}
+        >
           Section below
         </p>
       </div>
@@ -70,18 +82,35 @@ export const Vertical: Story = {
   decorators: [
     (Story) => (
       <div style={{ height: 48, display: 'flex', alignItems: 'center', gap: 16 }}>
-        <p style={{ margin: 0, fontFamily: 'var(--sds-typography-font-family-content)', color: 'var(--sds-neutral-content-primary)' }}>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: 'var(--sds-typography-font-family-content)',
+            color: 'var(--sds-neutral-content-primary)',
+          }}
+        >
           Left
         </p>
         <Story />
-        <p style={{ margin: 0, fontFamily: 'var(--sds-typography-font-family-content)', color: 'var(--sds-neutral-content-primary)' }}>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: 'var(--sds-typography-font-family-content)',
+            color: 'var(--sds-neutral-content-primary)',
+          }}
+        >
           Right
         </p>
       </div>
     ),
   ],
   parameters: {
-    docs: { description: { story: 'Vertical orientation — a 1px full-height separator. The parent must define the height.' } },
+    docs: {
+      description: {
+        story:
+          'Vertical orientation — a 1px full-height separator. The parent must define the height.',
+      },
+    },
   },
 };
 
@@ -92,27 +121,47 @@ export const StaticHorizontal: Story = {
   args: { orientation: 'horizontal', isStatic: true },
   decorators: [
     (Story) => (
-      <div style={{
-        width:        320,
-        padding:      24,
-        borderRadius: 'var(--sds-radius-medium)',
-        background:   'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
-        display:      'flex',
-        flexDirection: 'column',
-        gap:          16,
-      }}>
-        <p style={{ margin: 0, fontFamily: 'var(--sds-typography-font-family-content)', color: 'var(--sds-neutral-content-static-primary)' }}>
+      <div
+        style={{
+          width: 320,
+          padding: 24,
+          borderRadius: 'var(--sds-radius-medium)',
+          background:
+            'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 16,
+        }}
+      >
+        <p
+          style={{
+            margin: 0,
+            fontFamily: 'var(--sds-typography-font-family-content)',
+            color: 'var(--sds-neutral-content-static-primary)',
+          }}
+        >
           Section above
         </p>
         <Story />
-        <p style={{ margin: 0, fontFamily: 'var(--sds-typography-font-family-content)', color: 'var(--sds-neutral-content-static-primary)' }}>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: 'var(--sds-typography-font-family-content)',
+            color: 'var(--sds-neutral-content-static-primary)',
+          }}
+        >
           Section below
         </p>
       </div>
     ),
   ],
   parameters: {
-    docs: { description: { story: 'Pass `isStatic` when the divider sits on a dark or gradient surface. Uses a subtle white stroke token.' } },
+    docs: {
+      description: {
+        story:
+          'Pass `isStatic` when the divider sits on a dark or gradient surface. Uses a subtle white stroke token.',
+      },
+    },
   },
 };
 
@@ -123,20 +172,35 @@ export const StaticVertical: Story = {
   args: { orientation: 'vertical', isStatic: true },
   decorators: [
     (Story) => (
-      <div style={{
-        height:       64,
-        padding:      16,
-        borderRadius: 'var(--sds-radius-medium)',
-        background:   'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
-        display:      'flex',
-        alignItems:   'center',
-        gap:          16,
-      }}>
-        <p style={{ margin: 0, fontFamily: 'var(--sds-typography-font-family-content)', color: 'var(--sds-neutral-content-static-primary)' }}>
+      <div
+        style={{
+          height: 64,
+          padding: 16,
+          borderRadius: 'var(--sds-radius-medium)',
+          background:
+            'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
+          display: 'flex',
+          alignItems: 'center',
+          gap: 16,
+        }}
+      >
+        <p
+          style={{
+            margin: 0,
+            fontFamily: 'var(--sds-typography-font-family-content)',
+            color: 'var(--sds-neutral-content-static-primary)',
+          }}
+        >
           Left
         </p>
         <Story />
-        <p style={{ margin: 0, fontFamily: 'var(--sds-typography-font-family-content)', color: 'var(--sds-neutral-content-static-primary)' }}>
+        <p
+          style={{
+            margin: 0,
+            fontFamily: 'var(--sds-typography-font-family-content)',
+            color: 'var(--sds-neutral-content-static-primary)',
+          }}
+        >
           Right
         </p>
       </div>

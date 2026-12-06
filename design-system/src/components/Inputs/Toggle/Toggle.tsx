@@ -93,18 +93,23 @@ export function Toggle({
     const el = labelRef.current;
     if (!el) return;
     el.dataset.mouseFocus = 'true';
-    setTimeout(() => { delete el.dataset.mouseFocus; }, 0);
+    setTimeout(() => {
+      delete el.dataset.mouseFocus;
+    }, 0);
   }, []);
 
-  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!isControlled) setInternalChecked(e.target.checked);
-    onChange?.(e.target.checked);
-  }, [isControlled, onChange]);
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (!isControlled) setInternalChecked(e.target.checked);
+      onChange?.(e.target.checked);
+    },
+    [isControlled, onChange],
+  );
 
   const rootClasses = [
     'sds-toggle',
     size === 'medium' && 'sds-toggle--medium',
-    disabled          && 'sds-toggle--disabled',
+    disabled && 'sds-toggle--disabled',
     className,
   ]
     .filter(Boolean)
@@ -112,11 +117,7 @@ export function Toggle({
 
   return (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- mousedown only marks a pointer click so :focus-visible stays off; the input inside handles the keyboard
-    <label
-      ref={labelRef}
-      className={rootClasses}
-      onMouseDown={handleMouseDown}
-    >
+    <label ref={labelRef} className={rootClasses} onMouseDown={handleMouseDown}>
       <input
         ref={inputRef}
         type="checkbox"
@@ -133,11 +134,7 @@ export function Toggle({
       />
 
       <span className="sds-toggle__indicator-wrap" aria-hidden="true">
-        <ToggleIndicator
-          checked={resolvedChecked}
-          size={size}
-          disabled={disabled}
-        />
+        <ToggleIndicator checked={resolvedChecked} size={size} disabled={disabled} />
       </span>
 
       {(children ?? label) && (
@@ -146,7 +143,9 @@ export function Toggle({
             <>
               <span className="sds-toggle__label sds-text--content-medium">{label}</span>
               {description && (
-                <span className="sds-toggle__description sds-text--content-small">{description}</span>
+                <span className="sds-toggle__description sds-text--content-small">
+                  {description}
+                </span>
               )}
             </>
           )}

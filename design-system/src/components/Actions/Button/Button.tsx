@@ -29,32 +29,35 @@ export interface ButtonProps {
   disableTooltip?: boolean;
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({
-  variant = 'primary',
-  fillStyle = 'filled',
-  size = 'small',
-  label,
-  showLabel = true,
-  icon,
-  iconPosition = 'start',
-  disabled = false,
-  onClick,
-  className,
-  type = 'button',
-  'aria-label': ariaLabel,
-  showTooltip,
-  disableTooltip,
-}: ButtonProps, ref) {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
+    variant = 'primary',
+    fillStyle = 'filled',
+    size = 'small',
+    label,
+    showLabel = true,
+    icon,
+    iconPosition = 'start',
+    disabled = false,
+    onClick,
+    className,
+    type = 'button',
+    'aria-label': ariaLabel,
+    showTooltip,
+    disableTooltip,
+  }: ButtonProps,
+  ref,
+) {
   const tooltipEnabled = showTooltip ?? !disableTooltip;
-  const hasIcon  = Boolean(icon);
+  const hasIcon = Boolean(icon);
   const hasLabel = showLabel && Boolean(label);
   const iconOnly = hasIcon && !hasLabel;
 
   const sizeTypographyClass: Record<ButtonSize, string> = {
     xsmall: 'sds-text--interactive-small',
-    small:  'sds-text--interactive-medium',
+    small: 'sds-text--interactive-medium',
     medium: 'sds-text--interactive-medium',
-    large:  'sds-text--interactive-large',
+    large: 'sds-text--interactive-large',
   };
 
   const classes = [
@@ -93,7 +96,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   );
 
   if (iconOnly && label && tooltipEnabled) {
-    return <Tooltip content={label} disabled={disabled}>{btn}</Tooltip>;
+    return (
+      <Tooltip content={label} disabled={disabled}>
+        {btn}
+      </Tooltip>
+    );
   }
 
   return btn;

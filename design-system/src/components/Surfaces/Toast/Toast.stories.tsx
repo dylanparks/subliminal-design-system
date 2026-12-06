@@ -3,9 +3,9 @@ import { ToastProvider, useToast, type ToastPosition } from './Toast';
 import { Button } from '../../Actions/Button/Button';
 
 const meta: Meta<typeof ToastProvider> = {
-  title:      'Surfaces/Toast',
-  component:  ToastProvider,
-  tags:       ['autodocs'],
+  title: 'Surfaces/Toast',
+  component: ToastProvider,
+  tags: ['autodocs'],
   parameters: {
     layout: 'centered',
     // Known a11y violation, reported but not yet fixed: the toast region is a div with aria-label and no role (aria-prohibited-attr).
@@ -14,7 +14,9 @@ const meta: Meta<typeof ToastProvider> = {
   },
   decorators: [
     (Story) => (
-      <div style={{ minHeight: 200, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div
+        style={{ minHeight: 200, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+      >
         <Story />
       </div>
     ),
@@ -35,12 +37,7 @@ function ToastTrigger({
 }) {
   const { add } = useToast();
   return (
-    <Button
-      variant="secondary"
-      fillStyle="hollow"
-      label={label}
-      onClick={() => add(options)}
-    />
+    <Button variant="secondary" fillStyle="hollow" label={label} onClick={() => add(options)} />
   );
 }
 
@@ -50,9 +47,7 @@ export const Default: Story = {
   name: 'Default',
   render: () => (
     <ToastProvider position="bottom-end">
-      <ToastTrigger
-        options={{ title: 'Changes saved' }}
-      />
+      <ToastTrigger options={{ title: 'Changes saved' }} />
     </ToastProvider>
   ),
 };
@@ -65,7 +60,7 @@ export const WithDescription: Story = {
     <ToastProvider position="bottom-end">
       <ToastTrigger
         options={{
-          title:       'File uploaded',
+          title: 'File uploaded',
           description: 'Your file has been uploaded successfully and is ready to use.',
         }}
       />
@@ -81,11 +76,9 @@ export const WithActions: Story = {
     <ToastProvider position="bottom-end">
       <ToastTrigger
         options={{
-          title:       'Message deleted',
+          title: 'Message deleted',
           description: 'The message was moved to trash.',
-          actions: [
-            { label: 'Undo',   onClick: () => console.log('Undo'), variant: 'hollow' },
-          ],
+          actions: [{ label: 'Undo', onClick: () => console.log('Undo'), variant: 'hollow' }],
         }}
       />
     </ToastProvider>
@@ -100,9 +93,9 @@ export const TwoActions: Story = {
     <ToastProvider position="bottom-end">
       <ToastTrigger
         options={{
-          title:   'Added to favourites',
+          title: 'Added to favourites',
           actions: [
-            { label: 'View',    onClick: () => console.log('View') },
+            { label: 'View', onClick: () => console.log('View') },
             { label: 'Dismiss', variant: 'hollow' },
           ],
         }}
@@ -119,9 +112,9 @@ export const NoCloseButton: Story = {
     <ToastProvider position="bottom-end">
       <ToastTrigger
         options={{
-          title:           'Copied to clipboard',
+          title: 'Copied to clipboard',
           showCloseButton: false,
-          duration:        2500,
+          duration: 2500,
         }}
       />
     </ToastProvider>
@@ -137,9 +130,9 @@ export const Persistent: Story = {
       <ToastTrigger
         label="Show persistent toast"
         options={{
-          title:       'Sync paused',
+          title: 'Sync paused',
           description: 'Reconnect to resume syncing your data.',
-          duration:    0,
+          duration: 0,
           actions: [{ label: 'Reconnect', onClick: () => console.log('reconnect') }],
         }}
       />
@@ -152,11 +145,7 @@ export const Persistent: Story = {
 export const Multiple: Story = {
   name: 'Multiple toasts',
   render: () => {
-    const messages = [
-      'Changes saved',
-      'Link copied',
-      'File uploaded',
-    ];
+    const messages = ['Changes saved', 'Link copied', 'File uploaded'];
     let i = 0;
     function CycleTrigger() {
       const { add } = useToast();
@@ -180,8 +169,12 @@ export const Multiple: Story = {
 // ─── Positions ────────────────────────────────────────────────────────────────
 
 const POSITIONS: ToastPosition[] = [
-  'top-start', 'top-center', 'top-end',
-  'bottom-start', 'bottom-center', 'bottom-end',
+  'top-start',
+  'top-center',
+  'top-end',
+  'bottom-start',
+  'bottom-center',
+  'bottom-end',
 ];
 
 export const Positions: Story = {
@@ -226,12 +219,9 @@ export const Playground: Story = {
     <ToastProvider {...args}>
       <ToastTrigger
         options={{
-          title:       'Toast title',
+          title: 'Toast title',
           description: 'Example toast description',
-          actions: [
-            { label: 'Favourite' },
-            { label: 'Undo', variant: 'hollow' },
-          ],
+          actions: [{ label: 'Favourite' }, { label: 'Undo', variant: 'hollow' }],
         }}
       />
     </ToastProvider>

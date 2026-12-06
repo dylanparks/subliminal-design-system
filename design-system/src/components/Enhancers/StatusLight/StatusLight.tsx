@@ -5,34 +5,24 @@ import './StatusLight.css';
 
 /** `'informative'` is deprecated: use `'informational'`. */
 export type StatusLightStatus =
-  | 'default'
-  | 'error'
-  | 'success'
-  | 'warning'
-  | 'informational'
-  | 'informative'
-  | 'disabled';
+  'default' | 'error' | 'success' | 'warning' | 'informational' | 'informative' | 'disabled';
 
 /** @deprecated Use `StatusLightStatus`. */
 export type StatusLightVariant = StatusLightStatus;
 
-export type StatusLightPosition =
-  | 'top-start'
-  | 'top-end'
-  | 'bottom-start'
-  | 'bottom-end';
+export type StatusLightPosition = 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end';
 
 export interface StatusLightProps {
   /** The element the status dot anchors to. */
-  children:  ReactNode;
+  children: ReactNode;
   /** Color of the status dot. @default 'default' */
-  status?:   StatusLightStatus;
+  status?: StatusLightStatus;
   /** @deprecated Use `status`. */
-  variant?:  StatusLightStatus;
+  variant?: StatusLightStatus;
   /** Corner at which to anchor the dot. @default 'bottom-end' */
   position?: StatusLightPosition;
   /** Accessible label for the dot (read by screen readers). */
-  label?:    string;
+  label?: string;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────

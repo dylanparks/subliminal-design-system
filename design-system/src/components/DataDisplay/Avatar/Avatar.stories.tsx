@@ -61,7 +61,8 @@ export const Initials: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Initials derived from `name` (first + last initial) rendered on the primary accent gradient.',
+        story:
+          'Initials derived from `name` (first + last initial) rendered on the primary accent gradient.',
       },
     },
   },
@@ -75,7 +76,8 @@ export const ExplicitInitials: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'The `initials` prop overrides auto-derivation from `name`. Only the first 2 characters are rendered.',
+        story:
+          'The `initials` prop overrides auto-derivation from `name`. Only the first 2 characters are rendered.',
       },
     },
   },
@@ -91,7 +93,8 @@ export const Photo: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Photo loaded from `src`. Initials show as placeholder while the image loads, then fade out.',
+        story:
+          'Photo loaded from `src`. Initials show as placeholder while the image loads, then fade out.',
       },
     },
   },
@@ -105,7 +108,8 @@ export const IconFallback: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'No `name`, `initials`, or `src` — shows the generic person silhouette on a neutral background.',
+        story:
+          'No `name`, `initials`, or `src` — shows the generic person silhouette on a neutral background.',
       },
     },
   },
@@ -122,7 +126,8 @@ export const BrokenImage: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'When the image fails to load, the component falls back to initials (or the icon if no name is provided).',
+        story:
+          'When the image fails to load, the component falls back to initials (or the icon if no name is provided).',
       },
     },
   },
@@ -133,9 +138,9 @@ export const BrokenImage: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-      <Avatar name="Blake Pierce" size="small"  />
+      <Avatar name="Blake Pierce" size="small" />
       <Avatar name="Blake Pierce" size="medium" />
-      <Avatar name="Blake Pierce" size="large"  />
+      <Avatar name="Blake Pierce" size="large" />
     </div>
   ),
   parameters: {
@@ -176,25 +181,27 @@ export const SizeMatrix: Story = {
   render: () => {
     const sizes = ['small', 'medium', 'large'] as const;
     const rows: Array<{ label: string; props: React.ComponentProps<typeof Avatar> }> = [
-      { label: 'Photo',    props: { name: 'Evan Michaels', src: 'https://i.pravatar.cc/150?img=11' } },
+      { label: 'Photo', props: { name: 'Evan Michaels', src: 'https://i.pravatar.cc/150?img=11' } },
       { label: 'Initials', props: { name: 'Blake Pierce' } },
-      { label: 'Icon',     props: {} },
+      { label: 'Icon', props: {} },
     ];
     const labelStyle: React.CSSProperties = {
-      fontFamily:    'var(--sds-typography-font-family-subtitle)',
-      fontWeight:    'var(--sds-typography-font-weight-subtitle)',
-      fontSize:      'var(--sds-typography-font-size-subtitle-small)',
-      lineHeight:    'var(--sds-typography-line-height-subtitle-small)',
+      fontFamily: 'var(--sds-typography-font-family-subtitle)',
+      fontWeight: 'var(--sds-typography-font-weight-subtitle)',
+      fontSize: 'var(--sds-typography-font-size-subtitle-small)',
+      lineHeight: 'var(--sds-typography-line-height-subtitle-small)',
       letterSpacing: 'var(--sds-typography-letter-spacing-subtitle-small)',
-      color:         'var(--sds-neutral-content-primary)',
+      color: 'var(--sds-neutral-content-primary)',
     };
     return (
       <table style={{ borderCollapse: 'collapse' }}>
         <thead>
           <tr>
             <th style={{ ...labelStyle, padding: '4px 12px 4px 0', textAlign: 'left' }}></th>
-            {sizes.map(s => (
-              <th key={s} style={{ ...labelStyle, padding: '4px 12px', textAlign: 'center' }}>{s}</th>
+            {sizes.map((s) => (
+              <th key={s} style={{ ...labelStyle, padding: '4px 12px', textAlign: 'center' }}>
+                {s}
+              </th>
             ))}
           </tr>
         </thead>
@@ -202,7 +209,7 @@ export const SizeMatrix: Story = {
           {rows.map(({ label, props }) => (
             <tr key={label}>
               <td style={{ ...labelStyle, padding: '8px 12px 8px 0' }}>{label}</td>
-              {sizes.map(size => (
+              {sizes.map((size) => (
                 <td key={size} style={{ padding: 8, textAlign: 'center' }}>
                   <Avatar {...props} size={size} />
                 </td>
@@ -223,29 +230,38 @@ export const Decorative: Story = {
     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
       <Avatar name="Blake Pierce" aria-hidden />
       <div>
-        <div style={{
-          fontFamily:    'var(--sds-typography-font-family-subtitle)',
-          fontWeight:    'var(--sds-typography-font-weight-subtitle)',
-          fontSize:      'var(--sds-typography-font-size-subtitle-small)',
-          lineHeight:    'var(--sds-typography-line-height-subtitle-small)',
-          letterSpacing: 'var(--sds-typography-letter-spacing-subtitle-small)',
-          color:         'var(--sds-neutral-content-primary)',
-        }}>Blake Pierce</div>
-        <div style={{
-          fontFamily:    'var(--sds-typography-font-family-content)',
-          fontWeight:    'var(--sds-typography-font-weight-content)',
-          fontSize:      'var(--sds-typography-font-size-content-small)',
-          lineHeight:    'var(--sds-typography-line-height-content-small)',
-          letterSpacing: 'var(--sds-typography-letter-spacing-content-small)',
-          color:         'var(--sds-neutral-content-secondary)',
-        }}>Design Lead</div>
+        <div
+          style={{
+            fontFamily: 'var(--sds-typography-font-family-subtitle)',
+            fontWeight: 'var(--sds-typography-font-weight-subtitle)',
+            fontSize: 'var(--sds-typography-font-size-subtitle-small)',
+            lineHeight: 'var(--sds-typography-line-height-subtitle-small)',
+            letterSpacing: 'var(--sds-typography-letter-spacing-subtitle-small)',
+            color: 'var(--sds-neutral-content-primary)',
+          }}
+        >
+          Blake Pierce
+        </div>
+        <div
+          style={{
+            fontFamily: 'var(--sds-typography-font-family-content)',
+            fontWeight: 'var(--sds-typography-font-weight-content)',
+            fontSize: 'var(--sds-typography-font-size-content-small)',
+            lineHeight: 'var(--sds-typography-line-height-content-small)',
+            letterSpacing: 'var(--sds-typography-letter-spacing-content-small)',
+            color: 'var(--sds-neutral-content-secondary)',
+          }}
+        >
+          Design Lead
+        </div>
       </div>
     </div>
   ),
   parameters: {
     docs: {
       description: {
-        story: 'When the avatar is inside a labeled container (e.g. a Profile row with a visible name), pass `aria-hidden` to remove it from the accessibility tree — the visible text already provides the label.',
+        story:
+          'When the avatar is inside a labeled container (e.g. a Profile row with a visible name), pass `aria-hidden` to remove it from the accessibility tree — the visible text already provides the label.',
       },
     },
   },

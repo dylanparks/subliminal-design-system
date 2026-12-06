@@ -7,16 +7,16 @@ import type { BreadcrumbItem } from './Breadcrumbs';
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
 
 const threeItems: BreadcrumbItem[] = [
-  { label: 'Home',     href: '/' },
+  { label: 'Home', href: '/' },
   { label: 'Products', href: '/products' },
   { label: 'Current Page' },
 ];
 
 const manyItems: BreadcrumbItem[] = [
-  { label: 'Home',        href: '/' },
-  { label: 'Shop',        href: '/shop' },
+  { label: 'Home', href: '/' },
+  { label: 'Shop', href: '/shop' },
   { label: 'Electronics', href: '/shop/electronics' },
-  { label: 'Phones',      href: '/shop/electronics/phones' },
+  { label: 'Phones', href: '/shop/electronics/phones' },
   { label: 'Smartphones', href: '/shop/electronics/phones/smartphones' },
   { label: 'Current Page' },
 ];
@@ -62,7 +62,9 @@ describe('Breadcrumbs — rendering', () => {
 describe('Breadcrumbs — overflow', () => {
   it('does not show the overflow button when items ≤ maxItems', () => {
     render(<Breadcrumbs items={threeItems} maxItems={4} />);
-    expect(screen.queryByRole('button', { name: 'Show hidden breadcrumbs' })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'Show hidden breadcrumbs' }),
+    ).not.toBeInTheDocument();
   });
 
   it('shows the overflow button when items > maxItems', () => {
@@ -96,10 +98,10 @@ describe('Breadcrumbs — overflow', () => {
   it('calls onClick for a collapsed item selected from the overflow menu', async () => {
     const onHomeClick = vi.fn();
     const items: BreadcrumbItem[] = [
-      { label: 'Home',     href: '/',     onClick: onHomeClick },
-      { label: 'Shop',     href: '/shop' },
+      { label: 'Home', href: '/', onClick: onHomeClick },
+      { label: 'Shop', href: '/shop' },
       { label: 'Category', href: '/c' },
-      { label: 'Sub',      href: '/c/s' },
+      { label: 'Sub', href: '/c/s' },
       { label: 'Current Page' },
     ];
     render(<Breadcrumbs items={items} maxItems={3} />);

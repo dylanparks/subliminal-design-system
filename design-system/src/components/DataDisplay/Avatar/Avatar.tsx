@@ -56,9 +56,7 @@ export function Avatar({
   'aria-label': ariaLabel,
   'aria-hidden': ariaHidden,
 }: AvatarProps) {
-  const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(
-    src ? 'loading' : 'error'
-  );
+  const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>(src ? 'loading' : 'error');
 
   // Reset load state whenever src changes
   useEffect(() => {
@@ -87,11 +85,17 @@ export function Avatar({
       {/* Fallback — always rendered beneath the image */}
       <span className="sds-avatar__fallback" aria-hidden="true">
         {hasInitials ? (
-          <span className={[
-            'sds-avatar__initials',
-            size === 'medium' && 'sds-text--interactive-small',
-            size === 'large'  && 'sds-text--interactive-medium',
-          ].filter(Boolean).join(' ')}>{resolvedInitials}</span>
+          <span
+            className={[
+              'sds-avatar__initials',
+              size === 'medium' && 'sds-text--interactive-small',
+              size === 'large' && 'sds-text--interactive-medium',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+          >
+            {resolvedInitials}
+          </span>
         ) : (
           <PersonIcon size={ICON_SIZE[size]} className="sds-avatar__icon" />
         )}
@@ -102,10 +106,7 @@ export function Avatar({
         <img
           src={src}
           alt=""
-          className={[
-            'sds-avatar__image',
-            status === 'loaded' && 'sds-avatar__image--visible',
-          ]
+          className={['sds-avatar__image', status === 'loaded' && 'sds-avatar__image--visible']
             .filter(Boolean)
             .join(' ')}
           onLoad={() => setStatus('loaded')}

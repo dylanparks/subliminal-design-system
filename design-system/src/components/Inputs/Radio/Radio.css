@@ -25,7 +25,7 @@
 /* ─── Root label ─────────────────────────────────────────────────────────────── */
 
 .sds-radio {
-  display:     flex;
+  display: flex;
   align-items: flex-start;
   gap: 0.5rem;
   cursor: pointer;
@@ -49,7 +49,7 @@
 /* ─── Indicator wrap ─────────────────────────────────────────────────────────── */
 
 .sds-radio__indicator-wrap {
-  display:     flex;
+  display: flex;
   align-items: center;
   flex-shrink: 0;
   height: var(--sds-typography-line-height-content-medium);
@@ -62,7 +62,7 @@
 /* ─── Content slot ───────────────────────────────────────────────────────────── */
 
 .sds-radio__label-slot {
-  display:        flex;
+  display: flex;
   flex-direction: column;
   min-width: 0;
 }
@@ -79,14 +79,14 @@
 
 /* Medium size overrides */
 .sds-radio--medium .sds-radio__label {
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
 .sds-radio--medium .sds-radio__description {
-  font-size:      var(--sds-typography-font-size-content-xsmall);
-  line-height:    var(--sds-typography-line-height-content-xsmall);
+  font-size: var(--sds-typography-font-size-content-xsmall);
+  line-height: var(--sds-typography-line-height-content-xsmall);
   letter-spacing: var(--sds-typography-letter-spacing-content-xsmall);
 }
 
@@ -99,53 +99,57 @@
 /* ─── Hover states ───────────────────────────────────────────────────────────── */
 
 /* Unselected hover — default */
-.sds-radio:hover:not(.sds-radio--disabled):not(.sds-radio--error) .sds-radio-indicator:not(.sds-radio-indicator--selected) {
+.sds-radio:hover:not(.sds-radio--disabled):not(.sds-radio--error)
+  .sds-radio-indicator:not(.sds-radio-indicator--selected) {
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-hover);
-  border-color:     var(--sds-interactive-secondary-hollow-stroke-inactive-hover);
+  border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-hover);
 }
 
 /* Selected hover — default */
 .sds-radio:hover:not(.sds-radio--disabled):not(.sds-radio--error) .sds-radio-indicator--selected {
   background-color: var(--sds-interactive-secondary-filled-background-hover);
-  border-color:     var(--sds-interactive-secondary-filled-background-hover);
+  border-color: var(--sds-interactive-secondary-filled-background-hover);
 }
 
 /* Unselected hover — error */
-.sds-radio--error:hover:not(.sds-radio--disabled) .sds-radio-indicator:not(.sds-radio-indicator--selected) {
+.sds-radio--error:hover:not(.sds-radio--disabled)
+  .sds-radio-indicator:not(.sds-radio-indicator--selected) {
   background-color: var(--sds-interactive-negative-hollow-background-inactive-hover);
-  border-color:     var(--sds-interactive-negative-hollow-stroke-inactive-hover);
+  border-color: var(--sds-interactive-negative-hollow-stroke-inactive-hover);
 }
 
 /* Selected hover — error */
 .sds-radio--error:hover:not(.sds-radio--disabled) .sds-radio-indicator--selected {
   background-color: var(--sds-interactive-negative-filled-background-hover);
-  border-color:     var(--sds-interactive-negative-filled-background-hover);
+  border-color: var(--sds-interactive-negative-filled-background-hover);
 }
 
 /* ─── Pressed (active) states ────────────────────────────────────────────────── */
 
 /* Unselected pressed — default */
-.sds-radio:active:not(.sds-radio--disabled):not(.sds-radio--error) .sds-radio-indicator:not(.sds-radio-indicator--selected) {
+.sds-radio:active:not(.sds-radio--disabled):not(.sds-radio--error)
+  .sds-radio-indicator:not(.sds-radio-indicator--selected) {
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-active);
-  border-color:     var(--sds-interactive-secondary-hollow-stroke-inactive-active);
+  border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-active);
 }
 
 /* Selected pressed — default */
 .sds-radio:active:not(.sds-radio--disabled):not(.sds-radio--error) .sds-radio-indicator--selected {
   background-color: var(--sds-interactive-secondary-filled-background-active);
-  border-color:     var(--sds-interactive-secondary-filled-background-active);
+  border-color: var(--sds-interactive-secondary-filled-background-active);
 }
 
 /* Unselected pressed — error */
-.sds-radio--error:active:not(.sds-radio--disabled) .sds-radio-indicator:not(.sds-radio-indicator--selected) {
+.sds-radio--error:active:not(.sds-radio--disabled)
+  .sds-radio-indicator:not(.sds-radio-indicator--selected) {
   background-color: var(--sds-interactive-negative-hollow-background-inactive-active);
-  border-color:     var(--sds-interactive-negative-hollow-stroke-inactive-active);
+  border-color: var(--sds-interactive-negative-hollow-stroke-inactive-active);
 }
 
 /* Selected pressed — error */
 .sds-radio--error:active:not(.sds-radio--disabled) .sds-radio-indicator--selected {
   background-color: var(--sds-interactive-negative-filled-background-active);
-  border-color:     var(--sds-interactive-negative-filled-background-active);
+  border-color: var(--sds-interactive-negative-filled-background-active);
 }
 
 /* ─── Keyboard focus ring ────────────────────────────────────────────────────── */

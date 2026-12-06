@@ -37,8 +37,8 @@ const meta: Meta<typeof ProgressCircle> = {
       description: 'White-palette variant for dark or gradient backgrounds.',
       table: { defaultValue: { summary: 'false' } },
     },
-    min:       { control: { type: 'number' } },
-    max:       { control: { type: 'number' } },
+    min: { control: { type: 'number' } },
+    max: { control: { type: 'number' } },
     className: { table: { disable: true } },
   },
 };
@@ -62,7 +62,11 @@ export const Determinate: Story = {
   name: 'Determinate — 65%',
   args: { value: 65, size: 'medium', 'aria-label': '65%' },
   parameters: {
-    docs: { description: { story: 'Fills an arc proportional to `value`. Pass any number between `min` and `max`.' } },
+    docs: {
+      description: {
+        story: 'Fills an arc proportional to `value`. Pass any number between `min` and `max`.',
+      },
+    },
   },
 };
 
@@ -73,9 +77,9 @@ export const AllSizes: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
       <ProgressCircle size="xsmall" aria-label="Loading" />
-      <ProgressCircle size="small"  aria-label="Loading" />
+      <ProgressCircle size="small" aria-label="Loading" />
       <ProgressCircle size="medium" aria-label="Loading" />
-      <ProgressCircle size="large"  aria-label="Loading" />
+      <ProgressCircle size="large" aria-label="Loading" />
     </div>
   ),
   parameters: {
@@ -90,9 +94,9 @@ export const AllSizesDeterminate: Story = {
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
       <ProgressCircle size="xsmall" value={65} aria-label="65%" />
-      <ProgressCircle size="small"  value={65} aria-label="65%" />
+      <ProgressCircle size="small" value={65} aria-label="65%" />
       <ProgressCircle size="medium" value={65} aria-label="65%" />
-      <ProgressCircle size="large"  value={65} aria-label="65%" />
+      <ProgressCircle size="large" value={65} aria-label="65%" />
     </div>
   ),
   parameters: {
@@ -105,22 +109,30 @@ export const AllSizesDeterminate: Story = {
 export const StaticVariant: Story = {
   name: 'Static variant',
   render: () => (
-    <div style={{
-      display:      'flex',
-      alignItems:   'center',
-      gap:          24,
-      padding:      32,
-      borderRadius: 'var(--sds-radius-medium)',
-      background:   'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
-    }}>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 24,
+        padding: 32,
+        borderRadius: 'var(--sds-radius-medium)',
+        background:
+          'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
+      }}
+    >
       <ProgressCircle size="xsmall" isStatic aria-label="Loading" />
-      <ProgressCircle size="small"  isStatic aria-label="Loading" />
+      <ProgressCircle size="small" isStatic aria-label="Loading" />
       <ProgressCircle size="medium" isStatic aria-label="Loading" />
-      <ProgressCircle size="large"  isStatic aria-label="Loading" />
+      <ProgressCircle size="large" isStatic aria-label="Loading" />
     </div>
   ),
   parameters: {
-    docs: { description: { story: 'Pass `isStatic` when the spinner sits on a dark or gradient surface. Uses white-based tokens.' } },
+    docs: {
+      description: {
+        story:
+          'Pass `isStatic` when the spinner sits on a dark or gradient surface. Uses white-based tokens.',
+      },
+    },
   },
 };
 
@@ -129,18 +141,21 @@ export const StaticVariant: Story = {
 export const StaticDeterminate: Story = {
   name: 'Static variant — determinate',
   render: () => (
-    <div style={{
-      display:      'flex',
-      alignItems:   'center',
-      gap:          24,
-      padding:      32,
-      borderRadius: 'var(--sds-radius-medium)',
-      background:   'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
-    }}>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 24,
+        padding: 32,
+        borderRadius: 'var(--sds-radius-medium)',
+        background:
+          'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
+      }}
+    >
       <ProgressCircle size="xsmall" value={65} isStatic aria-label="65%" />
-      <ProgressCircle size="small"  value={65} isStatic aria-label="65%" />
+      <ProgressCircle size="small" value={65} isStatic aria-label="65%" />
       <ProgressCircle size="medium" value={65} isStatic aria-label="65%" />
-      <ProgressCircle size="large"  value={65} isStatic aria-label="65%" />
+      <ProgressCircle size="large" value={65} isStatic aria-label="65%" />
     </div>
   ),
   parameters: {

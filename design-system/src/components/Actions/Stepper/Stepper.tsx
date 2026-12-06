@@ -58,8 +58,14 @@ export function Stepper({
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'Enter') e.currentTarget.blur();
-    if (e.key === 'ArrowUp') { e.preventDefault(); update(value + step); }
-    if (e.key === 'ArrowDown') { e.preventDefault(); update(value - step); }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      update(value + step);
+    }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      update(value - step);
+    }
   }
 
   const atMin = value <= min;

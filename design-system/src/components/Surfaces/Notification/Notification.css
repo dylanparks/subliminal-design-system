@@ -20,54 +20,83 @@
 /* ─── Root ─────────────────────────────────────────────────────────────────── */
 
 .sds-notification {
-  display:        flex;
+  display: flex;
   flex-direction: row;
-  gap:            0.5rem;
-  padding:        0.75rem;
-  border-radius:  1rem;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 1rem;
 }
 
 /* ─── Layouts ──────────────────────────────────────────────────────────────── */
 
-.sds-notification--stacked { align-items: flex-start; }
-.sds-notification--inline  { align-items: center; gap: 16px; }
+.sds-notification--stacked {
+  align-items: flex-start;
+}
+.sds-notification--inline {
+  align-items: center;
+  gap: 16px;
+}
 
 /* ─── Status backgrounds ───────────────────────────────────────────────────── */
 
-.sds-notification--informational { background-color: var(--sds-status-informative-background-default); }
-.sds-notification--success       { background-color: var(--sds-status-success-background-default); }
-.sds-notification--warning       { background-color: var(--sds-status-warning-background-default); }
-.sds-notification--error         { background-color: var(--sds-status-error-background-default); }
+.sds-notification--informational {
+  background-color: var(--sds-status-informative-background-default);
+}
+.sds-notification--success {
+  background-color: var(--sds-status-success-background-default);
+}
+.sds-notification--warning {
+  background-color: var(--sds-status-warning-background-default);
+}
+.sds-notification--error {
+  background-color: var(--sds-status-error-background-default);
+}
 
 /* ─── Icon ─────────────────────────────────────────────────────────────────── */
 
 .sds-notification__icon {
-  display:     flex;
+  display: flex;
   flex-shrink: 0;
 }
 
-.sds-notification--informational .sds-notification__icon { color: var(--sds-status-informative-content-default); }
-.sds-notification--success       .sds-notification__icon { color: var(--sds-status-success-content-default); }
-.sds-notification--warning       .sds-notification__icon { color: var(--sds-status-warning-content-default); }
-.sds-notification--error         .sds-notification__icon { color: var(--sds-status-error-content-default); }
+.sds-notification--informational .sds-notification__icon {
+  color: var(--sds-status-informative-content-default);
+}
+.sds-notification--success .sds-notification__icon {
+  color: var(--sds-status-success-content-default);
+}
+.sds-notification--warning .sds-notification__icon {
+  color: var(--sds-status-warning-content-default);
+}
+.sds-notification--error .sds-notification__icon {
+  color: var(--sds-status-error-content-default);
+}
 
 /* ─── Body ─────────────────────────────────────────────────────────────────── */
 
 .sds-notification__body {
-  display:        flex;
+  display: flex;
   flex-direction: column;
-  flex:           1;
-  min-width:      0;
-  gap:            0.5rem;
+  flex: 1;
+  min-width: 0;
+  gap: 0.5rem;
 }
 
 /* ─── Title ────────────────────────────────────────────────────────────────── */
 /* Typography set by .sds-text--subtitle-medium on the element */
 
-.sds-notification--informational .sds-notification__title { color: var(--sds-status-informative-content-default); }
-.sds-notification--success       .sds-notification__title { color: var(--sds-status-success-content-default); }
-.sds-notification--warning       .sds-notification__title { color: var(--sds-status-warning-content-default); }
-.sds-notification--error         .sds-notification__title { color: var(--sds-status-error-content-default); }
+.sds-notification--informational .sds-notification__title {
+  color: var(--sds-status-informative-content-default);
+}
+.sds-notification--success .sds-notification__title {
+  color: var(--sds-status-success-content-default);
+}
+.sds-notification--warning .sds-notification__title {
+  color: var(--sds-status-warning-content-default);
+}
+.sds-notification--error .sds-notification__title {
+  color: var(--sds-status-error-content-default);
+}
 
 /* ─── Description ──────────────────────────────────────────────────────────── */
 /* Typography set by .sds-text--content-medium on the element */
@@ -79,9 +108,9 @@
 /* ─── Actions ──────────────────────────────────────────────────────────────── */
 
 .sds-notification__actions {
-  display:     flex;
-  flex-wrap:   wrap;
-  gap:         1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .sds-notification--inline .sds-notification__actions {
@@ -91,22 +120,24 @@
 /* ─── Dismiss button ───────────────────────────────────────────────────────── */
 
 .sds-notification__dismiss {
-  display:         flex;
-  align-items:     center;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  flex-shrink:     0;
-  width:           1.5rem;
-  height:          1.5rem;
-  background:      none;
-  border:          none;
-  border-radius:   var(--sds-radius-xsmall);
-  padding:         0;
-  cursor:          pointer;
-  color:           var(--sds-neutral-content-secondary);
-  transition:      color 0.15s ease;
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: none;
+  border: none;
+  border-radius: var(--sds-radius-xsmall);
+  padding: 0;
+  cursor: pointer;
+  color: var(--sds-neutral-content-secondary);
+  transition: color 0.15s ease;
 }
 
-.sds-notification__dismiss:hover     { color: var(--sds-neutral-content-primary); }
+.sds-notification__dismiss:hover {
+  color: var(--sds-neutral-content-primary);
+}
 .sds-notification__dismiss:focus-visible {
   outline: none;
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);

@@ -35,9 +35,7 @@ export default defineConfig({
       // extends the root config, and a root exclude of story files left it with zero tests.
       {
         extends: true,
-        plugins: [
-          storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') }),
-        ],
+        plugins: [storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') })],
         test: {
           name: 'storybook',
           browser: {

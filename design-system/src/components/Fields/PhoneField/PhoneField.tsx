@@ -53,7 +53,7 @@ export interface PhoneFieldFlagProps {
 }
 
 const FLAG_DIMENSIONS: Record<PhoneFieldFlagSize, { width: number; height: number }> = {
-  large:  { width: 32, height: 24 },
+  large: { width: 32, height: 24 },
   medium: { width: 20, height: 15 },
 };
 
@@ -123,22 +123,21 @@ function renderFlagSlot(
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function PhoneField({
-  label         = 'Phone number',
+  label = 'Phone number',
   value,
-  defaultValue  = '',
+  defaultValue = '',
   defaultCountry,
   onChange,
-  size          = 'large',
-  disabled      = false,
-  error         = false,
-  success       = false,
+  size = 'large',
+  disabled = false,
+  error = false,
+  success = false,
   message,
   name,
   className,
   'aria-label': ariaLabel,
   renderFlag,
 }: PhoneFieldProps) {
-
   // ── Country initialisation ─────────────────────────────────────────────────
   function resolveInitialCountry(): Country {
     if (defaultCountry) {
@@ -146,37 +145,37 @@ export function PhoneField({
       if (found) return found;
     }
     const detected = detectCountryCodeFromTimezone();
-    return findCountryByCode(detected) ?? COUNTRIES.find(c => c.code === 'US')!;
+    return findCountryByCode(detected) ?? COUNTRIES.find((c) => c.code === 'US')!;
   }
 
   const [selectedCountry, setSelectedCountry] = useState<Country>(resolveInitialCountry);
-  const [isMenuOpen, setIsMenuOpen]           = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // ── Value — controlled vs uncontrolled ────────────────────────────────────
   // We store and expose raw digits only. Formatting is display-only.
-  const isControlled   = value !== undefined;
-  const rawDigits      = isControlled ? extractDigits(value ?? '') : undefined;
+  const isControlled = value !== undefined;
+  const rawDigits = isControlled ? extractDigits(value ?? '') : undefined;
   const [internalDigits, setInternalDigits] = useState(() => extractDigits(defaultValue));
-  const currentDigits  = isControlled ? (rawDigits ?? '') : internalDigits;
-  const isFilled       = currentDigits.length > 0;
-  const displayValue   = formatNationalNumber(currentDigits, selectedCountry.code);
+  const currentDigits = isControlled ? (rawDigits ?? '') : internalDigits;
+  const isFilled = currentDigits.length > 0;
+  const displayValue = formatNationalNumber(currentDigits, selectedCountry.code);
 
   // ── States ─────────────────────────────────────────────────────────────────
-  const showError   = error   && !disabled;
+  const showError = error && !disabled;
   const showSuccess = success && !disabled && !error;
   const showSupport = !disabled && !!message;
 
   // ── IDs ────────────────────────────────────────────────────────────────────
-  const fieldId      = useId();
-  const labelId      = `${fieldId}-label`;
-  const dialHintId   = `${fieldId}-dial-hint`;
-  const supportId    = `${fieldId}-support`;
+  const fieldId = useId();
+  const labelId = `${fieldId}-label`;
+  const dialHintId = `${fieldId}-dial-hint`;
+  const supportId = `${fieldId}-support`;
 
   // ── Refs ───────────────────────────────────────────────────────────────────
-  const wrapperRef    = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const countryBtnRef = useRef<HTMLButtonElement>(null);
   const phoneInputRef = useRef<HTMLInputElement>(null);
-  const statusRef     = useRef<HTMLSpanElement>(null);
+  const statusRef = useRef<HTMLSpanElement>(null);
 
   // ── Keyboard typeahead for country menu ───────────────────────────────────
   // Catches printable characters at document level while the menu is open
@@ -184,7 +183,7 @@ export function PhoneField({
   useEffect(() => {
     if (!isMenuOpen) return;
 
-    let buffer   = '';
+    let buffer = '';
     let timerId: ReturnType<typeof setTimeout>;
 
     function handleDocKeyDown(e: globalThis.KeyboardEvent) {
@@ -193,13 +192,15 @@ export function PhoneField({
 
       buffer += e.key.toLowerCase();
       clearTimeout(timerId);
-      timerId = setTimeout(() => { buffer = ''; }, 600);
+      timerId = setTimeout(() => {
+        buffer = '';
+      }, 600);
 
       // Find the first matching menu item by its label text.
       const items = document.querySelectorAll<HTMLElement>(
-        '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemradio"]:not([aria-disabled="true"]), [role="menuitemcheckbox"]:not([aria-disabled="true"])'
+        '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemradio"]:not([aria-disabled="true"]), [role="menuitemcheckbox"]:not([aria-disabled="true"])',
       );
-      const match = Array.from(items).find(el => {
+      const match = Array.from(items).find((el) => {
         const text = el.querySelector('.sds-menu-item__content')?.textContent ?? '';
         return text.trim().toLowerCase().startsWith(buffer);
       });
@@ -225,8 +226,7 @@ export function PhoneField({
       statusRef.current.textContent = '';
       requestAnimationFrame(() => {
         if (statusRef.current) {
-          statusRef.current.textContent =
-            `Country changed to ${country.name}. Dial code ${country.dialCode}.`;
+          statusRef.current.textContent = `Country changed to ${country.name}. Dial code ${country.dialCode}.`;
         }
       });
     }
@@ -242,7 +242,10 @@ export function PhoneField({
 
   // ── Phone input handlers ───────────────────────────────────────────────────
   function handlePhoneChange(e: ChangeEvent<HTMLInputElement>) {
-    const digits = extractDigits(e.target.value).slice(0, getMaxNationalDigits(selectedCountry.code));
+    const digits = extractDigits(e.target.value).slice(
+      0,
+      getMaxNationalDigits(selectedCountry.code),
+    );
     if (!isControlled) setInternalDigits(digits);
     onChange?.(digits, selectedCountry, getE164(digits, selectedCountry.code));
   }
@@ -271,10 +274,10 @@ export function PhoneField({
   const rootClasses = [
     'sds-phone-field',
     `sds-phone-field--${size}`,
-    isFilled    && 'sds-phone-field--filled',
-    isMenuOpen  && 'sds-phone-field--menu-open',
-    disabled    && 'sds-phone-field--disabled',
-    showError   && 'sds-phone-field--error',
+    isFilled && 'sds-phone-field--filled',
+    isMenuOpen && 'sds-phone-field--menu-open',
+    disabled && 'sds-phone-field--disabled',
+    showError && 'sds-phone-field--error',
     showSuccess && 'sds-phone-field--success',
     className,
   ]
@@ -295,11 +298,12 @@ export function PhoneField({
       aria-disabled={disabled ? true : undefined}
     >
       {/* Visually hidden group label read on focus entry */}
-      <span id={labelId} className="sds-sr-only">{ariaLabel ?? label}</span>
+      <span id={labelId} className="sds-sr-only">
+        {ariaLabel ?? label}
+      </span>
 
       {/* ── Single bordered wrapper ─────────────────────────────────────── */}
       <div ref={wrapperRef} className="sds-phone-field__wrapper">
-
         {/* ── Country selector button ──────────────────────────────────── */}
         <button
           ref={countryBtnRef}
@@ -312,14 +316,17 @@ export function PhoneField({
           aria-controls={isMenuOpen ? `${fieldId}-menu` : undefined}
           aria-label={`Country: ${selectedCountry.name}, dial code ${selectedCountry.dialCode}. Press to change.`}
           disabled={disabled}
-          onClick={() => setIsMenuOpen(prev => !prev)}
+          onClick={() => setIsMenuOpen((prev) => !prev)}
         >
           {selectedFlag && (
             <span className="sds-phone-field__country-flag" aria-hidden="true">
               {selectedFlag}
             </span>
           )}
-          <span className="sds-phone-field__country-dial sds-text--content-medium" aria-hidden="true">
+          <span
+            className="sds-phone-field__country-dial sds-text--content-medium"
+            aria-hidden="true"
+          >
             {selectedCountry.dialCode}
           </span>
           <span className="sds-phone-field__country-chevron" aria-hidden="true">
@@ -393,7 +400,7 @@ export function PhoneField({
         aria-labelledby={labelId}
         maxHeight={360}
       >
-        {COUNTRIES.map(country => (
+        {COUNTRIES.map((country) => (
           <MenuItem
             key={country.code}
             selected={country.code === selectedCountry.code}
@@ -409,7 +416,7 @@ export function PhoneField({
       {/* ── Support group — message ──────────────────────────────────────── */}
       {showSupport && (
         <div id={supportId} className="sds-phone-field__support">
-          {showError   && <ErrorIcon size={16} />}
+          {showError && <ErrorIcon size={16} />}
           {showSuccess && <SuccessIcon size={16} />}
           <p className="sds-phone-field__message sds-text--content-small">{message}</p>
         </div>

@@ -111,7 +111,7 @@ describe('Popover — toggle', () => {
       <div>
         <BasicPopover />
         <button type="button">Outside</button>
-      </div>
+      </div>,
     );
     await user.click(screen.getByRole('button', { name: 'Trigger' }));
     expect(screen.getByRole('dialog')).toBeInTheDocument();
@@ -190,14 +190,20 @@ describe('Popover — accessibility', () => {
 
   it('trigger has aria-expanded=false when closed', () => {
     render(<BasicPopover />);
-    expect(screen.getByRole('button', { name: 'Trigger' })).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('button', { name: 'Trigger' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
   });
 
   it('trigger has aria-expanded=true when open', async () => {
     const user = userEvent.setup();
     render(<BasicPopover />);
     await user.click(screen.getByRole('button', { name: 'Trigger' }));
-    expect(screen.getByRole('button', { name: 'Trigger' })).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('button', { name: 'Trigger' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
   });
 
   it('trigger has aria-controls pointing to popup', async () => {
@@ -211,6 +217,9 @@ describe('Popover — accessibility', () => {
 
   it('trigger has aria-haspopup=dialog', () => {
     render(<BasicPopover />);
-    expect(screen.getByRole('button', { name: 'Trigger' })).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(screen.getByRole('button', { name: 'Trigger' })).toHaveAttribute(
+      'aria-haspopup',
+      'dialog',
+    );
   });
 });

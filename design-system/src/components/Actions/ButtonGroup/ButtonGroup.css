@@ -20,7 +20,8 @@
   justify-content: center;
   gap: 0.25rem;
   cursor: pointer;
-  border: var(--sds-border-thickness-interactive-secondary) solid var(--sds-interactive-secondary-hollow-stroke-default);
+  border: var(--sds-border-thickness-interactive-secondary) solid
+    var(--sds-interactive-secondary-hollow-stroke-default);
   border-radius: 0;
   background-color: var(--sds-interactive-secondary-hollow-background-default);
   color: var(--sds-interactive-secondary-hollow-content-default);
@@ -49,29 +50,29 @@
 
 .sds-button-group--xsmall .sds-button-group__item:first-child {
   border-start-start-radius: var(--sds-radius-xsmall);
-  border-end-start-radius:   var(--sds-radius-xsmall);
+  border-end-start-radius: var(--sds-radius-xsmall);
 }
 .sds-button-group--xsmall .sds-button-group__item:last-child {
   border-start-end-radius: var(--sds-radius-xsmall);
-  border-end-end-radius:   var(--sds-radius-xsmall);
+  border-end-end-radius: var(--sds-radius-xsmall);
 }
 
 .sds-button-group--small .sds-button-group__item:first-child {
   border-start-start-radius: var(--sds-radius-small);
-  border-end-start-radius:   var(--sds-radius-small);
+  border-end-start-radius: var(--sds-radius-small);
 }
 .sds-button-group--small .sds-button-group__item:last-child {
   border-start-end-radius: var(--sds-radius-small);
-  border-end-end-radius:   var(--sds-radius-small);
+  border-end-end-radius: var(--sds-radius-small);
 }
 
 .sds-button-group--medium .sds-button-group__item:first-child {
   border-start-start-radius: var(--sds-radius-medium);
-  border-end-start-radius:   var(--sds-radius-medium);
+  border-end-start-radius: var(--sds-radius-medium);
 }
 .sds-button-group--medium .sds-button-group__item:last-child {
   border-start-end-radius: var(--sds-radius-medium);
-  border-end-end-radius:   var(--sds-radius-medium);
+  border-end-end-radius: var(--sds-radius-medium);
 }
 
 /* ─── Active (selected) state ────────────────────────────────────────────────── */

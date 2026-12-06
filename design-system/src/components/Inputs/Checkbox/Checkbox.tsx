@@ -105,12 +105,12 @@ export function Checkbox({
 }: CheckboxProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const labelRef = useRef<HTMLLabelElement>(null);
-  const group    = useCheckboxGroup();
+  const group = useCheckboxGroup();
 
   // ─── Group integration ───────────────────────────────────────────────────
 
   // Regular item managed by group value array
-  const isGroupItem   = group !== null && value !== undefined && !parent;
+  const isGroupItem = group !== null && value !== undefined && !parent;
   // Parent checkbox with auto-wiring from group's allValues
   const isGroupParent = group !== null && parent && group.allValues.length > 0;
 
@@ -148,19 +148,24 @@ export function Checkbox({
     const el = labelRef.current;
     if (!el) return;
     el.dataset.mouseFocus = 'true';
-    setTimeout(() => { delete el.dataset.mouseFocus; }, 0);
+    setTimeout(() => {
+      delete el.dataset.mouseFocus;
+    }, 0);
   }, []);
 
-  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    if (isGroupParent) {
-      group!.onAllChange(e.target.checked);
-    } else if (isGroupItem) {
-      group!.onItemChange(value!, e.target.checked);
-    } else {
-      if (!isControlled) setInternalChecked(e.target.checked);
-    }
-    onChange?.(e.target.checked);
-  }, [isGroupParent, isGroupItem, isControlled, value, group, onChange]);
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (isGroupParent) {
+        group!.onAllChange(e.target.checked);
+      } else if (isGroupItem) {
+        group!.onItemChange(value!, e.target.checked);
+      } else {
+        if (!isControlled) setInternalChecked(e.target.checked);
+      }
+      onChange?.(e.target.checked);
+    },
+    [isGroupParent, isGroupItem, isControlled, value, group, onChange],
+  );
 
   // `indeterminate` is a DOM property, not an HTML attribute —
   // it must be set imperatively via a ref.
@@ -175,8 +180,8 @@ export function Checkbox({
   const rootClasses = [
     'sds-checkbox',
     size === 'medium' && 'sds-checkbox--medium',
-    resolvedDisabled  && 'sds-checkbox--disabled',
-    error             && 'sds-checkbox--error',
+    resolvedDisabled && 'sds-checkbox--disabled',
+    error && 'sds-checkbox--error',
     className,
   ]
     .filter(Boolean)
@@ -219,7 +224,9 @@ export function Checkbox({
             <>
               <span className="sds-checkbox__label sds-text--content-medium">{label}</span>
               {description && (
-                <span className="sds-checkbox__description sds-text--content-small">{description}</span>
+                <span className="sds-checkbox__description sds-text--content-small">
+                  {description}
+                </span>
               )}
             </>
           )}

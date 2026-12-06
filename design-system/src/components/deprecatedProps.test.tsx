@@ -41,7 +41,11 @@ describe('deprecated prop aliases', () => {
         <ProgressCircle propStatic aria-label="Loading" />
         <Divider propStatic />
         <Breadcrumbs propStatic items={[{ label: 'Home', href: '/' }, { label: 'Page' }]} />
-        <Tabs propStatic defaultValue="a"><TabList aria-label="t"><Tab value="a">A</Tab></TabList></Tabs>
+        <Tabs propStatic defaultValue="a">
+          <TabList aria-label="t">
+            <Tab value="a">A</Tab>
+          </TabList>
+        </Tabs>
       </>,
     );
     expect(container.querySelector('.sds-progress-circle--static')).toBeInTheDocument();
@@ -63,8 +67,14 @@ describe('deprecated prop aliases', () => {
         <ToggleIndicator onMedia />
       </>,
     );
-    expect(container.querySelector('.sds-checkbox-indicator--indeterminate.sds-checkbox-indicator--on-media')).toBeInTheDocument();
-    expect(container.querySelector('.sds-radio-indicator--selected.sds-radio-indicator--on-media')).toBeInTheDocument();
+    expect(
+      container.querySelector(
+        '.sds-checkbox-indicator--indeterminate.sds-checkbox-indicator--on-media',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelector('.sds-radio-indicator--selected.sds-radio-indicator--on-media'),
+    ).toBeInTheDocument();
     expect(container.querySelector('.sds-toggle-indicator--on-media')).toBeInTheDocument();
   });
 
@@ -107,7 +117,11 @@ describe('deprecated prop aliases', () => {
   });
 
   it('StatusLight keeps variant and maps informative to informational', () => {
-    const { container } = render(<StatusLight variant="informative" label="Info"><span /></StatusLight>);
+    const { container } = render(
+      <StatusLight variant="informative" label="Info">
+        <span />
+      </StatusLight>,
+    );
     expect(container.querySelector('.sds-status-light__dot--informational')).toBeInTheDocument();
   });
 

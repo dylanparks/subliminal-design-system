@@ -30,9 +30,9 @@ export interface ProgressCircleProps {
 
 const SIZE_CONFIG: Record<ProgressCircleSize, { dim: number; stroke: number }> = {
   xsmall: { dim: 16, stroke: 2 },
-  small:  { dim: 24, stroke: 3 },
+  small: { dim: 24, stroke: 3 },
   medium: { dim: 40, stroke: 4 },
-  large:  { dim: 64, stroke: 5 },
+  large: { dim: 64, stroke: 5 },
 };
 
 // ─── ProgressCircle ───────────────────────────────────────────────────────────
@@ -49,20 +49,22 @@ export function ProgressCircle({
 }: ProgressCircleProps) {
   const isStatic = isStaticProp ?? propStatic ?? false;
   const isIndeterminate = value == null;
-  const clamped         = isIndeterminate ? 0 : Math.min(Math.max(value, min), max);
-  const percent         = isIndeterminate ? 0 : ((clamped - min) / (max - min)) * 100;
+  const clamped = isIndeterminate ? 0 : Math.min(Math.max(value, min), max);
+  const percent = isIndeterminate ? 0 : ((clamped - min) / (max - min)) * 100;
 
   const { dim, stroke } = SIZE_CONFIG[size];
-  const center          = dim / 2;
-  const r               = center - stroke / 2;
+  const center = dim / 2;
+  const r = center - stroke / 2;
 
   const rootClasses = [
     'sds-progress-circle',
     `sds-progress-circle--${size}`,
     isIndeterminate && 'sds-progress-circle--indeterminate',
-    isStatic        && 'sds-progress-circle--static',
+    isStatic && 'sds-progress-circle--static',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div

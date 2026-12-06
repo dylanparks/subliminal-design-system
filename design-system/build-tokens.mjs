@@ -44,8 +44,13 @@ import AdmZip from 'adm-zip';
 import { buildColorLayer } from './build-color-layer.mjs';
 import { buildScaleLayer } from './build-scale-layer.mjs';
 import {
-  hasBrandLayerExport, tidy, readCollection, segment,
-  BRAND_COLLECTION, COLOR_MODE_COLLECTION, BREAKPOINT_COLLECTION,
+  hasBrandLayerExport,
+  tidy,
+  readCollection,
+  segment,
+  BRAND_COLLECTION,
+  COLOR_MODE_COLLECTION,
+  BREAKPOINT_COLLECTION,
 } from './build-token-export.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -54,7 +59,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const { values: cliArgs } = parseArgs({
   options: {
-    input:  { type: 'string', short: 'i' },
+    input: { type: 'string', short: 'i' },
     output: { type: 'string', short: 'o' },
   },
   strict: false,
@@ -91,7 +96,7 @@ function camelToKebab(str) {
 function segmentize(str) {
   return str
     .replace(/([A-Z]{2,})([A-Z][a-z])/g, '$1-$2') // ABCDef → ABC-Def (single-letter prefix like X stays joined)
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')       // camelCase → camel-Case
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2') // camelCase → camel-Case
     .toLowerCase()
     .replace(/\s+/g, '-')
     .replace(/[^a-z0-9-]/g, '')
@@ -124,7 +129,7 @@ function parseEffectStyles(filePath, bindings = new Map()) {
   function walk(node, path) {
     if (node && typeof node === 'object' && '$type' in node && node.$type === 'effect') {
       const css = node.$value?.css ?? {};
-      const pathSegments = path.map(p => segmentize(p)).join('-');
+      const pathSegments = path.map((p) => segmentize(p)).join('-');
       for (const [prop, value] of Object.entries(css)) {
         if (prop === 'WebkitBackdropFilter') continue;
         const cssVar = `--sds-effect-${pathSegments}-${camelToKebab(prop)}`;
@@ -137,9 +142,12 @@ function parseEffectStyles(filePath, bindings = new Map()) {
         // effect data, with no links, reproduces Relay's CSS exactly: otherwise keep the literal.
         if (prop !== 'boxShadow') continue;
         const effects = node.$value?.$effects ?? [];
-        if (!effects.some((e) => e.boundVariables && Object.keys(e.boundVariables).length)) continue;
+        if (!effects.some((e) => e.boundVariables && Object.keys(e.boundVariables).length))
+          continue;
         if (shadowCss(effects, () => undefined) !== literal) {
-          warnings.push(`${path.join('/')}: couldn't match Relay's CSS for this shadow, so it keeps fixed values`);
+          warnings.push(
+            `${path.join('/')}: couldn't match Relay's CSS for this shadow, so it keeps fixed values`,
+          );
           continue;
         }
         vars[cssVar] = shadowCss(effects, (id) => bindings.get(id));
@@ -166,18 +174,23 @@ const rgba = ({ r, g, b, a }) =>
  */
 function shadowCss(effects, bind) {
   const shadows = effects.filter((e) => e.visible !== false);
-  if (!shadows.length || shadows.some((e) => e.type !== 'DROP_SHADOW' && e.type !== 'INNER_SHADOW')) return null;
-  return shadows.map((e) => {
-    const linked = (field, literal) => bind(e.boundVariables?.[field]?.id) ?? literal;
-    return [
-      e.type === 'INNER_SHADOW' ? 'inset' : null,
-      linked('offsetX', fx(e.offset?.x ?? 0)),
-      linked('offsetY', fx(e.offset?.y ?? 0)),
-      linked('radius', fx(e.radius ?? 0)),
-      linked('spread', fx(e.spread ?? 0)),
-      linked('color', rgba(e.color)),
-    ].filter(Boolean).join(' ');
-  }).join(', ');
+  if (!shadows.length || shadows.some((e) => e.type !== 'DROP_SHADOW' && e.type !== 'INNER_SHADOW'))
+    return null;
+  return shadows
+    .map((e) => {
+      const linked = (field, literal) => bind(e.boundVariables?.[field]?.id) ?? literal;
+      return [
+        e.type === 'INNER_SHADOW' ? 'inset' : null,
+        linked('offsetX', fx(e.offset?.x ?? 0)),
+        linked('offsetY', fx(e.offset?.y ?? 0)),
+        linked('radius', fx(e.radius ?? 0)),
+        linked('spread', fx(e.spread ?? 0)),
+        linked('color', rgba(e.color)),
+      ]
+        .filter(Boolean)
+        .join(' ');
+    })
+    .join(', ');
 }
 
 /**
@@ -187,13 +200,19 @@ function shadowCss(effects, bind) {
  */
 function effectBindings(dir, emitted) {
   const map = new Map();
-  for (const [collection, unitless] of [[BRAND_COLLECTION, false], [COLOR_MODE_COLLECTION, true]]) {
+  for (const [collection, unitless] of [
+    [BRAND_COLLECTION, false],
+    [COLOR_MODE_COLLECTION, true],
+  ]) {
     const [first] = readCollection(dir, collection);
     for (const { path, token } of first?.tokens ?? []) {
       const id = token.$extensions?.['com.figma.variableId'];
       const name = `--sds-${path.map(segment).join('-')}`;
       if (!id || !emitted.has(name)) continue;
-      map.set(id, token.$type === 'number' && unitless ? `calc(var(${name}) * 1px)` : `var(${name})`);
+      map.set(
+        id,
+        token.$type === 'number' && unitless ? `calc(var(${name}) * 1px)` : `var(${name})`,
+      );
     }
   }
   return map;
@@ -218,7 +237,7 @@ function buildEffectNestedTs(filePath) {
   function walk(node, path) {
     if (node && typeof node === 'object' && '$type' in node && node.$type === 'effect') {
       const css = node.$value?.css ?? {};
-      const pathSegments = path.map(p => segmentize(p)).join('-');
+      const pathSegments = path.map((p) => segmentize(p)).join('-');
       const leaf = {};
       for (const [prop, _value] of Object.entries(css)) {
         if (prop === 'WebkitBackdropFilter') continue;
@@ -255,8 +274,7 @@ function objectToTs(obj, indent = 2) {
   const pad = ' '.repeat(indent);
   const entries = Object.entries(obj).map(([k, v]) => {
     const key = /^[a-z_$][a-z0-9_$]*$/i.test(k) ? k : JSON.stringify(k);
-    const value =
-      typeof v === 'object' ? objectToTs(v, indent + 2) : JSON.stringify(v);
+    const value = typeof v === 'object' ? objectToTs(v, indent + 2) : JSON.stringify(v);
     return `${pad}${key}: ${value},`;
   });
   return `{\n${entries.join('\n')}\n${' '.repeat(indent - 2)}}`;
@@ -290,9 +308,7 @@ async function verifyGoogleFonts(families, url) {
       return { googleFonts: [], unverified: families, networkError: false };
     }
     const css = await resp.text();
-    const googleFonts = families.filter(
-      (f) => css.includes(`'${f}'`) || css.includes(`"${f}"`)
-    );
+    const googleFonts = families.filter((f) => css.includes(`'${f}'`) || css.includes(`"${f}"`));
     const unverified = families.filter((f) => !googleFonts.includes(f));
     return { googleFonts, unverified, networkError: false };
   } catch {
@@ -308,8 +324,12 @@ async function verifyGoogleFonts(families, url) {
 const runFromInstall = __dirname.split(/[\\/]/).includes('node_modules');
 
 if (runFromInstall && !cliArgs.output) {
-  console.error('✖ sds-build-tokens: pass --output — where to write tokens.css, typography.css, tokens.ts and fonts.ts.');
-  console.error('    npx sds-build-tokens --input ./subliminal-tokens.zip --output ./src/design-tokens');
+  console.error(
+    '✖ sds-build-tokens: pass --output — where to write tokens.css, typography.css, tokens.ts and fonts.ts.',
+  );
+  console.error(
+    '    npx sds-build-tokens --input ./subliminal-tokens.zip --output ./src/design-tokens',
+  );
   process.exit(1);
 }
 
@@ -351,7 +371,7 @@ if (cliArgs.input) {
 } else {
   // Auto-detect subliminal-tokens*.zip in the current working directory
   const cwd = process.cwd();
-  const zipMatches = readdirSync(cwd).filter(f => /^subliminal-tokens.*\.zip$/i.test(f));
+  const zipMatches = readdirSync(cwd).filter((f) => /^subliminal-tokens.*\.zip$/i.test(f));
 
   if (zipMatches.length === 1) {
     const zipPath = join(cwd, zipMatches[0]);
@@ -367,7 +387,9 @@ if (cliArgs.input) {
   } else if (runFromInstall) {
     console.error(`✖ sds-build-tokens: no --input, and no subliminal-tokens*.zip in ${cwd}.`);
     console.error('  Export from Figma with Subliminal Relay ("Download All (.zip)"), then:');
-    console.error('    npx sds-build-tokens --input ./subliminal-tokens.zip --output ./src/design-tokens');
+    console.error(
+      '    npx sds-build-tokens --input ./subliminal-tokens.zip --output ./src/design-tokens',
+    );
     process.exit(1);
   } else {
     // No ZIP found — fall back to the DS repo's own export
@@ -377,7 +399,9 @@ if (cliArgs.input) {
 
 if (!hasBrandLayerExport(relayDir)) {
   console.error(`✖ sds-build-tokens: No Subliminal token export found in ${relayDir}.`);
-  console.error(`  Expected ${BRAND_COLLECTION}, ${COLOR_MODE_COLLECTION} and ${BREAKPOINT_COLLECTION} files`);
+  console.error(
+    `  Expected ${BRAND_COLLECTION}, ${COLOR_MODE_COLLECTION} and ${BREAKPOINT_COLLECTION} files`,
+  );
   console.error('  (e.g. "Brand.Default.tokens.json"), as exported by Subliminal Relay ≥ 0.5.0.');
   console.error('  Export from Figma with Relay\'s "Download All (.zip)", then:');
   console.error('    npx sds-build-tokens --input ./subliminal-tokens.zip');
@@ -408,7 +432,9 @@ try {
   ];
   const clashes = scaleLayer.varNames.filter((n) => colorNames.includes(n));
   if (clashes.length > 0) {
-    console.error(`✖ sds-build-tokens: these names are produced by both the colour and scale layers: ${clashes.join(', ')}`);
+    console.error(
+      `✖ sds-build-tokens: these names are produced by both the colour and scale layers: ${clashes.join(', ')}`,
+    );
     process.exit(1);
   }
 }
@@ -419,10 +445,16 @@ for (const w of scaleLayer.warnings) console.warn(`⚠  build-tokens: ${w}`);
 
 const effectStylesPath = join(relayDir, 'effect-styles.json');
 const effectResult = existsSync(effectStylesPath)
-  ? parseEffectStyles(effectStylesPath, effectBindings(relayDir, new Set([
-    ...colorLayer.intentPaths.map((p) => toCssVarName('sds', p)),
-    ...scaleLayer.varNames,
-  ])))
+  ? parseEffectStyles(
+      effectStylesPath,
+      effectBindings(
+        relayDir,
+        new Set([
+          ...colorLayer.intentPaths.map((p) => toCssVarName('sds', p)),
+          ...scaleLayer.varNames,
+        ]),
+      ),
+    )
   : { vars: {}, warnings: [], bound: 0 };
 const effectVars = effectResult.vars;
 for (const w of effectResult.warnings) console.warn(`⚠  build-tokens: ${w}`);
@@ -435,11 +467,15 @@ const googleFontsUrl = buildGoogleFontsUrl(gFamilies, gWeights);
 const fontVerification = await verifyGoogleFonts(gFamilies, googleFontsUrl);
 
 if (fontVerification.networkError) {
-  console.warn('⚠  build-tokens: Could not reach Google Fonts to verify font families (network error).');
+  console.warn(
+    '⚠  build-tokens: Could not reach Google Fonts to verify font families (network error).',
+  );
 } else if (fontVerification.unverified.length > 0) {
   console.warn('⚠  build-tokens: The following font families were not found on Google Fonts:');
   for (const f of fontVerification.unverified) {
-    console.warn(`   • ${f} — custom or purchased font. Other users will need the file or a self-hosted @font-face.`);
+    console.warn(
+      `   • ${f} — custom or purchased font. Other users will need the file or a self-hosted @font-face.`,
+    );
   }
 }
 
@@ -472,18 +508,21 @@ writeFileSync(join(outputDir, 'tokens.css'), parts.join('\n'));
 // visitor's IP address to Google just for loading the design system. Now a consumer chooses:
 // import fonts.css (Google-hosted), or self-host the families named in the Brand collection.
 if (googleFontsUrl) {
-  writeFileSync(join(outputDir, 'fonts.css'), [
-    '/* Generated by build-tokens.mjs — do not edit manually */',
-    '/* Re-run: npm run build:tokens                         */',
-    '',
-    '/*',
-    ' * OPTIONAL. Loads the Brand collection\'s font families from Google Fonts.',
-    ' * Importing this makes visitors\' browsers contact Google; to avoid that, self-host the',
-    ' * families instead (Manrope and Work Sans are open-source, SIL OFL) and skip this file.',
-    ' */',
-    `@import url('${googleFontsUrl}');`,
-    '',
-  ].join('\n'));
+  writeFileSync(
+    join(outputDir, 'fonts.css'),
+    [
+      '/* Generated by build-tokens.mjs — do not edit manually */',
+      '/* Re-run: npm run build:tokens                         */',
+      '',
+      '/*',
+      " * OPTIONAL. Loads the Brand collection's font families from Google Fonts.",
+      " * Importing this makes visitors' browsers contact Google; to avoid that, self-host the",
+      ' * families instead (Manrope and Work Sans are open-source, SIL OFL) and skip this file.',
+      ' */',
+      `@import url('${googleFontsUrl}');`,
+      '',
+    ].join('\n'),
+  );
 } else {
   rmSync(join(outputDir, 'fonts.css'), { force: true });
 }
@@ -508,24 +547,28 @@ const brandNested = buildNestedObject(colorLayer.brandPaths, (path) => {
 
 // One export per top-level group of the scale layer: radiusTokens, sizeTokens,
 // borderThicknessTokens, typographyTokens, viewportTokens.
-const scaleNested = buildNestedObject(scaleLayer.tsPaths, (path) => `var(${toCssVarName(sdCssPrefix, path)})`);
+const scaleNested = buildNestedObject(
+  scaleLayer.tsPaths,
+  (path) => `var(${toCssVarName(sdCssPrefix, path)})`,
+);
 const exportName = (group) => `${group.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())}Tokens`;
 const scaleTsLines = Object.entries(scaleNested).flatMap(([group, tree]) => [
   `export const ${exportName(group)} = ${objectToTs(tree)} as const;`,
   '',
 ]);
 
-const effectTsLines = Object.keys(effectNested).length > 0
-  ? [
-      '/**',
-      ' * Effect style tokens — each leaf is a CSS style object for direct use',
-      ' * as React inline styles or Emotion css() arguments.',
-      ' * Example: css(effectTokens.Static.elevation.low)',
-      ' */',
-      `export const effectTokens = ${objectToTs(effectNested)} as const;`,
-      '',
-    ]
-  : [];
+const effectTsLines =
+  Object.keys(effectNested).length > 0
+    ? [
+        '/**',
+        ' * Effect style tokens — each leaf is a CSS style object for direct use',
+        ' * as React inline styles or Emotion css() arguments.',
+        ' * Example: css(effectTokens.Static.elevation.low)',
+        ' */',
+        `export const effectTokens = ${objectToTs(effectNested)} as const;`,
+        '',
+      ]
+    : [];
 
 const tokensTs = [
   '/* Generated by build-tokens.mjs — do not edit manually */',
@@ -579,15 +622,15 @@ if (zipExtractDir) rmSync(zipExtractDir, { recursive: true, force: true });
   const s = colorLayer.summary;
   console.log(
     `✓ colour layer — ${s.brandColors} Brand colours; ${s.composed} composed + ${s.aliases} aliased intent colours` +
-    `${s.fixed ? `, ${s.fixed} fixed to Globals` : ''}, ${s.numbers} numbers` +
-    `${s.skippedBooleans ? ` (${s.skippedBooleans} boolean flag not emitted)` : ''}`,
+      `${s.fixed ? `, ${s.fixed} fixed to Globals` : ''}, ${s.numbers} numbers` +
+      `${s.skippedBooleans ? ` (${s.skippedBooleans} boolean flag not emitted)` : ''}`,
   );
 }
 {
   const s = scaleLayer.summary;
   console.log(
     `✓ scale layer — ${s.brand} Brand values (radius, size, border, type), ${s.breakpoint} per breakpoint ` +
-    `(${s.breakpoints.join(' → ')}), ${s.typeStyles} type styles from ${s.typeStylesFrom}`,
+      `(${s.breakpoints.join(' → ')}), ${s.typeStyles} type styles from ${s.typeStylesFrom}`,
   );
 }
 console.log('✓ tokens.css');
@@ -595,6 +638,8 @@ console.log('✓ typography.css');
 console.log('✓ tokens.ts');
 console.log('✓ fonts.ts');
 if (Object.keys(effectVars).length > 0) {
-  console.log(`  ✓ effectTokens — ${Object.keys(effectVars).length} effect vars, ${effectResult.bound} linked to variables`);
+  console.log(
+    `  ✓ effectTokens — ${Object.keys(effectVars).length} effect vars, ${effectResult.bound} linked to variables`,
+  );
 }
 console.log(`  → ${outputDir}`);
