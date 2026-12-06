@@ -252,9 +252,10 @@
   padding-inline: 1rem;
 }
 
+/* Sized to its longest line (no shrinking), so the scroll area ends past it plus the code
+   area's end padding, and the last character isn't left under the end fade. */
 .sds-code-block__pre {
-  flex: 1;
-  min-width: 0;
+  flex: 1 0 auto;
   margin: 0;
   white-space: pre;
   tab-size: 2;
