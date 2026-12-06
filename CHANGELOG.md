@@ -17,6 +17,13 @@ All notable changes to the Subliminal Design System are documented here.
   `PhoneFieldFlagProps` and `PhoneFieldFlagSize` types.
 - `react-flagpack/dist/style.css` is no longer in `style.css`.
 
+#### Menu's tag suffix is a Tag
+- `suffix={{ type: 'tag' }}` on `MenuItem` now renders the `Tag` component (small, filled, neutral)
+  instead of its own pill. The colours and padding are unchanged. The corners now use Tag's
+  `--sds-radius-xsmall` instead of a full pill. PhoneField's dial-code suffix changes the same way.
+- The `.sds-menu-item__suffix--tag` class is still on the element. Its pill styles are gone from
+  `Menu.css`.
+
 #### npm package
 - Ready to publish: no longer `private`, with its own README and LICENSE, `homepage`, `bugs`,
   `engines`, `publishConfig` and a `prepublishOnly` build.

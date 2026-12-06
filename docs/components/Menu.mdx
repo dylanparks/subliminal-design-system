@@ -44,7 +44,7 @@ status: stub
 | `selected` | `boolean` | `false` | Marks the item as selected/active — shows a checkmark (single-select), filled checkbox (multi-select), or the toggle in the on state (configure), and renders the label in semibold |
 | `disabled` | `boolean` | `false` | Prevents interaction and removes the item from the keyboard focus sequence |
 | `icon` | `ReactNode` | — | Optional leading icon (16–24px ReactNode, e.g. an inline SVG) |
-| `suffix` | `MenuSuffix` | — | Optional trailing suffix (tag count, keyboard shortcut, or submenu chevron) |
+| `suffix` | `MenuSuffix` | — | Optional trailing suffix: `{ type: 'tag' }` renders a small neutral `Tag` (count or label), `text` a keyboard shortcut, `icon` a submenu chevron |
 | `className` | `string` | — | Additional className forwarded to the list item element |
 | `toggleable` | `boolean` | `true` | Whether to show the toggle switch (configure mode only) |
 | `onDragStart` | `(e: DragEvent<HTMLLIElement>) => void` | — | Drag handler — wire up to implement reordering (configure mode only) |

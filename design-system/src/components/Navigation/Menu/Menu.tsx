@@ -15,6 +15,7 @@ import './Menu.css';
 import { CheckIcon, ChevronRightIcon, DragHandleIcon } from '../../../icons';
 import { CheckboxIndicator } from '../../Inputs/InputIndicators/CheckboxIndicator';
 import { ToggleIndicator } from '../../Inputs/InputIndicators/ToggleIndicator';
+import { Tag } from '../../DataDisplay/Tag/Tag';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -88,7 +89,7 @@ export interface MenuItemProps {
   disabled?: boolean;
   /** Optional leading icon (16–24 px ReactNode, e.g. an inline SVG) */
   icon?: ReactNode;
-  /** Optional trailing suffix (tag count, keyboard shortcut, or submenu chevron) */
+  /** Optional trailing suffix: a small neutral Tag (count or label), keyboard shortcut text, or submenu chevron */
   suffix?: MenuSuffix;
   /** Additional className forwarded to the list item element */
   className?: string;
@@ -137,9 +138,13 @@ function SingleSelectCheckmark({ selected }: { selected: boolean }) {
 function MenuItemSuffixView({ suffix }: { suffix: MenuSuffix }) {
   if (suffix.type === 'tag') {
     return (
-      <span className="sds-menu-item__suffix sds-menu-item__suffix--tag sds-text--subtitle-small">
-        {suffix.label}
-      </span>
+      <Tag
+        label={suffix.label}
+        size="small"
+        fillStyle="filled"
+        status="neutral"
+        className="sds-menu-item__suffix sds-menu-item__suffix--tag"
+      />
     );
   }
   if (suffix.type === 'text') {
