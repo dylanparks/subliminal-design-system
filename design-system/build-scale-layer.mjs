@@ -4,6 +4,7 @@
  * Sources, from a Brand-layer Relay export:
  *
  *   Brand       radius, size, border thickness, font family / weight / letter-spacing.
+ *               (Brand `Opacity/*` numbers are colour data: build-color-layer.mjs emits them.)
  *               Part of the theme: a theme may override any of these.
  *   Breakpoint  font size, line height, viewport. One Figma mode per screen size; not themed.
  *
@@ -29,6 +30,7 @@
 import {
   BRAND_COLLECTION,
   BREAKPOINT_COLLECTION,
+  OPACITY_GROUP,
   readCollection,
   readTextStyles,
   segment,
@@ -95,7 +97,7 @@ export function buildScaleLayer(dir) {
   const weights = new Set();
 
   for (const { path, token } of brandFiles[0].tokens) {
-    if (token.$type === 'color') continue; // the colour layer's job
+    if (token.$type === 'color' || path[0] === OPACITY_GROUP) continue; // the colour layer's job
     const where = `${brandFiles[0].file} › ${path.join('/')}`;
     if (relayProblem(token)) {
       errors.push(`${where}: Relay couldn't read this value. Re-export.`);

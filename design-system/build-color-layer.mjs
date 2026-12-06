@@ -13,8 +13,8 @@
  *
  * ── Output ───────────────────────────────────────────────────────────────────────────
  *
- *   :root                            The default theme: --sds-brand-light-* and --sds-brand-dark-*,
- *                                    mirroring Figma's mode-less Brand collection.
+ *   :root                            The default theme: --sds-brand-light-*, --sds-brand-dark-* and
+ *                                    --sds-opacity-*, mirroring Figma's mode-less Brand collection.
  *   :root, [data-sds-theme]          Every intent token, as
  *                                      light-dark(<formula over light palette>,
  *                                                 <formula over dark palette>)
@@ -45,6 +45,16 @@
  * declared here: unset, they fall back to Figma's value. Like Brand overrides, they take effect
  * on :root or on a [data-sds-theme] element.
  *
+ * When the opacity is itself a Brand variable (Brand `Opacity/*`, since 2026-12), the fallback is
+ * that variable instead of a number:
+ *
+ *   color-mix(in srgb, var(--sds-brand-light-x) var(--sds-mix-<token>, var(--sds-opacity-<path>)), transparent)
+ *
+ * so a theme can retune every state that shares an opacity at once, and --sds-mix-<token> still
+ * overrides a single token. An opacity alias to anything other than a Brand `Opacity/*` variable
+ * fails the build. Plain numbers stay plain numbers: a token whose light and dark opacities differ
+ * keeps a literal per mode.
+ *
  * Nothing is inferred. Every relationship is read from the export's `aliasData` / `composedColor`,
  * and anything this can't place fails the build rather than being guessed at.
  */
@@ -52,6 +62,7 @@
 import {
   BRAND_COLLECTION,
   COLOR_MODE_COLLECTION,
+  OPACITY_GROUP,
   readCollection,
   segment,
   tidy,
@@ -86,6 +97,9 @@ function brandColorPath(figmaName) {
 }
 
 const cssVar = (path) => `--sds-${path.join('-')}`;
+
+/** "Opacity/Status/Content/Subtle" → ["opacity", "status", "content", "subtle"]: the full path, group included. */
+const opacityPath = (figmaName) => figmaName.split('/').map(segment);
 const mixVar = (path) => `--sds-mix-${path.join('-')}`;
 const brandVar = (path) => `--sds-brand-${path.join('-')}`;
 
@@ -111,7 +125,9 @@ const comment = (text) => (text ? ` /** ${text.replace(/\*\//g, '* /')} */` : ''
 
 /**
  * @param {string} dir  A directory holding a Brand-layer Relay export.
- * @returns {{ css: string, intentPaths: string[][], brandPaths: string[][], summary: object }}
+ * @returns {{
+ *   css: string, intentPaths: string[][], brandPaths: string[][], opacityPaths: string[][], summary: object,
+ * }}
  * @throws  with every problem found, so one run reports them all.
  */
 export function buildColorLayer(dir) {
@@ -126,10 +142,28 @@ export function buildColorLayer(dir) {
   }
 
   const brand = new Map(); // Figma name → { path, css }
+  const opacities = new Map(); // Figma name → { path, value }
   for (const { path, token } of brandFiles[0].tokens) {
-    if (token.$type !== 'color') continue; // numbers and strings arrive in T.2.2
     const name = path.join('/');
     const where = `${brandFiles[0].file} › ${name}`;
+
+    // Opacities are colour data: every composed intent colour can point at one.
+    if (path[0] === OPACITY_GROUP) {
+      if (relayProblem(token)) {
+        errors.push(`${where}: Relay couldn't read this value. Re-export.`);
+      } else if (token.$type !== 'number' || typeof token.$value !== 'number') {
+        errors.push(
+          `${where}: Brand ${OPACITY_GROUP}/* must be numbers, got ${token.$type} ${JSON.stringify(token.$value)}`,
+        );
+      } else if (token.$value < 0 || token.$value > 100) {
+        errors.push(`${where}: an opacity is 0–100, got ${token.$value}`);
+      } else {
+        opacities.set(name, { path: opacityPath(name), value: token.$value });
+      }
+      continue;
+    }
+
+    if (token.$type !== 'color') continue; // the scale layer's job
     const bPath = brandColorPath(name);
     if (!bPath) {
       errors.push(`${where}: Brand colours must live under Colors/<Light|Dark>/…`);
@@ -235,14 +269,28 @@ export function buildColorLayer(dir) {
       }
 
       if (composed) {
-        const opacity = composed.opacityArg?.value;
-        if (typeof opacity !== 'number') {
-          errors.push(`${where}: composed colour has no numeric opacity`);
+        const arg = composed.opacityArg;
+        let opacity;
+        if (arg?.type === 'alias') {
+          const a = arg.alias ?? {};
+          const o =
+            a.targetVariableSetName === BRAND_COLLECTION && opacities.get(a.targetVariableName);
+          if (!o) {
+            errors.push(
+              `${where}: opacity points at ${a.targetVariableSetName ?? '?'}/${a.targetVariableName ?? '?'}, which isn't a ${BRAND_COLLECTION} ${OPACITY_GROUP}/* number in this export`,
+            );
+            continue;
+          }
+          opacity = `var(${cssVar(o.path)})`;
+        } else if (arg?.type === 'number' && typeof arg.value === 'number') {
+          opacity = `${tidy(arg.value)}%`;
+        } else {
+          errors.push(`${where}: composed colour has no readable opacity (${JSON.stringify(arg)})`);
           continue;
         }
         out.set(name, {
           ...entry,
-          value: `color-mix(in srgb, ${base} var(${mixVar(entry.iPath)}, ${tidy(opacity)}%), transparent)`,
+          value: `color-mix(in srgb, ${base} var(${mixVar(entry.iPath)}, ${opacity}), transparent)`,
           kind: 'composed',
         });
       } else {
@@ -269,7 +317,14 @@ export function buildColorLayer(dir) {
 
   // ── Combine the two modes ──
   const intentPaths = [];
-  const counts = { composed: 0, aliases: 0, fixed: 0, numbers: 0, skippedBooleans: 0 };
+  const counts = {
+    composed: 0,
+    composedOnBrandOpacity: 0,
+    aliases: 0,
+    fixed: 0,
+    numbers: 0,
+    skippedBooleans: 0,
+  };
   const colorLines = [];
   const lightNumbers = [];
   const darkNumbers = [];
@@ -300,6 +355,8 @@ export function buildColorLayer(dir) {
         : comment(l.description);
     colorLines.push(`  ${prop}: ${value};${note}`);
     counts[l.kind === 'alias' ? 'aliases' : l.kind]++;
+    if (l.kind === 'composed' && value.includes('var(--sds-opacity-'))
+      counts.composedOnBrandOpacity++;
     intentPaths.push(l.iPath);
   }
 
@@ -307,15 +364,20 @@ export function buildColorLayer(dir) {
   const byPalette = (p) =>
     brandEntries.filter((b) => b.path[0] === p).map((b) => `  ${brandVar(b.path)}: ${b.css};`);
 
+  const opacityEntries = [...opacities.values()];
+  const opacityLines = opacityEntries.map((o) => `  ${cssVar(o.path)}: ${tidy(o.value)}%;`);
+
   const css = [
     '/* ─── Brand: the default theme ──────────────────────────────────────────────',
-    " * Figma's Brand collection: both palettes. A theme is a full set of these values — set them",
-    ' * on :root to rebrand everything, or on a [data-sds-theme="<name>"] element to theme a section.',
+    " * Figma's Brand collection: both palettes and the shared opacities. A theme is a full set of",
+    ' * these values — set them on :root to rebrand everything, or on a [data-sds-theme="<name>"]',
+    ' * element to theme a section.',
     ' */',
     ':root {',
     ...byPalette('light'),
     '',
     ...byPalette('dark'),
+    ...(opacityLines.length ? ['', ...opacityLines] : []),
     '}',
     '',
     '/* ─── Color mode ────────────────────────────────────────────────────────────',
@@ -348,6 +410,7 @@ export function buildColorLayer(dir) {
     css,
     intentPaths,
     brandPaths: brandEntries.map((b) => b.path),
-    summary: { brandColors: brandEntries.length, ...counts },
+    opacityPaths: opacityEntries.map((o) => o.path),
+    summary: { brandColors: brandEntries.length, brandOpacities: opacityEntries.length, ...counts },
   };
 }

@@ -10,7 +10,7 @@ export const fontFamilies: {
   /** Not found on Google Fonts — custom, purchased, or self-hosted. */
   unverified: string[];
 } = {
-  all: ["Manrope","Work Sans"],
-  googleFonts: ["Manrope","Work Sans"],
+  all: ["Manrope","Source Code Pro","Work Sans"],
+  googleFonts: ["Manrope","Source Code Pro","Work Sans"],
   unverified: [],
 };

@@ -429,6 +429,7 @@ try {
   const colorNames = [
     ...colorLayer.intentPaths.map((p) => toCssVarName('sds', p)),
     ...colorLayer.brandPaths.map((p) => toCssVarName('sds-brand', p)),
+    ...colorLayer.opacityPaths.map((p) => toCssVarName('sds', p)),
   ];
   const clashes = scaleLayer.varNames.filter((n) => colorNames.includes(n));
   if (clashes.length > 0) {
@@ -545,6 +546,12 @@ const brandNested = buildNestedObject(colorLayer.brandPaths, (path) => {
   return `var(${toCssVarName(`${sdCssPrefix}-brand`, path)})`;
 });
 
+// …and Brand's shared opacities: opacityTokens.status.content.subtle → var(--sds-opacity-status-content-subtle)
+const opacityNested =
+  buildNestedObject(colorLayer.opacityPaths, (path) => {
+    return `var(${toCssVarName(sdCssPrefix, path)})`;
+  }).opacity ?? {};
+
 // One export per top-level group of the scale layer: radiusTokens, sizeTokens,
 // borderThicknessTokens, typographyTokens, viewportTokens.
 const scaleNested = buildNestedObject(
@@ -584,6 +591,12 @@ const tokensTs = [
   ' */',
   `export const brandTokens = ${objectToTs(brandNested)} as const;`,
   '',
+  '/**',
+  " * Brand's shared opacities, which the composed intent colours above are mixed with. Part of a",
+  ' * theme: override one to retune every state that uses it.',
+  ' */',
+  `export const opacityTokens = ${objectToTs(opacityNested)} as const;`,
+  '',
   ...scaleTsLines,
   ...effectTsLines,
 ].join('\n');
@@ -621,7 +634,8 @@ if (zipExtractDir) rmSync(zipExtractDir, { recursive: true, force: true });
 {
   const s = colorLayer.summary;
   console.log(
-    `✓ colour layer — ${s.brandColors} Brand colours; ${s.composed} composed + ${s.aliases} aliased intent colours` +
+    `✓ colour layer — ${s.brandColors} Brand colours, ${s.brandOpacities} Brand opacities; ` +
+      `${s.composed} composed (${s.composedOnBrandOpacity} on a Brand opacity) + ${s.aliases} aliased intent colours` +
       `${s.fixed ? `, ${s.fixed} fixed to Globals` : ''}, ${s.numbers} numbers` +
       `${s.skippedBooleans ? ` (${s.skippedBooleans} boolean flag not emitted)` : ''}`,
   );

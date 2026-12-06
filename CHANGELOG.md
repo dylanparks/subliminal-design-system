@@ -8,6 +8,17 @@ All notable changes to the Subliminal Design System are documented here.
 
 ### Changed
 
+#### Opacity tokens
+- Brand's `Opacity/*` variables are now CSS custom properties, `--sds-opacity-*` (52, as
+  percentages), and `opacityTokens` in `tokens.ts`. Intent colours bound to one (115 of 123 composed
+  colours) mix through it, so changing an opacity in Figma changes every intent that uses it.
+  `--sds-mix-<token>` still overrides a single token.
+- The build fails if a composed colour's opacity is bound to anything but a Brand `Opacity/*`
+  number. A literal opacity is still emitted as a fixed percentage.
+- Re-exported from Figma with Relay 0.7.0. The Brand file is now `Brand.Subliminal.tokens.json`
+  (the mode was renamed), Brand's Opacity set was restructured, and `Source Code Pro` joins the
+  font list. Earlier Relay versions export a bound opacity as 0, so they must not be used.
+
 #### PhoneField flags come from a `renderFlag` prop
 - **Breaking:** PhoneField no longer bundles react-flagpack's ~250 flag images, so it shows no
   flags by default. Pass `renderFlag` to draw them from any source (react-flagpack,
