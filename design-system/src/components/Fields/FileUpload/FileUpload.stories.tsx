@@ -17,6 +17,8 @@ const meta: Meta<typeof FileUpload> = {
     },
   },
   argTypes: {
+    size:         { control: 'inline-radio', options: ['medium', 'large'], table: { defaultValue: { summary: 'large' } } },
+    uploadList:   { table: { disable: true } },
     accept:       { control: 'text' },
     multiple:     { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
     maxSize:      { control: 'number' },
@@ -24,8 +26,9 @@ const meta: Meta<typeof FileUpload> = {
     maxFiles:     { control: 'number' },
     disabled:     { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
     error:        { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
-    errorMessage: { control: 'text' },
-    hint:         { control: 'text' },
+    message:      { control: 'text' },
+    errorMessage: { table: { disable: true } },
+    hint:         { table: { disable: true } },
     onDropAccepted: { table: { disable: true } },
     onDropRejected: { table: { disable: true } },
     children:       { table: { disable: true } },
@@ -49,8 +52,24 @@ type Story = StoryObj<typeof FileUpload>;
 
 export const DropZone: Story = {};
 
+export const Medium: Story = {
+  args: { size: 'medium' },
+};
+
+export const MediumWithUploadList: Story = {
+  args: {
+    size: 'medium',
+    uploadList: (
+      <>
+        <FileUploadItem file={new File(['x'.repeat(7800)], 'hero-image.png', { type: 'image/png' })} progress={74} status="uploading" onRemove={() => {}} />
+        <FileUploadItem file={new File(['x'.repeat(7800)], 'data-export.csv', { type: 'text/csv' })} status="error" errorMessage="Upload failed: file size must be less than 100 KB" onRemove={() => {}} />
+      </>
+    ),
+  },
+};
+
 export const WithHint: Story = {
-  args: { hint: 'Accepted formats: PNG, JPG, PDF — max 10 MB each' },
+  args: { message: 'Accepted formats: PNG, JPG, PDF — max 10 MB each' },
 };
 
 export const Disabled: Story = {
@@ -59,8 +78,8 @@ export const Disabled: Story = {
 
 export const ZoneError: Story = {
   args: {
-    error:        true,
-    errorMessage: 'File type not supported. Please upload a PNG or JPG.',
+    error:   true,
+    message: 'File type not supported. Please upload a PNG or JPG.',
   },
 };
 
@@ -156,7 +175,7 @@ export const FullFlow: Story = {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <FileUpload
           multiple
-          hint="PNG, JPG, PDF — max 5 MB"
+          message="PNG, JPG, PDF — max 5 MB"
           maxSize={5 * 1024 * 1024}
           onDropAccepted={handleDropAccepted}
           onDropRejected={handleDropRejected}

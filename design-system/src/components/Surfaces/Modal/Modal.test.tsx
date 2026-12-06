@@ -95,19 +95,19 @@ describe('Modal', () => {
 
   // ─── Dismiss ─────────────────────────────────────────────────────────────────
 
-  it('renders a dismiss button when dismissable', () => {
-    render(<Modal open title="Title" onClose={noop} dismissable />);
+  it('renders a dismiss button when dismissible', () => {
+    render(<Modal open title="Title" onClose={noop} dismissible />);
     expect(screen.getByRole('button', { name: 'Close modal' })).toBeInTheDocument();
   });
 
-  it('does not render a dismiss button when not dismissable', () => {
-    render(<Modal open title="Title" onClose={noop} dismissable={false} />);
+  it('does not render a dismiss button when not dismissible', () => {
+    render(<Modal open title="Title" onClose={noop} dismissible={false} />);
     expect(screen.queryByRole('button', { name: 'Close modal' })).not.toBeInTheDocument();
   });
 
   it('calls onClose when the dismiss button is clicked', async () => {
     const onClose = vi.fn();
-    render(<Modal open title="Title" onClose={onClose} dismissable />);
+    render(<Modal open title="Title" onClose={onClose} dismissible />);
     await userEvent.click(screen.getByRole('button', { name: 'Close modal' }));
     expect(onClose).toHaveBeenCalledOnce();
   });
@@ -126,7 +126,7 @@ describe('Modal', () => {
 
   it('renders the round dismiss button over the image in image variant', () => {
     render(
-      <Modal open title="Title" onClose={noop} dismissable
+      <Modal open title="Title" onClose={noop} dismissible
         imageSrc="https://example.com/img.jpg"
       />
     );

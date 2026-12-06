@@ -15,18 +15,19 @@ const meta: Meta<typeof Divider> = {
           '',
           'Renders as a `div[role="separator"]` with `aria-orientation` set accordingly.',
           '',
-          'Pass `propStatic` when the divider sits on a dark or gradient surface.',
+          'Pass `isStatic` when the divider sits on a dark or gradient surface.',
         ].join('\n'),
       },
     },
   },
   argTypes: {
+    propStatic: { table: { disable: true } },
     orientation: {
       control: 'radio',
       options: ['horizontal', 'vertical'],
       table: { defaultValue: { summary: 'horizontal' } },
     },
-    propStatic: {
+    isStatic: {
       control: 'boolean',
       description: 'White-palette variant for dark or gradient backgrounds.',
       table: { defaultValue: { summary: 'false' } },
@@ -88,7 +89,7 @@ export const Vertical: Story = {
 
 export const StaticHorizontal: Story = {
   name: 'Static — horizontal',
-  args: { orientation: 'horizontal', propStatic: true },
+  args: { orientation: 'horizontal', isStatic: true },
   decorators: [
     (Story) => (
       <div style={{
@@ -111,7 +112,7 @@ export const StaticHorizontal: Story = {
     ),
   ],
   parameters: {
-    docs: { description: { story: 'Pass `propStatic` when the divider sits on a dark or gradient surface. Uses a subtle white stroke token.' } },
+    docs: { description: { story: 'Pass `isStatic` when the divider sits on a dark or gradient surface. Uses a subtle white stroke token.' } },
   },
 };
 
@@ -119,7 +120,7 @@ export const StaticHorizontal: Story = {
 
 export const StaticVertical: Story = {
   name: 'Static — vertical',
-  args: { orientation: 'vertical', propStatic: true },
+  args: { orientation: 'vertical', isStatic: true },
   decorators: [
     (Story) => (
       <div style={{

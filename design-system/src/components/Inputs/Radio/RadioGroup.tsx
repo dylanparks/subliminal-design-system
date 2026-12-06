@@ -49,6 +49,8 @@ export interface RadioGroupProps {
    */
   defaultValue?: string;
   /** Called with the new value whenever a radio is selected */
+  onChange?: (value: string) => void;
+  /** @deprecated Use `onChange`. */
   onValueChange?: (value: string) => void;
   /** Disables all Radio items in the group */
   disabled?: boolean;
@@ -62,6 +64,8 @@ export interface RadioGroupProps {
   /** Whether the group is in an error state */
   error?: boolean;
   /** Validation message shown below the group label when `error` is true */
+  message?: string;
+  /** @deprecated Use `message`. */
   errorMessage?: string;
   /** Controls vertical gap between items. @default 'large' */
   size?: RadioGroupSize;
@@ -84,17 +88,20 @@ export function RadioGroup({
   children,
   value: controlledValue,
   defaultValue = '',
+  onChange,
   onValueChange,
   disabled = false,
   name,
   required = false,
   error = false,
+  message,
   errorMessage,
   size = 'large',
   className,
 }: RadioGroupProps) {
   const labelId   = useId();
   const autoName  = useId();
+  const resolvedMessage = message ?? errorMessage;
 
   const isControlled = controlledValue !== undefined;
   const [internalValue, setInternalValue] = useState(defaultValue);
@@ -102,7 +109,7 @@ export function RadioGroup({
 
   const onRadioChange = (val: string) => {
     if (!isControlled) setInternalValue(val);
-    onValueChange?.(val);
+    (onChange ?? onValueChange)?.(val);
   };
 
   const rootClasses = [
@@ -136,12 +143,12 @@ export function RadioGroup({
           </div>
         )}
 
-        {error && errorMessage && (
+        {error && resolvedMessage && (
           <div className="sds-radio-group__error-message sds-text--content-small" role="alert">
             <span className="sds-radio-group__error-icon" aria-hidden="true">
               <ErrorIcon size={16} />
             </span>
-            <span>{errorMessage}</span>
+            <span>{resolvedMessage}</span>
           </div>
         )}
 

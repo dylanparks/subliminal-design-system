@@ -19,8 +19,8 @@ status: stub
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `count` | `number` | — | Total number of pages |
-| `page` | `number` | — | Controlled current page (1-based). When provided, `onChange` must update it externally |
-| `defaultPage` | `number` | `1` | Starting page for uncontrolled mode |
+| `value` | `number` | — | Controlled current page (1-based). When provided, `onChange` must update it externally |
+| `defaultValue` | `number` | `1` | Starting page for uncontrolled mode |
 | `onChange` | `(page: number) => void` | — | Called when the user navigates to a different page |
 | `variant` | `'default' \| 'compact'` | `'default'` | `default` renders numbered page tabs with ellipsis; `compact` renders "X of Y" text between prev/next buttons |
 | `siblingCount` | `number` | `1` | Number of sibling page tabs on each side of the current page |

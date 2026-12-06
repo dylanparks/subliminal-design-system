@@ -3,17 +3,16 @@ import { CheckIcon, RemoveIcon } from '../../../icons';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
+/** @deprecated Use the `checked` and `indeterminate` props. */
 export type CheckboxSelection = 'selected' | 'unselected' | 'indeterminate';
 export type CheckboxIndicatorSize = 'medium' | 'large';
 
 export interface CheckboxIndicatorProps {
-  /**
-   * Selection state of the indicator.
-   * - `'selected'`      → filled background, checkmark icon
-   * - `'unselected'`    → hollow background, no icon
-   * - `'indeterminate'` → filled background, minus/dash icon
-   * @default 'unselected'
-   */
+  /** Filled background with a checkmark. @default false */
+  checked?: boolean;
+  /** Filled background with a dash. Takes precedence over `checked`. @default false */
+  indeterminate?: boolean;
+  /** @deprecated Use `checked` and `indeterminate`. */
   selection?: CheckboxSelection;
   /** Visual size of the indicator. @default 'large' */
   size?: CheckboxIndicatorSize;
@@ -21,6 +20,8 @@ export interface CheckboxIndicatorProps {
    * Inverts the color scheme for use on media/image backgrounds.
    * @default false
    */
+  isStatic?: boolean;
+  /** @deprecated Use `isStatic`. */
   onMedia?: boolean;
   /** Renders the disabled visual appearance */
   disabled?: boolean;
@@ -41,23 +42,27 @@ export interface CheckboxIndicatorProps {
  * from the parent component (Checkbox, MenuItem, etc.).
  */
 export function CheckboxIndicator({
-  selection = 'unselected',
+  checked,
+  indeterminate,
+  selection,
   size = 'large',
-  onMedia = false,
+  isStatic,
+  onMedia,
   disabled = false,
   error = false,
   className,
 }: CheckboxIndicatorProps) {
-  const isChecked       = selection === 'selected';
-  const isIndeterminate = selection === 'indeterminate';
+  const isIndeterminate = indeterminate ?? selection === 'indeterminate';
+  const isChecked       = !isIndeterminate && (checked ?? selection === 'selected');
   const isFilled        = isChecked || isIndeterminate;
+  const isOnMedia       = isStatic ?? onMedia ?? false;
 
   const classes = [
     'sds-checkbox-indicator',
     size === 'medium'  && 'sds-checkbox-indicator--medium',
     isChecked          && 'sds-checkbox-indicator--checked',
     isIndeterminate    && 'sds-checkbox-indicator--indeterminate',
-    onMedia            && 'sds-checkbox-indicator--on-media',
+    isOnMedia          && 'sds-checkbox-indicator--on-media',
     disabled           && 'sds-checkbox-indicator--disabled',
     error              && 'sds-checkbox-indicator--error',
     className,

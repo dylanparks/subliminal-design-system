@@ -5,10 +5,11 @@ const meta: Meta<typeof ButtonGroup> = {
   component: ButtonGroup,
   title: 'Actions/ButtonGroup',
   argTypes: {
-    mode: {
+    selectionMode: {
       control: 'select',
-      options: ['single', 'multi'],
+      options: ['single', 'multiple'],
     },
+    mode: { table: { disable: true } },
     size: {
       control: 'select',
       options: ['xsmall', 'small', 'medium'],
@@ -16,7 +17,7 @@ const meta: Meta<typeof ButtonGroup> = {
     value: { control: false },
   },
   args: {
-    mode: 'single',
+    selectionMode: 'single',
     size: 'small',
     items: [
       { value: 'day', label: 'Day' },
@@ -34,7 +35,7 @@ export const Single: Story = {};
 
 export const Multi: Story = {
   args: {
-    mode: 'multi',
+    selectionMode: 'multiple',
     items: [
       { value: 'bold', label: 'Bold' },
       { value: 'italic', label: 'Italic' },

@@ -7,7 +7,9 @@ export type DividerOrientation = 'horizontal' | 'vertical';
 export interface DividerProps {
   /** @default 'horizontal' */
   orientation?: DividerOrientation;
-  /** White-palette variant for dark or gradient backgrounds */
+  /** White-palette variant for dark or gradient backgrounds. @default false */
+  isStatic?: boolean;
+  /** @deprecated Use `isStatic`. */
   propStatic?: boolean;
   /** Additional className forwarded to the root element */
   className?: string;
@@ -17,13 +19,15 @@ export interface DividerProps {
 
 export function Divider({
   orientation = 'horizontal',
-  propStatic = false,
+  isStatic: isStaticProp,
+  propStatic,
   className,
 }: DividerProps) {
+  const isStatic = isStaticProp ?? propStatic ?? false;
   const classes = [
     'sds-divider',
     orientation === 'vertical' && 'sds-divider--vertical',
-    propStatic && 'sds-divider--static',
+    isStatic && 'sds-divider--static',
     className,
   ].filter(Boolean).join(' ');
 

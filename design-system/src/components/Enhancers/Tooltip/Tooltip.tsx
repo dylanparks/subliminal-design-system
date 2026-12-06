@@ -22,11 +22,13 @@ import {
   type Side,
 } from '@floating-ui/dom';
 import { createPortal } from 'react-dom';
+import { useDirection } from '../../../utilities/useDirection';
 import './Tooltip.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export type TooltipSide = 'top' | 'bottom' | 'left' | 'right';
+/** `'start'` / `'end'` follow the reading direction. `'left'` / `'right'` are deprecated. */
+export type TooltipSide = 'top' | 'bottom' | 'start' | 'end' | 'left' | 'right';
 
 export interface TooltipProps {
   /** Brief text label — one short phrase. Never use for critical information. */
@@ -115,6 +117,11 @@ export function Tooltip({
   delay = 600,
   disabled = false,
 }: TooltipProps) {
+  const dir        = useDirection();
+  const physicalSide: Side =
+    side === 'start' ? (dir === 'rtl' ? 'right' : 'left')
+    : side === 'end' ? (dir === 'rtl' ? 'left' : 'right')
+    : side;
   const id         = useId();
   const triggerRef = useRef<HTMLElement>(null);
   const popupRef   = useRef<HTMLDivElement>(null);
@@ -125,7 +132,7 @@ export function Tooltip({
 
   const [mounted,     setMounted]     = useState(false);
   const [visible,     setVisible]     = useState(false);
-  const [activeSide,  setActiveSide]  = useState<Side>(side as Side);
+  const [activeSide,  setActiveSide]  = useState<Side>(physicalSide);
   const [caretOffset, setCaretOffset] = useState<{ x?: number; y?: number }>({});
 
   const reposition = useCallback(() => {
@@ -135,7 +142,7 @@ export function Tooltip({
     if (!trigger || !popup || !caretEl) return;
 
     computePosition(trigger, popup, {
-      placement: side as Placement,
+      placement: physicalSide as Placement,
       strategy:  'fixed',
       middleware: [
         offset(8),
@@ -151,7 +158,7 @@ export function Tooltip({
       const a = middlewareData.arrow;
       setCaretOffset({ x: a?.x, y: a?.y });
     });
-  }, [side]);
+  }, [physicalSide]);
 
   useEffect(() => {
     if (!mounted) return;

@@ -22,11 +22,11 @@ status: stub
 | `children` | `ReactNode` | — | Radio children to render in the group |
 | `value` | `string` | — | Controlled selected value — the `value` string of the selected Radio. Omit to use uncontrolled mode with `defaultValue` |
 | `defaultValue` | `string` | `''` | Initial selected value for uncontrolled mode |
-| `onValueChange` | `(value: string) => void` | — | Called with the new value whenever a radio is selected |
+| `onChange` | `(value: string) => void` | — | Called with the new value whenever a radio is selected |
 | `disabled` | `boolean` | `false` | Disables all Radio items in the group |
 | `name` | `string` | auto-generated | Shared `name` attribute forwarded to all radio inputs. Required for native HTML form submission |
 | `required` | `boolean` | `false` | Marks a selection as required for form validation |
 | `error` | `boolean` | `false` | Whether the group is in an error state |
-| `errorMessage` | `string` | — | Validation message shown below the group label when `error` is true |
+| `message` | `string` | — | Validation message shown below the group label when `error` is true |
 | `size` | `'medium' \| 'large'` | `'large'` | Controls vertical gap between items |
 | `className` | `string` | — | Additional className forwarded to the root element |

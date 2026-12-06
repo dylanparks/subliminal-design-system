@@ -20,9 +20,12 @@ export interface ButtonProps {
   type?: 'button' | 'submit' | 'reset';
   'aria-label'?: string;
   /**
-   * Opt out of the automatic tooltip shown on icon-only buttons.
+   * Show the automatic tooltip on icon-only buttons.
    * The tooltip uses `label` as its content. Has no effect when `showLabel` is true.
+   * @default true
    */
+  showTooltip?: boolean;
+  /** @deprecated Use `showTooltip={false}`. */
   disableTooltip?: boolean;
 }
 
@@ -39,8 +42,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   className,
   type = 'button',
   'aria-label': ariaLabel,
-  disableTooltip = false,
+  showTooltip,
+  disableTooltip,
 }: ButtonProps, ref) {
+  const tooltipEnabled = showTooltip ?? !disableTooltip;
   const hasIcon  = Boolean(icon);
   const hasLabel = showLabel && Boolean(label);
   const iconOnly = hasIcon && !hasLabel;
@@ -87,7 +92,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     </button>
   );
 
-  if (iconOnly && label && !disableTooltip) {
+  if (iconOnly && label && tooltipEnabled) {
     return <Tooltip content={label} disabled={disabled}>{btn}</Tooltip>;
   }
 

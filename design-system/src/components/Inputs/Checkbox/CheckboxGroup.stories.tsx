@@ -12,17 +12,19 @@ const meta: Meta<typeof CheckboxGroup> = {
     docs: {
       description: {
         component:
-          'Layout container and state manager for a set of Checkboxs. Provide `defaultValue` (uncontrolled) or `value` + `onValueChange` (controlled) to let the group own checked state — each Checkbox only needs a `value` prop. Add `allValues` and a `parent` Checkbox to get automatic select-all / indeterminate wiring.',
+          'Layout container and state manager for a set of Checkboxs. Provide `defaultValue` (uncontrolled) or `value` + `onChange` (controlled) to let the group own checked state — each Checkbox only needs a `value` prop. Add `allValues` and a `parent` Checkbox to get automatic select-all / indeterminate wiring.',
       },
     },
   },
   argTypes: {
+    errorMessage: { table: { disable: true } },
+    onValueChange: { table: { disable: true } },
     error: {
       control: 'boolean',
       description: 'Whether the group is in an error state.',
       table: { defaultValue: { summary: 'false' } },
     },
-    errorMessage: {
+    message: {
       control: 'text',
       description: 'Validation message shown when `error` is true.',
     },
@@ -41,13 +43,13 @@ const meta: Meta<typeof CheckboxGroup> = {
     children:     { table: { disable: true } },
     value:        { table: { disable: true } },
     defaultValue: { table: { disable: true } },
-    onValueChange:{ table: { disable: true } },
+    onChange:{ table: { disable: true } },
     allValues:    { table: { disable: true } },
     className:    { table: { disable: true } },
   },
   args: {
     error:        false,
-    errorMessage: 'Please select at least one option.',
+    message: 'Please select at least one option.',
     disabled:     false,
     size:         'large',
   },
@@ -91,7 +93,7 @@ export const Default: Story = {
 export const Error: Story = {
   args: {
     error:        true,
-    errorMessage: 'Please select at least one option.',
+    message: 'Please select at least one option.',
   },
   render: (args) => (
     <CheckboxGroup {...args} defaultValue={[]} label={<GroupLabel text="Select options" />}>

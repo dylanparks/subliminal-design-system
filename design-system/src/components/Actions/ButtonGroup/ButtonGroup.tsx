@@ -1,6 +1,8 @@
 import { type KeyboardEvent, type ReactNode, useRef, useState } from 'react';
 import './ButtonGroup.css';
 
+export type ButtonGroupSelectionMode = 'single' | 'multiple';
+/** @deprecated Use `ButtonGroupSelectionMode`. */
 export type ButtonGroupMode = 'single' | 'multi';
 export type ButtonGroupSize = 'xsmall' | 'small' | 'medium';
 
@@ -14,6 +16,9 @@ export interface ButtonGroupItem {
 
 export interface ButtonGroupProps {
   items: ButtonGroupItem[];
+  /** Whether one or several items can be selected at once. @default 'single' */
+  selectionMode?: ButtonGroupSelectionMode;
+  /** @deprecated Use `selectionMode` (`'multi'` becomes `'multiple'`). */
   mode?: ButtonGroupMode;
   size?: ButtonGroupSize;
   value?: string[];
@@ -31,7 +36,8 @@ const sizeTypographyClass: Record<ButtonGroupSize, string> = {
 
 export function ButtonGroup({
   items,
-  mode = 'single',
+  selectionMode,
+  mode,
   size = 'small',
   value: controlledValue,
   defaultValue = [],
@@ -39,6 +45,7 @@ export function ButtonGroup({
   className,
   'aria-label': ariaLabel,
 }: ButtonGroupProps) {
+  const isSingle = (selectionMode ?? (mode === 'multi' ? 'multiple' : 'single')) === 'single';
   const [internalValue, setInternalValue] = useState<string[]>(defaultValue);
   const selected = controlledValue ?? internalValue;
 
@@ -47,7 +54,7 @@ export function ButtonGroup({
 
   function handleSelect(itemValue: string) {
     let next: string[];
-    if (mode === 'single') {
+    if (isSingle) {
       next = [itemValue];
     } else {
       next = selected.includes(itemValue)
@@ -64,7 +71,7 @@ export function ButtonGroup({
    * Focus wraps at both ends. Tab moves focus out of the group (native behaviour).
    */
   function handleKeyDown(e: KeyboardEvent<HTMLDivElement>) {
-    if (mode !== 'single') return;
+    if (!isSingle) return;
     if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return;
     e.preventDefault();
 
@@ -88,7 +95,7 @@ export function ButtonGroup({
    */
   function getTabIndex(item: ButtonGroupItem, index: number): number {
     if (item.disabled) return -1;
-    if (mode === 'multi') return 0;
+    if (!isSingle) return 0;
     const isActive = selected.includes(item.value);
     if (isActive) return 0;
     if (selected.length === 0 && items.findIndex((i) => !i.disabled) === index) return 0;
@@ -97,7 +104,7 @@ export function ButtonGroup({
 
   return (
     <div
-      role={mode === 'single' ? 'radiogroup' : 'group'}
+      role={isSingle ? 'radiogroup' : 'group'}
       aria-label={ariaLabel}
       className={['sds-button-group', `sds-button-group--${size}`, className]
         .filter(Boolean)
@@ -114,7 +121,7 @@ export function ButtonGroup({
             key={item.value}
             ref={(el) => { itemRefs.current[index] = el; }}
             type="button"
-            role={mode === 'single' ? 'radio' : 'checkbox'}
+            role={isSingle ? 'radio' : 'checkbox'}
             aria-checked={isActive}
             aria-label={!hasLabel && hasIcon ? item.value : undefined}
             disabled={item.disabled}

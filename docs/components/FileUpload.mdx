@@ -29,8 +29,7 @@ status: stub
 | `maxFiles` | `number` | — | Maximum number of files accepted |
 | `disabled` | `boolean` | `false` | Prevents interaction |
 | `error` | `boolean` | `false` | Error state — red border |
-| `errorMessage` | `string` | — | Error message shown below the drop zone |
-| `hint` | `string` | — | Hint text shown below the drop zone |
+| `message` | `string` | — | Helper / validation message shown below the drop zone; shown in the error color when `error` is true |
 | `onDropAccepted` | `(files: File[]) => void` | — | Called with files that passed all validation rules |
 | `onDropRejected` | `(rejections: FileRejection[]) => void` | — | Called with files that failed validation, each paired with their errors |
 | `children` | `ReactNode` | — | Drop zone content — defaults to built-in prompt if omitted |

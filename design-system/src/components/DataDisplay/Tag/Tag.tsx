@@ -2,18 +2,23 @@ import './Tag.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
-export type TagType      = 'primary' | 'neutral' | 'informational' | 'success' | 'warning' | 'error';
+export type TagStatus    = 'primary' | 'neutral' | 'informational' | 'success' | 'warning' | 'error';
+/** @deprecated Use `TagStatus`. */
+export type TagType      = TagStatus;
 export type TagSize      = 'large' | 'small';
-export type TagFillStyle = 'solid' | 'outline';
+/** `'solid'` and `'outline'` are deprecated: use `'filled'` and `'hollow'`. */
+export type TagFillStyle = 'filled' | 'hollow' | 'solid' | 'outline';
 
 export interface TagProps {
   label: string;
   /** @default 'large' */
   size?: TagSize;
-  /** @default 'solid' */
+  /** @default 'filled' */
   fillStyle?: TagFillStyle;
   /** @default 'primary' */
-  type?: TagType;
+  status?: TagStatus;
+  /** @deprecated Use `status`. */
+  type?: TagStatus;
   /** Decorative icon — rendered at `iconPosition` side of the label */
   icon?: React.ReactNode;
   /** @default 'start' */
@@ -30,8 +35,9 @@ export interface TagProps {
 export function Tag({
   label,
   size         = 'large',
-  fillStyle    = 'solid',
-  type         = 'primary',
+  fillStyle    = 'filled',
+  status,
+  type,
   icon,
   iconPosition = 'start',
   isStatic     = false,
@@ -39,12 +45,14 @@ export function Tag({
   'aria-label': ariaLabel,
   className,
 }: TagProps) {
+  const resolvedStatus = status ?? type ?? 'primary';
+  const resolvedFill   = fillStyle === 'solid' ? 'filled' : fillStyle === 'outline' ? 'hollow' : fillStyle;
   const rootClasses = [
     'sds-tag',
     'sds-text--subtitle-small',
     `sds-tag--${size}`,
-    `sds-tag--${fillStyle}`,
-    `sds-tag--${type}`,
+    `sds-tag--${resolvedFill}`,
+    `sds-tag--${resolvedStatus}`,
     isStatic          && 'sds-tag--static',
     icon && iconPosition === 'start' && 'sds-tag--icon-start',
     icon && iconPosition === 'end'   && 'sds-tag--icon-end',

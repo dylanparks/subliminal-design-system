@@ -99,7 +99,6 @@
 .sds-accordion-item--disabled .sds-accordion-trigger {
   color:          var(--sds-interactive-secondary-hollow-content-disabled);
   cursor:         not-allowed;
-  pointer-events: none;
 }
 
 /* ─── Trigger start (icon + title) ──────────────────────────────────────────── */

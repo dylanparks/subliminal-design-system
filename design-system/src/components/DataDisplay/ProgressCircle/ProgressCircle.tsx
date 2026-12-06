@@ -16,7 +16,9 @@ export interface ProgressCircleProps {
   max?: number;
   /** @default 'small' */
   size?: ProgressCircleSize;
-  /** White-palette variant for dark or gradient backgrounds */
+  /** White-palette variant for dark or gradient backgrounds. @default false */
+  isStatic?: boolean;
+  /** @deprecated Use `isStatic`. */
   propStatic?: boolean;
   /** Accessible label — required for screen readers. Defaults to "Loading" when indeterminate. */
   'aria-label'?: string;
@@ -40,10 +42,12 @@ export function ProgressCircle({
   min = 0,
   max = 100,
   size = 'small',
-  propStatic = false,
+  isStatic: isStaticProp,
+  propStatic,
   'aria-label': ariaLabel,
   className,
 }: ProgressCircleProps) {
+  const isStatic = isStaticProp ?? propStatic ?? false;
   const isIndeterminate = value == null;
   const clamped         = isIndeterminate ? 0 : Math.min(Math.max(value, min), max);
   const percent         = isIndeterminate ? 0 : ((clamped - min) / (max - min)) * 100;
@@ -56,7 +60,7 @@ export function ProgressCircle({
     'sds-progress-circle',
     `sds-progress-circle--${size}`,
     isIndeterminate && 'sds-progress-circle--indeterminate',
-    propStatic      && 'sds-progress-circle--static',
+    isStatic        && 'sds-progress-circle--static',
     className,
   ].filter(Boolean).join(' ');
 
