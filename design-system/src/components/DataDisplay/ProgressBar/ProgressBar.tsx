@@ -47,13 +47,13 @@ export function ProgressBar({
 }: ProgressBarProps) {
   const message = messageProp ?? validationMessage;
   const isIndeterminate = value === null;
-  const clamped         = isIndeterminate ? 0 : Math.min(Math.max(value, min), max);
-  const percent         = isIndeterminate ? 0 : Math.round(((clamped - min) / (max - min)) * 100);
+  const clamped = isIndeterminate ? 0 : Math.min(Math.max(value, min), max);
+  const percent = isIndeterminate ? 0 : Math.round(((clamped - min) / (max - min)) * 100);
 
   const rootClasses = [
     'sds-progress-bar',
-    error           && 'sds-progress-bar--error',
-    success         && 'sds-progress-bar--success',
+    error && 'sds-progress-bar--error',
+    success && 'sds-progress-bar--success',
     isIndeterminate && 'sds-progress-bar--indeterminate',
     className,
   ]
@@ -74,7 +74,9 @@ export function ProgressBar({
     >
       {(label || showValue) && (
         <div className="sds-progress-bar__header">
-          {label     && <span className="sds-progress-bar__label sds-text--subtitle-small">{label}</span>}
+          {label && (
+            <span className="sds-progress-bar__label sds-text--subtitle-small">{label}</span>
+          )}
           {showValue && !isIndeterminate && (
             <span className="sds-progress-bar__value sds-text--content-small">{percent}%</span>
           )}
@@ -93,7 +95,7 @@ export function ProgressBar({
 
       {showValidation && (
         <div className="sds-progress-bar__message">
-          {error   && <ErrorIcon   size={16} />}
+          {error && <ErrorIcon size={16} />}
           {success && <SuccessIcon size={16} />}
           <p className="sds-progress-bar__message-text sds-text--content-xsmall">{message}</p>
         </div>

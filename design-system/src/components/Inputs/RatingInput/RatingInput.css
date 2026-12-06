@@ -80,7 +80,9 @@
   height: var(--sds-size-custom-rating-star);
   border-radius: var(--sds-radius-round, 999px);
   color: var(--sds-interactive-secondary-hollow-stroke-inactive-default);
-  transition: color 120ms ease, box-shadow 120ms ease;
+  transition:
+    color 120ms ease,
+    box-shadow 120ms ease;
 }
 
 /* ─── Filled state (selected or hover-preview) ───────────────────────────────── */
@@ -90,13 +92,17 @@
 }
 
 /* When the group is in hover-preview mode, shift filled stars to hover color */
-.sds-rating-input__stars--hovering .sds-rating-input__star-label--filled .sds-rating-input__star-icon {
+.sds-rating-input__stars--hovering
+  .sds-rating-input__star-label--filled
+  .sds-rating-input__star-icon {
   color: var(--sds-interactive-secondary-filled-background-hover);
 }
 
 /* ─── Pressed (active) state ─────────────────────────────────────────────────── */
 
-.sds-rating-input:not(.sds-rating-input--disabled) .sds-rating-input__star-label:active .sds-rating-input__star-icon {
+.sds-rating-input:not(.sds-rating-input--disabled)
+  .sds-rating-input__star-label:active
+  .sds-rating-input__star-icon {
   color: var(--sds-interactive-secondary-filled-background-active);
 }
 
@@ -107,7 +113,8 @@
  * on radio inputs clicked with a mouse. The label sets data-mouse-focus on
  * mousedown and removes it in a setTimeout(0), exactly as Toggle does.
  */
-.sds-rating-input__star-label:not([data-mouse-focus]):has(.sds-rating-input__radio:focus-visible) .sds-rating-input__star-icon {
+.sds-rating-input__star-label:not([data-mouse-focus]):has(.sds-rating-input__radio:focus-visible)
+  .sds-rating-input__star-icon {
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 

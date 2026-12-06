@@ -54,9 +54,7 @@ async function checkFontsOnLoad(): Promise<void> {
  */
 async function isFontLoaded(family: string, weights: string[]): Promise<boolean> {
   const results = await Promise.all(
-    weights.map((w) =>
-      document.fonts.load(`${w} 16px "${family}"`).catch(() => [] as FontFace[])
-    )
+    weights.map((w) => document.fonts.load(`${w} 16px "${family}"`).catch(() => [] as FontFace[])),
   );
   if (results.some((r) => r.length > 0)) return true;
   // System fonts don't appear in load() results — check() catches them
@@ -93,8 +91,8 @@ function showFontWarning(missing: string[], localOnly: string[]): void {
     banner.style.borderLeft = '3px solid #e05252';
     rows.push(
       `<strong style="color:#ff8080">✕ Font${missing.length > 1 ? 's' : ''} failed to load</strong><br>` +
-      `<span style="opacity:.85">${missing.map((f) => `<em>${f}</em>`).join(', ')} — not on Google Fonts and not installed locally.<br>` +
-      `Add a @font-face rule or install the font to continue.</span>`
+        `<span style="opacity:.85">${missing.map((f) => `<em>${f}</em>`).join(', ')} — not on Google Fonts and not installed locally.<br>` +
+        `Add a @font-face rule or install the font to continue.</span>`,
     );
   }
 
@@ -102,8 +100,8 @@ function showFontWarning(missing: string[], localOnly: string[]): void {
     if (!banner.style.borderLeft) banner.style.borderLeft = '3px solid #f5a623';
     rows.push(
       `<strong style="color:#ffd27a">⚠ Custom font${localOnly.length > 1 ? 's' : ''} detected</strong><br>` +
-      `<span style="opacity:.85">${localOnly.map((f) => `<em>${f}</em>`).join(', ')} loaded from your local install.<br>` +
-      `Other users need the font file or a self-hosted @font-face.</span>`
+        `<span style="opacity:.85">${localOnly.map((f) => `<em>${f}</em>`).join(', ')} loaded from your local install.<br>` +
+        `Other users need the font file or a self-hosted @font-face.</span>`,
     );
   }
 
@@ -165,7 +163,16 @@ const preview: Preview = {
   parameters: {
     options: {
       storySort: {
-        order: ['Actions', 'Fields', 'Inputs', 'DataDisplay', 'Navigation', 'Surfaces', 'Enhancers', 'Utility'],
+        order: [
+          'Actions',
+          'Fields',
+          'Inputs',
+          'DataDisplay',
+          'Navigation',
+          'Surfaces',
+          'Enhancers',
+          'Utility',
+        ],
       },
     },
     controls: {
@@ -188,14 +195,14 @@ const preview: Preview = {
       // 'todo' - show a11y violations in the test UI only
       // 'error' - fail CI on a11y violations
       // 'off' - skip a11y checks entirely
-      test: 'error'
+      test: 'error',
     },
     chromatic: {
       // Capture every story in both modes so visual diffs and a11y checks cover light and dark.
       // The `theme` key is addon-themes' global name; its values must match withThemeByClassName keys.
       modes: {
         light: { theme: 'Light' },
-        dark:  { theme: 'Dark'  },
+        dark: { theme: 'Dark' },
       },
     },
   },

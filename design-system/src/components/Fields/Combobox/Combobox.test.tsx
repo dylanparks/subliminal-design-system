@@ -4,16 +4,14 @@ import { describe, it, expect, vi } from 'vitest';
 import { Combobox } from './Combobox';
 
 const OPTIONS = [
-  { value: 'hamster',  label: 'Hamster'  },
+  { value: 'hamster', label: 'Hamster' },
   { value: 'goldfish', label: 'Goldfish' },
-  { value: 'cat',      label: 'Cat'      },
-  { value: 'dog',      label: 'Dog'      },
+  { value: 'cat', label: 'Cat' },
+  { value: 'dog', label: 'Dog' },
 ];
 
 function selectedOptions() {
-  return screen
-    .getAllByRole('option')
-    .filter(o => o.getAttribute('aria-selected') === 'true');
+  return screen.getAllByRole('option').filter((o) => o.getAttribute('aria-selected') === 'true');
 }
 
 describe('Combobox', () => {
@@ -62,7 +60,7 @@ describe('Combobox', () => {
     await user.click(screen.getByRole('combobox'));
     await user.keyboard('{Escape}'); // close, keep focus on the input
     await user.keyboard('{ArrowDown}');
-    const input   = screen.getByRole('combobox');
+    const input = screen.getByRole('combobox');
     const options = screen.getAllByRole('option');
     expect(input).toHaveAttribute('aria-expanded', 'true');
     expect(input).toHaveAttribute('aria-activedescendant', options[0].id);
@@ -129,7 +127,7 @@ describe('Combobox', () => {
     const user = userEvent.setup();
     render(<Combobox label="Pet" options={OPTIONS} defaultValue="cat" />);
     await user.click(screen.getByRole('combobox'));
-    const cat   = screen.getByRole('option', { name: 'Cat' });
+    const cat = screen.getByRole('option', { name: 'Cat' });
     const check = cat.querySelector('.sds-menu-item__checkmark');
     expect(cat).toHaveClass('sds-menu-item--selected');
     expect(check).toHaveClass('sds-menu-item__checkmark--selected');
@@ -139,7 +137,7 @@ describe('Combobox', () => {
   // ─── Selection ──────────────────────────────────────────────────────────────
 
   it('commits the highlighted option on Enter', async () => {
-    const user     = userEvent.setup();
+    const user = userEvent.setup();
     const onChange = vi.fn();
     render(<Combobox label="Pet" options={OPTIONS} onChange={onChange} />);
     const input = screen.getByRole('combobox');
@@ -152,7 +150,7 @@ describe('Combobox', () => {
   });
 
   it('commits an option on click', async () => {
-    const user     = userEvent.setup();
+    const user = userEvent.setup();
     const onChange = vi.fn();
     render(<Combobox label="Pet" options={OPTIONS} onChange={onChange} />);
     await user.click(screen.getByRole('combobox'));
@@ -162,7 +160,7 @@ describe('Combobox', () => {
   });
 
   it('closes on Escape without committing and restores the committed label', async () => {
-    const user     = userEvent.setup();
+    const user = userEvent.setup();
     const onChange = vi.fn();
     render(<Combobox label="Pet" options={OPTIONS} defaultValue="cat" onChange={onChange} />);
     const input = screen.getByRole('combobox');
@@ -184,7 +182,7 @@ describe('Combobox', () => {
     await user.keyboard('{ArrowDown}');
     await user.keyboard('g');
     const options = screen.getAllByRole('option');
-    expect(options.map(o => o.textContent)).toEqual(['Goldfish', 'Dog']);
+    expect(options.map((o) => o.textContent)).toEqual(['Goldfish', 'Dog']);
     expect(input).not.toHaveAttribute('aria-activedescendant');
     expect(selectedOptions()).toHaveLength(0);
 

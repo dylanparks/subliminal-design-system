@@ -29,24 +29,25 @@
 
 .sds-checkbox-indicator {
   flex-shrink: 0;
-  display:     flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing:  border-box;
+  box-sizing: border-box;
   border-radius: var(--sds-radius-xxsmall);
 
   /* Large size (default) */
-  width:  var(--sds-size-custom-checkbox-large);
+  width: var(--sds-size-custom-checkbox-large);
   height: var(--sds-size-custom-checkbox-large);
 
   /* Unchecked: hollow — white fill, subtle stroke */
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-default);
-  border: var(--sds-border-thickness-interactive-secondary-inactive) solid var(--sds-interactive-secondary-hollow-stroke-inactive-default);
+  border: var(--sds-border-thickness-interactive-secondary-inactive) solid
+    var(--sds-interactive-secondary-hollow-stroke-inactive-default);
 
   transition:
     background-color 120ms ease,
-    border-color     120ms ease,
-    box-shadow       120ms ease;
+    border-color 120ms ease,
+    box-shadow 120ms ease;
 }
 
 /* ─── Icon ────────────────────────────────────────────────────────────────────── */
@@ -62,7 +63,7 @@
 /* ─── Medium size ────────────────────────────────────────────────────────────── */
 
 .sds-checkbox-indicator--medium {
-  width:  var(--sds-size-custom-checkbox-medium);
+  width: var(--sds-size-custom-checkbox-medium);
   height: var(--sds-size-custom-checkbox-medium);
 }
 
@@ -70,14 +71,14 @@
 
 .sds-checkbox-indicator--checked {
   background-color: var(--sds-interactive-secondary-filled-background-default);
-  border-color:     var(--sds-interactive-secondary-filled-background-default);
+  border-color: var(--sds-interactive-secondary-filled-background-default);
 }
 
 /* ─── Indeterminate ──────────────────────────────────────────────────────────── */
 
 .sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-secondary-filled-background-default);
-  border-color:     var(--sds-interactive-secondary-filled-background-default);
+  border-color: var(--sds-interactive-secondary-filled-background-default);
 }
 
 /* ─── Focus ring (applied by parent via .sds-checkbox-indicator--focus-ring) ─── */
@@ -89,31 +90,35 @@
 /* ─── Hover state (applied by parent context) ────────────────────────────────── */
 
 /* Unchecked hover */
-.sds-checkbox-indicator--hover:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox-indicator--hover:not(.sds-checkbox-indicator--checked):not(
+    .sds-checkbox-indicator--indeterminate
+  ) {
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-hover);
-  border-color:     var(--sds-interactive-secondary-hollow-stroke-inactive-hover);
+  border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-hover);
 }
 
 /* Checked / indeterminate hover */
 .sds-checkbox-indicator--hover.sds-checkbox-indicator--checked,
 .sds-checkbox-indicator--hover.sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-secondary-filled-background-hover);
-  border-color:     var(--sds-interactive-secondary-filled-background-hover);
+  border-color: var(--sds-interactive-secondary-filled-background-hover);
 }
 
 /* ─── Pressed state (applied by parent context) ──────────────────────────────── */
 
 /* Unchecked pressed */
-.sds-checkbox-indicator--pressed:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox-indicator--pressed:not(.sds-checkbox-indicator--checked):not(
+    .sds-checkbox-indicator--indeterminate
+  ) {
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-active);
-  border-color:     var(--sds-interactive-secondary-hollow-stroke-inactive-active);
+  border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-active);
 }
 
 /* Checked / indeterminate pressed */
 .sds-checkbox-indicator--pressed.sds-checkbox-indicator--checked,
 .sds-checkbox-indicator--pressed.sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-secondary-filled-background-active);
-  border-color:     var(--sds-interactive-secondary-filled-background-active);
+  border-color: var(--sds-interactive-secondary-filled-background-active);
 }
 
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
@@ -123,16 +128,18 @@
 }
 
 /* Disabled unchecked */
-.sds-checkbox-indicator--disabled:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox-indicator--disabled:not(.sds-checkbox-indicator--checked):not(
+    .sds-checkbox-indicator--indeterminate
+  ) {
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-disabled);
-  border-color:     var(--sds-interactive-secondary-hollow-stroke-inactive-disabled);
+  border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-disabled);
 }
 
 /* Disabled checked / indeterminate */
 .sds-checkbox-indicator--disabled.sds-checkbox-indicator--checked,
 .sds-checkbox-indicator--disabled.sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-secondary-filled-background-disabled);
-  border-color:     var(--sds-interactive-secondary-filled-background-disabled);
+  border-color: var(--sds-interactive-secondary-filled-background-disabled);
 }
 
 /* Disabled icon color (muted) */
@@ -143,43 +150,47 @@
 /* ─── Error ──────────────────────────────────────────────────────────────────── */
 
 /* Error unchecked — red border + tinted background */
-.sds-checkbox-indicator--error:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox-indicator--error:not(.sds-checkbox-indicator--checked):not(
+    .sds-checkbox-indicator--indeterminate
+  ) {
   background-color: var(--sds-status-error-background-default);
-  border-color:     var(--sds-status-error-stroke-default);
+  border-color: var(--sds-status-error-stroke-default);
 }
 
 /* Error checked / indeterminate — solid red fill */
 .sds-checkbox-indicator--error.sds-checkbox-indicator--checked,
 .sds-checkbox-indicator--error.sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-negative-filled-background-default);
-  border-color:     var(--sds-interactive-negative-filled-background-default);
+  border-color: var(--sds-interactive-negative-filled-background-default);
 }
 
 /* ─── On Media ───────────────────────────────────────────────────────────────── */
 
 /* Large on-media is 24px (slightly larger than off-media 22px) */
 .sds-checkbox-indicator--on-media {
-  width:  1.5rem;
+  width: 1.5rem;
   height: 1.5rem;
 }
 
 /* Medium on-media stays 18px */
 .sds-checkbox-indicator--medium.sds-checkbox-indicator--on-media {
-  width:  1.125rem;
+  width: 1.125rem;
   height: 1.125rem;
 }
 
 /* On media unchecked */
-.sds-checkbox-indicator--on-media:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox-indicator--on-media:not(.sds-checkbox-indicator--checked):not(
+    .sds-checkbox-indicator--indeterminate
+  ) {
   background-color: var(--sds-interactive-static-hollow-background-inactive-default);
-  border-color:     var(--sds-interactive-static-hollow-stroke-inactive-default);
+  border-color: var(--sds-interactive-static-hollow-stroke-inactive-default);
 }
 
 /* On media checked / indeterminate */
 .sds-checkbox-indicator--on-media.sds-checkbox-indicator--checked,
 .sds-checkbox-indicator--on-media.sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-static-filled-background-default);
-  border-color:     var(--sds-interactive-static-filled-background-default);
+  border-color: var(--sds-interactive-static-filled-background-default);
 }
 
 /* On media icon color */
@@ -188,42 +199,48 @@
 }
 
 /* On media hover (unchecked) */
-.sds-checkbox-indicator--on-media.sds-checkbox-indicator--hover:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox-indicator--on-media.sds-checkbox-indicator--hover:not(
+    .sds-checkbox-indicator--checked
+  ):not(.sds-checkbox-indicator--indeterminate) {
   background-color: var(--sds-interactive-static-hollow-background-inactive-hover);
-  border-color:     var(--sds-interactive-static-hollow-stroke-inactive-hover);
+  border-color: var(--sds-interactive-static-hollow-stroke-inactive-hover);
 }
 
 /* On media hover (checked / indeterminate) */
 .sds-checkbox-indicator--on-media.sds-checkbox-indicator--hover.sds-checkbox-indicator--checked,
 .sds-checkbox-indicator--on-media.sds-checkbox-indicator--hover.sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-static-filled-background-hover);
-  border-color:     var(--sds-interactive-static-filled-background-hover);
+  border-color: var(--sds-interactive-static-filled-background-hover);
 }
 
 /* On media pressed (unchecked) */
-.sds-checkbox-indicator--on-media.sds-checkbox-indicator--pressed:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox-indicator--on-media.sds-checkbox-indicator--pressed:not(
+    .sds-checkbox-indicator--checked
+  ):not(.sds-checkbox-indicator--indeterminate) {
   background-color: var(--sds-interactive-static-hollow-background-inactive-active);
-  border-color:     var(--sds-interactive-static-hollow-stroke-inactive-active);
+  border-color: var(--sds-interactive-static-hollow-stroke-inactive-active);
 }
 
 /* On media pressed (checked / indeterminate) */
 .sds-checkbox-indicator--on-media.sds-checkbox-indicator--pressed.sds-checkbox-indicator--checked,
 .sds-checkbox-indicator--on-media.sds-checkbox-indicator--pressed.sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-static-filled-background-active);
-  border-color:     var(--sds-interactive-static-filled-background-active);
+  border-color: var(--sds-interactive-static-filled-background-active);
 }
 
 /* On media disabled unchecked */
-.sds-checkbox-indicator--on-media.sds-checkbox-indicator--disabled:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox-indicator--on-media.sds-checkbox-indicator--disabled:not(
+    .sds-checkbox-indicator--checked
+  ):not(.sds-checkbox-indicator--indeterminate) {
   background-color: var(--sds-interactive-static-hollow-background-inactive-disabled);
-  border-color:     var(--sds-interactive-static-hollow-stroke-inactive-disabled);
+  border-color: var(--sds-interactive-static-hollow-stroke-inactive-disabled);
 }
 
 /* On media disabled checked / indeterminate */
 .sds-checkbox-indicator--on-media.sds-checkbox-indicator--disabled.sds-checkbox-indicator--checked,
 .sds-checkbox-indicator--on-media.sds-checkbox-indicator--disabled.sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-static-filled-background-disabled);
-  border-color:     var(--sds-interactive-static-filled-background-disabled);
+  border-color: var(--sds-interactive-static-filled-background-disabled);
 }
 
 /* On media disabled icon */

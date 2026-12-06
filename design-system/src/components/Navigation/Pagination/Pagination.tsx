@@ -70,13 +70,13 @@ function getPageItems(
   if (count <= totalSlots) return range(1, count);
 
   const startSibling = Math.max(page - siblingCount, boundaryCount + 1);
-  const endSibling   = Math.min(page + siblingCount, count - boundaryCount);
+  const endSibling = Math.min(page + siblingCount, count - boundaryCount);
 
   const showStartEllipsis = startSibling > boundaryCount + 2;
-  const showEndEllipsis   = endSibling   < count - boundaryCount - 1;
+  const showEndEllipsis = endSibling < count - boundaryCount - 1;
 
   const startBoundary = range(1, boundaryCount);
-  const endBoundary   = range(count - boundaryCount + 1, count);
+  const endBoundary = range(count - boundaryCount + 1, count);
 
   if (!showStartEllipsis && showEndEllipsis) {
     const startCount = siblingCount * 2 + boundaryCount + 2;
@@ -115,7 +115,7 @@ export function Pagination({
   const controlledPage = value ?? page;
   const [uncontrolledPage, setUncontrolledPage] = useState(defaultValue ?? defaultPage ?? 1);
   const isControlled = controlledPage !== undefined;
-  const currentPage  = isControlled ? controlledPage : uncontrolledPage;
+  const currentPage = isControlled ? controlledPage : uncontrolledPage;
   const isRtl = useDirection() === 'rtl';
   const listRef = useRef<HTMLOListElement>(null);
 
@@ -134,7 +134,7 @@ export function Pagination({
     }
   }, [currentPage]);
   const PrevIcon = isRtl ? ChevronRightIcon : ChevronLeftIcon;
-  const NextIcon = isRtl ? ChevronLeftIcon  : ChevronRightIcon;
+  const NextIcon = isRtl ? ChevronLeftIcon : ChevronRightIcon;
 
   function navigate(next: number) {
     if (next < 1 || next > count || next === currentPage) return;
@@ -149,7 +149,9 @@ export function Pagination({
     'sds-pagination',
     variant === 'compact' && 'sds-pagination--compact',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <nav aria-label={ariaLabel} className={rootClasses}>
@@ -186,7 +188,9 @@ export function Pagination({
                     'sds-pagination__page-btn',
                     'sds-text--interactive-small',
                     isSelected && 'sds-pagination__page-btn--selected',
-                  ].filter(Boolean).join(' ')}
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
                   onClick={() => navigate(item)}
                   aria-label={`Page ${item}`}
                   aria-current={isSelected ? 'page' : undefined}
@@ -201,7 +205,12 @@ export function Pagination({
 
       {/* ── Compact: "X of Y" ──────────────────────────────────────── */}
       {variant === 'compact' && (
-        <span className="sds-pagination__compact-label sds-text--content-medium" aria-live="polite" aria-atomic="true" dir="ltr">
+        <span
+          className="sds-pagination__compact-label sds-text--content-medium"
+          aria-live="polite"
+          aria-atomic="true"
+          dir="ltr"
+        >
           {isRtl ? `${count} of ${currentPage}` : `${currentPage} of ${count}`}
         </span>
       )}

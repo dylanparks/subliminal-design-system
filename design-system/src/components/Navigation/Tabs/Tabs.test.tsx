@@ -5,7 +5,11 @@ import { Tabs, TabList, Tab, TabPanel } from './Tabs';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function BasicTabs({ defaultValue = 'a', value, onChange }: {
+function BasicTabs({
+  defaultValue = 'a',
+  value,
+  onChange,
+}: {
   defaultValue?: string;
   value?: string;
   onChange?: (v: string) => void;
@@ -15,7 +19,9 @@ function BasicTabs({ defaultValue = 'a', value, onChange }: {
       <TabList aria-label="Test tabs">
         <Tab value="a">Alpha</Tab>
         <Tab value="b">Beta</Tab>
-        <Tab value="c" disabled>Gamma</Tab>
+        <Tab value="c" disabled>
+          Gamma
+        </Tab>
         <Tab value="d">Delta</Tab>
       </TabList>
       <TabPanel value="a">Panel A</TabPanel>

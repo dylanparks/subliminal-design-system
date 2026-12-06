@@ -35,7 +35,7 @@ const meta: Meta<typeof Breadcrumbs> = {
   },
   argTypes: {
     propStatic: { table: { disable: true } },
-    items:     { table: { disable: true } },
+    items: { table: { disable: true } },
     className: { table: { disable: true } },
     'aria-label': {
       control: 'text',
@@ -58,22 +58,19 @@ type Story = StoryObj<typeof Breadcrumbs>;
 
 // ─── Shared items ─────────────────────────────────────────────────────────────
 
-const twoItems = [
-  { label: 'Home', href: '/' },
-  { label: 'Current Page' },
-];
+const twoItems = [{ label: 'Home', href: '/' }, { label: 'Current Page' }];
 
 const threeItems = [
-  { label: 'Home',     href: '/' },
+  { label: 'Home', href: '/' },
   { label: 'Products', href: '/products' },
   { label: 'Current Page' },
 ];
 
 const manyItems = [
-  { label: 'Home',        href: '/' },
-  { label: 'Shop',        href: '/shop' },
+  { label: 'Home', href: '/' },
+  { label: 'Shop', href: '/shop' },
   { label: 'Electronics', href: '/shop/electronics' },
-  { label: 'Phones',      href: '/shop/electronics/phones' },
+  { label: 'Phones', href: '/shop/electronics/phones' },
   { label: 'Smartphones', href: '/shop/electronics/phones/smartphones' },
   { label: 'Current Page' },
 ];
@@ -116,7 +113,8 @@ export const WithOverflow: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'When `items.length > maxItems`, the middle crumbs collapse into an overflow button. Click the button to reveal the hidden items.',
+        story:
+          'When `items.length > maxItems`, the middle crumbs collapse into an overflow button. Click the button to reveal the hidden items.',
       },
     },
   },
@@ -141,18 +139,24 @@ export const StaticVariant: Story = {
   args: { items: threeItems, isStatic: true },
   decorators: [
     (Story) => (
-      <div style={{
-        background: 'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
-        padding: 24,
-        borderRadius: 'var(--sds-radius-medium)',
-      }}>
+      <div
+        style={{
+          background:
+            'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
+          padding: 24,
+          borderRadius: 'var(--sds-radius-medium)',
+        }}
+      >
         <Story />
       </div>
     ),
   ],
   parameters: {
     docs: {
-      description: { story: 'Pass `isStatic` when the breadcrumb sits on a dark or gradient surface. Uses white-based tokens for links and separators.' },
+      description: {
+        story:
+          'Pass `isStatic` when the breadcrumb sits on a dark or gradient surface. Uses white-based tokens for links and separators.',
+      },
     },
   },
 };
@@ -164,18 +168,24 @@ export const StaticWithOverflow: Story = {
   args: { items: manyItems, maxItems: 4, isStatic: true },
   decorators: [
     (Story) => (
-      <div style={{
-        background: 'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
-        padding: 24,
-        borderRadius: 'var(--sds-radius-medium)',
-      }}>
+      <div
+        style={{
+          background:
+            'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
+          padding: 24,
+          borderRadius: 'var(--sds-radius-medium)',
+        }}
+      >
         <Story />
       </div>
     ),
   ],
   parameters: {
     docs: {
-      description: { story: 'Static variant with overflow collapse. The overflow button uses the static hollow stroke token.' },
+      description: {
+        story:
+          'Static variant with overflow collapse. The overflow button uses the static hollow stroke token.',
+      },
     },
   },
 };
@@ -186,14 +196,17 @@ export const OnClickNavigation: Story = {
   name: 'onClick navigation (no href)',
   args: {
     items: [
-      { label: 'Home',     onClick: () => alert('Navigate: Home') },
+      { label: 'Home', onClick: () => alert('Navigate: Home') },
       { label: 'Products', onClick: () => alert('Navigate: Products') },
       { label: 'Current Page' },
     ],
   },
   parameters: {
     docs: {
-      description: { story: 'When `href` is omitted, each ancestor crumb renders as a `<button>` — useful for client-side navigation with a router\'s `navigate()` function.' },
+      description: {
+        story:
+          "When `href` is omitted, each ancestor crumb renders as a `<button>` — useful for client-side navigation with a router's `navigate()` function.",
+      },
     },
   },
 };
@@ -204,13 +217,13 @@ export const AllDepths: Story = {
   name: 'All depths',
   render: () => {
     const labelStyle: React.CSSProperties = {
-      fontFamily:    'var(--sds-typography-font-family-subtitle)',
-      fontWeight:    'var(--sds-typography-font-weight-subtitle)',
-      fontSize:      'var(--sds-typography-font-size-subtitle-small)',
-      lineHeight:    'var(--sds-typography-line-height-subtitle-small)',
+      fontFamily: 'var(--sds-typography-font-family-subtitle)',
+      fontWeight: 'var(--sds-typography-font-weight-subtitle)',
+      fontSize: 'var(--sds-typography-font-size-subtitle-small)',
+      lineHeight: 'var(--sds-typography-line-height-subtitle-small)',
       letterSpacing: 'var(--sds-typography-letter-spacing-subtitle-small)',
-      color:         'var(--sds-neutral-content-secondary)',
-      marginBottom:  8,
+      color: 'var(--sds-neutral-content-secondary)',
+      marginBottom: 8,
     };
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>

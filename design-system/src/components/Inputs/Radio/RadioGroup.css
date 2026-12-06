@@ -23,7 +23,7 @@
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
 .sds-radio-group {
-  display:        flex;
+  display: flex;
   flex-direction: column;
 }
 
@@ -40,15 +40,15 @@
 /* ─── Error message ──────────────────────────────────────────────────────────── */
 
 .sds-radio-group__error-message {
-  display:       flex;
-  align-items:   center;
+  display: flex;
+  align-items: center;
   gap: 0.25rem;
   margin-bottom: 0.75rem;
   color: var(--sds-status-error-content-default);
 }
 
 .sds-radio-group__error-icon {
-  display:     flex;
+  display: flex;
   align-items: center;
   flex-shrink: 0;
 }
@@ -56,7 +56,7 @@
 /* ─── Items stack ────────────────────────────────────────────────────────────── */
 
 .sds-radio-group__items {
-  display:        flex;
+  display: flex;
   flex-direction: column;
   gap: 1rem;
 }

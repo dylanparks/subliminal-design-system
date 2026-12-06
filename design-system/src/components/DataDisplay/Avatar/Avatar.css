@@ -39,9 +39,18 @@
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-.sds-avatar--small  { width: 32px; height: 32px; }
-.sds-avatar--medium { width: 48px; height: 48px; }
-.sds-avatar--large  { width: 64px; height: 64px; }
+.sds-avatar--small {
+  width: 32px;
+  height: 32px;
+}
+.sds-avatar--medium {
+  width: 48px;
+  height: 48px;
+}
+.sds-avatar--large {
+  width: 64px;
+  height: 64px;
+}
 
 /* ─── Backgrounds ────────────────────────────────────────────────────────────── */
 
@@ -49,7 +58,7 @@
   background: linear-gradient(
     109deg,
     var(--sds-accents-gradient-primary-start) 10.664%,
-    var(--sds-accents-gradient-primary-end)   89.336%
+    var(--sds-accents-gradient-primary-end) 89.336%
   );
 }
 
@@ -76,7 +85,9 @@
   color: var(--sds-neutral-content-static-primary);
 }
 
-.sds-avatar--small .sds-avatar__initials { font-size: 11px; }
+.sds-avatar--small .sds-avatar__initials {
+  font-size: 11px;
+}
 
 /* ─── Icon fallback ──────────────────────────────────────────────────────────── */
 

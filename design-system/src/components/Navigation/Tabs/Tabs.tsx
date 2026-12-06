@@ -90,9 +90,7 @@ export function Tabs({
 
   return (
     <TabsContext.Provider value={{ activeValue, setActiveValue, isStatic, instanceId }}>
-      <div className={['sds-tabs', className].filter(Boolean).join(' ')}>
-        {children}
-      </div>
+      <div className={['sds-tabs', className].filter(Boolean).join(' ')}>{children}</div>
     </TabsContext.Provider>
   );
 }
@@ -123,7 +121,7 @@ export function TabList({
   function handleKeyDown(e: React.KeyboardEvent) {
     if (!ref.current) return;
     const tabs = Array.from(
-      ref.current.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([disabled])')
+      ref.current.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([disabled])'),
     );
     const idx = tabs.indexOf(document.activeElement as HTMLButtonElement);
     if (idx === -1) return;
@@ -148,11 +146,9 @@ export function TabList({
       role="tablist"
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledby}
-      className={[
-        'sds-tab-list',
-        isStatic && 'sds-tab-list--static',
-        className,
-      ].filter(Boolean).join(' ')}
+      className={['sds-tab-list', isStatic && 'sds-tab-list--static', className]
+        .filter(Boolean)
+        .join(' ')}
       onKeyDown={handleKeyDown}
     >
       {children}
@@ -191,16 +187,18 @@ export function Tab({ value, children, icon, disabled, className }: TabProps) {
         isStatic && 'sds-tab--static',
         disabled && 'sds-tab--disabled',
         className,
-      ].filter(Boolean).join(' ')}
+      ]
+        .filter(Boolean)
+        .join(' ')}
       onClick={() => setActiveValue(value)}
     >
       <span className="sds-tab__content">
         {hasIcon && (
-          <span className="sds-tab__icon" aria-hidden="true">{icon}</span>
+          <span className="sds-tab__icon" aria-hidden="true">
+            {icon}
+          </span>
         )}
-        {hasLabel && (
-          <span className="sds-tab__label sds-text--interactive-small">{children}</span>
-        )}
+        {hasLabel && <span className="sds-tab__label sds-text--interactive-small">{children}</span>}
       </span>
     </button>
   );

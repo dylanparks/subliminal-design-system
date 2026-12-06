@@ -59,11 +59,11 @@ export function Modal({
   id,
 }: ModalProps) {
   const dismissible = dismissibleProp ?? dismissable ?? true;
-  const dialogRef  = useRef<HTMLDialogElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
-  const uid         = useId();
-  const titleId     = `${uid}title`;
-  const descId      = `${uid}desc`;
+  const uid = useId();
+  const titleId = `${uid}title`;
+  const descId = `${uid}desc`;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -80,7 +80,9 @@ export function Modal({
       returnFocus.current = null;
     }
 
-    return () => { document.body.style.overflow = ''; };
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [open]);
 
   const handleCancel = (e: React.SyntheticEvent) => {
@@ -100,7 +102,9 @@ export function Modal({
     `sds-modal--${size}`,
     isImageVariant && 'sds-modal--image',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- clicks on the ::backdrop land on the <dialog> and close it; Escape closes it through onCancel
@@ -115,10 +119,14 @@ export function Modal({
       aria-describedby={description ? descId : undefined}
     >
       <div className={containerClasses}>
-
         {isImageVariant && imageSrc && (
           <div className="sds-modal__image-wrapper">
-            <img src={imageSrc} alt={imageAlt} className="sds-modal__image" style={{ objectPosition: imagePosition }} />
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              className="sds-modal__image"
+              style={{ objectPosition: imagePosition }}
+            />
             {dismissible && (
               <button
                 type="button"
@@ -135,7 +143,9 @@ export function Modal({
         <div className="sds-modal__inner">
           <div className="sds-modal__header">
             <div className="sds-modal__heading">
-              <p id={titleId} className="sds-modal__title sds-text--title-xsmall">{title}</p>
+              <p id={titleId} className="sds-modal__title sds-text--title-xsmall">
+                {title}
+              </p>
               {description && (
                 <p id={descId} className="sds-modal__description sds-text--content-medium">
                   {description}
@@ -183,7 +193,6 @@ export function Modal({
             </div>
           )}
         </div>
-
       </div>
     </dialog>
   );

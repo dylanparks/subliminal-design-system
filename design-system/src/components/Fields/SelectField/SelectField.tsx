@@ -44,44 +44,43 @@ export interface SelectFieldProps {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function SelectField({
-  label         = 'Select',
+  label = 'Select',
   value,
   defaultValue,
   onChange,
-  options       = [],
-  size          = 'large',
-  disabled      = false,
-  error         = false,
-  success       = false,
+  options = [],
+  size = 'large',
+  disabled = false,
+  error = false,
+  success = false,
   message,
   name,
   className,
   'aria-label': ariaLabel,
 }: SelectFieldProps) {
-
   // ── Value — controlled vs uncontrolled ────────────────────────────────────
-  const isControlled    = value !== undefined;
+  const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState(defaultValue ?? '');
-  const currentValue    = isControlled ? (value ?? '') : internalValue;
-  const isFilled        = currentValue.length > 0;
-  const selectedOption  = options.find(o => o.value === currentValue);
+  const currentValue = isControlled ? (value ?? '') : internalValue;
+  const isFilled = currentValue.length > 0;
+  const selectedOption = options.find((o) => o.value === currentValue);
 
   // ── Menu state ─────────────────────────────────────────────────────────────
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   // ── States ─────────────────────────────────────────────────────────────────
-  const showError   = error   && !disabled;
+  const showError = error && !disabled;
   const showSuccess = success && !disabled && !error;
   const showSupport = !disabled && !!message;
 
   // ── IDs ────────────────────────────────────────────────────────────────────
-  const fieldId   = useId();
+  const fieldId = useId();
   const supportId = `${fieldId}-support`;
-  const menuId    = `${fieldId}-menu`;
+  const menuId = `${fieldId}-menu`;
 
   // ── Refs ───────────────────────────────────────────────────────────────────
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const statusRef  = useRef<HTMLSpanElement>(null);
+  const statusRef = useRef<HTMLSpanElement>(null);
 
   // ── Selection handler ──────────────────────────────────────────────────────
   function handleSelect(option: SelectOption) {
@@ -112,7 +111,7 @@ export function SelectField({
   useEffect(() => {
     if (!isMenuOpen) return;
 
-    let buffer  = '';
+    let buffer = '';
     let timerId: ReturnType<typeof setTimeout>;
 
     function handleDocKeyDown(e: globalThis.KeyboardEvent) {
@@ -120,12 +119,14 @@ export function SelectField({
 
       buffer += e.key.toLowerCase();
       clearTimeout(timerId);
-      timerId = setTimeout(() => { buffer = ''; }, 600);
+      timerId = setTimeout(() => {
+        buffer = '';
+      }, 600);
 
       const items = document.querySelectorAll<HTMLElement>(
-        '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemradio"]:not([aria-disabled="true"]), [role="menuitemcheckbox"]:not([aria-disabled="true"])'
+        '[role="menuitem"]:not([aria-disabled="true"]), [role="menuitemradio"]:not([aria-disabled="true"]), [role="menuitemcheckbox"]:not([aria-disabled="true"])',
       );
-      const match = Array.from(items).find(el => {
+      const match = Array.from(items).find((el) => {
         const text = el.querySelector('.sds-menu-item__content')?.textContent ?? '';
         return text.trim().toLowerCase().startsWith(buffer);
       });
@@ -157,10 +158,10 @@ export function SelectField({
   const rootClasses = [
     'sds-select-field',
     `sds-select-field--${size}`,
-    isFilled    && 'sds-select-field--filled',
-    isMenuOpen  && 'sds-select-field--open',
-    disabled    && 'sds-select-field--disabled',
-    showError   && 'sds-select-field--error',
+    isFilled && 'sds-select-field--filled',
+    isMenuOpen && 'sds-select-field--open',
+    disabled && 'sds-select-field--disabled',
+    showError && 'sds-select-field--error',
     showSuccess && 'sds-select-field--success',
     className,
   ]
@@ -171,7 +172,6 @@ export function SelectField({
 
   return (
     <div className={rootClasses}>
-
       {/* Hidden input for form submission */}
       {name && <input type="hidden" name={name} value={currentValue} />}
 
@@ -189,7 +189,7 @@ export function SelectField({
         aria-invalid={showError ? true : undefined}
         aria-describedby={showSupport ? supportId : undefined}
         disabled={disabled}
-        onClick={() => setIsMenuOpen(prev => !prev)}
+        onClick={() => setIsMenuOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
       >
         {/* Inner column — floating label + selected value text */}
@@ -221,7 +221,7 @@ export function SelectField({
         maxHeight={360}
         width={triggerRef.current?.offsetWidth}
       >
-        {options.map(option => (
+        {options.map((option) => (
           <MenuItem
             key={option.value}
             selected={option.value === currentValue}
@@ -235,7 +235,7 @@ export function SelectField({
       {/* ── Support group — message ───────────────────────────────────────── */}
       {showSupport && (
         <div id={supportId} className="sds-select-field__support">
-          {showError   && <ErrorIcon size={16} />}
+          {showError && <ErrorIcon size={16} />}
           {showSuccess && <SuccessIcon size={16} />}
           <p className="sds-select-field__message sds-text--content-small">{message}</p>
         </div>

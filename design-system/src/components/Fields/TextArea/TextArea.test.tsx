@@ -32,13 +32,19 @@ describe('TextArea', () => {
 
   it('defaults placeholder to "Placeholder content"', () => {
     render(<TextArea />);
-    expect(document.querySelector('textarea')).toHaveAttribute('placeholder', 'Placeholder content');
+    expect(document.querySelector('textarea')).toHaveAttribute(
+      'placeholder',
+      'Placeholder content',
+    );
   });
 
   it('label and placeholder props are independent', () => {
     render(<TextArea label="Your message" placeholder="Write something here" />);
     expect(document.querySelector('.sds-text-area__label')).toHaveTextContent('Your message');
-    expect(document.querySelector('textarea')).toHaveAttribute('placeholder', 'Write something here');
+    expect(document.querySelector('textarea')).toHaveAttribute(
+      'placeholder',
+      'Write something here',
+    );
   });
 
   it('renders a message when provided', () => {

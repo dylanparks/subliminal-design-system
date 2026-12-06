@@ -68,45 +68,42 @@ const ANNOUNCE_DELAY_MS = 500;
  * de-duplicated via Set, so no milestone fires twice.
  */
 function getAnnounceMilestones(maxLength: number): number[] {
-  const raw = [
-    0,
-    10,
-    Math.floor(maxLength / 4),
-    Math.floor(maxLength / 2),
-  ].filter(m => m >= 0 && m < maxLength);
+  const raw = [0, 10, Math.floor(maxLength / 4), Math.floor(maxLength / 2)].filter(
+    (m) => m >= 0 && m < maxLength,
+  );
   return [...new Set(raw)].sort((a, b) => a - b);
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function TextField({
-  label       = 'Input label',
+  label = 'Input label',
   placeholder = 'Placeholder content',
   value,
   defaultValue,
   onChange,
-  size        = 'large',
-  disabled    = false,
-  error       = false,
-  success     = false,
+  size = 'large',
+  disabled = false,
+  error = false,
+  success = false,
   message,
   maxLength,
   name,
-  type        = 'text',
+  type = 'text',
   className,
   'aria-label': ariaLabel,
 }: TextFieldProps) {
   const [internalValue, setInternalValue] = useState(defaultValue ?? '');
   const inputRef = useRef<HTMLInputElement>(null);
-  const inputId  = useId();
+  const inputId = useId();
 
-  const isControlled    = value !== undefined;
-  const currentValue    = isControlled ? value : internalValue;
-  const isFilled        = currentValue.length > 0;
+  const isControlled = value !== undefined;
+  const currentValue = isControlled ? value : internalValue;
+  const isFilled = currentValue.length > 0;
   const isExternalLabel = size === 'small';
 
   // Error takes priority over success; neither applies when disabled.
-  const showError   = error && !disabled;
+  const showError = error && !disabled;
   const showSuccess = success && !disabled && !error;
 
   // Support group: shown whenever there is a message or character counter, unless disabled.
@@ -117,14 +114,17 @@ export function TextField({
   // Always independent of the field's error/success state per WCAG intent.
   const charLength = currentValue.length;
   const charCountState: CharCountState =
-    maxLength === undefined   ? 'under' :
-    charLength > maxLength    ? 'over'  :
-    charLength === maxLength  ? 'at'    :
-                                'under';
+    maxLength === undefined
+      ? 'under'
+      : charLength > maxLength
+        ? 'over'
+        : charLength === maxLength
+          ? 'at'
+          : 'under';
 
   // ── WCAG AA — screen-reader announcements (SC 4.1.3 Status Messages) ───────
-  const politeRef     = useRef<HTMLSpanElement>(null);
-  const assertiveRef  = useRef<HTMLSpanElement>(null);
+  const politeRef = useRef<HTMLSpanElement>(null);
+  const assertiveRef = useRef<HTMLSpanElement>(null);
   const announceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   /**
    * Milestones already announced this editing session.
@@ -136,7 +136,7 @@ export function TextField({
   useEffect(() => {
     if (maxLength === undefined) return;
 
-    const remaining  = maxLength - charLength;
+    const remaining = maxLength - charLength;
     const milestones = getAnnounceMilestones(maxLength);
 
     // Un-track milestones the user has typed back above (allow re-announcement).
@@ -144,10 +144,10 @@ export function TextField({
       if (remaining > m) announcedSet.current.delete(m);
     }
 
-    if (!milestones.includes(remaining))       return;
-    if (announcedSet.current.has(remaining))   return;
+    if (!milestones.includes(remaining)) return;
+    if (announcedSet.current.has(remaining)) return;
 
-    const isAtLimit        = remaining === 0;
+    const isAtLimit = remaining === 0;
     const announcementText = isAtLimit
       ? `Character limit of ${maxLength} reached`
       : `${remaining} character${remaining === 1 ? '' : 's'} remaining`;
@@ -179,9 +179,9 @@ export function TextField({
   const rootClasses = [
     'sds-text-field',
     `sds-text-field--${size}`,
-    isFilled    && 'sds-text-field--filled',
-    disabled    && 'sds-text-field--disabled',
-    showError   && 'sds-text-field--error',
+    isFilled && 'sds-text-field--filled',
+    disabled && 'sds-text-field--disabled',
+    showError && 'sds-text-field--error',
     showSuccess && 'sds-text-field--success',
     className,
   ]
@@ -220,7 +220,7 @@ export function TextField({
   // Points to both the support group (message text) and — when maxLength is
   // defined — a hidden span that announces the character limit on first focus.
   const describedByParts = [
-    showSupport             && `${inputId}-support`,
+    showSupport && `${inputId}-support`,
     maxLength !== undefined && `${inputId}-limit-hint`,
   ].filter(Boolean) as string[];
 
@@ -228,10 +228,12 @@ export function TextField({
 
   return (
     <div className={rootClasses}>
-
       {/* External label — medium size only */}
       {isExternalLabel && (
-        <label htmlFor={inputId} className="sds-text-field__label sds-text-field__label--external sds-text--content-medium">
+        <label
+          htmlFor={inputId}
+          className="sds-text-field__label sds-text-field__label--external sds-text--content-medium"
+        >
           {label}
         </label>
       )}
@@ -244,7 +246,6 @@ export function TextField({
         className="sds-text-field__wrapper"
         onClick={!disabled ? () => inputRef.current?.focus() : undefined}
       >
-
         <div className="sds-text-field__inner">
           {!isExternalLabel && (
             <label htmlFor={inputId} className="sds-text-field__label sds-text--content-medium">
@@ -287,13 +288,10 @@ export function TextField({
 
       {/* Support group — message + character count */}
       {showSupport && (
-        <div
-          id={`${inputId}-support`}
-          className="sds-text-field__support"
-        >
+        <div id={`${inputId}-support`} className="sds-text-field__support">
           {message && (
             <>
-              {showError   && <ErrorIcon size={16} />}
+              {showError && <ErrorIcon size={16} />}
               {showSuccess && <SuccessIcon size={16} />}
               <p className="sds-text-field__message sds-text--content-small">{message}</p>
             </>
@@ -304,12 +302,14 @@ export function TextField({
               className={[
                 'sds-text-field__char-count',
                 'sds-text--content-small',
-                charCountState === 'at'   && 'sds-text-field__char-count--at',
+                charCountState === 'at' && 'sds-text-field__char-count--at',
                 charCountState === 'over' && 'sds-text-field__char-count--over',
-              ].filter(Boolean).join(' ')}
+              ]
+                .filter(Boolean)
+                .join(' ')}
               aria-hidden="true"
             >
-              {charCountState === 'at'   && <WarningIcon size={16} />}
+              {charCountState === 'at' && <WarningIcon size={16} />}
               {charCountState === 'over' && <ErrorIcon size={16} />}
               <span>{charLength}</span>
               <span>/{maxLength}</span>
@@ -334,17 +334,8 @@ export function TextField({
       */}
       {maxLength !== undefined && (
         <>
-          <span
-            ref={politeRef}
-            aria-live="polite"
-            aria-atomic="true"
-            className="sds-sr-only"
-          />
-          <span
-            ref={assertiveRef}
-            role="alert"
-            className="sds-sr-only"
-          />
+          <span ref={politeRef} aria-live="polite" aria-atomic="true" className="sds-sr-only" />
+          <span ref={assertiveRef} role="alert" className="sds-sr-only" />
         </>
       )}
     </div>

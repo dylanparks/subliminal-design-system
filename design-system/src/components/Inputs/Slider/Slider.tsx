@@ -111,9 +111,9 @@ export function Slider(props: SliderProps) {
 
   const largeStep = props.largeStep ?? Math.max(step, Math.round((max - min) / 10));
 
-  const uid     = useId();
+  const uid = useId();
   const labelId = `${uid}-label`;
-  const dir     = useDirection();
+  const dir = useDirection();
 
   // ─── Value state ────────────────────────────────────────────────────────────
 
@@ -147,11 +147,14 @@ export function Slider(props: SliderProps) {
 
   // ─── Formatting ─────────────────────────────────────────────────────────────
 
-  const formatValue = useCallback((v: number): string => {
-    if (getValueText) return getValueText(v);
-    if (formatOptions) return new Intl.NumberFormat(undefined, formatOptions).format(v);
-    return String(v);
-  }, [getValueText, formatOptions]);
+  const formatValue = useCallback(
+    (v: number): string => {
+      if (getValueText) return getValueText(v);
+      if (formatOptions) return new Intl.NumberFormat(undefined, formatOptions).format(v);
+      return String(v);
+    },
+    [getValueText, formatOptions],
+  );
 
   // ─── Tooltip state ──────────────────────────────────────────────────────────
 
@@ -164,19 +167,28 @@ export function Slider(props: SliderProps) {
     dismissTimer.current = setTimeout(() => setTooltipThumb(null), TOOLTIP_DISMISS_MS);
   };
 
-  useEffect(() => () => { if (dismissTimer.current) clearTimeout(dismissTimer.current); }, []);
+  useEffect(
+    () => () => {
+      if (dismissTimer.current) clearTimeout(dismissTimer.current);
+    },
+    [],
+  );
 
   // ─── Value input buffer ─────────────────────────────────────────────────────
 
-  const rSingle = props.range ? 0         : (resolvedValue as number);
-  const rStart  = props.range ? (resolvedValue as [number, number])[0] : 0;
-  const rEnd    = props.range ? (resolvedValue as [number, number])[1] : 0;
+  const rSingle = props.range ? 0 : (resolvedValue as number);
+  const rStart = props.range ? (resolvedValue as [number, number])[0] : 0;
+  const rEnd = props.range ? (resolvedValue as [number, number])[1] : 0;
 
   const [bufStart, setBufStart] = useState(() => String(props.range ? rStart : rSingle));
-  const [bufEnd,   setBufEnd]   = useState(() => String(rEnd));
+  const [bufEnd, setBufEnd] = useState(() => String(rEnd));
 
-  useEffect(() => { setBufStart(String(props.range ? rStart : rSingle)); }, [rSingle, rStart, props.range]);
-  useEffect(() => { setBufEnd(String(rEnd));                              }, [rEnd]);
+  useEffect(() => {
+    setBufStart(String(props.range ? rStart : rSingle));
+  }, [rSingle, rStart, props.range]);
+  useEffect(() => {
+    setBufEnd(String(rEnd));
+  }, [rEnd]);
 
   const commitBuf = (raw: string, which: 'single' | 'start' | 'end') => {
     const parsed = parseFloat(raw);
@@ -213,13 +225,13 @@ export function Slider(props: SliderProps) {
       commit(next);
       setBufStart(String(next));
     } else if (thumb === 'start') {
-      const end  = rEnd;
+      const end = rEnd;
       const next = clamp(snap(rawValue, min, step), min, end - step);
       commit([next, end]);
       setBufStart(String(next));
     } else {
       const start = rStart;
-      const next  = clamp(snap(rawValue, min, step), start + step, max);
+      const next = clamp(snap(rawValue, min, step), start + step, max);
       commit([start, next]);
       setBufEnd(String(next));
     }
@@ -227,8 +239,8 @@ export function Slider(props: SliderProps) {
 
   // ─── Drag ───────────────────────────────────────────────────────────────────
 
-  const startDrag = (thumb: 'single' | 'start' | 'end') =>
-    (e: React.MouseEvent | React.TouchEvent) => {
+  const startDrag =
+    (thumb: 'single' | 'start' | 'end') => (e: React.MouseEvent | React.TouchEvent) => {
       if (disabled) return;
       e.preventDefault();
 
@@ -241,46 +253,60 @@ export function Slider(props: SliderProps) {
       const onUp = () => {
         window.removeEventListener('mousemove', onMove);
         window.removeEventListener('touchmove', onMove as EventListener);
-        window.removeEventListener('mouseup',   onUp);
-        window.removeEventListener('touchend',  onUp);
+        window.removeEventListener('mouseup', onUp);
+        window.removeEventListener('touchend', onUp);
       };
 
       window.addEventListener('mousemove', onMove);
       window.addEventListener('touchmove', onMove as EventListener, { passive: false });
-      window.addEventListener('mouseup',   onUp);
-      window.addEventListener('touchend',  onUp);
+      window.addEventListener('mouseup', onUp);
+      window.addEventListener('touchend', onUp);
     };
 
   // ─── Keyboard ───────────────────────────────────────────────────────────────
 
-  const handleKeyDown = (thumb: 'single' | 'start' | 'end') =>
-    (e: React.KeyboardEvent) => {
-      if (disabled) return;
+  const handleKeyDown = (thumb: 'single' | 'start' | 'end') => (e: React.KeyboardEvent) => {
+    if (disabled) return;
 
-      const current = thumb === 'single' ? rSingle
-        : thumb === 'start'              ? rStart
-        :                                  rEnd;
+    const current = thumb === 'single' ? rSingle : thumb === 'start' ? rStart : rEnd;
 
-      const inc     = e.shiftKey ? largeStep : step;
-      const dirMult = dir === 'rtl' ? -1 : 1;
+    const inc = e.shiftKey ? largeStep : step;
+    const dirMult = dir === 'rtl' ? -1 : 1;
 
-      let next: number;
-      switch (e.key) {
-        case 'ArrowRight': next = current + inc * dirMult;  break;
-        case 'ArrowLeft':  next = current - inc * dirMult;  break;
-        case 'ArrowUp':    next = current + inc;            break;
-        case 'ArrowDown':  next = current - inc;            break;
-        case 'PageUp':     next = current + largeStep;      break;
-        case 'PageDown':   next = current - largeStep;      break;
-        case 'Home':       next = min;                      break;
-        case 'End':        next = max;                      break;
-        default: return;
-      }
+    let next: number;
+    switch (e.key) {
+      case 'ArrowRight':
+        next = current + inc * dirMult;
+        break;
+      case 'ArrowLeft':
+        next = current - inc * dirMult;
+        break;
+      case 'ArrowUp':
+        next = current + inc;
+        break;
+      case 'ArrowDown':
+        next = current - inc;
+        break;
+      case 'PageUp':
+        next = current + largeStep;
+        break;
+      case 'PageDown':
+        next = current - largeStep;
+        break;
+      case 'Home':
+        next = min;
+        break;
+      case 'End':
+        next = max;
+        break;
+      default:
+        return;
+    }
 
-      e.preventDefault();
-      applyThumb(thumb, next);
-      if (!showValue) flashTooltip(thumb);
-    };
+    e.preventDefault();
+    applyThumb(thumb, next);
+    if (!showValue) flashTooltip(thumb);
+  };
 
   // ─── Fill style ─────────────────────────────────────────────────────────────
 
@@ -291,15 +317,13 @@ export function Slider(props: SliderProps) {
       return { left: `${Math.min(a, b)}%`, width: `${Math.abs(b - a)}%` };
     }
     const origin = dir === 'rtl' ? 100 : 0;
-    const tp     = toLeftPct(rSingle);
+    const tp = toLeftPct(rSingle);
     return { left: `${Math.min(origin, tp)}%`, width: `${Math.abs(tp - origin)}%` };
   })();
 
   // ─── Tooltip value ───────────────────────────────────────────────────────────
 
-  const tooltipValue = tooltipThumb === 'start' ? rStart
-    : tooltipThumb === 'end'                     ? rEnd
-    : rSingle;
+  const tooltipValue = tooltipThumb === 'start' ? rStart : tooltipThumb === 'end' ? rEnd : rSingle;
 
   // ─── Render ─────────────────────────────────────────────────────────────────
 
@@ -307,16 +331,20 @@ export function Slider(props: SliderProps) {
     <div
       className={[
         'sds-slider',
-        props.range   && 'sds-slider--range',
-        disabled      && 'sds-slider--disabled',
+        props.range && 'sds-slider--range',
+        disabled && 'sds-slider--disabled',
         className,
-      ].filter(Boolean).join(' ')}
+      ]
+        .filter(Boolean)
+        .join(' ')}
       id={id}
     >
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <div className="sds-slider__header">
         {label && (
-          <span id={labelId} className="sds-slider__label sds-text--subtitle-medium">{label}</span>
+          <span id={labelId} className="sds-slider__label sds-text--subtitle-medium">
+            {label}
+          </span>
         )}
 
         {showValue && (
@@ -331,16 +359,25 @@ export function Slider(props: SliderProps) {
               required={!props.range && required}
               aria-label={
                 props.range
-                  ? (label ? `${label} minimum` : 'Minimum')
-                  : (label || ariaLabel || 'Value')
+                  ? label
+                    ? `${label} minimum`
+                    : 'Minimum'
+                  : label || ariaLabel || 'Value'
               }
-              onChange={e => setBufStart(e.target.value)}
+              onChange={(e) => setBufStart(e.target.value)}
               onBlur={() => commitBuf(bufStart, props.range ? 'start' : 'single')}
-              onKeyDown={e => { if (e.key === 'Enter') commitBuf(bufStart, props.range ? 'start' : 'single'); }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') commitBuf(bufStart, props.range ? 'start' : 'single');
+              }}
             />
             {props.range && (
               <>
-                <span className="sds-slider__input-sep sds-text--interactive-medium" aria-hidden="true">–</span>
+                <span
+                  className="sds-slider__input-sep sds-text--interactive-medium"
+                  aria-hidden="true"
+                >
+                  –
+                </span>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -350,9 +387,11 @@ export function Slider(props: SliderProps) {
                   disabled={disabled}
                   required={required}
                   aria-label={label ? `${label} maximum` : 'Maximum'}
-                  onChange={e => setBufEnd(e.target.value)}
+                  onChange={(e) => setBufEnd(e.target.value)}
                   onBlur={() => commitBuf(bufEnd, 'end')}
-                  onKeyDown={e => { if (e.key === 'Enter') commitBuf(bufEnd, 'end'); }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') commitBuf(bufEnd, 'end');
+                  }}
                 />
               </>
             )}
@@ -435,13 +474,11 @@ export function Slider(props: SliderProps) {
       </div>
 
       {/* Hidden inputs for form participation */}
-      {name && !props.range && (
-        <input type="hidden" name={name} value={rSingle} />
-      )}
+      {name && !props.range && <input type="hidden" name={name} value={rSingle} />}
       {name && props.range && (
         <>
           <input type="hidden" name={`${name}[0]`} value={rStart} />
-          <input type="hidden" name={`${name}[1]`} value={rEnd}   />
+          <input type="hidden" name={`${name}[1]`} value={rEnd} />
         </>
       )}
     </div>

@@ -3,8 +3,17 @@ import type { FileStatus } from './FileUpload.types';
 import { ProgressBar } from '../../DataDisplay/ProgressBar/ProgressBar';
 import { Button } from '../../Actions/Button/Button';
 import {
-  DeleteIcon, ErrorIcon, ImageFileIcon, VideoFileIcon, AudioFileIcon, PdfFileIcon, ZipFileIcon,
-  TextFileIcon, DocumentFileIcon, SpreadsheetFileIcon, GenericFileIcon,
+  DeleteIcon,
+  ErrorIcon,
+  ImageFileIcon,
+  VideoFileIcon,
+  AudioFileIcon,
+  PdfFileIcon,
+  ZipFileIcon,
+  TextFileIcon,
+  DocumentFileIcon,
+  SpreadsheetFileIcon,
+  GenericFileIcon,
 } from '../../../icons';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -29,22 +38,31 @@ export interface FileUploadItemProps {
 // ─── Utilities ────────────────────────────────────────────────────────────────
 
 function formatFileSize(bytes: number): string {
-  if (bytes < 1024)        return `${bytes} B`;
+  if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
 function FileTypeIcon({ mimeType, className }: { mimeType: string; className?: string }) {
-  const Icon =
-    mimeType.startsWith('image/')  ? ImageFileIcon :
-    mimeType.startsWith('video/')  ? VideoFileIcon :
-    mimeType.startsWith('audio/')  ? AudioFileIcon :
-    mimeType === 'application/pdf' ? PdfFileIcon :
-    mimeType === 'application/zip' || mimeType === 'application/x-zip-compressed' ? ZipFileIcon :
-    mimeType.startsWith('text/')   ? TextFileIcon :
-    mimeType.includes('word')      ? DocumentFileIcon :
-    mimeType.includes('sheet') || mimeType.includes('excel') || mimeType.includes('csv') ? SpreadsheetFileIcon :
-    GenericFileIcon;
+  const Icon = mimeType.startsWith('image/')
+    ? ImageFileIcon
+    : mimeType.startsWith('video/')
+      ? VideoFileIcon
+      : mimeType.startsWith('audio/')
+        ? AudioFileIcon
+        : mimeType === 'application/pdf'
+          ? PdfFileIcon
+          : mimeType === 'application/zip' || mimeType === 'application/x-zip-compressed'
+            ? ZipFileIcon
+            : mimeType.startsWith('text/')
+              ? TextFileIcon
+              : mimeType.includes('word')
+                ? DocumentFileIcon
+                : mimeType.includes('sheet') ||
+                    mimeType.includes('excel') ||
+                    mimeType.includes('csv')
+                  ? SpreadsheetFileIcon
+                  : GenericFileIcon;
   return <Icon className={className} />;
 }
 
@@ -53,19 +71,19 @@ function FileTypeIcon({ mimeType, className }: { mimeType: string; className?: s
 export function FileUploadItem({
   file,
   progress,
-  status           = 'idle',
+  status = 'idle',
   errorMessage,
   onRemove,
   showFileTypeIcon = false,
   className,
 }: FileUploadItemProps) {
-  const isError   = status === 'error';
+  const isError = status === 'error';
   const isSuccess = status === 'success';
   const isUploading = progress !== undefined && !isError && !isSuccess;
 
   const rootClasses = [
     'sds-file-upload-item',
-    isError   && 'sds-file-upload-item--error',
+    isError && 'sds-file-upload-item--error',
     isSuccess && 'sds-file-upload-item--success',
     className,
   ]
@@ -80,7 +98,9 @@ export function FileUploadItem({
 
       <div className="sds-file-upload-item__body">
         <div className="sds-file-upload-item__label-group">
-          <span className="sds-file-upload-item__name sds-text--subtitle-small" title={file.name}>{file.name}</span>
+          <span className="sds-file-upload-item__name sds-text--subtitle-small" title={file.name}>
+            {file.name}
+          </span>
           <span className="sds-file-upload-item__size sds-text--content-small">
             {isUploading
               ? `${formatFileSize((file.size * Math.min(Math.max(progress ?? 0, 0), 100)) / 100)} / ${formatFileSize(file.size)}`
@@ -88,14 +108,14 @@ export function FileUploadItem({
           </span>
         </div>
 
-        {isUploading && (
-          <ProgressBar value={progress} aria-label={file.name} />
-        )}
+        {isUploading && <ProgressBar value={progress} aria-label={file.name} />}
 
         {isError && errorMessage && (
           <div className="sds-file-upload-item__error-message">
             <ErrorIcon size={14} />
-            <span className="sds-file-upload-item__error-text sds-text--content-xsmall">{errorMessage}</span>
+            <span className="sds-file-upload-item__error-text sds-text--content-xsmall">
+              {errorMessage}
+            </span>
           </div>
         )}
       </div>

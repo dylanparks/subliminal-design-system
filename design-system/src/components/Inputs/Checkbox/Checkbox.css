@@ -25,7 +25,7 @@
 /* ─── Root label ─────────────────────────────────────────────────────────────── */
 
 .sds-checkbox {
-  display:     flex;
+  display: flex;
   align-items: flex-start;
   gap: 0.5rem;
   cursor: pointer;
@@ -49,7 +49,7 @@
 /* ─── Indicator wrap ─────────────────────────────────────────────────────────── */
 
 .sds-checkbox__indicator-wrap {
-  display:     flex;
+  display: flex;
   align-items: center;
   flex-shrink: 0;
   /* Height matches the first-line line-height so the indicator
@@ -64,7 +64,7 @@
 /* ─── Content slot ───────────────────────────────────────────────────────────── */
 
 .sds-checkbox__label-slot {
-  display:     flex;
+  display: flex;
   flex-direction: column;
   min-width: 0;
 }
@@ -81,14 +81,14 @@
 
 /* Medium size overrides */
 .sds-checkbox--medium .sds-checkbox__label {
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
 .sds-checkbox--medium .sds-checkbox__description {
-  font-size:      var(--sds-typography-font-size-content-xsmall);
-  line-height:    var(--sds-typography-line-height-content-xsmall);
+  font-size: var(--sds-typography-font-size-content-xsmall);
+  line-height: var(--sds-typography-line-height-content-xsmall);
   letter-spacing: var(--sds-typography-letter-spacing-content-xsmall);
 }
 
@@ -101,62 +101,79 @@
 /* ─── Hover states ───────────────────────────────────────────────────────────── */
 
 /* Unchecked hover — default */
-.sds-checkbox:hover:not(.sds-checkbox--disabled):not(.sds-checkbox--error) .sds-checkbox-indicator:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox:hover:not(.sds-checkbox--disabled):not(.sds-checkbox--error)
+  .sds-checkbox-indicator:not(.sds-checkbox-indicator--checked):not(
+    .sds-checkbox-indicator--indeterminate
+  ) {
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-hover);
-  border-color:     var(--sds-interactive-secondary-hollow-stroke-inactive-hover);
+  border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-hover);
 }
 
 /* Checked / indeterminate hover — default */
-.sds-checkbox:hover:not(.sds-checkbox--disabled):not(.sds-checkbox--error) .sds-checkbox-indicator--checked,
-.sds-checkbox:hover:not(.sds-checkbox--disabled):not(.sds-checkbox--error) .sds-checkbox-indicator--indeterminate {
+.sds-checkbox:hover:not(.sds-checkbox--disabled):not(.sds-checkbox--error)
+  .sds-checkbox-indicator--checked,
+.sds-checkbox:hover:not(.sds-checkbox--disabled):not(.sds-checkbox--error)
+  .sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-secondary-filled-background-hover);
-  border-color:     var(--sds-interactive-secondary-filled-background-hover);
+  border-color: var(--sds-interactive-secondary-filled-background-hover);
 }
 
 /* Unchecked hover — error */
-.sds-checkbox--error:hover:not(.sds-checkbox--disabled) .sds-checkbox-indicator:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox--error:hover:not(.sds-checkbox--disabled)
+  .sds-checkbox-indicator:not(.sds-checkbox-indicator--checked):not(
+    .sds-checkbox-indicator--indeterminate
+  ) {
   background-color: var(--sds-interactive-negative-hollow-background-inactive-hover);
-  border-color:     var(--sds-interactive-negative-hollow-stroke-inactive-hover);
+  border-color: var(--sds-interactive-negative-hollow-stroke-inactive-hover);
 }
 
 /* Checked / indeterminate hover — error */
 .sds-checkbox--error:hover:not(.sds-checkbox--disabled) .sds-checkbox-indicator--checked,
 .sds-checkbox--error:hover:not(.sds-checkbox--disabled) .sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-negative-filled-background-hover);
-  border-color:     var(--sds-interactive-negative-filled-background-hover);
+  border-color: var(--sds-interactive-negative-filled-background-hover);
 }
 
 /* ─── Pressed (active) states ────────────────────────────────────────────────── */
 
 /* Unchecked pressed — default */
-.sds-checkbox:active:not(.sds-checkbox--disabled):not(.sds-checkbox--error) .sds-checkbox-indicator:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox:active:not(.sds-checkbox--disabled):not(.sds-checkbox--error)
+  .sds-checkbox-indicator:not(.sds-checkbox-indicator--checked):not(
+    .sds-checkbox-indicator--indeterminate
+  ) {
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-active);
-  border-color:     var(--sds-interactive-secondary-hollow-stroke-inactive-active);
+  border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-active);
 }
 
 /* Checked / indeterminate pressed — default */
-.sds-checkbox:active:not(.sds-checkbox--disabled):not(.sds-checkbox--error) .sds-checkbox-indicator--checked,
-.sds-checkbox:active:not(.sds-checkbox--disabled):not(.sds-checkbox--error) .sds-checkbox-indicator--indeterminate {
+.sds-checkbox:active:not(.sds-checkbox--disabled):not(.sds-checkbox--error)
+  .sds-checkbox-indicator--checked,
+.sds-checkbox:active:not(.sds-checkbox--disabled):not(.sds-checkbox--error)
+  .sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-secondary-filled-background-active);
-  border-color:     var(--sds-interactive-secondary-filled-background-active);
+  border-color: var(--sds-interactive-secondary-filled-background-active);
 }
 
 /* Unchecked pressed — error */
-.sds-checkbox--error:active:not(.sds-checkbox--disabled) .sds-checkbox-indicator:not(.sds-checkbox-indicator--checked):not(.sds-checkbox-indicator--indeterminate) {
+.sds-checkbox--error:active:not(.sds-checkbox--disabled)
+  .sds-checkbox-indicator:not(.sds-checkbox-indicator--checked):not(
+    .sds-checkbox-indicator--indeterminate
+  ) {
   background-color: var(--sds-interactive-negative-hollow-background-inactive-active);
-  border-color:     var(--sds-interactive-negative-hollow-stroke-inactive-active);
+  border-color: var(--sds-interactive-negative-hollow-stroke-inactive-active);
 }
 
 /* Checked / indeterminate pressed — error */
 .sds-checkbox--error:active:not(.sds-checkbox--disabled) .sds-checkbox-indicator--checked,
 .sds-checkbox--error:active:not(.sds-checkbox--disabled) .sds-checkbox-indicator--indeterminate {
   background-color: var(--sds-interactive-negative-filled-background-active);
-  border-color:     var(--sds-interactive-negative-filled-background-active);
+  border-color: var(--sds-interactive-negative-filled-background-active);
 }
 
 /* ─── Keyboard focus ring ────────────────────────────────────────────────────── */
 
-.sds-checkbox:not([data-mouse-focus]):has(.sds-checkbox__input:focus-visible) .sds-checkbox-indicator {
+.sds-checkbox:not([data-mouse-focus]):has(.sds-checkbox__input:focus-visible)
+  .sds-checkbox-indicator {
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 

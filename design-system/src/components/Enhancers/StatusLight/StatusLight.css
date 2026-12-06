@@ -14,8 +14,8 @@
  */
 
 .sds-status-light {
-  position:  relative;
-  display:   inline-flex;
+  position: relative;
+  display: inline-flex;
   isolation: isolate;
 }
 
@@ -25,12 +25,12 @@
  */
 
 .sds-status-light__dot {
-  position:      absolute;
-  width:         1rem;
-  height:        1rem;
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
   border-radius: 50%;
-  box-shadow:    0 0 0 2px var(--sds-neutral-background-elevated);
-  z-index:       1;
+  box-shadow: 0 0 0 2px var(--sds-neutral-background-elevated);
+  z-index: 1;
 }
 
 /* ─── Corner positions ────────────────────────────────────────────────────────
@@ -38,19 +38,43 @@
  * inset-inline-start/end + top/bottom = logical, RTL-aware.
  */
 
-.sds-status-light__dot--top-start    { top: -4px; inset-inline-start: -4px; }
-.sds-status-light__dot--top-end      { top: -4px; inset-inline-end:   -4px; }
-.sds-status-light__dot--bottom-start { bottom: -4px; inset-inline-start: -4px; }
-.sds-status-light__dot--bottom-end   { bottom: -4px; inset-inline-end:   -4px; }
+.sds-status-light__dot--top-start {
+  top: -4px;
+  inset-inline-start: -4px;
+}
+.sds-status-light__dot--top-end {
+  top: -4px;
+  inset-inline-end: -4px;
+}
+.sds-status-light__dot--bottom-start {
+  bottom: -4px;
+  inset-inline-start: -4px;
+}
+.sds-status-light__dot--bottom-end {
+  bottom: -4px;
+  inset-inline-end: -4px;
+}
 
 /* ─── Variant colors ──────────────────────────────────────────────────────────
  * Use content-default tokens for the dot fill — consistent with how Notification
  * colors its status icons.
  */
 
-.sds-status-light__dot--default     { background-color: var(--sds-neutral-content-subtle); }
-.sds-status-light__dot--error       { background-color: var(--sds-status-error-content-default); }
-.sds-status-light__dot--success     { background-color: var(--sds-status-success-content-default); }
-.sds-status-light__dot--warning     { background-color: var(--sds-status-warning-content-subtle); }
-.sds-status-light__dot--informational { background-color: var(--sds-status-informative-content-default); }
-.sds-status-light__dot--disabled    { background-color: var(--sds-neutral-stroke-elevated); }
+.sds-status-light__dot--default {
+  background-color: var(--sds-neutral-content-subtle);
+}
+.sds-status-light__dot--error {
+  background-color: var(--sds-status-error-content-default);
+}
+.sds-status-light__dot--success {
+  background-color: var(--sds-status-success-content-default);
+}
+.sds-status-light__dot--warning {
+  background-color: var(--sds-status-warning-content-subtle);
+}
+.sds-status-light__dot--informational {
+  background-color: var(--sds-status-informative-content-default);
+}
+.sds-status-light__dot--disabled {
+  background-color: var(--sds-neutral-stroke-elevated);
+}

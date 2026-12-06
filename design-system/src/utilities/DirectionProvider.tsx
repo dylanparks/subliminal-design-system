@@ -51,9 +51,5 @@ export function DirectionProvider({ dir, children }: DirectionProviderProps) {
     document.documentElement.dir = dir;
   }, [dir]);
 
-  return (
-    <DirectionContext.Provider value={{ dir }}>
-      {children}
-    </DirectionContext.Provider>
-  );
+  return <DirectionContext.Provider value={{ dir }}>{children}</DirectionContext.Provider>;
 }

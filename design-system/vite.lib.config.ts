@@ -15,7 +15,7 @@ const externalPackages = [
   ...Object.keys(pkg.peerDependencies ?? {}),
 ];
 const isExternal = (id: string) =>
-  externalPackages.some(name => id === name || id.startsWith(`${name}/`));
+  externalPackages.some((name) => id === name || id.startsWith(`${name}/`));
 
 export default defineConfig({
   plugins: [

@@ -39,7 +39,8 @@
   flex-direction: row;
   align-items: center;
   width: 100%;
-  border: var(--sds-border-thickness-field-medium) solid var(--sds-interactive-fields-stroke-default);
+  border: var(--sds-border-thickness-field-medium) solid
+    var(--sds-interactive-fields-stroke-default);
   background-color: var(--sds-interactive-fields-background-default);
   box-sizing: border-box;
   cursor: text;
@@ -279,9 +280,9 @@
   pointer-events: none;
   transform: translateY(-0.25rem);
   transition:
-    opacity   120ms ease,
+    opacity 120ms ease,
     transform 120ms ease,
-    color     120ms ease;
+    color 120ms ease;
 }
 
 .sds-text-field__clear:hover {

@@ -18,7 +18,7 @@
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
 .sds-progress-circle {
-  display:     inline-flex;
+  display: inline-flex;
   flex-shrink: 0;
 }
 
@@ -26,9 +26,9 @@
 
 /* Rotate -90° so the arc origin sits at 12 o'clock instead of 3 o'clock */
 .sds-progress-circle__svg {
-  transform:        rotate(-90deg);
+  transform: rotate(-90deg);
   transform-origin: center;
-  overflow:         visible;
+  overflow: visible;
 }
 
 /* ─── Track ──────────────────────────────────────────────────────────────────── */
@@ -40,9 +40,9 @@
 /* ─── Indicator ──────────────────────────────────────────────────────────────── */
 
 .sds-progress-circle__indicator {
-  stroke:            var(--sds-accents-solid-primary);
+  stroke: var(--sds-accents-solid-primary);
   stroke-dashoffset: 0;
-  transition:        stroke-dasharray 200ms ease;
+  transition: stroke-dasharray 200ms ease;
 }
 
 /* ─── Static variant ──────────────────────────────────────────────────────────── */
@@ -69,14 +69,27 @@
  * between rotation and length, so the animation never looks repetitive.
  */
 @keyframes sds-circle-rotate {
-  from { transform: rotate(-90deg); }
-  to   { transform: rotate(270deg); }
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
 }
 
 @keyframes sds-circle-dash {
-  0%   { stroke-dasharray: 1 100;  stroke-dashoffset: 0; }
-  50%  { stroke-dasharray: 75 100; stroke-dashoffset: -25; }
-  100% { stroke-dasharray: 75 100; stroke-dashoffset: -100; }
+  0% {
+    stroke-dasharray: 1 100;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 75 100;
+    stroke-dashoffset: -25;
+  }
+  100% {
+    stroke-dasharray: 75 100;
+    stroke-dashoffset: -100;
+  }
 }
 
 .sds-progress-circle--indeterminate .sds-progress-circle__svg {
@@ -84,7 +97,7 @@
 }
 
 .sds-progress-circle--indeterminate .sds-progress-circle__indicator {
-  animation:  sds-circle-dash 1.4s ease-in-out infinite;
+  animation: sds-circle-dash 1.4s ease-in-out infinite;
   transition: none;
 }
 
@@ -95,19 +108,24 @@
  * Communicates "still loading" without triggering vestibular discomfort.
  */
 @keyframes sds-circle-pulse {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0.35; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sds-progress-circle--indeterminate .sds-progress-circle__svg {
-    animation:  none;
-    transform:  rotate(-90deg);
+    animation: none;
+    transform: rotate(-90deg);
   }
 
   .sds-progress-circle--indeterminate .sds-progress-circle__indicator {
-    animation:         sds-circle-pulse 1.5s ease-in-out infinite;
-    stroke-dasharray:  50 100;
+    animation: sds-circle-pulse 1.5s ease-in-out infinite;
+    stroke-dasharray: 50 100;
     stroke-dashoffset: 0;
   }
 }

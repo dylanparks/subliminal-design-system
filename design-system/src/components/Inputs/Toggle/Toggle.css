@@ -23,7 +23,7 @@
 /* ─── Root label ─────────────────────────────────────────────────────────────── */
 
 .sds-toggle {
-  display:     flex;
+  display: flex;
   align-items: flex-start;
   gap: 0.5rem;
   cursor: pointer;
@@ -47,7 +47,7 @@
 /* ─── Indicator wrap ─────────────────────────────────────────────────────────── */
 
 .sds-toggle__indicator-wrap {
-  display:     flex;
+  display: flex;
   align-items: center;
   flex-shrink: 0;
   height: var(--sds-typography-line-height-content-medium);
@@ -60,7 +60,7 @@
 /* ─── Content slot ───────────────────────────────────────────────────────────── */
 
 .sds-toggle__label-slot {
-  display:        flex;
+  display: flex;
   flex-direction: column;
   min-width: 0;
 }
@@ -76,26 +76,29 @@
 }
 
 .sds-toggle--medium .sds-toggle__label {
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
 .sds-toggle--medium .sds-toggle__description {
-  font-size:      var(--sds-typography-font-size-content-xsmall);
-  line-height:    var(--sds-typography-line-height-content-xsmall);
+  font-size: var(--sds-typography-font-size-content-xsmall);
+  line-height: var(--sds-typography-line-height-content-xsmall);
   letter-spacing: var(--sds-typography-letter-spacing-content-xsmall);
 }
 
 /* ─── Hover states ───────────────────────────────────────────────────────────── */
 
 /* Off hover */
-.sds-toggle:hover:not(.sds-toggle--disabled) .sds-toggle-indicator:not(.sds-toggle-indicator--checked) {
+.sds-toggle:hover:not(.sds-toggle--disabled)
+  .sds-toggle-indicator:not(.sds-toggle-indicator--checked) {
   border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-hover);
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-hover);
 }
 
-.sds-toggle:hover:not(.sds-toggle--disabled) .sds-toggle-indicator:not(.sds-toggle-indicator--checked) .sds-toggle-indicator__thumb {
+.sds-toggle:hover:not(.sds-toggle--disabled)
+  .sds-toggle-indicator:not(.sds-toggle-indicator--checked)
+  .sds-toggle-indicator__thumb {
   background-color: var(--sds-interactive-secondary-hollow-content-inactive-hover);
 }
 
@@ -107,12 +110,15 @@
 /* ─── Pressed (active) states ────────────────────────────────────────────────── */
 
 /* Off pressed */
-.sds-toggle:active:not(.sds-toggle--disabled) .sds-toggle-indicator:not(.sds-toggle-indicator--checked) {
+.sds-toggle:active:not(.sds-toggle--disabled)
+  .sds-toggle-indicator:not(.sds-toggle-indicator--checked) {
   border-color: var(--sds-interactive-secondary-hollow-stroke-inactive-active);
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-active);
 }
 
-.sds-toggle:active:not(.sds-toggle--disabled) .sds-toggle-indicator:not(.sds-toggle-indicator--checked) .sds-toggle-indicator__thumb {
+.sds-toggle:active:not(.sds-toggle--disabled)
+  .sds-toggle-indicator:not(.sds-toggle-indicator--checked)
+  .sds-toggle-indicator__thumb {
   background-color: var(--sds-interactive-secondary-hollow-content-inactive-active);
 }
 

@@ -32,7 +32,8 @@
   width: var(--sds-size-xsmall);
   height: var(--sds-size-xsmall);
   border-radius: var(--sds-radius-round);
-  border: var(--sds-border-thickness-interactive-secondary) solid var(--sds-interactive-secondary-hollow-stroke-default);
+  border: var(--sds-border-thickness-interactive-secondary) solid
+    var(--sds-interactive-secondary-hollow-stroke-default);
   background-color: var(--sds-interactive-secondary-hollow-background-default);
   color: var(--sds-interactive-secondary-hollow-content-default);
   cursor: pointer;

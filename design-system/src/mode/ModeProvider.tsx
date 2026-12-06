@@ -86,9 +86,7 @@ interface ModeProviderProps {
 }
 
 export function ModeProvider({ children, defaultMode }: ModeProviderProps) {
-  const [mode, setModeState] = useState<Mode>(
-    () => defaultMode ?? readStoredMode()
-  );
+  const [mode, setModeState] = useState<Mode>(() => defaultMode ?? readStoredMode());
 
   const resolvedMode = resolveMode(mode);
 

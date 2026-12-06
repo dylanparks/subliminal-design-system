@@ -5,8 +5,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { ButtonGroup } from './ButtonGroup';
 
 const items = [
-  { value: 'day',   label: 'Day'   },
-  { value: 'week',  label: 'Week'  },
+  { value: 'day', label: 'Day' },
+  { value: 'week', label: 'Week' },
   { value: 'month', label: 'Month' },
 ];
 
@@ -49,7 +49,7 @@ describe('ButtonGroup', () => {
 
   it.each([
     ['xsmall', 'sds-button-group--xsmall'],
-    ['small',  'sds-button-group--small'],
+    ['small', 'sds-button-group--small'],
     ['medium', 'sds-button-group--medium'],
   ] as const)('applies %s size class', (size, expectedClass) => {
     const { container } = render(<ButtonGroup items={items} size={size} aria-label="View" />);
@@ -57,7 +57,9 @@ describe('ButtonGroup', () => {
   });
 
   it('applies additional className', () => {
-    const { container } = render(<ButtonGroup items={items} className="my-group" aria-label="View" />);
+    const { container } = render(
+      <ButtonGroup items={items} className="my-group" aria-label="View" />,
+    );
     expect(container.firstChild).toHaveClass('my-group');
   });
 
@@ -93,9 +95,16 @@ describe('ButtonGroup', () => {
   // ─── Selection — uncontrolled ─────────────────────────────────────────────
 
   it('marks the defaultValue item as checked', () => {
-    render(<ButtonGroup items={items} selectionMode="single" defaultValue={['week']} aria-label="View" />);
-    expect(screen.getByRole('radio', { name: 'Week'  })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByRole('radio', { name: 'Day'   })).toHaveAttribute('aria-checked', 'false');
+    render(
+      <ButtonGroup
+        items={items}
+        selectionMode="single"
+        defaultValue={['week']}
+        aria-label="View"
+      />,
+    );
+    expect(screen.getByRole('radio', { name: 'Week' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('radio', { name: 'Day' })).toHaveAttribute('aria-checked', 'false');
     expect(screen.getByRole('radio', { name: 'Month' })).toHaveAttribute('aria-checked', 'false');
   });
 
@@ -104,30 +113,42 @@ describe('ButtonGroup', () => {
     render(<ButtonGroup items={items} selectionMode="single" aria-label="View" />);
     await user.click(screen.getByRole('radio', { name: 'Week' }));
     expect(screen.getByRole('radio', { name: 'Week' })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByRole('radio', { name: 'Day'  })).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByRole('radio', { name: 'Day' })).toHaveAttribute('aria-checked', 'false');
   });
 
   it('replaces selection when a different item is clicked (single mode)', async () => {
     const user = userEvent.setup();
-    render(<ButtonGroup items={items} selectionMode="single" defaultValue={['day']} aria-label="View" />);
+    render(
+      <ButtonGroup items={items} selectionMode="single" defaultValue={['day']} aria-label="View" />,
+    );
     await user.click(screen.getByRole('radio', { name: 'Week' }));
     expect(screen.getByRole('radio', { name: 'Week' })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByRole('radio', { name: 'Day'  })).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByRole('radio', { name: 'Day' })).toHaveAttribute('aria-checked', 'false');
   });
 
   it('adds multiple selections on click (multi mode)', async () => {
     const user = userEvent.setup();
     render(<ButtonGroup items={items} selectionMode="multiple" aria-label="Format" />);
-    await user.click(screen.getByRole('checkbox', { name: 'Day'  }));
+    await user.click(screen.getByRole('checkbox', { name: 'Day' }));
     await user.click(screen.getByRole('checkbox', { name: 'Week' }));
-    expect(screen.getByRole('checkbox', { name: 'Day'   })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByRole('checkbox', { name: 'Week'  })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByRole('checkbox', { name: 'Month' })).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByRole('checkbox', { name: 'Day' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('checkbox', { name: 'Week' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('checkbox', { name: 'Month' })).toHaveAttribute(
+      'aria-checked',
+      'false',
+    );
   });
 
   it('deselects an active item on click (multi mode)', async () => {
     const user = userEvent.setup();
-    render(<ButtonGroup items={items} selectionMode="multiple" defaultValue={['day']} aria-label="Format" />);
+    render(
+      <ButtonGroup
+        items={items}
+        selectionMode="multiple"
+        defaultValue={['day']}
+        aria-label="Format"
+      />,
+    );
     await user.click(screen.getByRole('checkbox', { name: 'Day' }));
     expect(screen.getByRole('checkbox', { name: 'Day' })).toHaveAttribute('aria-checked', 'false');
   });
@@ -135,15 +156,24 @@ describe('ButtonGroup', () => {
   // ─── Selection — controlled ───────────────────────────────────────────────
 
   it('respects controlled value', () => {
-    render(<ButtonGroup items={items} selectionMode="single" value={['month']} aria-label="View" />);
+    render(
+      <ButtonGroup items={items} selectionMode="single" value={['month']} aria-label="View" />,
+    );
     expect(screen.getByRole('radio', { name: 'Month' })).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByRole('radio', { name: 'Day'   })).toHaveAttribute('aria-checked', 'false');
+    expect(screen.getByRole('radio', { name: 'Day' })).toHaveAttribute('aria-checked', 'false');
   });
 
   it('calls onChange when an item is clicked', async () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
-    render(<ButtonGroup items={items} selectionMode="single" onChange={handleChange} aria-label="View" />);
+    render(
+      <ButtonGroup
+        items={items}
+        selectionMode="single"
+        onChange={handleChange}
+        aria-label="View"
+      />,
+    );
     await user.click(screen.getByRole('radio', { name: 'Day' }));
     expect(handleChange).toHaveBeenCalledWith(['day']);
   });
@@ -158,7 +188,7 @@ describe('ButtonGroup', () => {
         defaultValue={['day']}
         onChange={handleChange}
         aria-label="Format"
-      />
+      />,
     );
     await user.click(screen.getByRole('checkbox', { name: 'Week' }));
     expect(handleChange).toHaveBeenCalledWith(['day', 'week']);
@@ -174,7 +204,7 @@ describe('ButtonGroup', () => {
         defaultValue={['day', 'week']}
         onChange={handleChange}
         aria-label="Format"
-      />
+      />,
     );
     await user.click(screen.getByRole('checkbox', { name: 'Day' }));
     expect(handleChange).toHaveBeenCalledWith(['week']);
@@ -184,20 +214,27 @@ describe('ButtonGroup', () => {
 
   it('disables items with the disabled prop', () => {
     const disabledItems = [
-      { value: 'day',   label: 'Day'  },
-      { value: 'week',  label: 'Week', disabled: true },
+      { value: 'day', label: 'Day' },
+      { value: 'week', label: 'Week', disabled: true },
       { value: 'month', label: 'Month' },
     ];
     render(<ButtonGroup items={disabledItems} selectionMode="single" aria-label="View" />);
     expect(screen.getByRole('radio', { name: 'Week' })).toBeDisabled();
-    expect(screen.getByRole('radio', { name: 'Day'  })).not.toBeDisabled();
+    expect(screen.getByRole('radio', { name: 'Day' })).not.toBeDisabled();
   });
 
   it('does not call onChange when a disabled item is clicked', async () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
     const disabledItems = [{ value: 'day', label: 'Day', disabled: true }];
-    render(<ButtonGroup items={disabledItems} selectionMode="single" onChange={handleChange} aria-label="View" />);
+    render(
+      <ButtonGroup
+        items={disabledItems}
+        selectionMode="single"
+        onChange={handleChange}
+        aria-label="View"
+      />,
+    );
     await user.click(screen.getByRole('radio', { name: 'Day' }));
     expect(handleChange).not.toHaveBeenCalled();
   });
@@ -208,15 +245,23 @@ describe('ButtonGroup', () => {
     const user = userEvent.setup();
     render(<ButtonGroup items={items} selectionMode="single" aria-label="View" />);
     await user.click(screen.getByRole('radio', { name: 'Week' }));
-    expect(screen.getByRole('radio', { name: 'Week' })).toHaveClass('sds-button-group__item--active');
+    expect(screen.getByRole('radio', { name: 'Week' })).toHaveClass(
+      'sds-button-group__item--active',
+    );
   });
 
   it('removes sds-button-group__item--active from deselected items', async () => {
     const user = userEvent.setup();
-    render(<ButtonGroup items={items} selectionMode="single" defaultValue={['day']} aria-label="View" />);
+    render(
+      <ButtonGroup items={items} selectionMode="single" defaultValue={['day']} aria-label="View" />,
+    );
     await user.click(screen.getByRole('radio', { name: 'Week' }));
-    expect(screen.getByRole('radio', { name: 'Day'  })).not.toHaveClass('sds-button-group__item--active');
-    expect(screen.getByRole('radio', { name: 'Week' })).toHaveClass('sds-button-group__item--active');
+    expect(screen.getByRole('radio', { name: 'Day' })).not.toHaveClass(
+      'sds-button-group__item--active',
+    );
+    expect(screen.getByRole('radio', { name: 'Week' })).toHaveClass(
+      'sds-button-group__item--active',
+    );
   });
 
   // ─── Roving tabindex (single mode) ───────────────────────────────────────
@@ -230,7 +275,14 @@ describe('ButtonGroup', () => {
   });
 
   it('selected item has tabIndex=0 in single mode', () => {
-    render(<ButtonGroup items={items} selectionMode="single" defaultValue={['week']} aria-label="View" />);
+    render(
+      <ButtonGroup
+        items={items}
+        selectionMode="single"
+        defaultValue={['week']}
+        aria-label="View"
+      />,
+    );
     const radios = screen.getAllByRole('radio');
     expect(radios[0]).toHaveAttribute('tabindex', '-1');
     expect(radios[1]).toHaveAttribute('tabindex', '0');
@@ -303,8 +355,8 @@ describe('ButtonGroup', () => {
   it('skips disabled items during keyboard navigation', async () => {
     const user = userEvent.setup();
     const mixedItems = [
-      { value: 'day',   label: 'Day'   },
-      { value: 'week',  label: 'Week',  disabled: true },
+      { value: 'day', label: 'Day' },
+      { value: 'week', label: 'Week', disabled: true },
       { value: 'month', label: 'Month' },
     ];
     render(<ButtonGroup items={mixedItems} selectionMode="single" aria-label="View" />);
@@ -342,7 +394,9 @@ describe('ButtonGroup', () => {
   });
 
   it('renders icon after label when iconPosition is end', () => {
-    const iconItems = [{ value: 'x', label: 'Bold', icon: <svg data-testid="icon" />, iconPosition: 'end' as const }];
+    const iconItems = [
+      { value: 'x', label: 'Bold', icon: <svg data-testid="icon" />, iconPosition: 'end' as const },
+    ];
     render(<ButtonGroup items={iconItems} aria-label="Format" />);
     const btn = screen.getByRole('radio');
     const children = btn.querySelectorAll('.sds-button-group__icon, .sds-button-group__label');

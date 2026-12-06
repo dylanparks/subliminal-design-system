@@ -29,13 +29,9 @@ export function Divider({
     orientation === 'vertical' && 'sds-divider--vertical',
     isStatic && 'sds-divider--static',
     className,
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
-  return (
-    <div
-      role="separator"
-      aria-orientation={orientation}
-      className={classes}
-    />
-  );
+  return <div role="separator" aria-orientation={orientation} className={classes} />;
 }

@@ -9,7 +9,7 @@ const meta: Meta<typeof Accordion> = {
   tags: ['autodocs'],
   parameters: { layout: 'padded' },
   argTypes: {
-    size:     { control: { type: 'radio' }, options: ['small', 'medium'] as const },
+    size: { control: { type: 'radio' }, options: ['small', 'medium'] as const },
     multiple: { control: 'boolean' },
   },
 };
@@ -17,7 +17,8 @@ const meta: Meta<typeof Accordion> = {
 export default meta;
 type Story = StoryObj<typeof Accordion>;
 
-const BODY = "Here's some example text that may answer an FAQ or give the user some helpful advice. A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart.";
+const BODY =
+  "Here's some example text that may answer an FAQ or give the user some helpful advice. A wonderful serenity has taken possession of my entire soul, like these sweet mornings of spring which I enjoy with my whole heart.";
 
 // ─── Default (small, single-open) ─────────────────────────────────────────────
 
@@ -128,11 +129,7 @@ export const Controlled: Story = {
         <p style={{ fontSize: 13, color: 'var(--sds-neutral-content-secondary)', margin: 0 }}>
           Open: {open.join(', ') || '(none)'}
         </p>
-        <Accordion
-          value={open}
-          onChange={setOpen}
-          style={{ maxWidth: 540 }}
-        >
+        <Accordion value={open} onChange={setOpen} style={{ maxWidth: 540 }}>
           <AccordionItem value="item-1">
             <AccordionTrigger icon={<CircleIcon size={16} />}>First item</AccordionTrigger>
             <AccordionPanel>{BODY}</AccordionPanel>
@@ -160,17 +157,19 @@ export const RichTitle: Story = {
       <AccordionItem value="item-1">
         <AccordionTrigger icon={<CircleIcon size={16} />}>
           Billing{' '}
-          <span style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            padding: '1px 6px',
-            borderRadius: 99,
-            fontSize: 11,
-            fontWeight: 600,
-            background: 'var(--sds-interactive-secondary-hollow-background-inactive-hover)',
-            color: 'var(--sds-interactive-secondary-hollow-content-default)',
-            marginInlineStart: 6,
-          }}>
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              padding: '1px 6px',
+              borderRadius: 99,
+              fontSize: 11,
+              fontWeight: 600,
+              background: 'var(--sds-interactive-secondary-hollow-background-inactive-hover)',
+              color: 'var(--sds-interactive-secondary-hollow-content-default)',
+              marginInlineStart: 6,
+            }}
+          >
             New
           </span>
         </AccordionTrigger>

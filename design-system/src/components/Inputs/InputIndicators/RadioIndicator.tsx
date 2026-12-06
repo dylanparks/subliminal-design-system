@@ -51,10 +51,10 @@ export function RadioIndicator({
   const classes = [
     'sds-radio-indicator',
     size === 'medium' && 'sds-radio-indicator--medium',
-    isChecked         && 'sds-radio-indicator--selected',
-    isOnMedia         && 'sds-radio-indicator--on-media',
-    disabled          && 'sds-radio-indicator--disabled',
-    error             && 'sds-radio-indicator--error',
+    isChecked && 'sds-radio-indicator--selected',
+    isOnMedia && 'sds-radio-indicator--on-media',
+    disabled && 'sds-radio-indicator--disabled',
+    error && 'sds-radio-indicator--error',
     className,
   ]
     .filter(Boolean)

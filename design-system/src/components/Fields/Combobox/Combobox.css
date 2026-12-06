@@ -43,18 +43,20 @@
   flex-direction: row;
   align-items: center;
   width: 100%;
-  border: var(--sds-border-thickness-field-medium) solid var(--sds-interactive-fields-stroke-default);
+  border: var(--sds-border-thickness-field-medium) solid
+    var(--sds-interactive-fields-stroke-default);
   background-color: var(--sds-interactive-fields-background-default);
   box-sizing: border-box;
   cursor: text;
   outline: none;
   transition:
     background-color 120ms ease,
-    border-color     120ms ease;
+    border-color 120ms ease;
 }
 
 /* Hover — only when not disabled, not open, and not focused */
-.sds-combobox:not(.sds-combobox--disabled):not(.sds-combobox--open) .sds-combobox__wrapper:not(:focus-within):hover {
+.sds-combobox:not(.sds-combobox--disabled):not(.sds-combobox--open)
+  .sds-combobox__wrapper:not(:focus-within):hover {
   background-color: var(--sds-interactive-fields-background-hover);
   border-color: var(--sds-interactive-fields-stroke-hover);
 }
@@ -178,32 +180,32 @@
   right: 0;
   transform: translateY(-50%);
   transition:
-    top           160ms cubic-bezier(0.4, 0, 0.2, 1),
-    transform     160ms cubic-bezier(0.4, 0, 0.2, 1),
-    font-size     160ms cubic-bezier(0.4, 0, 0.2, 1),
-    line-height   160ms cubic-bezier(0.4, 0, 0.2, 1),
+    top 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    font-size 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    line-height 160ms cubic-bezier(0.4, 0, 0.2, 1),
     letter-spacing 160ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Float up — large */
-.sds-combobox--large.sds-combobox--open  .sds-combobox__label,
+.sds-combobox--large.sds-combobox--open .sds-combobox__label,
 .sds-combobox--large.sds-combobox--filled .sds-combobox__label,
 .sds-combobox--large .sds-combobox__wrapper:focus-within .sds-combobox__label {
   top: 0.625rem;
   transform: translateY(0);
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
 /* Float up — medium */
-.sds-combobox--medium.sds-combobox--open  .sds-combobox__label,
+.sds-combobox--medium.sds-combobox--open .sds-combobox__label,
 .sds-combobox--medium.sds-combobox--filled .sds-combobox__label,
 .sds-combobox--medium .sds-combobox__wrapper:focus-within .sds-combobox__label {
   top: 0.375rem;
   transform: translateY(0);
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
@@ -237,14 +239,14 @@
   opacity: 0;
   transform: translateY(0.3125rem);
   transition:
-    opacity    160ms cubic-bezier(0.4, 0, 0.2, 1),
-    transform  160ms cubic-bezier(0.4, 0, 0.2, 1);
+    opacity 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 160ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.sds-combobox--large.sds-combobox--open   .sds-combobox__input,
-.sds-combobox--large.sds-combobox--filled  .sds-combobox__input,
+.sds-combobox--large.sds-combobox--open .sds-combobox__input,
+.sds-combobox--large.sds-combobox--filled .sds-combobox__input,
 .sds-combobox--large .sds-combobox__wrapper:focus-within .sds-combobox__input,
-.sds-combobox--medium.sds-combobox--open  .sds-combobox__input,
+.sds-combobox--medium.sds-combobox--open .sds-combobox__input,
 .sds-combobox--medium.sds-combobox--filled .sds-combobox__input,
 .sds-combobox--medium .sds-combobox__wrapper:focus-within .sds-combobox__input {
   opacity: 1;
@@ -274,9 +276,9 @@
   pointer-events: none;
   transform: translateY(-0.25rem);
   transition:
-    opacity   120ms ease,
+    opacity 120ms ease,
     transform 120ms ease,
-    color     120ms ease;
+    color 120ms ease;
 }
 
 .sds-combobox__clear:hover {
@@ -315,7 +317,7 @@
   cursor: pointer;
   outline: none;
   transition:
-    color     120ms ease,
+    color 120ms ease,
     transform 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -335,8 +337,14 @@
  * background — but uses role="listbox" for correct WCAG combobox semantics.
  */
 @keyframes sds-combobox-listbox-enter {
-  from { opacity: 0; transform: scale(0.97); }
-  to   { opacity: 1; transform: scale(1);    }
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .sds-combobox__listbox {
@@ -345,14 +353,13 @@
   max-height: 18.75rem;
   overflow-y: auto;
   background-color: var(--sds-neutral-background-elevated);
-  border: var(--sds-border-thickness-neutral-elevated) solid var(--sds-interactive-fields-stroke-default);
+  border: var(--sds-border-thickness-neutral-elevated) solid
+    var(--sds-interactive-fields-stroke-default);
   border-radius: var(--sds-radius-large);
-  box-shadow:
-    calc(var(--sds-effects-elevated-shadow-x) * 1px)
+  box-shadow: calc(var(--sds-effects-elevated-shadow-x) * 1px)
     calc(var(--sds-effects-elevated-shadow-y) * 1px)
     calc(var(--sds-effects-elevated-shadow-blur) * 1px)
-    calc(var(--sds-effects-elevated-shadow-spread) * 1px)
-    var(--sds-effects-dropshadow-elevated);
+    calc(var(--sds-effects-elevated-shadow-spread) * 1px) var(--sds-effects-dropshadow-elevated);
   padding: 0.5rem 0;
   box-sizing: border-box;
   /* Hide native scrollbar */

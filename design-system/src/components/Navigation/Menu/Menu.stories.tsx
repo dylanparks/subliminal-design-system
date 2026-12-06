@@ -36,16 +36,16 @@ const meta: Meta<typeof Menu> = {
       description: 'Accessible name for the menu (use when there is no visible heading).',
     },
     // Internal state — not meaningful as Storybook controls.
-    open:              { table: { disable: true } },
-    anchorEl:          { table: { disable: true } },
-    onClose:           { table: { disable: true } },
-    children:          { table: { disable: true } },
-    className:         { table: { disable: true } },
+    open: { table: { disable: true } },
+    anchorEl: { table: { disable: true } },
+    onClose: { table: { disable: true } },
+    children: { table: { disable: true } },
+    className: { table: { disable: true } },
     'aria-labelledby': { table: { disable: true } },
   },
   args: {
-    type:         'single-select',
-    maxHeight:    360,
+    type: 'single-select',
+    maxHeight: 360,
     'aria-label': 'Options',
   },
 };
@@ -85,13 +85,16 @@ const itemArgTypes = {
 // ─── Shared item data ─────────────────────────────────────────────────────────
 
 const ITEMS = [
-  { id: 'profile',    label: 'Profile',    icon: <CircleIcon />,  tagLabel: '57', shortcut: '⌘P' },
-  { id: 'favourites', label: 'Favourites', icon: <CircleIcon />,     tagLabel: '3',  shortcut: '⌘F' },
-  { id: 'settings',   label: 'Settings',   icon: <CircleIcon />, tagLabel: '12', shortcut: '⌘,' },
+  { id: 'profile', label: 'Profile', icon: <CircleIcon />, tagLabel: '57', shortcut: '⌘P' },
+  { id: 'favourites', label: 'Favourites', icon: <CircleIcon />, tagLabel: '3', shortcut: '⌘F' },
+  { id: 'settings', label: 'Settings', icon: <CircleIcon />, tagLabel: '12', shortcut: '⌘,' },
 ];
 
-function resolveSuffix(item: typeof ITEMS[0], suffixType: ItemControls['suffixType']): MenuSuffix | undefined {
-  if (suffixType === 'tag')  return { type: 'tag',  label: item.tagLabel };
+function resolveSuffix(
+  item: (typeof ITEMS)[0],
+  suffixType: ItemControls['suffixType'],
+): MenuSuffix | undefined {
+  if (suffixType === 'tag') return { type: 'tag', label: item.tagLabel };
   if (suffixType === 'text') return { type: 'text', label: item.shortcut };
   if (suffixType === 'icon') return { type: 'icon' };
   return undefined;
@@ -103,18 +106,16 @@ type ActionArgs = React.ComponentProps<typeof Menu> & ItemControls;
 
 export const Action: StoryObj<ActionArgs> = {
   args: {
-    type:         'action',
-    showIcons:    true,
-    suffixType:   'none',
+    type: 'action',
+    showIcons: true,
+    suffixType: 'none',
     showDisabled: true,
   },
   argTypes: itemArgTypes,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /actions/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="menu"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="menu"]')).toBeInTheDocument());
   },
   parameters: {
     chromatic: { delay: 300 },
@@ -128,7 +129,7 @@ export const Action: StoryObj<ActionArgs> = {
   render: ({ showIcons, suffixType, showDisabled, ...menuArgs }) => {
     const [open, setOpen] = useState(false);
     const [last, setLast] = useState<string | null>(null);
-    const anchorRef       = useRef<HTMLButtonElement>(null);
+    const anchorRef = useRef<HTMLButtonElement>(null);
 
     return (
       <>
@@ -136,14 +137,14 @@ export const Action: StoryObj<ActionArgs> = {
           ref={anchorRef}
           aria-haspopup="menu"
           aria-expanded={open}
-          onClick={() => setOpen(v => !v)}
+          onClick={() => setOpen((v) => !v)}
           style={{ padding: '8px 16px', cursor: 'pointer' }}
         >
           Actions {last && `(last: ${last})`}
         </button>
 
         <Menu {...menuArgs} open={open} anchorEl={anchorRef.current} onClose={() => setOpen(false)}>
-          {ITEMS.map(item => (
+          {ITEMS.map((item) => (
             <MenuItem
               key={item.id}
               icon={showIcons ? item.icon : undefined}
@@ -173,22 +174,20 @@ export const SingleSelect: StoryObj<DefaultArgs> = {
   name: 'Single select',
   argTypes: itemArgTypes,
   args: {
-    showIcons:    true,
-    suffixType:   'none',
+    showIcons: true,
+    suffixType: 'none',
     showDisabled: true,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /open menu/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="menu"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="menu"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 300 } },
   render: ({ showIcons, suffixType, showDisabled, ...menuArgs }) => {
-    const [open, setOpen]     = useState(false);
+    const [open, setOpen] = useState(false);
     const [active, setActive] = useState<string | null>(null);
-    const anchorRef           = useRef<HTMLButtonElement>(null);
+    const anchorRef = useRef<HTMLButtonElement>(null);
 
     return (
       <>
@@ -196,19 +195,14 @@ export const SingleSelect: StoryObj<DefaultArgs> = {
           ref={anchorRef}
           aria-haspopup="menu"
           aria-expanded={open}
-          onClick={() => setOpen(v => !v)}
+          onClick={() => setOpen((v) => !v)}
           style={{ padding: '8px 16px', cursor: 'pointer' }}
         >
-          {ITEMS.find(o => o.id === active)?.label ?? 'Open Menu'}
+          {ITEMS.find((o) => o.id === active)?.label ?? 'Open Menu'}
         </button>
 
-        <Menu
-          {...menuArgs}
-          open={open}
-          anchorEl={anchorRef.current}
-          onClose={() => setOpen(false)}
-        >
-          {ITEMS.map(item => (
+        <Menu {...menuArgs} open={open} anchorEl={anchorRef.current} onClose={() => setOpen(false)}>
+          {ITEMS.map((item) => (
             <MenuItem
               key={item.id}
               icon={showIcons ? item.icon : undefined}
@@ -237,27 +231,25 @@ type MultiSelectArgs = React.ComponentProps<typeof Menu> & ItemControls;
 
 export const MultiSelect: StoryObj<MultiSelectArgs> = {
   args: {
-    type:         'multi-select',
-    showIcons:    true,
-    suffixType:   'none',
+    type: 'multi-select',
+    showIcons: true,
+    suffixType: 'none',
     showDisabled: true,
   },
   argTypes: itemArgTypes,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /filter/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="menu"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="menu"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 300 } },
   render: ({ showIcons, suffixType, showDisabled, ...menuArgs }) => {
-    const [open, setOpen]         = useState(false);
+    const [open, setOpen] = useState(false);
     const [selected, setSelected] = useState<Set<string>>(new Set(['favourites']));
-    const anchorRef               = useRef<HTMLButtonElement>(null);
+    const anchorRef = useRef<HTMLButtonElement>(null);
 
     function toggle(id: string) {
-      setSelected(prev => {
+      setSelected((prev) => {
         const next = new Set(prev);
         if (next.has(id)) next.delete(id);
         else next.add(id);
@@ -271,14 +263,14 @@ export const MultiSelect: StoryObj<MultiSelectArgs> = {
           ref={anchorRef}
           aria-haspopup="menu"
           aria-expanded={open}
-          onClick={() => setOpen(v => !v)}
+          onClick={() => setOpen((v) => !v)}
           style={{ padding: '8px 16px', cursor: 'pointer' }}
         >
           Filter ({selected.size})
         </button>
 
         <Menu {...menuArgs} open={open} anchorEl={anchorRef.current} onClose={() => setOpen(false)}>
-          {ITEMS.map(item => (
+          {ITEMS.map((item) => (
             <MenuItem
               key={item.id}
               icon={showIcons ? item.icon : undefined}
@@ -307,11 +299,11 @@ type ConfigureArgs = React.ComponentProps<typeof Menu> & ItemControls & { showTo
 
 export const Configure: StoryObj<ConfigureArgs> = {
   args: {
-    type:         'configure',
-    showIcons:    true,
-    suffixType:   'none',
+    type: 'configure',
+    showIcons: true,
+    suffixType: 'none',
     showDisabled: false,
-    showToggles:  true,
+    showToggles: true,
   },
   argTypes: {
     ...itemArgTypes,
@@ -324,25 +316,25 @@ export const Configure: StoryObj<ConfigureArgs> = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /configure columns/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="menu"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="menu"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 300 } },
   render: ({ showIcons, suffixType, showDisabled, showToggles, ...menuArgs }) => {
     const [open, setOpen] = useState(false);
-    const anchorRef       = useRef<HTMLButtonElement>(null);
+    const anchorRef = useRef<HTMLButtonElement>(null);
     const [items, setItems] = useState([
-      { id: 'diamonds',   label: 'Diamonds',   icon: <CircleIcon />,  enabled: true  },
-      { id: 'favourites', label: 'Favourites', icon: <CircleIcon />,     enabled: true  },
-      { id: 'settings',   label: 'Settings',   icon: <CircleIcon />, enabled: false },
-      { id: 'messages',   label: 'Messages',   icon: <CircleIcon />,  enabled: true  },
+      { id: 'diamonds', label: 'Diamonds', icon: <CircleIcon />, enabled: true },
+      { id: 'favourites', label: 'Favourites', icon: <CircleIcon />, enabled: true },
+      { id: 'settings', label: 'Settings', icon: <CircleIcon />, enabled: false },
+      { id: 'messages', label: 'Messages', icon: <CircleIcon />, enabled: true },
     ]);
 
     const dragId = useRef<string | null>(null);
 
     function toggleItem(id: string) {
-      setItems(prev => prev.map(item => item.id === id ? { ...item, enabled: !item.enabled } : item));
+      setItems((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, enabled: !item.enabled } : item)),
+      );
     }
 
     function handleDragStart(id: string, e: React.DragEvent) {
@@ -354,11 +346,11 @@ export const Configure: StoryObj<ConfigureArgs> = {
       e.preventDefault();
       if (!dragId.current || dragId.current === targetId) return;
       const position = (e.currentTarget as HTMLElement).dataset.dropPosition ?? 'before';
-      const fromIdx  = items.findIndex(i => i.id === dragId.current);
-      const next     = [...items];
-      const [moved]  = next.splice(fromIdx, 1);
+      const fromIdx = items.findIndex((i) => i.id === dragId.current);
+      const next = [...items];
+      const [moved] = next.splice(fromIdx, 1);
       // Find target in the already-modified array, then insert before or after it
-      const newToIdx = next.findIndex(i => i.id === targetId);
+      const newToIdx = next.findIndex((i) => i.id === targetId);
       next.splice(position === 'after' ? newToIdx + 1 : newToIdx, 0, moved);
       setItems(next);
       dragId.current = null;
@@ -370,7 +362,7 @@ export const Configure: StoryObj<ConfigureArgs> = {
           ref={anchorRef}
           aria-haspopup="menu"
           aria-expanded={open}
-          onClick={() => setOpen(v => !v)}
+          onClick={() => setOpen((v) => !v)}
           style={{ padding: '8px 16px', cursor: 'pointer' }}
         >
           Configure columns
@@ -386,7 +378,10 @@ export const Configure: StoryObj<ConfigureArgs> = {
               toggleable={showToggles}
               onClick={() => toggleItem(item.id)}
               onDragStart={(e) => handleDragStart(item.id, e)}
-              onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }}
+              onDragOver={(e) => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+              }}
               onDrop={(e) => handleDrop(item.id, e)}
             >
               {item.label}
@@ -414,14 +409,12 @@ export const ConfigureNoToggles: StoryObj<typeof Menu> = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /reorder items/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="menu"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="menu"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 300 } },
   render: (args) => {
     const [open, setOpen] = useState(false);
-    const anchorRef       = useRef<HTMLButtonElement>(null);
+    const anchorRef = useRef<HTMLButtonElement>(null);
     const [items, setItems] = useState(['First column', 'Second column', 'Third column']);
     const dragLabel = useRef<string | null>(null);
 
@@ -429,9 +422,9 @@ export const ConfigureNoToggles: StoryObj<typeof Menu> = {
       e.preventDefault();
       if (!dragLabel.current || dragLabel.current === targetLabel) return;
       const position = (e.currentTarget as HTMLElement).dataset.dropPosition ?? 'before';
-      const fromIdx  = items.indexOf(dragLabel.current);
-      const next     = [...items];
-      const [moved]  = next.splice(fromIdx, 1);
+      const fromIdx = items.indexOf(dragLabel.current);
+      const next = [...items];
+      const [moved] = next.splice(fromIdx, 1);
       const newToIdx = next.indexOf(targetLabel);
       next.splice(position === 'after' ? newToIdx + 1 : newToIdx, 0, moved);
       setItems(next);
@@ -444,19 +437,24 @@ export const ConfigureNoToggles: StoryObj<typeof Menu> = {
           ref={anchorRef}
           aria-haspopup="menu"
           aria-expanded={open}
-          onClick={() => setOpen(v => !v)}
+          onClick={() => setOpen((v) => !v)}
           style={{ padding: '8px 16px', cursor: 'pointer' }}
         >
           Reorder items
         </button>
 
         <Menu {...args} open={open} anchorEl={anchorRef.current} onClose={() => setOpen(false)}>
-          {items.map(label => (
+          {items.map((label) => (
             <MenuItem
               key={label}
               toggleable={false}
-              onDragStart={(e) => { dragLabel.current = label; e.dataTransfer.effectAllowed = 'move'; }}
-              onDragOver={(e) => { e.dataTransfer.dropEffect = 'move'; }}
+              onDragStart={(e) => {
+                dragLabel.current = label;
+                e.dataTransfer.effectAllowed = 'move';
+              }}
+              onDragOver={(e) => {
+                e.dataTransfer.dropEffect = 'move';
+              }}
               onDrop={(e) => handleDrop(label, e)}
             >
               {label}
@@ -477,15 +475,13 @@ export const LongList: StoryObj<typeof Menu> = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /open long menu/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="menu"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="menu"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 300 } },
   render: (args) => {
-    const [open, setOpen]     = useState(false);
+    const [open, setOpen] = useState(false);
     const [active, setActive] = useState<string | null>(null);
-    const anchorRef           = useRef<HTMLButtonElement>(null);
+    const anchorRef = useRef<HTMLButtonElement>(null);
 
     const items = Array.from({ length: 16 }, (_, i) => `Option ${i + 1}`);
 
@@ -495,14 +491,14 @@ export const LongList: StoryObj<typeof Menu> = {
           ref={anchorRef}
           aria-haspopup="menu"
           aria-expanded={open}
-          onClick={() => setOpen(v => !v)}
+          onClick={() => setOpen((v) => !v)}
           style={{ padding: '8px 16px', cursor: 'pointer' }}
         >
           {active ?? 'Open long menu'}
         </button>
 
         <Menu {...args} open={open} anchorEl={anchorRef.current} onClose={() => setOpen(false)}>
-          {items.map(label => (
+          {items.map((label) => (
             <MenuItem key={label} selected={active === label} onClick={() => setActive(label)}>
               {label}
             </MenuItem>

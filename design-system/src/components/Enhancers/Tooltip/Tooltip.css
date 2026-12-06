@@ -25,16 +25,24 @@
   z-index: 9000;
   opacity: 0;
   transition:
-    opacity   150ms,
+    opacity 150ms,
     transform 150ms;
 }
 
 /* ── Directional enter offset ────────────────────────────────────────────────── */
 
-.sds-tooltip--top    { transform: translateY(4px);  }
-.sds-tooltip--bottom { transform: translateY(-4px); }
-.sds-tooltip--left   { transform: translateX(4px);  }
-.sds-tooltip--right  { transform: translateX(-4px); }
+.sds-tooltip--top {
+  transform: translateY(4px);
+}
+.sds-tooltip--bottom {
+  transform: translateY(-4px);
+}
+.sds-tooltip--left {
+  transform: translateX(4px);
+}
+.sds-tooltip--right {
+  transform: translateX(-4px);
+}
 
 .sds-tooltip--visible {
   opacity: 1;
@@ -47,29 +55,29 @@
   position: relative;
   pointer-events: auto;
   background-color: var(--sds-neutral-background-elevated);
-  border-radius:    var(--sds-radius-xsmall);
-  padding:          0.5rem 0.75rem;
+  border-radius: var(--sds-radius-xsmall);
+  padding: 0.5rem 0.75rem;
 
   /* Outer stroke — token resolves to #e1e6f0 (light) / #232b3b (dark) */
-  outline:          var(--sds-border-thickness-neutral-elevated) solid var(--sds-neutral-stroke-elevated);
+  outline: var(--sds-border-thickness-neutral-elevated) solid var(--sds-neutral-stroke-elevated);
 
   /* Depth shadow — light mode only (invisible against dark backgrounds) */
-  box-shadow:       var(--sds-effect-static-element-elevated-box-shadow);
+  box-shadow: var(--sds-effect-static-element-elevated-box-shadow);
 }
 
 /* Dark mode: inset the outline and drop the shadow (matches Base UI pattern) */
 .dark .sds-tooltip__popup {
   outline-offset: -1px;
-  box-shadow:     none;
+  box-shadow: none;
 }
 
 /* ─── Text ───────────────────────────────────────────────────────────────────── */
 
 .sds-tooltip__text {
-  display:        block;
-  max-width:      15.625rem;
-  white-space:    normal;
-  color:          var(--sds-neutral-content-primary);
+  display: block;
+  max-width: 15.625rem;
+  white-space: normal;
+  color: var(--sds-neutral-content-primary);
 }
 
 /* ─── Hover bridge ───────────────────────────────────────────────────────────── */
@@ -82,10 +90,30 @@
   position: absolute;
 }
 
-.sds-tooltip--top    .sds-tooltip__popup::after { bottom: -14px; left: 0; right: 0; height: 14px; }
-.sds-tooltip--bottom .sds-tooltip__popup::after { top:    -14px; left: 0; right: 0; height: 14px; }
-.sds-tooltip--left   .sds-tooltip__popup::after { right:  -14px; top:  0; bottom: 0; width:  14px; }
-.sds-tooltip--right  .sds-tooltip__popup::after { left:   -14px; top:  0; bottom: 0; width:  14px; }
+.sds-tooltip--top .sds-tooltip__popup::after {
+  bottom: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+.sds-tooltip--bottom .sds-tooltip__popup::after {
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+.sds-tooltip--left .sds-tooltip__popup::after {
+  right: -14px;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+}
+.sds-tooltip--right .sds-tooltip__popup::after {
+  left: -14px;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+}
 
 /* ─── Caret ──────────────────────────────────────────────────────────────────── */
 
@@ -99,9 +127,9 @@
 }
 
 .sds-tooltip__caret-stroke {
-  fill:             none;
-  stroke:           var(--sds-neutral-stroke-elevated);
-  stroke-width:     1;
-  stroke-linejoin:  round;
-  stroke-linecap:   round;
+  fill: none;
+  stroke: var(--sds-neutral-stroke-elevated);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }

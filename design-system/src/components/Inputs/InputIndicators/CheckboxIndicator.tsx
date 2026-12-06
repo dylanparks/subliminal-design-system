@@ -53,18 +53,18 @@ export function CheckboxIndicator({
   className,
 }: CheckboxIndicatorProps) {
   const isIndeterminate = indeterminate ?? selection === 'indeterminate';
-  const isChecked       = !isIndeterminate && (checked ?? selection === 'selected');
-  const isFilled        = isChecked || isIndeterminate;
-  const isOnMedia       = isStatic ?? onMedia ?? false;
+  const isChecked = !isIndeterminate && (checked ?? selection === 'selected');
+  const isFilled = isChecked || isIndeterminate;
+  const isOnMedia = isStatic ?? onMedia ?? false;
 
   const classes = [
     'sds-checkbox-indicator',
-    size === 'medium'  && 'sds-checkbox-indicator--medium',
-    isChecked          && 'sds-checkbox-indicator--checked',
-    isIndeterminate    && 'sds-checkbox-indicator--indeterminate',
-    isOnMedia          && 'sds-checkbox-indicator--on-media',
-    disabled           && 'sds-checkbox-indicator--disabled',
-    error              && 'sds-checkbox-indicator--error',
+    size === 'medium' && 'sds-checkbox-indicator--medium',
+    isChecked && 'sds-checkbox-indicator--checked',
+    isIndeterminate && 'sds-checkbox-indicator--indeterminate',
+    isOnMedia && 'sds-checkbox-indicator--on-media',
+    disabled && 'sds-checkbox-indicator--disabled',
+    error && 'sds-checkbox-indicator--error',
     className,
   ]
     .filter(Boolean)

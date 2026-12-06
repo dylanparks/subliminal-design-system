@@ -94,7 +94,7 @@ export function Radio({
 }: RadioProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const labelRef = useRef<HTMLLabelElement>(null);
-  const group    = useRadioGroup();
+  const group = useRadioGroup();
 
   // ─── Group integration ───────────────────────────────────────────────────
 
@@ -102,9 +102,9 @@ export function Radio({
 
   // ─── Disabled ────────────────────────────────────────────────────────────
 
-  const resolvedDisabled  = disabled ?? group?.groupDisabled ?? false;
-  const resolvedName      = name ?? group?.groupName;
-  const resolvedRequired  = required ?? group?.groupRequired ?? false;
+  const resolvedDisabled = disabled ?? group?.groupDisabled ?? false;
+  const resolvedName = name ?? group?.groupName;
+  const resolvedRequired = required ?? group?.groupRequired ?? false;
 
   // ─── Checked state ───────────────────────────────────────────────────────
 
@@ -128,26 +128,31 @@ export function Radio({
     const el = labelRef.current;
     if (!el) return;
     el.dataset.mouseFocus = 'true';
-    setTimeout(() => { delete el.dataset.mouseFocus; }, 0);
+    setTimeout(() => {
+      delete el.dataset.mouseFocus;
+    }, 0);
   }, []);
 
-  const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    if (!e.target.checked) return;
-    if (isGroupItem) {
-      group!.onRadioChange(value!);
-    } else if (!isControlled) {
-      setInternalChecked(true);
-    }
-    onChange?.(true);
-  }, [isGroupItem, isControlled, value, group, onChange]);
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (!e.target.checked) return;
+      if (isGroupItem) {
+        group!.onRadioChange(value!);
+      } else if (!isControlled) {
+        setInternalChecked(true);
+      }
+      onChange?.(true);
+    },
+    [isGroupItem, isControlled, value, group, onChange],
+  );
 
   // ─── Render ──────────────────────────────────────────────────────────────
 
   const rootClasses = [
     'sds-radio',
     size === 'medium' && 'sds-radio--medium',
-    resolvedDisabled  && 'sds-radio--disabled',
-    error             && 'sds-radio--error',
+    resolvedDisabled && 'sds-radio--disabled',
+    error && 'sds-radio--error',
     className,
   ]
     .filter(Boolean)
@@ -155,11 +160,7 @@ export function Radio({
 
   return (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- mousedown only marks a pointer click so :focus-visible stays off; the input inside handles the keyboard
-    <label
-      ref={labelRef}
-      className={rootClasses}
-      onMouseDown={handleMouseDown}
-    >
+    <label ref={labelRef} className={rootClasses} onMouseDown={handleMouseDown}>
       <input
         ref={inputRef}
         type="radio"
@@ -188,7 +189,9 @@ export function Radio({
             <>
               <span className="sds-radio__label sds-text--content-medium">{label}</span>
               {description && (
-                <span className="sds-radio__description sds-text--content-small">{description}</span>
+                <span className="sds-radio__description sds-text--content-small">
+                  {description}
+                </span>
               )}
             </>
           )}

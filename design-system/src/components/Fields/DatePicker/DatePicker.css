@@ -41,17 +41,19 @@
   flex-direction: row;
   align-items: center;
   width: 100%;
-  border: var(--sds-border-thickness-field-medium) solid var(--sds-interactive-fields-stroke-default);
+  border: var(--sds-border-thickness-field-medium) solid
+    var(--sds-interactive-fields-stroke-default);
   background-color: var(--sds-interactive-fields-background-default);
   box-sizing: border-box;
   cursor: pointer;
   outline: none;
   transition:
     background-color 120ms ease,
-    border-color     120ms ease;
+    border-color 120ms ease;
 }
 
-.sds-datepicker:not(.sds-datepicker--disabled):not(.sds-datepicker--open) .sds-datepicker__wrapper:not(:focus-within):hover {
+.sds-datepicker:not(.sds-datepicker--disabled):not(.sds-datepicker--open)
+  .sds-datepicker__wrapper:not(:focus-within):hover {
   background-color: var(--sds-interactive-fields-background-hover);
   border-color: var(--sds-interactive-fields-stroke-hover);
 }
@@ -144,10 +146,10 @@
   right: 0;
   transform: translateY(-50%);
   transition:
-    top           160ms cubic-bezier(0.4, 0, 0.2, 1),
-    transform     160ms cubic-bezier(0.4, 0, 0.2, 1),
-    font-size     160ms cubic-bezier(0.4, 0, 0.2, 1),
-    line-height   160ms cubic-bezier(0.4, 0, 0.2, 1),
+    top 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    font-size 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    line-height 160ms cubic-bezier(0.4, 0, 0.2, 1),
     letter-spacing 160ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -155,8 +157,8 @@
 .sds-datepicker--large.sds-datepicker--filled .sds-datepicker__label {
   top: 0.625rem;
   transform: translateY(0);
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
@@ -164,8 +166,8 @@
 .sds-datepicker--medium.sds-datepicker--filled .sds-datepicker__label {
   top: 0.375rem;
   transform: translateY(0);
-  font-size:      var(--sds-typography-font-size-content-small);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-size: var(--sds-typography-font-size-content-small);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
 }
 
@@ -188,7 +190,7 @@
   max-height: 0;
   opacity: 0;
   transition:
-    opacity    160ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 160ms cubic-bezier(0.4, 0, 0.2, 1),
     max-height 160ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -258,9 +260,9 @@
   pointer-events: none;
   transform: translateY(-0.25rem);
   transition:
-    opacity   120ms ease,
+    opacity 120ms ease,
     transform 120ms ease,
-    color     120ms ease;
+    color 120ms ease;
 }
 
 .sds-datepicker__clear:hover {
@@ -310,14 +312,13 @@
   position: fixed;
   z-index: 1300;
   background-color: var(--sds-neutral-background-elevated);
-  border: var(--sds-border-thickness-neutral-elevated) solid var(--sds-interactive-fields-stroke-default);
+  border: var(--sds-border-thickness-neutral-elevated) solid
+    var(--sds-interactive-fields-stroke-default);
   border-radius: var(--sds-radius-large);
-  box-shadow:
-    calc(var(--sds-effects-elevated-shadow-x) * 1px)
+  box-shadow: calc(var(--sds-effects-elevated-shadow-x) * 1px)
     calc(var(--sds-effects-elevated-shadow-y) * 1px)
     calc(var(--sds-effects-elevated-shadow-blur) * 1px)
-    calc(var(--sds-effects-elevated-shadow-spread) * 1px)
-    var(--sds-effects-dropshadow-elevated);
+    calc(var(--sds-effects-elevated-shadow-spread) * 1px) var(--sds-effects-dropshadow-elevated);
   padding: 1.5rem;
   box-sizing: border-box;
   outline: none;
@@ -329,7 +330,7 @@
   transform-origin: top left;
 }
 
-[dir="rtl"] .sds-datepicker__popover {
+[dir='rtl'] .sds-datepicker__popover {
   transform-origin: top right;
 }
 
@@ -339,7 +340,7 @@
   opacity: 1;
   transform: scale(1);
   transition:
-    opacity   140ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 140ms cubic-bezier(0.4, 0, 0.2, 1),
     transform 140ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -377,7 +378,6 @@
   white-space: nowrap;
   cursor: default;
 }
-
 
 /* ─── Day grid (table) ────────────────────────────────────────── */
 
@@ -417,7 +417,8 @@
 .sds-datepicker__day-cell--range-start::after {
   content: '';
   position: absolute;
-  top: 0; bottom: 0;
+  top: 0;
+  bottom: 0;
   inset-inline-end: 0;
   width: 50%;
   background-color: var(--sds-interactive-secondary-hollow-background-hover);
@@ -428,7 +429,8 @@
 .sds-datepicker__day-cell--range-end::after {
   content: '';
   position: absolute;
-  top: 0; bottom: 0;
+  top: 0;
+  bottom: 0;
   inset-inline-start: 0;
   width: 50%;
   background-color: var(--sds-interactive-secondary-hollow-background-hover);
@@ -443,10 +445,10 @@
 .sds-datepicker__day-btn {
   all: unset;
   /* Typography — explicit after all:unset (utility classes are cancelled by the reset) */
-  font-family:    var(--sds-typography-font-family-content);
-  font-size:      var(--sds-typography-font-size-content-small);
-  font-weight:    var(--sds-typography-font-weight-content);
-  line-height:    1; /* intentional: centres the digit in the 32×32 button */
+  font-family: var(--sds-typography-font-family-content);
+  font-size: var(--sds-typography-font-size-content-small);
+  font-weight: var(--sds-typography-font-weight-content);
+  line-height: 1; /* intentional: centres the digit in the 32×32 button */
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
   position: relative;
   z-index: 1;
@@ -460,11 +462,17 @@
   box-sizing: border-box;
   color: var(--sds-interactive-secondary-hollow-content-default);
   cursor: pointer;
-  transition: background-color 100ms ease, color 100ms ease;
+  transition:
+    background-color 100ms ease,
+    color 100ms ease;
 }
 
 /* Hover — only for plain default days */
-.sds-datepicker__day-btn:hover:not(.sds-datepicker__day-btn--today):not(.sds-datepicker__day-btn--active):not(.sds-datepicker__day-btn--range-start):not(.sds-datepicker__day-btn--range-end):not([aria-disabled='true']) {
+.sds-datepicker__day-btn:hover:not(.sds-datepicker__day-btn--today):not(
+    .sds-datepicker__day-btn--active
+  ):not(.sds-datepicker__day-btn--range-start):not(.sds-datepicker__day-btn--range-end):not(
+    [aria-disabled='true']
+  ) {
   background-color: var(--sds-interactive-secondary-hollow-background-hover);
   color: var(--sds-interactive-secondary-hollow-content-hover);
 }
@@ -542,10 +550,10 @@
 .sds-datepicker__grid-btn {
   all: unset;
   /* Typography — explicit after all:unset */
-  font-family:    var(--sds-typography-font-family-content);
-  font-size:      var(--sds-typography-font-size-content-small);
-  font-weight:    var(--sds-typography-font-weight-content);
-  line-height:    var(--sds-typography-line-height-content-small);
+  font-family: var(--sds-typography-font-family-content);
+  font-size: var(--sds-typography-font-size-content-small);
+  font-weight: var(--sds-typography-font-weight-content);
+  line-height: var(--sds-typography-line-height-content-small);
   letter-spacing: var(--sds-typography-letter-spacing-content-small);
   width: 100%;
   display: flex;
@@ -556,10 +564,13 @@
   color: var(--sds-interactive-secondary-hollow-content-default);
   border-radius: var(--sds-radius-round);
   cursor: pointer;
-  transition: background-color 100ms ease, color 100ms ease;
+  transition:
+    background-color 100ms ease,
+    color 100ms ease;
 }
 
-.sds-datepicker__grid-cell:not([aria-selected='true']) .sds-datepicker__grid-btn:hover:not(.sds-datepicker__grid-btn--current) {
+.sds-datepicker__grid-cell:not([aria-selected='true'])
+  .sds-datepicker__grid-btn:hover:not(.sds-datepicker__grid-btn--current) {
   background-color: var(--sds-interactive-secondary-hollow-background-hover);
   color: var(--sds-interactive-secondary-hollow-content-hover);
 }
@@ -581,8 +592,8 @@
 .sds-datepicker__grid-cell[aria-selected='true'] .sds-datepicker__grid-btn {
   background-color: var(--sds-interactive-primary-filled-background-default);
   color: var(--sds-neutral-content-static-primary);
-  font-family:    var(--sds-typography-font-family-interactive);
-  font-weight:    var(--sds-typography-font-weight-interactive);
+  font-family: var(--sds-typography-font-family-interactive);
+  font-weight: var(--sds-typography-font-weight-interactive);
   letter-spacing: var(--sds-typography-letter-spacing-interactive-small);
   padding: 0.75rem 1rem;
   border-radius: var(--sds-radius-round);

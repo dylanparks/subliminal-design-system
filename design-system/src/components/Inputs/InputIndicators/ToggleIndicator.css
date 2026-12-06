@@ -20,22 +20,26 @@
 /* ─── Track (large, off) ─────────────────────────────────────────────────────── */
 
 .sds-toggle-indicator {
-  position:    relative;
+  position: relative;
   flex-shrink: 0;
-  display:     inline-flex;
+  display: inline-flex;
   align-items: center;
-  box-sizing:  border-box;
+  box-sizing: border-box;
   border-radius: 9999px;
   overflow: hidden;
 
-  width:  2.75rem;
+  width: 2.75rem;
   height: var(--sds-size-custom-toggle-large);
   padding: 0.125rem;
 
-  border: var(--sds-border-thickness-interactive-secondary-inactive) solid var(--sds-interactive-secondary-hollow-stroke-inactive-default);
+  border: var(--sds-border-thickness-interactive-secondary-inactive) solid
+    var(--sds-interactive-secondary-hollow-stroke-inactive-default);
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-default);
 
-  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 /* ─── Track on ───────────────────────────────────────────────────────────────── */
@@ -48,16 +52,18 @@
 /* ─── Thumb ──────────────────────────────────────────────────────────────────── */
 
 .sds-toggle-indicator__thumb {
-  display:       block;
-  flex-shrink:   0;
+  display: block;
+  flex-shrink: 0;
   border-radius: 50%;
-  width:  1rem;
+  width: 1rem;
   height: 1rem;
 
   background-color: var(--sds-interactive-secondary-hollow-content-inactive-default);
 
   transform: translateX(0);
-  transition: transform 150ms ease, background-color 150ms ease;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease;
 }
 
 .sds-toggle-indicator--checked .sds-toggle-indicator__thumb {
@@ -68,12 +74,12 @@
 /* ─── Medium size ────────────────────────────────────────────────────────────── */
 
 .sds-toggle-indicator--medium {
-  width:  2.25rem;
+  width: 2.25rem;
   height: var(--sds-size-custom-toggle-medium);
 }
 
 .sds-toggle-indicator--medium .sds-toggle-indicator__thumb {
-  width:  0.75rem;
+  width: 0.75rem;
   height: 0.75rem;
 }
 
@@ -83,11 +89,13 @@
 
 /* ─── RTL ────────────────────────────────────────────────────────────────────── */
 
-[dir="rtl"] .sds-toggle-indicator--checked .sds-toggle-indicator__thumb {
+[dir='rtl'] .sds-toggle-indicator--checked .sds-toggle-indicator__thumb {
   transform: translateX(-1.25rem);
 }
 
-[dir="rtl"] .sds-toggle-indicator--medium.sds-toggle-indicator--checked .sds-toggle-indicator__thumb {
+[dir='rtl']
+  .sds-toggle-indicator--medium.sds-toggle-indicator--checked
+  .sds-toggle-indicator__thumb {
   transform: translateX(-1rem);
 }
 
@@ -139,7 +147,8 @@
   background-color: var(--sds-interactive-static-hollow-background-inactive-disabled);
 }
 
-.sds-toggle-indicator--on-media.sds-toggle-indicator--disabled:not(.sds-toggle-indicator--checked) .sds-toggle-indicator__thumb {
+.sds-toggle-indicator--on-media.sds-toggle-indicator--disabled:not(.sds-toggle-indicator--checked)
+  .sds-toggle-indicator__thumb {
   background-color: var(--sds-interactive-static-hollow-content-inactive-disabled);
 }
 
@@ -147,6 +156,7 @@
   background-color: var(--sds-interactive-static-filled-background-disabled);
 }
 
-.sds-toggle-indicator--on-media.sds-toggle-indicator--disabled.sds-toggle-indicator--checked .sds-toggle-indicator__thumb {
+.sds-toggle-indicator--on-media.sds-toggle-indicator--disabled.sds-toggle-indicator--checked
+  .sds-toggle-indicator__thumb {
   background-color: var(--sds-interactive-static-filled-content-disabled);
 }

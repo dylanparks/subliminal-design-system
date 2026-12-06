@@ -5,11 +5,13 @@ import { DatePicker } from './DatePicker';
 const meta: Meta<typeof DatePicker> = {
   component: DatePicker,
   title: 'Fields/DatePicker',
-  decorators: [(Story) => (
-    <div style={{ maxWidth: '38rem', width: '100%', paddingBottom: '24rem' }}>
-      <Story />
-    </div>
-  )],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: '38rem', width: '100%', paddingBottom: '24rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     docs: {
       description: {
@@ -23,19 +25,19 @@ const meta: Meta<typeof DatePicker> = {
     },
   },
   argTypes: {
-    mode:     { control: 'select', options: ['date', 'range', 'month', 'year'] },
-    size:     { control: 'select', options: ['large', 'medium'] },
+    mode: { control: 'select', options: ['date', 'range', 'month', 'year'] },
+    size: { control: 'select', options: ['large', 'medium'] },
     disabled: { control: 'boolean' },
-    error:    { control: 'boolean' },
-    success:  { control: 'boolean' },
+    error: { control: 'boolean' },
+    success: { control: 'boolean' },
   },
   args: {
-    label:    'Date',
-    mode:     'date',
-    size:     'large',
+    label: 'Date',
+    mode: 'date',
+    size: 'large',
     disabled: false,
-    error:    false,
-    success:  false,
+    error: false,
+    success: false,
   },
 };
 
@@ -50,26 +52,22 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /^date/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="dialog"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 400 } },
 };
 
 export const Range: Story = {
   args: {
-    mode:  'range',
+    mode: 'range',
     label: 'Date range',
     defaultStartValue: { year: 2026, month: 3, day: 10 },
-    defaultEndValue:   { year: 2026, month: 3, day: 22 },
+    defaultEndValue: { year: 2026, month: 3, day: 22 },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /date range/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="dialog"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 400 } },
 };
@@ -77,48 +75,42 @@ export const Range: Story = {
 // RangeEmpty: pin a start value so the calendar opens to a fixed month.
 export const RangeEmpty: Story = {
   args: {
-    mode:              'range',
-    label:             'Date range',
+    mode: 'range',
+    label: 'Date range',
     defaultStartValue: { year: 2026, month: 4, day: 1 },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /date range/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="dialog"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 400 } },
 };
 
 export const Month: Story = {
   args: {
-    mode:         'month',
-    label:        'Month',
+    mode: 'month',
+    label: 'Month',
     defaultValue: { year: 2026, month: 3, day: 1 },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /month/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="dialog"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 400 } },
 };
 
 export const Year: Story = {
   args: {
-    mode:         'year',
-    label:        'Year',
+    mode: 'year',
+    label: 'Year',
     defaultValue: { year: 2026, month: 1, day: 1 },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /year/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="dialog"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 400 } },
 };
@@ -126,15 +118,13 @@ export const Year: Story = {
 export const Error: Story = {
   args: {
     defaultValue: { year: 2026, month: 3, day: 22 },
-    error:        true,
-    message:      'Please select a valid date.',
+    error: true,
+    message: 'Please select a valid date.',
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /^date/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="dialog"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 400 } },
 };
@@ -142,15 +132,13 @@ export const Error: Story = {
 export const Success: Story = {
   args: {
     defaultValue: { year: 2026, month: 3, day: 22 },
-    success:      true,
-    message:      'Date confirmed.',
+    success: true,
+    message: 'Date confirmed.',
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: /^date/i }));
-    await waitFor(() =>
-      expect(document.querySelector('[role="dialog"]')).toBeInTheDocument()
-    );
+    await waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeInTheDocument());
   },
   parameters: { chromatic: { delay: 400 } },
 };

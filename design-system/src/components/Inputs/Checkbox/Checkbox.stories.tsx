@@ -29,7 +29,8 @@ const meta: Meta<typeof Checkbox> = {
     },
     indeterminate: {
       control: 'boolean',
-      description: 'Shows a dash. Typically used on a `parent` checkbox when some children are selected.',
+      description:
+        'Shows a dash. Typically used on a `parent` checkbox when some children are selected.',
       table: { defaultValue: { summary: 'false' } },
     },
     disabled: {
@@ -48,7 +49,8 @@ const meta: Meta<typeof Checkbox> = {
     },
     parent: {
       control: 'boolean',
-      description: 'Designates this as a parent controller. Pair with `indeterminate` for partial selection state.',
+      description:
+        'Designates this as a parent controller. Pair with `indeterminate` for partial selection state.',
       table: { defaultValue: { summary: 'false' } },
     },
     size: {
@@ -57,23 +59,23 @@ const meta: Meta<typeof Checkbox> = {
       table: { defaultValue: { summary: 'large' } },
     },
     // hide controlled props — stories use uncontrolled mode
-    checked:   { table: { disable: true } },
-    onChange:  { table: { disable: true } },
-    id:        { table: { disable: true } },
-    name:      { table: { disable: true } },
-    value:     { table: { disable: true } },
+    checked: { table: { disable: true } },
+    onChange: { table: { disable: true } },
+    id: { table: { disable: true } },
+    name: { table: { disable: true } },
+    value: { table: { disable: true } },
     className: { table: { disable: true } },
-    children:  { table: { disable: true } },
+    children: { table: { disable: true } },
   },
   args: {
-    label:          'Example label',
+    label: 'Example label',
     defaultChecked: false,
-    indeterminate:  false,
-    disabled:       false,
-    error:          false,
-    required:       false,
-    parent:         false,
-    size:           'large',
+    indeterminate: false,
+    disabled: false,
+    error: false,
+    required: false,
+    parent: false,
+    size: 'large',
   },
 };
 

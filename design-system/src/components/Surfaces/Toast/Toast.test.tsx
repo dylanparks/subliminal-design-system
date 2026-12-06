@@ -6,21 +6,24 @@ import { ToastProvider, useToast } from './Toast';
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function Trigger({
-  title       = 'Toast title',
+  title = 'Toast title',
   description,
   actions,
   duration,
   showCloseButton,
 }: {
-  title?:           string;
-  description?:     string;
-  actions?:         { label: string; onClick?: () => void }[];
-  duration?:        number;
+  title?: string;
+  description?: string;
+  actions?: { label: string; onClick?: () => void }[];
+  duration?: number;
   showCloseButton?: boolean;
 }) {
   const { add } = useToast();
   return (
-    <button type="button" onClick={() => add({ title, description, actions, duration, showCloseButton })}>
+    <button
+      type="button"
+      onClick={() => add({ title, description, actions, duration, showCloseButton })}
+    >
       Show
     </button>
   );
@@ -28,7 +31,11 @@ function Trigger({
 
 function DismissAllTrigger() {
   const { dismissAll } = useToast();
-  return <button type="button" onClick={dismissAll}>Dismiss all</button>;
+  return (
+    <button type="button" onClick={dismissAll}>
+      Dismiss all
+    </button>
+  );
 }
 
 function renderWithProvider(ui: React.ReactElement) {
@@ -98,28 +105,38 @@ describe('Toast — rendering', () => {
 // fireEvent (synchronous) avoids the userEvent + fake-timer RAF deadlock.
 
 describe('Toast — auto-dismiss', () => {
-  beforeEach(() => { vi.useFakeTimers(); });
-  afterEach(() => { vi.useRealTimers(); });
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it('auto-dismisses after default duration (5000ms)', () => {
     renderWithProvider(<Trigger />);
     fireEvent.click(screen.getByRole('button', { name: 'Show' }));
     expect(screen.getByRole('status')).toBeInTheDocument();
-    act(() => { vi.advanceTimersByTime(5000 + 200); });
+    act(() => {
+      vi.advanceTimersByTime(5000 + 200);
+    });
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('auto-dismisses after custom duration', () => {
     renderWithProvider(<Trigger duration={1000} />);
     fireEvent.click(screen.getByRole('button', { name: 'Show' }));
-    act(() => { vi.advanceTimersByTime(1000 + 200); });
+    act(() => {
+      vi.advanceTimersByTime(1000 + 200);
+    });
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 
   it('does NOT auto-dismiss when duration=0', () => {
     renderWithProvider(<Trigger duration={0} />);
     fireEvent.click(screen.getByRole('button', { name: 'Show' }));
-    act(() => { vi.advanceTimersByTime(30_000); });
+    act(() => {
+      vi.advanceTimersByTime(30_000);
+    });
     expect(screen.getByRole('status')).toBeInTheDocument();
   });
 });
@@ -132,10 +149,9 @@ describe('Toast — manual dismiss', () => {
     renderWithProvider(<Trigger duration={0} />);
     await user.click(screen.getByRole('button', { name: 'Show' }));
     await user.click(screen.getByRole('button', { name: 'Dismiss' }));
-    await waitFor(
-      () => expect(screen.queryByRole('status')).not.toBeInTheDocument(),
-      { timeout: 500 },
-    );
+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument(), {
+      timeout: 500,
+    });
   });
 
   it('dismisses when an action button is clicked', async () => {
@@ -143,10 +159,9 @@ describe('Toast — manual dismiss', () => {
     renderWithProvider(<Trigger duration={0} actions={[{ label: 'Undo' }]} />);
     await user.click(screen.getByRole('button', { name: 'Show' }));
     await user.click(screen.getByRole('button', { name: 'Undo' }));
-    await waitFor(
-      () => expect(screen.queryByRole('status')).not.toBeInTheDocument(),
-      { timeout: 500 },
-    );
+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument(), {
+      timeout: 500,
+    });
   });
 
   it('calls action onClick when action button is clicked', async () => {
@@ -180,7 +195,10 @@ describe('Toast — manual dismiss', () => {
 describe('Toast — useToast guard', () => {
   it('throws when used outside ToastProvider', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-    function Bare() { useToast(); return null; }
+    function Bare() {
+      useToast();
+      return null;
+    }
     expect(() => render(<Bare />)).toThrow('useToast must be used inside <ToastProvider>');
     consoleError.mockRestore();
   });

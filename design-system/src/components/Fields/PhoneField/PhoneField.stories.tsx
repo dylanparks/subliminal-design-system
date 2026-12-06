@@ -6,7 +6,13 @@ import { renderFlagpackFlag } from '../../../storybook/FlagpackFlag';
 const meta: Meta<typeof PhoneField> = {
   component: PhoneField,
   title: 'Fields/PhoneField',
-  decorators: [(Story) => <div style={{ maxWidth: '38rem', width: '100%' }}><Story /></div>],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: '38rem', width: '100%' }}>
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     docs: {
       description: {
@@ -27,8 +33,8 @@ const meta: Meta<typeof PhoneField> = {
       description: 'ISO 3166-1 alpha-2 country code (e.g. "US", "GB", "AU")',
     },
     disabled: { control: 'boolean' },
-    error:    { control: 'boolean' },
-    success:  { control: 'boolean' },
+    error: { control: 'boolean' },
+    success: { control: 'boolean' },
     renderFlag: {
       control: false,
       description:
@@ -36,11 +42,11 @@ const meta: Meta<typeof PhoneField> = {
     },
   },
   args: {
-    label:   'Phone number',
-    size:    'large',
+    label: 'Phone number',
+    size: 'large',
     disabled: false,
-    error:    false,
-    success:  false,
+    error: false,
+    success: false,
     renderFlag: renderFlagpackFlag,
   },
 };
@@ -53,16 +59,16 @@ export const Default: Story = {};
 export const Error: Story = {
   args: {
     defaultValue: '555',
-    error:        true,
-    message:      'Please enter a valid phone number.',
+    error: true,
+    message: 'Please enter a valid phone number.',
   },
 };
 
 export const Success: Story = {
   args: {
     defaultValue: '2025551234',
-    success:      true,
-    message:      'Phone number verified.',
+    success: true,
+    message: 'Phone number verified.',
   },
 };
 

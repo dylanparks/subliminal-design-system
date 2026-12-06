@@ -1,4 +1,13 @@
-import { ChangeEvent, KeyboardEvent, MouseEvent, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import {
+  ChangeEvent,
+  KeyboardEvent,
+  MouseEvent,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { CloseIcon, WarningIcon, ErrorIcon, SuccessIcon } from '../../../icons';
 import './TextArea.css';
 
@@ -47,26 +56,23 @@ export interface TextAreaProps {
 const ANNOUNCE_DELAY_MS = 500;
 
 function getAnnounceMilestones(maxLength: number): number[] {
-  const raw = [
-    0,
-    10,
-    Math.floor(maxLength / 4),
-    Math.floor(maxLength / 2),
-  ].filter(m => m >= 0 && m < maxLength);
+  const raw = [0, 10, Math.floor(maxLength / 4), Math.floor(maxLength / 2)].filter(
+    (m) => m >= 0 && m < maxLength,
+  );
   return [...new Set(raw)].sort((a, b) => a - b);
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function TextArea({
-  label       = 'Input label',
+  label = 'Input label',
   placeholder = 'Placeholder content',
   value,
   defaultValue,
   onChange,
-  disabled    = false,
-  error       = false,
-  success     = false,
+  disabled = false,
+  error = false,
+  success = false,
   message,
   maxLength,
   name,
@@ -74,16 +80,16 @@ export function TextArea({
   'aria-label': ariaLabel,
 }: TextAreaProps) {
   const [internalValue, setInternalValue] = useState(defaultValue ?? '');
-  const [isFocused,     setIsFocused]     = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const textareaId  = useId();
+  const textareaId = useId();
 
   const isControlled = value !== undefined;
   const currentValue = isControlled ? value : internalValue;
-  const isFilled     = currentValue.length > 0;
+  const isFilled = currentValue.length > 0;
 
   // Error takes priority over success; neither applies when disabled.
-  const showError   = error && !disabled;
+  const showError = error && !disabled;
   const showSuccess = success && !disabled && !error;
 
   // Support group: shown whenever there is a message or character counter, unless disabled.
@@ -92,31 +98,34 @@ export function TextArea({
   // ── Character-count visual state ───────────────────────────────────────────
   const charLength = currentValue.length;
   const charCountState: CharCountState =
-    maxLength === undefined  ? 'under' :
-    charLength > maxLength   ? 'over'  :
-    charLength === maxLength ? 'at'    :
-                               'under';
+    maxLength === undefined
+      ? 'under'
+      : charLength > maxLength
+        ? 'over'
+        : charLength === maxLength
+          ? 'at'
+          : 'under';
 
   // ── WCAG AA — screen-reader announcements (SC 4.1.3) ──────────────────────
-  const politeRef     = useRef<HTMLSpanElement>(null);
-  const assertiveRef  = useRef<HTMLSpanElement>(null);
+  const politeRef = useRef<HTMLSpanElement>(null);
+  const assertiveRef = useRef<HTMLSpanElement>(null);
   const announceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const announcedSet  = useRef<Set<number>>(new Set());
+  const announcedSet = useRef<Set<number>>(new Set());
 
   useEffect(() => {
     if (maxLength === undefined) return;
 
-    const remaining  = maxLength - charLength;
+    const remaining = maxLength - charLength;
     const milestones = getAnnounceMilestones(maxLength);
 
     for (const m of announcedSet.current) {
       if (remaining > m) announcedSet.current.delete(m);
     }
 
-    if (!milestones.includes(remaining))     return;
+    if (!milestones.includes(remaining)) return;
     if (announcedSet.current.has(remaining)) return;
 
-    const isAtLimit        = remaining === 0;
+    const isAtLimit = remaining === 0;
     const announcementText = isAtLimit
       ? `Character limit of ${maxLength} reached`
       : `${remaining} character${remaining === 1 ? '' : 's'} remaining`;
@@ -157,9 +166,9 @@ export function TextArea({
 
   const rootClasses = [
     'sds-text-area',
-    isFilled    && 'sds-text-area--filled',
-    disabled    && 'sds-text-area--disabled',
-    showError   && 'sds-text-area--error',
+    isFilled && 'sds-text-area--filled',
+    disabled && 'sds-text-area--disabled',
+    showError && 'sds-text-area--error',
     showSuccess && 'sds-text-area--success',
     className,
   ]
@@ -204,7 +213,7 @@ export function TextArea({
 
   // ── aria-describedby ───────────────────────────────────────────────────────
   const describedByParts = [
-    showSupport             && `${textareaId}-support`,
+    showSupport && `${textareaId}-support`,
     maxLength !== undefined && `${textareaId}-limit-hint`,
   ].filter(Boolean) as string[];
 
@@ -212,14 +221,12 @@ export function TextArea({
 
   return (
     <div className={rootClasses}>
-
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events -- mouse shortcut: clicking the field's padding focuses the input, which keyboard users reach directly */}
       <div
         className="sds-text-area__wrapper"
         onClick={!disabled ? () => textareaRef.current?.focus() : undefined}
       >
         <div className="sds-text-area__inner">
-
           {/*
             Label — sits at medium body-content size in the default empty state
             (acting as a visual placeholder). Transitions to small text above
@@ -273,13 +280,10 @@ export function TextArea({
 
       {/* Support group — message + character count */}
       {showSupport && (
-        <div
-          id={`${textareaId}-support`}
-          className="sds-text-area__support"
-        >
+        <div id={`${textareaId}-support`} className="sds-text-area__support">
           {message && (
             <>
-              {showError   && <ErrorIcon size={16} />}
+              {showError && <ErrorIcon size={16} />}
               {showSuccess && <SuccessIcon size={16} />}
               <p className="sds-text-area__message sds-text--content-small">{message}</p>
             </>
@@ -290,12 +294,14 @@ export function TextArea({
               className={[
                 'sds-text-area__char-count',
                 'sds-text--content-small',
-                charCountState === 'at'   && 'sds-text-area__char-count--at',
+                charCountState === 'at' && 'sds-text-area__char-count--at',
                 charCountState === 'over' && 'sds-text-area__char-count--over',
-              ].filter(Boolean).join(' ')}
+              ]
+                .filter(Boolean)
+                .join(' ')}
               aria-hidden="true"
             >
-              {charCountState === 'at'   && <WarningIcon size={16} />}
+              {charCountState === 'at' && <WarningIcon size={16} />}
               {charCountState === 'over' && <ErrorIcon size={16} />}
               <span>{charLength}</span>
               <span>/{maxLength}</span>
@@ -312,17 +318,8 @@ export function TextArea({
 
       {maxLength !== undefined && (
         <>
-          <span
-            ref={politeRef}
-            aria-live="polite"
-            aria-atomic="true"
-            className="sds-sr-only"
-          />
-          <span
-            ref={assertiveRef}
-            role="alert"
-            className="sds-sr-only"
-          />
+          <span ref={politeRef} aria-live="polite" aria-atomic="true" className="sds-sr-only" />
+          <span ref={assertiveRef} role="alert" className="sds-sr-only" />
         </>
       )}
     </div>

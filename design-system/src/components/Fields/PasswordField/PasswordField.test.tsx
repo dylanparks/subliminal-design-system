@@ -9,7 +9,10 @@ describe('PasswordField', () => {
 
   it('renders a password input by default', () => {
     render(<PasswordField />);
-    expect(screen.getByLabelText(/input label/i, { selector: 'input' })).toHaveAttribute('type', 'password');
+    expect(screen.getByLabelText(/input label/i, { selector: 'input' })).toHaveAttribute(
+      'type',
+      'password',
+    );
   });
 
   it('renders the label', () => {
@@ -53,9 +56,9 @@ describe('PasswordField', () => {
   });
 
   it.each([
-    ['large',  'sds-password-field--large'],
+    ['large', 'sds-password-field--large'],
     ['medium', 'sds-password-field--medium'],
-    ['small',  'sds-password-field--small'],
+    ['small', 'sds-password-field--small'],
   ] as const)('applies %s size class', (size, expectedClass) => {
     const { container } = render(<PasswordField size={size} />);
     expect(container.firstChild).toHaveClass(expectedClass);

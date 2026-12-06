@@ -17,26 +17,30 @@ const meta: Meta<typeof FileUpload> = {
     },
   },
   argTypes: {
-    size:         { control: 'inline-radio', options: ['medium', 'large'], table: { defaultValue: { summary: 'large' } } },
-    uploadList:   { table: { disable: true } },
-    accept:       { control: 'text' },
-    multiple:     { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
-    maxSize:      { control: 'number' },
-    minSize:      { control: 'number' },
-    maxFiles:     { control: 'number' },
-    disabled:     { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
-    error:        { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
-    message:      { control: 'text' },
+    size: {
+      control: 'inline-radio',
+      options: ['medium', 'large'],
+      table: { defaultValue: { summary: 'large' } },
+    },
+    uploadList: { table: { disable: true } },
+    accept: { control: 'text' },
+    multiple: { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
+    maxSize: { control: 'number' },
+    minSize: { control: 'number' },
+    maxFiles: { control: 'number' },
+    disabled: { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
+    error: { control: 'boolean', table: { defaultValue: { summary: 'false' } } },
+    message: { control: 'text' },
     errorMessage: { table: { disable: true } },
-    hint:         { table: { disable: true } },
+    hint: { table: { disable: true } },
     onDropAccepted: { table: { disable: true } },
     onDropRejected: { table: { disable: true } },
-    children:       { table: { disable: true } },
+    children: { table: { disable: true } },
   },
   args: {
     multiple: false,
     disabled: false,
-    error:    false,
+    error: false,
   },
   decorators: [
     (Story) => (
@@ -61,8 +65,18 @@ export const MediumWithUploadList: Story = {
     size: 'medium',
     uploadList: (
       <>
-        <FileUploadItem file={new File(['x'.repeat(7800)], 'hero-image.png', { type: 'image/png' })} progress={74} status="uploading" onRemove={() => {}} />
-        <FileUploadItem file={new File(['x'.repeat(7800)], 'data-export.csv', { type: 'text/csv' })} status="error" errorMessage="Upload failed: file size must be less than 100 KB" onRemove={() => {}} />
+        <FileUploadItem
+          file={new File(['x'.repeat(7800)], 'hero-image.png', { type: 'image/png' })}
+          progress={74}
+          status="uploading"
+          onRemove={() => {}}
+        />
+        <FileUploadItem
+          file={new File(['x'.repeat(7800)], 'data-export.csv', { type: 'text/csv' })}
+          status="error"
+          errorMessage="Upload failed: file size must be less than 100 KB"
+          onRemove={() => {}}
+        />
       </>
     ),
   },
@@ -78,7 +92,7 @@ export const Disabled: Story = {
 
 export const ZoneError: Story = {
   args: {
-    error:   true,
+    error: true,
     message: 'File type not supported. Please upload a PNG or JPG.',
   },
 };
@@ -96,10 +110,25 @@ export const FileList: Story = {
       status: FileStatus;
       errorMessage?: string;
     }> = [
-      { file: mockFile('design-spec.pdf', 1_240_000, 'application/pdf'),   status: 'success' },
-      { file: mockFile('hero-image.png',   3_500_000, 'image/png'),         status: 'uploading', progress: 62 },
-      { file: mockFile('data-export.csv',    840_000, 'text/csv'),          status: 'error', errorMessage: 'Upload failed. File may be corrupted.' },
-      { file: mockFile('presentation.pptx', 9_100_000, 'application/vnd.openxmlformats-officedocument.presentationml.presentation'), status: 'idle' },
+      { file: mockFile('design-spec.pdf', 1_240_000, 'application/pdf'), status: 'success' },
+      {
+        file: mockFile('hero-image.png', 3_500_000, 'image/png'),
+        status: 'uploading',
+        progress: 62,
+      },
+      {
+        file: mockFile('data-export.csv', 840_000, 'text/csv'),
+        status: 'error',
+        errorMessage: 'Upload failed. File may be corrupted.',
+      },
+      {
+        file: mockFile(
+          'presentation.pptx',
+          9_100_000,
+          'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+        ),
+        status: 'idle',
+      },
     ];
 
     return (
@@ -122,9 +151,9 @@ export const FileList: Story = {
 // ─── Live wired drop zone + file list ────────────────────────────────────────
 
 interface ManagedFile {
-  file:         File;
-  status:       FileStatus;
-  progress:     number;
+  file: File;
+  status: FileStatus;
+  progress: number;
   errorMessage?: string;
 }
 
@@ -134,8 +163,8 @@ export const FullFlow: Story = {
 
     const handleDropAccepted = (accepted: File[]) => {
       const newEntries: ManagedFile[] = accepted.map((f) => ({
-        file:     f,
-        status:   'uploading',
+        file: f,
+        status: 'uploading',
         progress: 0,
       }));
       setFiles((prev) => [...prev, ...newEntries]);
@@ -157,11 +186,13 @@ export const FullFlow: Story = {
       });
     };
 
-    const handleDropRejected = (rejections: Parameters<NonNullable<typeof meta.args.onDropRejected>>[0]) => {
+    const handleDropRejected = (
+      rejections: Parameters<NonNullable<typeof meta.args.onDropRejected>>[0],
+    ) => {
       const rejected: ManagedFile[] = rejections.map(({ file, errors }) => ({
         file,
-        status:       'error',
-        progress:     0,
+        status: 'error',
+        progress: 0,
         errorMessage: errors[0]?.message ?? 'Upload rejected.',
       }));
       setFiles((prev) => [...prev, ...rejected]);

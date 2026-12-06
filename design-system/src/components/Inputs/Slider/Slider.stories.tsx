@@ -125,7 +125,8 @@ export const NoLabel: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'When no visible `label` is provided, pass `aria-label` to name the slider for assistive technology.',
+        story:
+          'When no visible `label` is provided, pass `aria-label` to name the slider for assistive technology.',
       },
     },
   },
@@ -139,7 +140,8 @@ export const TooltipMode: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`showValue={false}` hides the numeric input. Dragging or using keyboard shows a tooltip over the thumb that auto-dismisses after 1.5 s.',
+        story:
+          '`showValue={false}` hides the numeric input. Dragging or using keyboard shows a tooltip over the thumb that auto-dismisses after 1.5 s.',
       },
     },
   },
@@ -159,7 +161,8 @@ export const Percentage: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`formatOptions={{ style: "percent" }}` formats the value as a percentage in `aria-valuetext` and the tooltip.',
+        story:
+          '`formatOptions={{ style: "percent" }}` formats the value as a percentage in `aria-valuetext` and the tooltip.',
       },
     },
   },
@@ -179,7 +182,8 @@ export const Currency: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`formatOptions={{ style: "currency", currency: "USD" }}` formats the value with a currency symbol.',
+        story:
+          '`formatOptions={{ style: "currency", currency: "USD" }}` formats the value with a currency symbol.',
       },
     },
   },
@@ -200,7 +204,8 @@ export const CustomValueText: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`getValueText` overrides `formatOptions` and drives `aria-valuetext`. Useful for step values that map to named options.',
+        story:
+          '`getValueText` overrides `formatOptions` and drives `aria-valuetext`. Useful for step values that map to named options.',
       },
     },
   },
@@ -237,7 +242,8 @@ export const Range: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`range={true}` renders two thumbs. Each thumb announces as "minimum" / "maximum". Arrow-key navigation operates independently per thumb.',
+        story:
+          '`range={true}` renders two thumbs. Each thumb announces as "minimum" / "maximum". Arrow-key navigation operates independently per thumb.',
       },
     },
   },
@@ -250,14 +256,7 @@ export const RangeControlled: Story = {
     const [val, setVal] = useState<[number, number]>([30, 70]);
     return (
       <div style={{ width: '100%' }}>
-        <Slider
-          range
-          label="Date range"
-          min={0}
-          max={100}
-          value={val}
-          onChange={setVal}
-        />
+        <Slider range label="Date range" min={0} max={100} value={val} onChange={setVal} />
         <p style={{ marginTop: 8, fontSize: 12 }}>
           [{val[0]}, {val[1]}]
         </p>
@@ -279,7 +278,14 @@ export const RangeTooltip: Story = {
   name: 'Range showValue=false',
   render: () => (
     <div style={{ width: '100%' }}>
-      <Slider range label="Filter range" min={0} max={100} defaultValue={[15, 65]} showValue={false} />
+      <Slider
+        range
+        label="Filter range"
+        min={0}
+        max={100}
+        defaultValue={[15, 65]}
+        showValue={false}
+      />
     </div>
   ),
 };
@@ -300,10 +306,10 @@ export const Disabled: Story = {
 export const AllValues: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: '100%' }}>
-      <Slider label="0%"   value={0}   />
-      <Slider label="25%"  value={25}  />
-      <Slider label="50%"  value={50}  />
-      <Slider label="75%"  value={75}  />
+      <Slider label="0%" value={0} />
+      <Slider label="25%" value={25} />
+      <Slider label="50%" value={50} />
+      <Slider label="75%" value={75} />
       <Slider label="100%" value={100} />
     </div>
   ),

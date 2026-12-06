@@ -97,7 +97,7 @@
 /* ─── Icon-only ─────────────────────────────────────────────────────────────── */
 
 /* Square: remove horizontal padding and let aspect-ratio match width to height */
-.sds-button--icon-only:not([class*="-ghost"]) {
+.sds-button--icon-only:not([class*='-ghost']) {
   padding-inline: 0;
   aspect-ratio: 1;
 }
@@ -105,7 +105,7 @@
 /* ─── Ghost (shared) ────────────────────────────────────────────────────────── */
 
 /* Ghost buttons are padding-less and content-sized with no background */
-.sds-button[class*="-ghost"] {
+.sds-button[class*='-ghost'] {
   padding: 0;
   height: auto;
   background-color: transparent;
@@ -145,7 +145,8 @@
 .sds-button--primary-hollow {
   background-color: var(--sds-interactive-primary-hollow-background-default);
   color: var(--sds-interactive-primary-hollow-content-default);
-  border: var(--sds-border-thickness-interactive-primary) solid var(--sds-interactive-primary-hollow-stroke-default);
+  border: var(--sds-border-thickness-interactive-primary) solid
+    var(--sds-interactive-primary-hollow-stroke-default);
 }
 
 .sds-button--primary-hollow:hover {
@@ -229,7 +230,8 @@
 .sds-button--secondary-hollow {
   background-color: var(--sds-interactive-secondary-hollow-background-default);
   color: var(--sds-interactive-secondary-hollow-content-default);
-  border: var(--sds-border-thickness-interactive-secondary) solid var(--sds-interactive-secondary-hollow-stroke-default);
+  border: var(--sds-border-thickness-interactive-secondary) solid
+    var(--sds-interactive-secondary-hollow-stroke-default);
 }
 
 .sds-button--secondary-hollow:hover {
@@ -313,7 +315,8 @@
 .sds-button--static-hollow {
   background-color: var(--sds-interactive-static-hollow-background-default);
   color: var(--sds-interactive-static-hollow-content-default);
-  border: var(--sds-border-thickness-interactive-static) solid var(--sds-interactive-static-hollow-stroke-default);
+  border: var(--sds-border-thickness-interactive-static) solid
+    var(--sds-interactive-static-hollow-stroke-default);
 }
 
 .sds-button--static-hollow:hover {
@@ -397,7 +400,8 @@
 .sds-button--negative-hollow {
   background-color: var(--sds-interactive-negative-hollow-background-default);
   color: var(--sds-interactive-negative-hollow-content-default);
-  border: var(--sds-border-thickness-interactive-negative) solid var(--sds-interactive-negative-hollow-stroke-default);
+  border: var(--sds-border-thickness-interactive-negative) solid
+    var(--sds-interactive-negative-hollow-stroke-default);
 }
 
 .sds-button--negative-hollow:hover {

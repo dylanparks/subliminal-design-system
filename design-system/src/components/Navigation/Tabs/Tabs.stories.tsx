@@ -41,11 +41,11 @@ const meta: Meta<typeof Tabs> = {
   },
   argTypes: {
     propStatic: { table: { disable: true } },
-    value:        { table: { disable: true } },
+    value: { table: { disable: true } },
     defaultValue: { table: { disable: true } },
-    onChange:     { table: { disable: true } },
-    children:     { table: { disable: true } },
-    className:    { table: { disable: true } },
+    onChange: { table: { disable: true } },
+    children: { table: { disable: true } },
+    className: { table: { disable: true } },
     isStatic: {
       control: 'boolean',
       description: 'White-palette variant for dark or gradient backgrounds.',
@@ -70,16 +70,24 @@ export const Default: Story = {
         <Tab value="support">Support</Tab>
       </TabList>
       <TabPanel value="overview">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Overview panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Overview panel content.
+        </p>
       </TabPanel>
       <TabPanel value="specs">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Specs panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Specs panel content.
+        </p>
       </TabPanel>
       <TabPanel value="reviews">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Reviews panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Reviews panel content.
+        </p>
       </TabPanel>
       <TabPanel value="support">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Support panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Support panel content.
+        </p>
       </TabPanel>
     </Tabs>
   ),
@@ -90,7 +98,10 @@ export const Default: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true');
+    await expect(canvas.getByRole('tab', { name: 'Overview' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
     await expect(canvas.getByRole('tabpanel')).toBeVisible();
   },
 };
@@ -102,22 +113,38 @@ export const WithIcons: Story = {
   render: () => (
     <Tabs defaultValue="overview">
       <TabList aria-label="Product sections">
-        <Tab value="overview" icon={<CircleIcon size={20} />}>Overview</Tab>
-        <Tab value="specs"    icon={<CircleIcon size={20} />}>Specs</Tab>
-        <Tab value="reviews"  icon={<CircleIcon size={20} />}>Reviews</Tab>
-        <Tab value="support"  icon={<CircleIcon size={20} />}>Support</Tab>
+        <Tab value="overview" icon={<CircleIcon size={20} />}>
+          Overview
+        </Tab>
+        <Tab value="specs" icon={<CircleIcon size={20} />}>
+          Specs
+        </Tab>
+        <Tab value="reviews" icon={<CircleIcon size={20} />}>
+          Reviews
+        </Tab>
+        <Tab value="support" icon={<CircleIcon size={20} />}>
+          Support
+        </Tab>
       </TabList>
       <TabPanel value="overview">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Overview panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Overview panel content.
+        </p>
       </TabPanel>
       <TabPanel value="specs">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Specs panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Specs panel content.
+        </p>
       </TabPanel>
       <TabPanel value="reviews">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Reviews panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Reviews panel content.
+        </p>
       </TabPanel>
       <TabPanel value="support">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Support panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Support panel content.
+        </p>
       </TabPanel>
     </Tabs>
   ),
@@ -136,27 +163,38 @@ export const IconOnly: Story = {
     <Tabs defaultValue="overview">
       <TabList aria-label="Product sections">
         <Tab value="overview" icon={<CircleIcon size={24} />} />
-        <Tab value="specs"    icon={<CircleIcon size={24} />} />
-        <Tab value="reviews"  icon={<CircleIcon size={24} />} />
-        <Tab value="support"  icon={<CircleIcon size={24} />} />
+        <Tab value="specs" icon={<CircleIcon size={24} />} />
+        <Tab value="reviews" icon={<CircleIcon size={24} />} />
+        <Tab value="support" icon={<CircleIcon size={24} />} />
       </TabList>
       <TabPanel value="overview">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Overview panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Overview panel content.
+        </p>
       </TabPanel>
       <TabPanel value="specs">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Specs panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Specs panel content.
+        </p>
       </TabPanel>
       <TabPanel value="reviews">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Reviews panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Reviews panel content.
+        </p>
       </TabPanel>
       <TabPanel value="support">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Support panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Support panel content.
+        </p>
       </TabPanel>
     </Tabs>
   ),
   parameters: {
     docs: {
-      description: { story: 'Icon-only tabs render at 24 px. Ensure `aria-label` on each `<Tab>` if the icon alone may not be self-describing. (These placeholder icons are identifiable by context — in production, pass `aria-label` or ensure icon meaning is clear.)' },
+      description: {
+        story:
+          'Icon-only tabs render at 24 px. Ensure `aria-label` on each `<Tab>` if the icon alone may not be self-describing. (These placeholder icons are identifiable by context — in production, pass `aria-label` or ensure icon meaning is clear.)',
+      },
     },
   },
 };
@@ -170,33 +208,45 @@ export const WithDisabled: Story = {
       <TabList aria-label="Product sections">
         <Tab value="overview">Overview</Tab>
         <Tab value="specs">Specs</Tab>
-        <Tab value="reviews" disabled>Reviews</Tab>
+        <Tab value="reviews" disabled>
+          Reviews
+        </Tab>
         <Tab value="support">Support</Tab>
       </TabList>
       <TabPanel value="overview">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Overview panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Overview panel content.
+        </p>
       </TabPanel>
       <TabPanel value="specs">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Specs panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Specs panel content.
+        </p>
       </TabPanel>
       <TabPanel value="reviews">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Reviews panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Reviews panel content.
+        </p>
       </TabPanel>
       <TabPanel value="support">
-        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>Support panel content.</p>
+        <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+          Support panel content.
+        </p>
       </TabPanel>
     </Tabs>
   ),
   parameters: {
     docs: {
-      description: { story: 'Disabled tabs are non-interactive and skipped by arrow-key navigation.' },
+      description: {
+        story: 'Disabled tabs are non-interactive and skipped by arrow-key navigation.',
+      },
     },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const overviewTab = canvas.getByRole('tab', { name: 'Overview' });
-    const specsTab    = canvas.getByRole('tab', { name: 'Specs' });
-    const supportTab  = canvas.getByRole('tab', { name: 'Support' });
+    const specsTab = canvas.getByRole('tab', { name: 'Specs' });
+    const supportTab = canvas.getByRole('tab', { name: 'Support' });
 
     overviewTab.focus();
     await userEvent.keyboard('{ArrowRight}');
@@ -220,11 +270,14 @@ export const WithDisabled: Story = {
 export const StaticVariant: Story = {
   name: 'Static variant',
   render: () => (
-    <div style={{
-      background: 'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
-      padding: 24,
-      borderRadius: 'var(--sds-radius-medium)',
-    }}>
+    <div
+      style={{
+        background:
+          'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
+        padding: 24,
+        borderRadius: 'var(--sds-radius-medium)',
+      }}
+    >
       <Tabs defaultValue="overview" isStatic>
         <TabList aria-label="Product sections">
           <Tab value="overview">Overview</Tab>
@@ -233,23 +286,34 @@ export const StaticVariant: Story = {
           <Tab value="support">Support</Tab>
         </TabList>
         <TabPanel value="overview">
-          <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-static-primary)' }}>Overview panel content.</p>
+          <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-static-primary)' }}>
+            Overview panel content.
+          </p>
         </TabPanel>
         <TabPanel value="specs">
-          <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-static-primary)' }}>Specs panel content.</p>
+          <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-static-primary)' }}>
+            Specs panel content.
+          </p>
         </TabPanel>
         <TabPanel value="reviews">
-          <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-static-primary)' }}>Reviews panel content.</p>
+          <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-static-primary)' }}>
+            Reviews panel content.
+          </p>
         </TabPanel>
         <TabPanel value="support">
-          <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-static-primary)' }}>Support panel content.</p>
+          <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-static-primary)' }}>
+            Support panel content.
+          </p>
         </TabPanel>
       </Tabs>
     </div>
   ),
   parameters: {
     docs: {
-      description: { story: 'Pass `isStatic` to `<Tabs>` when the tab strip sits on a dark or gradient surface. Uses white-based interactive tokens for labels and indicator.' },
+      description: {
+        story:
+          'Pass `isStatic` to `<Tabs>` when the tab strip sits on a dark or gradient surface. Uses white-based interactive tokens for labels and indicator.',
+      },
     },
   },
 };
@@ -260,7 +324,7 @@ export const Controlled: Story = {
   name: 'Controlled',
   render: () => {
     const tabs = ['overview', 'specs', 'reviews', 'support'] as const;
-    type TabValue = typeof tabs[number];
+    type TabValue = (typeof tabs)[number];
     const labels: Record<TabValue, string> = {
       overview: 'Overview',
       specs: 'Specs',
@@ -273,7 +337,7 @@ export const Controlled: Story = {
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{ display: 'flex', gap: 8 }}>
-            {tabs.map(t => (
+            {tabs.map((t) => (
               <button
                 key={t}
                 type="button"
@@ -282,7 +346,10 @@ export const Controlled: Story = {
                   padding: '4px 12px',
                   borderRadius: 'var(--sds-radius-xsmall)',
                   border: '1px solid var(--sds-neutral-stroke-default)',
-                  background: active === t ? 'var(--sds-interactive-secondary-hollow-background-inactive-hover)' : 'transparent',
+                  background:
+                    active === t
+                      ? 'var(--sds-interactive-secondary-hollow-background-inactive-hover)'
+                      : 'transparent',
                   cursor: 'pointer',
                   fontFamily: 'var(--sds-typography-font-family-content)',
                   fontSize: 'var(--sds-typography-font-size-content-small)',
@@ -293,13 +360,19 @@ export const Controlled: Story = {
               </button>
             ))}
           </div>
-          <Tabs value={active} onChange={v => setActive(v as TabValue)}>
+          <Tabs value={active} onChange={(v) => setActive(v as TabValue)}>
             <TabList aria-label="Product sections">
-              {tabs.map(t => <Tab key={t} value={t}>{labels[t]}</Tab>)}
+              {tabs.map((t) => (
+                <Tab key={t} value={t}>
+                  {labels[t]}
+                </Tab>
+              ))}
             </TabList>
-            {tabs.map(t => (
+            {tabs.map((t) => (
               <TabPanel key={t} value={t}>
-                <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>{labels[t]} panel content.</p>
+                <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
+                  {labels[t]} panel content.
+                </p>
               </TabPanel>
             ))}
           </Tabs>
@@ -311,7 +384,10 @@ export const Controlled: Story = {
   },
   parameters: {
     docs: {
-      description: { story: 'Controlled mode via `value` + `onChange`. The external buttons above drive the same tab state.' },
+      description: {
+        story:
+          'Controlled mode via `value` + `onChange`. The external buttons above drive the same tab state.',
+      },
     },
   },
 };
@@ -322,12 +398,12 @@ export const AllVariants: Story = {
   name: 'All variants',
   render: () => {
     const labelStyle: React.CSSProperties = {
-      fontFamily:    'var(--sds-typography-font-family-subtitle)',
-      fontWeight:    'var(--sds-typography-font-weight-subtitle)',
-      fontSize:      'var(--sds-typography-font-size-subtitle-small)',
-      lineHeight:    'var(--sds-typography-line-height-subtitle-small)',
+      fontFamily: 'var(--sds-typography-font-family-subtitle)',
+      fontWeight: 'var(--sds-typography-font-weight-subtitle)',
+      fontSize: 'var(--sds-typography-font-size-subtitle-small)',
+      lineHeight: 'var(--sds-typography-line-height-subtitle-small)',
       letterSpacing: 'var(--sds-typography-letter-spacing-subtitle-small)',
-      color:         'var(--sds-neutral-content-secondary)',
+      color: 'var(--sds-neutral-content-secondary)',
       marginBottom: 8,
     };
     return (
@@ -339,7 +415,9 @@ export const AllVariants: Story = {
               <Tab value="a">Overview</Tab>
               <Tab value="b">Specs</Tab>
               <Tab value="c">Reviews</Tab>
-              <Tab value="d" disabled>Disabled</Tab>
+              <Tab value="d" disabled>
+                Disabled
+              </Tab>
             </TabList>
           </Tabs>
         </div>
@@ -348,10 +426,18 @@ export const AllVariants: Story = {
           <p style={labelStyle}>Label + icon</p>
           <Tabs defaultValue="a">
             <TabList aria-label="Label and icon">
-              <Tab value="a" icon={<CircleIcon size={20} />}>Overview</Tab>
-              <Tab value="b" icon={<CircleIcon size={20} />}>Specs</Tab>
-              <Tab value="c" icon={<CircleIcon size={20} />}>Reviews</Tab>
-              <Tab value="d" icon={<CircleIcon size={20} />} disabled>Disabled</Tab>
+              <Tab value="a" icon={<CircleIcon size={20} />}>
+                Overview
+              </Tab>
+              <Tab value="b" icon={<CircleIcon size={20} />}>
+                Specs
+              </Tab>
+              <Tab value="c" icon={<CircleIcon size={20} />}>
+                Reviews
+              </Tab>
+              <Tab value="d" icon={<CircleIcon size={20} />} disabled>
+                Disabled
+              </Tab>
             </TabList>
           </Tabs>
         </div>
@@ -368,18 +454,25 @@ export const AllVariants: Story = {
           </Tabs>
         </div>
 
-        <div style={{
-          background: 'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
-          padding: 24,
-          borderRadius: 'var(--sds-radius-medium)',
-        }}>
-          <p style={{ ...labelStyle, color: 'var(--sds-neutral-content-static-secondary)' }}>Static variant</p>
+        <div
+          style={{
+            background:
+              'linear-gradient(109deg, var(--sds-accents-gradient-primary-start) 10.664%, var(--sds-accents-gradient-primary-end) 89.336%)',
+            padding: 24,
+            borderRadius: 'var(--sds-radius-medium)',
+          }}
+        >
+          <p style={{ ...labelStyle, color: 'var(--sds-neutral-content-static-secondary)' }}>
+            Static variant
+          </p>
           <Tabs defaultValue="a" isStatic>
             <TabList aria-label="Static variant">
               <Tab value="a">Overview</Tab>
               <Tab value="b">Specs</Tab>
               <Tab value="c">Reviews</Tab>
-              <Tab value="d" disabled>Disabled</Tab>
+              <Tab value="d" disabled>
+                Disabled
+              </Tab>
             </TabList>
           </Tabs>
         </div>
@@ -388,7 +481,10 @@ export const AllVariants: Story = {
   },
   parameters: {
     docs: {
-      description: { story: 'All four tab configurations in one view: label-only, label + icon, icon-only, and the static (white) variant.' },
+      description: {
+        story:
+          'All four tab configurations in one view: label-only, label + icon, icon-only, and the static (white) variant.',
+      },
     },
   },
 };

@@ -51,22 +51,31 @@ function validateFile(
 
   if (accept) {
     const accepted = accept.split(',').map((s) => s.trim());
-    const matched  = accepted.some((rule) => {
+    const matched = accepted.some((rule) => {
       if (rule.startsWith('.')) return file.name.toLowerCase().endsWith(rule.toLowerCase());
       if (rule.endsWith('/*')) return file.type.startsWith(rule.slice(0, -1));
       return file.type === rule;
     });
     if (!matched) {
-      errors.push({ code: 'file-invalid-type' as FileErrorCode, message: 'File type not accepted.' });
+      errors.push({
+        code: 'file-invalid-type' as FileErrorCode,
+        message: 'File type not accepted.',
+      });
     }
   }
 
   if (maxSize !== undefined && file.size > maxSize) {
-    errors.push({ code: 'file-too-large' as FileErrorCode, message: `File exceeds ${maxSize} bytes.` });
+    errors.push({
+      code: 'file-too-large' as FileErrorCode,
+      message: `File exceeds ${maxSize} bytes.`,
+    });
   }
 
   if (minSize !== undefined && file.size < minSize) {
-    errors.push({ code: 'file-too-small' as FileErrorCode, message: `File is smaller than ${minSize} bytes.` });
+    errors.push({
+      code: 'file-too-small' as FileErrorCode,
+      message: `File is smaller than ${minSize} bytes.`,
+    });
   }
 
   return errors;
@@ -76,59 +85,69 @@ function validateFile(
 
 export function FileUpload({
   accept,
-  multiple  = false,
+  multiple = false,
   maxSize,
   minSize,
   maxFiles,
-  disabled  = false,
-  error     = false,
+  disabled = false,
+  error = false,
   message,
   errorMessage,
   hint,
   onDropAccepted,
   onDropRejected,
-  size      = 'large',
+  size = 'large',
   uploadList,
   children,
 }: FileUploadProps) {
-  const inputRef   = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   // Drag counter reliably tracks nested dragenter/dragleave pairs.
-  const dragCount  = useRef(0);
+  const dragCount = useRef(0);
   const [isDragOver, setIsDragOver] = useState(false);
 
-  const processFiles = useCallback((rawFiles: File[]) => {
-    const accepted:    File[]          = [];
-    const rejections:  FileRejection[] = [];
+  const processFiles = useCallback(
+    (rawFiles: File[]) => {
+      const accepted: File[] = [];
+      const rejections: FileRejection[] = [];
 
-    let files = rawFiles;
-    if (maxFiles !== undefined && files.length > maxFiles) {
-      const excess = files.slice(maxFiles);
-      excess.forEach((f) => rejections.push({
-        file:   f,
-        errors: [{ code: 'too-many-files', message: `Exceeds maximum of ${maxFiles} file(s).` }],
-      }));
-      files = files.slice(0, maxFiles);
-    }
-
-    files.forEach((file) => {
-      const errors = validateFile(file, accept, minSize, maxSize);
-      if (errors.length) {
-        rejections.push({ file, errors });
-      } else {
-        accepted.push(file);
+      let files = rawFiles;
+      if (maxFiles !== undefined && files.length > maxFiles) {
+        const excess = files.slice(maxFiles);
+        excess.forEach((f) =>
+          rejections.push({
+            file: f,
+            errors: [
+              { code: 'too-many-files', message: `Exceeds maximum of ${maxFiles} file(s).` },
+            ],
+          }),
+        );
+        files = files.slice(0, maxFiles);
       }
-    });
 
-    if (accepted.length)    onDropAccepted?.(accepted);
-    if (rejections.length)  onDropRejected?.(rejections);
-  }, [accept, minSize, maxSize, maxFiles, onDropAccepted, onDropRejected]);
+      files.forEach((file) => {
+        const errors = validateFile(file, accept, minSize, maxSize);
+        if (errors.length) {
+          rejections.push({ file, errors });
+        } else {
+          accepted.push(file);
+        }
+      });
 
-  const handleDragEnter = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    if (disabled) return;
-    dragCount.current += 1;
-    if (dragCount.current === 1) setIsDragOver(true);
-  }, [disabled]);
+      if (accepted.length) onDropAccepted?.(accepted);
+      if (rejections.length) onDropRejected?.(rejections);
+    },
+    [accept, minSize, maxSize, maxFiles, onDropAccepted, onDropRejected],
+  );
+
+  const handleDragEnter = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      if (disabled) return;
+      dragCount.current += 1;
+      if (dragCount.current === 1) setIsDragOver(true);
+    },
+    [disabled],
+  );
 
   const handleDragLeave = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -141,40 +160,54 @@ export function FileUpload({
     e.preventDefault();
   }, []);
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    dragCount.current = 0;
-    setIsDragOver(false);
-    if (disabled) return;
-    const files = Array.from(e.dataTransfer.files);
-    processFiles(files);
-  }, [disabled, processFiles]);
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      dragCount.current = 0;
+      setIsDragOver(false);
+      if (disabled) return;
+      const files = Array.from(e.dataTransfer.files);
+      processFiles(files);
+    },
+    [disabled, processFiles],
+  );
 
   const handleClick = useCallback(() => {
     if (!disabled) inputRef.current?.click();
   }, [disabled]);
 
-  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
-    processFiles(files);
-    // Reset so the same file can be re-selected.
-    e.target.value = '';
-  }, [processFiles]);
+  const handleInputChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const files = Array.from(e.target.files ?? []);
+      processFiles(files);
+      // Reset so the same file can be re-selected.
+      e.target.value = '';
+    },
+    [processFiles],
+  );
 
   const zoneClasses = [
     'sds-file-upload__zone',
-    isDragOver             && 'sds-file-upload__zone--drag-over',
-    disabled               && 'sds-file-upload__zone--disabled',
-    error                  && 'sds-file-upload__zone--error',
+    isDragOver && 'sds-file-upload__zone--drag-over',
+    disabled && 'sds-file-upload__zone--disabled',
+    error && 'sds-file-upload__zone--error',
   ]
     .filter(Boolean)
     .join(' ');
 
   const resolvedMessage = message ?? errorMessage ?? hint;
-  const isErrorMessage  = error || (message === undefined && !!errorMessage);
+  const isErrorMessage = error || (message === undefined && !!errorMessage);
 
   return (
-    <div className={['sds-file-upload', `sds-file-upload--${size}`, disabled && 'sds-file-upload--disabled'].filter(Boolean).join(' ')}>
+    <div
+      className={[
+        'sds-file-upload',
+        `sds-file-upload--${size}`,
+        disabled && 'sds-file-upload--disabled',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut: the zone's Upload button is the keyboard path to the same file picker */}
       <div
         className={zoneClasses}
@@ -202,7 +235,9 @@ export function FileUpload({
           <div className="sds-file-upload__prompt">
             <div className="sds-file-upload__prompt-upload-section">
               <UploadIcon size={36} className="sds-file-upload__prompt-icon" />
-              <span className="sds-file-upload__prompt-title sds-text--subtitle-medium">Drag & drop your file</span>
+              <span className="sds-file-upload__prompt-title sds-text--subtitle-medium">
+                Drag & drop your file
+              </span>
             </div>
             <Button
               variant="primary"
@@ -210,7 +245,10 @@ export function FileUpload({
               size="xsmall"
               label="Upload"
               disabled={disabled}
-              onClick={(e) => { e.stopPropagation(); inputRef.current?.click(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                inputRef.current?.click();
+              }}
             />
           </div>
         )}

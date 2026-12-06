@@ -5,11 +5,13 @@ import { TimePicker } from './TimePicker';
 const meta: Meta<typeof TimePicker> = {
   component: TimePicker,
   title: 'Fields/TimePicker',
-  decorators: [(Story) => (
-    <div style={{ maxWidth: '38rem', width: '100%', paddingBottom: '20rem' }}>
-      <Story />
-    </div>
-  )],
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: '38rem', width: '100%', paddingBottom: '20rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
   argTypes: {
     format: {
       control: 'select',
@@ -31,30 +33,30 @@ const meta: Meta<typeof TimePicker> = {
       control: 'select',
       options: ['large', 'medium'],
     },
-    allowClear:   { control: 'boolean' },
-    showLabels:   { control: 'boolean' },
-    showMinutes:  { control: 'boolean' },
-    showSeconds:  { control: 'boolean' },
-    disabled:     { control: 'boolean' },
-    error:        { control: 'boolean' },
-    success:      { control: 'boolean' },
+    allowClear: { control: 'boolean' },
+    showLabels: { control: 'boolean' },
+    showMinutes: { control: 'boolean' },
+    showSeconds: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    error: { control: 'boolean' },
+    success: { control: 'boolean' },
     disabledTime: { control: false },
     onOpenChange: { control: false },
   },
   args: {
-    label:      'Select a time',
-    format:     '12h',
-    hourStep:   1,
+    label: 'Select a time',
+    format: '12h',
+    hourStep: 1,
     minuteStep: 5,
     secondStep: 1,
-    size:       'large',
+    size: 'large',
     allowClear: true,
     showLabels: true,
     showMinutes: true,
     showSeconds: false,
-    disabled:   false,
-    error:      false,
-    success:    false,
+    disabled: false,
+    error: false,
+    success: false,
   },
 };
 
@@ -66,9 +68,7 @@ type Story = StoryObj<typeof TimePicker>;
 const openPopover: Story['play'] = async ({ canvasElement }) => {
   const canvas = within(canvasElement);
   await userEvent.click(canvas.getByRole('button', { name: /select a time/i }));
-  await waitFor(() =>
-    expect(document.querySelector('[role="dialog"]')).toBeInTheDocument()
-  );
+  await waitFor(() => expect(document.querySelector('[role="dialog"]')).toBeInTheDocument());
 };
 
 export const Default: Story = {
@@ -79,8 +79,8 @@ export const Default: Story = {
 export const Error: Story = {
   args: {
     defaultValue: { hour: 0, minute: 0 },
-    error:        true,
-    message:      'Please select a valid time.',
+    error: true,
+    message: 'Please select a valid time.',
   },
   play: openPopover,
   parameters: { chromatic: { delay: 400 } },
@@ -89,8 +89,8 @@ export const Error: Story = {
 export const Success: Story = {
   args: {
     defaultValue: { hour: 9, minute: 0 },
-    success:      true,
-    message:      'Appointment time confirmed.',
+    success: true,
+    message: 'Appointment time confirmed.',
   },
   play: openPopover,
   parameters: { chromatic: { delay: 400 } },

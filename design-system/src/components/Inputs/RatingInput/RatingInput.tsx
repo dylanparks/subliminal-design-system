@@ -58,17 +58,17 @@ export function RatingInput({
   id,
   className,
 }: RatingInputProps) {
-  const uid        = useId();
-  const radioName  = nameProp ?? uid;
-  const labelId    = `${uid}-label`;
+  const uid = useId();
+  const radioName = nameProp ?? uid;
+  const labelId = `${uid}-label`;
 
-  const isControlled   = value !== undefined;
+  const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<number | null>(defaultValue ?? null);
-  const resolvedValue  = isControlled ? value : internalValue;
+  const resolvedValue = isControlled ? value : internalValue;
 
   const [hoverValue, setHoverValue] = useState<number | null>(null);
 
-  const displayValue  = hoverValue ?? resolvedValue ?? 0;
+  const displayValue = hoverValue ?? resolvedValue ?? 0;
   const isGroupHovering = hoverValue !== null;
 
   const handleChange = (star: number) => {
@@ -81,16 +81,16 @@ export function RatingInput({
     // Suppress Chrome's :focus-visible on radio click (same pattern as Toggle).
     const el = e.currentTarget;
     el.dataset.mouseFocus = 'true';
-    setTimeout(() => { delete el.dataset.mouseFocus; }, 0);
+    setTimeout(() => {
+      delete el.dataset.mouseFocus;
+    }, 0);
   };
 
   return (
     <div
-      className={[
-        'sds-rating-input',
-        disabled && 'sds-rating-input--disabled',
-        className,
-      ].filter(Boolean).join(' ')}
+      className={['sds-rating-input', disabled && 'sds-rating-input--disabled', className]
+        .filter(Boolean)
+        .join(' ')}
       id={id}
     >
       {label && (
@@ -104,17 +104,21 @@ export function RatingInput({
         className={[
           'sds-rating-input__stars',
           isGroupHovering && 'sds-rating-input__stars--hovering',
-        ].filter(Boolean).join(' ')}
+        ]
+          .filter(Boolean)
+          .join(' ')}
         role="radiogroup"
         aria-labelledby={label ? labelId : undefined}
         aria-label={!label ? ariaLabel : undefined}
         aria-disabled={disabled || undefined}
-        onMouseLeave={() => { if (!disabled) setHoverValue(null); }}
+        onMouseLeave={() => {
+          if (!disabled) setHoverValue(null);
+        }}
       >
         {Array.from({ length: max }, (_, i) => {
-          const star    = i + 1;
+          const star = i + 1;
           const isFilled = star <= displayValue;
-          const inputId  = `${uid}-star-${star}`;
+          const inputId = `${uid}-star-${star}`;
 
           return (
             // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- mousedown only marks a pointer click so :focus-visible stays off; the radio inside handles the keyboard
@@ -124,8 +128,12 @@ export function RatingInput({
               className={[
                 'sds-rating-input__star-label',
                 isFilled && 'sds-rating-input__star-label--filled',
-              ].filter(Boolean).join(' ')}
-              onMouseEnter={() => { if (!disabled) setHoverValue(star); }}
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              onMouseEnter={() => {
+                if (!disabled) setHoverValue(star);
+              }}
               onMouseDown={handleStarMouseDown}
             >
               <input

@@ -132,7 +132,8 @@
   height: var(--sds-size-custom-slider-indicator);
   border-radius: 50%;
   background-color: var(--sds-interactive-primary-filled-background-default);
-  border: var(--sds-border-thickness-interactive-primary) solid var(--sds-interactive-primary-filled-background-default);
+  border: var(--sds-border-thickness-interactive-primary) solid
+    var(--sds-interactive-primary-filled-background-default);
 
   cursor: grab;
   outline: none;
@@ -192,8 +193,14 @@
 }
 
 @keyframes sds-tooltip-in {
-  from { opacity: 0; transform: translateX(-50%) translateY(4px); }
-  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */

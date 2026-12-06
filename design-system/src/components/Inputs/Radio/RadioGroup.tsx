@@ -99,8 +99,8 @@ export function RadioGroup({
   size = 'large',
   className,
 }: RadioGroupProps) {
-  const labelId   = useId();
-  const autoName  = useId();
+  const labelId = useId();
+  const autoName = useId();
   const resolvedMessage = message ?? errorMessage;
 
   const isControlled = controlledValue !== undefined;
@@ -115,21 +115,23 @@ export function RadioGroup({
   const rootClasses = [
     'sds-radio-group',
     size === 'medium' && 'sds-radio-group--medium',
-    error             && 'sds-radio-group--error',
+    error && 'sds-radio-group--error',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <RadioGroupContext.Provider value={{
-      value:        resolvedValue,
-      onRadioChange,
-      groupDisabled: disabled,
-      groupName:    name ?? autoName,
-      groupRequired: required,
-      labelId:      label ? labelId : undefined,
-    }}>
+    <RadioGroupContext.Provider
+      value={{
+        value: resolvedValue,
+        onRadioChange,
+        groupDisabled: disabled,
+        groupName: name ?? autoName,
+        groupRequired: required,
+        labelId: label ? labelId : undefined,
+      }}
+    >
       <div
         className={rootClasses}
         role="radiogroup"
@@ -152,9 +154,7 @@ export function RadioGroup({
           </div>
         )}
 
-        <div className="sds-radio-group__items">
-          {children}
-        </div>
+        <div className="sds-radio-group__items">{children}</div>
       </div>
     </RadioGroupContext.Provider>
   );

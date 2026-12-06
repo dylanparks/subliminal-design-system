@@ -13,7 +13,9 @@ const thresholds = [...tokens.matchAll(/@media \(width < ([\d.]+)em\)/g)].map((m
 
 /** A breakpoint's Figma width in em at the default 16px font size. */
 const figmaWidthEm = (mode: string) => {
-  const json = JSON.parse(readFileSync(join(__dirname, `relay-export/Breakpoint.${mode}.tokens.json`), 'utf8'));
+  const json = JSON.parse(
+    readFileSync(join(__dirname, `relay-export/Breakpoint.${mode}.tokens.json`), 'utf8'),
+  );
   return json.Viewport.Width.$value / 16;
 };
 

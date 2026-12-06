@@ -18,7 +18,7 @@
 /* ─── Root (flat row, no card) ───────────────────────────────────────────────── */
 
 .sds-file-upload-item {
-  display:     flex;
+  display: flex;
   align-items: flex-start;
   gap: 0.5rem;
   width: 100%;
@@ -28,15 +28,15 @@
 
 .sds-file-upload-item__type-icon {
   flex-shrink: 0;
-  width:       1.5rem;
-  height:      1.5rem;
-  color:       var(--sds-neutral-content-secondary);
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--sds-neutral-content-secondary);
 }
 
 /* ─── Body ───────────────────────────────────────────────────────────────────── */
 
 .sds-file-upload-item__body {
-  display:        flex;
+  display: flex;
   flex-direction: column;
   gap: 0.375rem;
   flex: 1;
@@ -46,7 +46,7 @@
 /* ─── Label group ────────────────────────────────────────────────────────────── */
 
 .sds-file-upload-item__label-group {
-  display:     flex;
+  display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
@@ -54,31 +54,30 @@
 }
 
 .sds-file-upload-item__name {
-  color:          var(--sds-neutral-content-primary);
+  color: var(--sds-neutral-content-primary);
   flex: 1;
   min-width: 0;
-  overflow:      hidden;
+  overflow: hidden;
   text-overflow: ellipsis;
-  white-space:   nowrap;
+  white-space: nowrap;
 }
 
 .sds-file-upload-item__size {
-  color:          var(--sds-neutral-content-tertiary);
-  flex-shrink:    0;
-  white-space:    nowrap;
+  color: var(--sds-neutral-content-tertiary);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* ─── Error message ──────────────────────────────────────────────────────────── */
 
 .sds-file-upload-item__error-message {
-  display:     flex;
+  display: flex;
   align-items: flex-start;
   gap: 0.25rem;
-  color:       var(--sds-status-error-content-default);
+  color: var(--sds-status-error-content-default);
 }
 
 .sds-file-upload-item__error-message > svg {
   flex-shrink: 0;
   margin-top: calc((var(--sds-typography-line-height-content-xsmall) - 0.875rem) / 2);
 }
-

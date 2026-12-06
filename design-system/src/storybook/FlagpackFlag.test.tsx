@@ -8,14 +8,14 @@ import { COUNTRIES, getFlagCode } from '../components/Fields/PhoneField/countrie
 // The src format depends on the environment (dev-server URL, inlined data: URI in Vitest and
 // the library build), so compare against importing the same file directly.
 const expectedSrc = (size: 'l' | 'm', code: string) =>
-  import(`@sds-flagpack-flags/${size}/${code}.svg?url`).then(m => m.default as string);
+  import(`@sds-flagpack-flags/${size}/${code}.svg?url`).then((m) => m.default as string);
 
 describe('FlagImage — bundled flags', () => {
   it('bundles a flag for every country PhoneField can show, in both sizes', () => {
-    const missing = COUNTRIES.flatMap(c =>
+    const missing = COUNTRIES.flatMap((c) =>
       (['l', 'm'] as const)
-        .filter(size => !hasFlag(getFlagCode(c.code), size))
-        .map(size => `${size}/${getFlagCode(c.code)}`),
+        .filter((size) => !hasFlag(getFlagCode(c.code), size))
+        .map((size) => `${size}/${getFlagCode(c.code)}`),
     );
     expect(missing).toEqual([]);
   });
@@ -63,7 +63,13 @@ describe('PhoneField — flags', () => {
 
   it('passes the country, Flagpack code and slot size to renderFlag', async () => {
     const user = userEvent.setup();
-    const calls: Array<{ code: string; flagpackCode: string; size: string; width: number; height: number }> = [];
+    const calls: Array<{
+      code: string;
+      flagpackCode: string;
+      size: string;
+      width: number;
+      height: number;
+    }> = [];
     render(
       <PhoneField
         label="Phone"
@@ -75,14 +81,26 @@ describe('PhoneField — flags', () => {
         }}
       />,
     );
-    expect(calls[0]).toEqual({ code: 'GB', flagpackCode: 'GB-UKM', size: 'large', width: 32, height: 24 });
+    expect(calls[0]).toEqual({
+      code: 'GB',
+      flagpackCode: 'GB-UKM',
+      size: 'large',
+      width: 32,
+      height: 24,
+    });
     const trigger = screen.getByTestId('flag-GB-large').parentElement!;
     expect(trigger).toHaveClass('sds-phone-field__flag', 'sds-phone-field__flag--large');
 
     await user.click(screen.getByRole('combobox'));
     const menu = screen.getByRole('menu');
     expect(menu.querySelectorAll('.sds-phone-field__flag--medium')).toHaveLength(COUNTRIES.length);
-    expect(calls).toContainEqual({ code: 'US', flagpackCode: 'US', size: 'medium', width: 20, height: 15 });
+    expect(calls).toContainEqual({
+      code: 'US',
+      flagpackCode: 'US',
+      size: 'medium',
+      width: 20,
+      height: 15,
+    });
   });
 
   it('leaves the flag out for countries where renderFlag returns null', async () => {
@@ -108,7 +126,9 @@ describe('PhoneField — flags', () => {
     );
     const trigger = container.querySelector('.sds-phone-field__country-flag')!;
     await waitFor(() => expect(trigger.querySelector('.flag.size-l img')).toBeInTheDocument());
-    expect(trigger.querySelector('.flag img')!.getAttribute('src')).toBe(await expectedSrc('l', 'US'));
+    expect(trigger.querySelector('.flag img')!.getAttribute('src')).toBe(
+      await expectedSrc('l', 'US'),
+    );
 
     await user.click(screen.getByRole('combobox'));
     const menu = screen.getByRole('menu');
@@ -116,6 +136,8 @@ describe('PhoneField — flags', () => {
       expect(menu.querySelectorAll('.flag.size-m img')).toHaveLength(COUNTRIES.length);
     });
     const gb = screen.getByRole('menuitemradio', { name: /United Kingdom/ });
-    expect(gb.querySelector('.flag img')!.getAttribute('src')).toBe(await expectedSrc('m', 'GB-UKM'));
+    expect(gb.querySelector('.flag img')!.getAttribute('src')).toBe(
+      await expectedSrc('m', 'GB-UKM'),
+    );
   });
 });
