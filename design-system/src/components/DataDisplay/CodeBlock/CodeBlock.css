@@ -193,10 +193,12 @@
   width: 0.75rem;
 }
 
+/* Inset by the code area's padding (X_TRACK_MARGIN in CodeBlock.tsx), clear of the corners. */
 .sds-code-block__scrollbar--x {
   grid-column: 1;
   grid-row: 2;
   height: 0.75rem;
+  margin-inline: 1rem;
 }
 
 .sds-code-block__scrollbar-indicator {

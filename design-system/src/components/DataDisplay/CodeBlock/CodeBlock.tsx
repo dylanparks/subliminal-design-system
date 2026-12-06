@@ -266,16 +266,28 @@ interface Thumb {
 /** Menu's values: 24px minimum thumb (WCAG 2.5.8 target size), 4px inset at each end. */
 const MIN_THUMB = 24;
 const TRACK_INSET = 4;
+/** The horizontal track is inset by the code area's 16px padding, so it lines up with the
+    code rather than running into the block's rounded corners. Matches CodeBlock.css. */
+const X_TRACK_MARGIN = 16;
 
-function thumbFor(scrollSize: number, clientSize: number, scrollPos: number): Thumb | null {
+type Axis = 'x' | 'y';
+
+/** Length of an axis's track: the visible size, less the horizontal track's margins. */
+const trackLength = (el: HTMLElement, axis: Axis) =>
+  axis === 'x' ? el.clientWidth - X_TRACK_MARGIN * 2 : el.clientHeight;
+
+function thumbFor(
+  scrollSize: number,
+  clientSize: number,
+  scrollPos: number,
+  trackSize: number,
+): Thumb | null {
   if (scrollSize <= clientSize + 1) return null;
-  const track = clientSize - TRACK_INSET * 2;
+  const track = trackSize - TRACK_INSET * 2;
   const size = Math.max((clientSize / scrollSize) * track, MIN_THUMB);
   const range = track - size;
   return { size, offset: TRACK_INSET + (scrollPos / (scrollSize - clientSize)) * range };
 }
-
-type Axis = 'x' | 'y';
 
 function CodeScroller({
   label,
@@ -297,8 +309,8 @@ function CodeScroller({
     const el = ref.current;
     if (!el) return;
     setBars({
-      x: thumbFor(el.scrollWidth, el.clientWidth, el.scrollLeft),
-      y: thumbFor(el.scrollHeight, el.clientHeight, el.scrollTop),
+      x: thumbFor(el.scrollWidth, el.clientWidth, el.scrollLeft, trackLength(el, 'x')),
+      y: thumbFor(el.scrollHeight, el.clientHeight, el.scrollTop, trackLength(el, 'y')),
     });
     setFades({
       top: el.scrollTop > 0,
@@ -321,7 +333,7 @@ function CodeScroller({
   const scrollRange = (el: HTMLDivElement, axis: Axis) =>
     axis === 'x' ? el.scrollWidth - el.clientWidth : el.scrollHeight - el.clientHeight;
   const trackRange = (el: HTMLDivElement, axis: Axis, thumb: Thumb) =>
-    (axis === 'x' ? el.clientWidth : el.clientHeight) - TRACK_INSET * 2 - thumb.size;
+    trackLength(el, axis) - TRACK_INSET * 2 - thumb.size;
 
   // Drag the thumb: pointer capture keeps the drag going outside the track.
   const onThumbPointerDown = (axis: Axis) => (e: ReactPointerEvent<HTMLDivElement>) => {
