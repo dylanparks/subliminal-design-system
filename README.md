@@ -118,6 +118,8 @@ to another variable in Figma changes the class.
 | `Tabs` | ✓ | WAI-ARIA Tabs — label / icon / icon-only, static variant, keyboard nav (Arrow / Home / End), controlled + uncontrolled, WCAG AA |
 | `Breadcrumbs` | ✓ | WAI-ARIA nav landmark — `<a>` / `<button>` ancestor links, `aria-current="page"` on last item, overflow collapse with `maxItems`, static variant, WCAG AA |
 | `Pagination` | ✓ | `<nav>` landmark — default (numbered tabs + ellipsis) + compact ("X of Y") variants, controlled/uncontrolled, configurable `siblingCount` + `boundaryCount`, WCAG AA |
+| `Link` | ✓ | Text link — 4 sizes, `inline` (always underlined, WCAG 1.4.1) vs standalone, `external` (new tab, `rel="noopener noreferrer"`, translatable announcement, RTL-mirrored arrow), static variant, `render` for router links |
+| `SideNav` | ✓ | Docs/app sidebar — `<nav>` landmark, `SideNavGroup` (titled, collapsible with `inert` closed state, animated like Accordion), `SideNavItem` (`aria-current="page"`, level 1/2, icon, `render` for router links), logical start/end layout |
 
 ### Data Display
 
@@ -127,20 +129,18 @@ to another variable in Figma changes the class.
 | `ProgressCircle` | ✓ | Circular progress — determinate arc + indeterminate sweeping animation, 4 sizes, static variant, WCAG AA |
 | `Tag` | ✓ | Semantic label — 6 statuses, filled/hollow fill styles, large/small sizes, optional icon |
 | `Avatar` | ✓ | Circular avatar — photo / initials / icon fallback chain, 3 sizes, WCAG AA |
+| `Code` | ✓ | Inline `<code>` chip — medium/small to match the surrounding text, always left-to-right |
+| `CodeBlock` | ✓ | Multi-line code — optional title or tabs header, line numbers (hidden from screen readers), copy button with a status announcement, focusable scroll region, `renderCode` for syntax highlighting (Shiki etc.), LTR inside RTL pages, translatable labels |
 | `StatusLight` | ✓ | Anchors a 16×16 colored dot to a corner of any element — 6 statuses (default, error, success, warning, informational, disabled), 4 logical positions (top/bottom × start/end), white ring separator, accessible `aria-label` |
-| `Badge` | Planned | |
-
-### Table
-
-| Component | Status |
-|---|---|
-| `Table` | Planned |
+| `Table` | ✓ | Native table primitives (`Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell`, `TableCell`, `TableSelectCell`, `TableSelectAllCell`) — medium/small density, caption or `aria-label`, sortable headers with `aria-sort`, row selection with labelled checkboxes, text/code/media/status/actions cells, optional truncation, start/end alignment, scroll region that becomes focusable only when it overflows |
+| `Badge` | Planned | Notification dot/count anchored to another element (text labels use `Tag`) |
 
 ### Surfaces
 
 | Component | Status | Notes |
 |---|---|---|
 | `Notification` | ✓ | Inline status banner — informational / success / warning / error, stacked + inline layouts, optional title, description, actions, dismiss, WCAG AA (`role="alert"` for error/warning, `role="status"` for info/success) |
+| `Drawer` | ✓ | Side panel via native `<dialog>` + `showModal()` — `start`/`end` side (follows text direction), medium 400px / small 320px, bottom sheet below MD with swipe-down to close, title + description, content slot, actions, dismissible, 250ms enter/exit (off with reduced motion), focus returns to the trigger |
 | `Modal` | ✓ | Dialog overlay via native `<dialog>` + `showModal()` — medium/small widths, optional image header, description, children slot, primary + secondary actions, dismissible, responsive bottom-sheet on mobile, accessible via `aria-labelledby`/`aria-describedby` |
 | `Accordion` | ✓ | Compound component (`Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionPanel`) — `small`/`medium` sizes, optional leading icon, `multiple` mode, controlled/uncontrolled, per-item disabled, animated panel via `grid-template-rows`, full ARIA |
 | `Popover` | ✓ | Portal-rendered toggletip/hover popover — `top`/`bottom`/`start`/`end` placement with auto-flip/shift, SVG caret with seamless popup junction, `title` + `description` slots, custom `content` slot, optional close button, `openOnHover` mode, controlled/uncontrolled, Escape + outside-click dismiss, Floating UI auto-reposition, `role="dialog"` with `aria-labelledby`/`aria-describedby`, WCAG AA |
@@ -246,14 +246,20 @@ design-system/
     │   │   ├── ProgressBar/
     │   │   ├── ProgressCircle/
     │   │   ├── Tag/
-    │   │   └── Avatar/
+    │   │   ├── Avatar/
+    │   │   ├── Code/
+    │   │   ├── CodeBlock/
+    │   │   └── Table/              ← Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell, selection cells
     │   ├── Navigation/
     │   │   ├── Menu/
     │   │   ├── Tabs/
     │   │   ├── Breadcrumbs/
-    │   │   └── Pagination/
+    │   │   ├── Pagination/
+    │   │   ├── Link/
+    │   │   └── SideNav/            ← SideNav, SideNavGroup, SideNavItem
     │   ├── Surfaces/
     │   │   ├── Accordion/
+    │   │   ├── Drawer/
     │   │   ├── Modal/
     │   │   ├── Notification/
     │   │   ├── Popover/

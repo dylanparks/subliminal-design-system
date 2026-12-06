@@ -1,0 +1,24 @@
+/* Code — Subliminal Design System
+ * DataDisplay/Code
+ *
+ * Tokens: --sds-neutral-background-offset, --sds-neutral-stroke-default,
+ *         --sds-neutral-content-primary, --sds-border-thickness-neutral-surface,
+ *         --sds-radius-xsmall
+ * Typography: .sds-text--code-{medium|small}
+ *
+ * Structure:
+ *   .sds-code → <code dir="ltr">, an inline chip that wraps with the sentence
+ */
+
+.sds-code {
+  display: inline;
+  padding: 0.0625rem 0.375rem;
+  border: var(--sds-border-thickness-neutral-surface) solid var(--sds-neutral-stroke-default);
+  border-radius: var(--sds-radius-xsmall);
+  background-color: var(--sds-neutral-background-offset);
+  color: var(--sds-neutral-content-primary);
+  /* Long identifiers wrap instead of overflowing the paragraph. */
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

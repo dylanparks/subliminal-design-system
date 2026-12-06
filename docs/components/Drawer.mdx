@@ -1,0 +1,131 @@
+---
+title: Drawer
+category: Surfaces
+sourcePath: design-system/src/components/Surfaces/Drawer/Drawer.tsx
+storiesPath: design-system/src/components/Surfaces/Drawer/Drawer.stories.tsx
+status: stable
+---
+
+# Drawer
+
+A panel that slides in from the start or end edge over a backdrop: mobile navigation, filters,
+details of a selected item, a short form. Below the MD breakpoint (768px) it becomes a bottom
+sheet with a drag handle. For a short decision use `Modal`.
+
+## Anatomy
+
+```
+<dialog class="sds-drawer-dialog">     — native modal dialog, pinned to an edge; ::backdrop scrim
+  <div class="sds-drawer">             — panel: 400px medium / 320px small
+    handle (aria-hidden)               — bottom sheet only: swipe down to close
+    header                             — <h2> title, description, close button
+    content                            — children, scrolls
+    actions                            — primary + secondary Buttons, or your own
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `open` | `boolean` | — | Whether the drawer is open |
+| `onClose` | `() => void` | — | Close request: close button, Escape, backdrop or swipe |
+| `title` | `string` | — | Heading and the dialog's accessible name |
+| `description` | `string` | — | Support text, the dialog's description |
+| `children` | `ReactNode` | — | Content |
+| `primaryAction` | `{ label, onClick }` | — | Primary filled Button |
+| `secondaryAction` | `{ label, onClick }` | — | Secondary hollow Button |
+| `actions` | `ReactNode` | — | Replaces the default action buttons |
+| `side` | `'start' \| 'end'` | `'start'` | Edge it slides from (follows text direction) |
+| `size` | `'medium' \| 'small'` | `'medium'` | 400px or 320px |
+| `dismissible` | `boolean` | `true` | When false, every close gesture is off |
+| `closeLabel` | `string` | `'Close'` | Close button label. Translate it |
+| `className` | `string` | — | Extra panel class |
+| `id` | `string` | — | Dialog id |
+
+## Variants
+
+**Matrix examples:** `side` × `size` — 4 cells, medium screens and up.
+
+**Story-based examples:**
+
+| Story export | Demonstrates |
+|---|---|
+| `Default` | Start side, title, description, two actions |
+| `EndSmall` | End side, 320px |
+| `Navigation` | `SideNav` inside the drawer |
+| `NotDismissible` | No close button; Escape and backdrop ignored |
+| `KeyboardFlow` | Focus moves in; closing from the keyboard returns it to the trigger (play test) |
+| `RightToLeft` | `start` is the right edge |
+
+Resize the canvas below 768px to see the bottom sheet.
+
+## Token dependencies
+
+**Color** — `--sds-neutral-background-elevated`, `--sds-neutral-stroke-elevated`,
+`--sds-neutral-stroke-default` (handle), `--sds-neutral-content-{primary,secondary}`,
+`--sds-effects-overlay-solid` (backdrop).
+
+**Effects** — `--sds-effect-static-element-elevated-box-shadow`,
+`--sds-effect-interactive-element-focus-box-shadow`.
+
+**Shape** — `--sds-radius-cards-small` (bottom sheet corners), `--sds-radius-small`,
+`--sds-radius-round`, `--sds-border-thickness-neutral-elevated`.
+
+**Size** — `--sds-size-small` (stacked buttons on small screens).
+
+**Typography** — `sds-text--title-xsmall` (title), `sds-text--content-medium` (description).
+
+**Motion** — panel slide and backdrop fade 250ms ease in and out (large surface, same as
+Accordion's panel); close button colour 120ms ease; all off with reduced motion, and the drawer
+then closes at once.
+
+## Do / Don't
+
+- ✅ Do return focus somewhere sensible: open it from a button, and it returns there.
+- ✅ Do use `side="start"` for navigation and `side="end"` for details and filters.
+- ✅ Do keep `dismissible` on unless the user must finish a step.
+- 🚫 Don't stack drawers or open a Modal from a drawer.
+- 🚫 Don't put the only route to an action behind the swipe gesture; it's a shortcut.
+
+## Accessibility
+
+- Native `<dialog>` with `showModal()`: focus moves inside and is trapped, the page behind is
+  inert, and focus returns to the trigger after closing.
+- Named by its `<h2>` title (`aria-labelledby`) and described by `description` (`aria-describedby`).
+- Escape, the close button and a backdrop click close it; with `dismissible={false}` all are off.
+- The drag handle is `aria-hidden` and pointer-only; keyboard and screen reader users close the
+  sheet with Escape or the close button (WCAG 2.5.7: dragging has a single-pointer alternative).
+- Page scroll is locked while open and released on close or unmount.
+- `side` uses logical edges, so `start` is right in right-to-left pages.
+- Target: WCAG 2.2 AA.
+
+## Usage in Figma
+
+`Drawer` in the Surfaces section. `Side` maps to `side`, `Size` to `size`, the `Breakpoint`
+variants show the side panel (MD and up) and bottom sheet (XS–SM). Code Connect is not wired up yet.
+
+## Usage in code
+
+```tsx
+import { useState } from 'react';
+import { Button, Drawer } from 'subliminal-design-system';
+
+const [open, setOpen] = useState(false);
+
+<Button label="Filters" onClick={() => setOpen(true)} />
+<Drawer
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Filters"
+  side="end"
+  primaryAction={{ label: 'Apply', onClick: apply }}
+  secondaryAction={{ label: 'Reset', onClick: reset }}
+>
+  …
+</Drawer>
+```
+
+## Usage with Claude
+
+Invoke `subliminal-skill`. Ask for a controlled `open` state and an `onClose` that sets it to
+false; the drawer animates out on its own.

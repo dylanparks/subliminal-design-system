@@ -1,0 +1,125 @@
+---
+title: CodeBlock
+category: DataDisplay
+sourcePath: design-system/src/components/DataDisplay/CodeBlock/CodeBlock.tsx
+storiesPath: design-system/src/components/DataDisplay/CodeBlock/CodeBlock.stories.tsx
+status: stable
+---
+
+# CodeBlock
+
+A multi-line code snippet with a copy button, an optional title or tabs, and optional line
+numbers. It doesn't highlight syntax itself: pass `renderCode` to plug in Shiki, Prism or
+similar.
+
+## Anatomy
+
+```
+<div class="sds-code-block">
+  header (optional)        — title text, or a TabList of equivalent snippets; copy button at the end
+  body (dir="ltr")
+    gutter (aria-hidden)   — line numbers, when showLineNumbers
+    <pre tabindex="0" role="region" aria-label=…><code>…</code></pre>
+  copy button              — top end corner when there's no header
+  status (sr-only)         — role="status": "Copied" / "Copy failed"
+</div>
+```
+
+With `tabs`, each tab's body is a `TabPanel` from `Tabs`.
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `code` | `string` | — | The snippet. Ignored when `tabs` is set |
+| `language` | `string` | — | Passed to `renderCode`, set as `data-language` |
+| `tabs` | `CodeBlockTab[]` | — | `{ value, label, code, language? }` snippets to switch between |
+| `defaultTab` | `string` | first tab | Initial tab, uncontrolled |
+| `tab` | `string` | — | Selected tab, controlled (sync every block on a page) |
+| `onTabChange` | `(value: string) => void` | — | Fires when the user picks a tab |
+| `title` | `string` | — | File name or caption in the header |
+| `showLineNumbers` | `boolean` | `false` | Line number gutter |
+| `copyable` | `boolean` | `true` | Show the copy button |
+| `copyLabel` | `string` | `'Copy code'` | Copy button label and tooltip |
+| `copiedLabel` | `string` | `'Copied'` | Label and announcement after copying |
+| `copyFailedLabel` | `string` | `'Copy failed'` | Announced when the clipboard can't be written |
+| `renderCode` | `(code, language) => ReactNode` | — | Render highlighted lines yourself. Copy still copies the raw string |
+| `aria-label` | `string` | `title`, tab label, then `'Code'` | Name of the scrollable code region |
+| `className` | `string` | — | Extra root class |
+
+## Variants
+
+**Matrix examples:** header — none, `title`, `tabs` (3 cells) × `showLineNumbers` on/off.
+
+**Story-based examples:**
+
+| Story export | Demonstrates |
+|---|---|
+| `Default` | Plain snippet, copy button in the corner |
+| `WithTitle` | Title header and line numbers |
+| `WithTabs` | npm / pnpm / yarn tabs (play test: switching and copy) |
+| `LongLines` | Horizontal scroll; the region is keyboard-focusable |
+| `InlineCode` | The inline `Code` component |
+| `RightToLeft` | Header mirrors, code stays left-to-right |
+
+## Token dependencies
+
+**Color** — `--sds-neutral-background-offset` (surface), `--sds-neutral-content-primary`
+(code), `--sds-neutral-content-secondary` (title), `--sds-neutral-content-subtle` (gutter),
+`--sds-neutral-stroke-default` (border, header divider).
+
+**Effects** — `--sds-effect-interactive-element-focus-box-shadow` (focused code region).
+
+**Shape** — `--sds-radius-cards-small`, `--sds-radius-xsmall`,
+`--sds-border-thickness-neutral-{surface,divider}`.
+
+**Typography** — `sds-text--code-medium` (code and gutter), `sds-text--code-small` (title, left-to-right).
+
+**Motion** — inherited from `Button` and `Tabs` only.
+
+## Do / Don't
+
+- ✅ Do use `tabs` for equivalent snippets (package managers, languages), not unrelated files.
+- ✅ Do pass `tab`/`onTabChange` from shared state if every block on the page should follow the reader's choice.
+- ✅ Do translate the three copy labels in localised apps.
+- 🚫 Don't put a prompt (`$ `) inside `code` — users copy it with the command.
+- 🚫 Don't use it for one identifier in a sentence — use `Code`.
+
+## Accessibility
+
+- The `<pre>` is a focusable, named `region`, so keyboard users can scroll long lines (WCAG 2.1.1).
+- Line numbers are `aria-hidden` so screen readers read only the code.
+- The copy button is an icon-only `Button` with an accessible name; the result is announced
+  through a `role="status"` live region and the label resets after 2 seconds.
+- Tabs follow the `Tabs` keyboard model (arrow keys, Home/End).
+- The body is `dir="ltr"` in right-to-left pages; the header (title, tabs, copy button) follows
+  the page direction.
+- Target: WCAG 2.2 AA.
+
+## Usage in Figma
+
+`Code Block` in the Data Display section. `Header=None/Title/Tabs` maps to no header, `title`
+and `tabs`; `Line numbers` maps to `showLineNumbers`. Code Connect is not wired up yet.
+
+## Usage in code
+
+```tsx
+import { CodeBlock } from 'subliminal-design-system';
+
+<CodeBlock title="Button.tsx" language="tsx" showLineNumbers code={source} />
+
+<CodeBlock
+  tabs={[
+    { value: 'npm', label: 'npm', code: 'npm i subliminal-design-system' },
+    { value: 'pnpm', label: 'pnpm', code: 'pnpm add subliminal-design-system' },
+  ]}
+/>
+
+// Syntax highlighting with Shiki (one element per line):
+<CodeBlock code={src} language="ts" renderCode={(code, lang) => highlightLines(code, lang)} />
+```
+
+## Usage with Claude
+
+Invoke `subliminal-skill`. When asking for highlighting, point Claude at `renderCode` rather
+than replacing the block's markup.

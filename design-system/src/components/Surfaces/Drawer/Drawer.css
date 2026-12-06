@@ -1,0 +1,308 @@
+/* Drawer — Subliminal Design System
+ * Surfaces/Drawer
+ *
+ * Tokens: --sds-neutral-background-elevated, --sds-neutral-stroke-elevated,
+ *         --sds-border-thickness-neutral-elevated, --sds-neutral-stroke-default (handle),
+ *         --sds-neutral-content-primary/secondary, --sds-effects-overlay-solid,
+ *         --sds-effect-static-element-elevated-box-shadow,
+ *         --sds-effect-interactive-element-focus-box-shadow,
+ *         --sds-radius-cards-small, --sds-radius-small, --sds-radius-round, --sds-size-small
+ * Typography: .sds-text--title-xsmall (title), .sds-text--content-medium (description)
+ *
+ * Structure:
+ *   .sds-drawer-dialog             → <dialog> (top layer, focus trap, Escape, backdrop)
+ *   .sds-drawer-dialog--{side}     → pinned to the inline start or end edge
+ *   .sds-drawer-dialog--closing    → plays the exit animation before close()
+ *   .sds-drawer                    → panel; --medium 400px, --small 320px
+ *   .sds-drawer__handle            → bottom-sheet drag handle (XS–SM only, aria-hidden)
+ *   .sds-drawer__header / __heading / __title / __description / __dismiss
+ *   .sds-drawer__content           → scrolling content slot
+ *   .sds-drawer__actions           → action buttons
+ *
+ * Motion: the panel and backdrop enter and leave over 250ms ease — the system's timing for
+ * large surfaces (Accordion panels use the same). Reduced motion turns it off.
+ */
+
+/* ─── Dialog (MD and up: a full-height side panel) ───────────────────────────── */
+
+.sds-drawer-dialog {
+  /* Where the panel slides in from: start is left in LTR, right in RTL. */
+  --_sds-drawer-from: translateX(-100%);
+
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  width: auto;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: none;
+  overflow: visible;
+}
+
+.sds-drawer-dialog--end {
+  inset-inline: auto 0;
+  --_sds-drawer-from: translateX(100%);
+}
+
+[dir='rtl'] .sds-drawer-dialog--start {
+  --_sds-drawer-from: translateX(100%);
+}
+
+[dir='rtl'] .sds-drawer-dialog--end {
+  --_sds-drawer-from: translateX(-100%);
+}
+
+.sds-drawer-dialog::backdrop {
+  background: var(--sds-effects-overlay-solid);
+}
+
+/* ─── Panel ──────────────────────────────────────────────────────────────────── */
+
+.sds-drawer {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  max-width: 100vw;
+  padding: 1.5rem;
+  background-color: var(--sds-neutral-background-elevated);
+  box-shadow: var(--sds-effect-static-element-elevated-box-shadow);
+}
+
+.sds-drawer--medium {
+  width: 25rem;
+}
+
+.sds-drawer--small {
+  width: 20rem;
+}
+
+.sds-drawer--start {
+  border-inline-end: var(--sds-border-thickness-neutral-elevated) solid
+    var(--sds-neutral-stroke-elevated);
+}
+
+.sds-drawer--end {
+  border-inline-start: var(--sds-border-thickness-neutral-elevated) solid
+    var(--sds-neutral-stroke-elevated);
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+
+.sds-drawer__handle {
+  display: none;
+}
+
+.sds-drawer__header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.sds-drawer__heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.sds-drawer__title {
+  margin: 0;
+  color: var(--sds-neutral-content-primary);
+}
+
+.sds-drawer__description {
+  margin: 0;
+  color: var(--sds-neutral-content-secondary);
+}
+
+.sds-drawer__dismiss {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--sds-radius-small);
+  background: none;
+  color: var(--sds-neutral-content-secondary);
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+.sds-drawer__dismiss:hover {
+  color: var(--sds-neutral-content-primary);
+}
+
+.sds-drawer__dismiss:focus-visible {
+  outline: none;
+  box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
+}
+
+/* ─── Content and actions ────────────────────────────────────────────────────── */
+
+.sds-drawer__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sds-drawer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ─── Motion ─────────────────────────────────────────────────────────────────── */
+
+.sds-drawer {
+  /* Snaps the bottom sheet back after a short swipe. */
+  transition: transform 250ms ease;
+}
+
+/* backwards, not both: once in, the panel's transform is free for the swipe gesture. */
+.sds-drawer-dialog[open] .sds-drawer {
+  animation: sds-drawer-in 250ms ease backwards;
+}
+
+.sds-drawer-dialog[open]::backdrop {
+  animation: sds-drawer-fade-in 250ms ease both;
+}
+
+.sds-drawer-dialog--closing[open] .sds-drawer {
+  animation: sds-drawer-out 250ms ease both;
+}
+
+.sds-drawer-dialog--closing[open]::backdrop {
+  animation: sds-drawer-fade-out 250ms ease both;
+}
+
+/* While the sheet follows the pointer it moves without easing. */
+.sds-drawer--dragging {
+  transition: none;
+}
+
+@keyframes sds-drawer-in {
+  from {
+    transform: var(--_sds-drawer-from);
+  }
+}
+
+@keyframes sds-drawer-out {
+  to {
+    transform: var(--_sds-drawer-from);
+  }
+}
+
+@keyframes sds-drawer-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sds-drawer-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ─── XS–SM: bottom sheet ─────────────────────────────────────────────────────
+ * Below the MD breakpoint (Figma Breakpoint › MD = 768px, 48em at the default font size), as
+ * Modal does. A media query can't read a variable, so this repeats that width;
+ * breakpoints.test.ts fails if it drifts from Figma's MD width.
+ */
+
+@media (width < 48em) {
+  .sds-drawer-dialog,
+  .sds-drawer-dialog--end {
+    --_sds-drawer-from: translateY(100%);
+    inset: auto 0 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 90dvh;
+  }
+
+  [dir='rtl'] .sds-drawer-dialog--start,
+  [dir='rtl'] .sds-drawer-dialog--end {
+    --_sds-drawer-from: translateY(100%);
+  }
+
+  .sds-drawer,
+  .sds-drawer--medium,
+  .sds-drawer--small {
+    width: 100%;
+    height: auto;
+    max-height: 90dvh;
+    padding: 0.5rem 1rem 1rem;
+    border: var(--sds-border-thickness-neutral-elevated) solid var(--sds-neutral-stroke-elevated);
+    border-bottom: none;
+    border-radius: var(--sds-radius-cards-small) var(--sds-radius-cards-small) 0 0;
+  }
+
+  .sds-drawer__handle {
+    display: flex;
+    justify-content: center;
+    /* A taller hit area than the 4px bar, for touch. */
+    margin-block: -0.5rem -0.25rem;
+    padding-block: 0.5rem 0.25rem;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .sds-drawer__handle-bar {
+    width: 3rem;
+    height: 0.25rem;
+    border-radius: var(--sds-radius-round);
+    background-color: var(--sds-neutral-stroke-default);
+  }
+
+  /* Centred title with room for the close button on each side. */
+  .sds-drawer__heading {
+    padding-inline: 1.75rem;
+    text-align: center;
+  }
+
+  .sds-drawer__dismiss {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+  }
+
+  .sds-drawer__actions {
+    flex-direction: column;
+  }
+
+  /* Stacked full-width Small buttons (48px / 10px radius / 0 16px padding), as in Modal. */
+  .sds-drawer__actions .sds-button {
+    width: 100%;
+    height: var(--sds-size-small);
+    padding: 0 1rem;
+    border-radius: var(--sds-radius-small);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sds-drawer-dialog[open] .sds-drawer,
+  .sds-drawer-dialog[open]::backdrop,
+  .sds-drawer-dialog--closing[open] .sds-drawer,
+  .sds-drawer-dialog--closing[open]::backdrop {
+    animation: none;
+  }
+
+  .sds-drawer,
+  .sds-drawer__dismiss {
+    transition: none;
+  }
+}

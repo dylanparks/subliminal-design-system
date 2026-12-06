@@ -6,6 +6,28 @@ All notable changes to the Subliminal Design System are documented here.
 
 ## [Unreleased]
 
+### Added
+
+#### Documentation components: Link, Code, CodeBlock, SideNav, Table, Drawer
+From the Figma section for the docs site (node 528:10924). All are exported from the package,
+documented in `docs/components/`, and have unit tests, stories (including right-to-left) and
+reduced-motion handling.
+- **Link** — standalone or inline (always underlined), 4 sizes, `external` (new tab,
+  `rel="noopener noreferrer"`, translatable announcement, arrow mirrored in RTL), static palette,
+  `render` for router links.
+- **Code** — inline code chip, medium/small, always left-to-right.
+- **CodeBlock** — title or tabs header, optional line numbers, copy button with a live status
+  announcement, keyboard-scrollable region, `renderCode` hook for syntax highlighting.
+- **SideNav** — `SideNav`, `SideNavGroup` (collapsible, closed groups are `inert`), `SideNavItem`
+  (`aria-current="page"`, two levels, icons, `render` for router links).
+- **Table** — native table primitives with medium/small density, captions, sortable headers
+  (`aria-sort`), row selection, text/code/media/status/actions cells, truncation, and a scroll
+  region that is focusable only when it overflows. Replaces the planned entry.
+- **Drawer** — native `<dialog>` side panel from the `start` or `end` edge, 400px/320px, bottom
+  sheet with swipe-to-close below MD, 250ms enter/exit.
+- New icons: `ArrowOutwardIcon`, `ArrowUpwardIcon`, `ArrowDownwardIcon`, `UnfoldMoreIcon`,
+  `ContentCopyIcon`.
+
 ### Changed
 
 #### Opacity tokens

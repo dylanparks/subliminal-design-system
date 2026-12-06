@@ -1,0 +1,125 @@
+/* CodeBlock — Subliminal Design System
+ * DataDisplay/CodeBlock
+ *
+ * Tokens: --sds-neutral-background-offset, --sds-neutral-stroke-default,
+ *         --sds-neutral-content-primary/secondary/subtle,
+ *         --sds-border-thickness-neutral-surface, --sds-border-thickness-neutral-divider,
+ *         --sds-radius-cards-small, --sds-radius-xsmall,
+ *         --sds-effect-interactive-element-focus-box-shadow
+ * Typography: .sds-text--code-medium (code, line numbers), .sds-text--code-small (title)
+ *
+ * Structure:
+ *   .sds-code-block                  → card
+ *   .sds-code-block--header-{none|title|tabs}
+ *   .sds-code-block__header          → title or Tabs + copy button, divider below
+ *   .sds-code-block__title           → file name
+ *   .sds-code-block__body            → dir="ltr" row: gutter + pre + copy (no header)
+ *   .sds-code-block__gutter          → line numbers (aria-hidden)
+ *   .sds-code-block__pre             → focusable, horizontally scrolling code region
+ *   .sds-code-block__copy            → secondary ghost xsmall icon-only Button
+ *
+ * Motion: none of its own; the copy Button and Tabs carry their standard transitions.
+ */
+
+.sds-code-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--sds-border-thickness-neutral-surface) solid var(--sds-neutral-stroke-default);
+  border-radius: var(--sds-radius-cards-small);
+  background-color: var(--sds-neutral-background-offset);
+  overflow: hidden;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+
+.sds-code-block__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: var(--sds-border-thickness-neutral-divider) solid var(--sds-neutral-stroke-default);
+}
+
+.sds-code-block--header-title .sds-code-block__header {
+  padding: 0.75rem 1rem 0.5rem;
+}
+
+.sds-code-block--header-tabs .sds-code-block__header {
+  padding: 0.25rem 1rem 0;
+}
+
+/* The header draws the divider; the tab indicator sits on it. */
+.sds-code-block__header .sds-tab-list {
+  border-bottom: none;
+}
+
+.sds-code-block__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sds-neutral-content-secondary);
+  /* Inside a right-to-left page the title still starts on the header's start edge. */
+  text-align: start;
+}
+
+.sds-code-block__spacer {
+  flex: 1;
+}
+
+/* ─── Body ───────────────────────────────────────────────────────────────────── */
+
+.sds-code-block__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.sds-code-block__gutter {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  text-align: end;
+  color: var(--sds-neutral-content-subtle);
+  user-select: none;
+}
+
+.sds-code-block__pre {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+  color: var(--sds-neutral-content-primary);
+  border-radius: var(--sds-radius-xsmall);
+  outline: none;
+}
+
+.sds-code-block__pre:focus-visible {
+  box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
+}
+
+.sds-code-block__pre code {
+  font: inherit;
+}
+
+.sds-code-block__copy {
+  flex-shrink: 0;
+}
+
+/* ─── Screen-reader-only status ──────────────────────────────────────────────── */
+
+.sds-code-block__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

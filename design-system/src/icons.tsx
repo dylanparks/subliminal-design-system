@@ -407,3 +407,48 @@ export function GenericFileIcon(props: IconProps) {
     </Icon>
   );
 }
+
+/** North-east arrow — external links. Material Symbols: arrow_outward */
+export function ArrowOutwardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M654-658 263-267q-9 9-21 9t-21-9q-9-9-9-21t9-21l391-391H264q-12.75 0-21.37-8.68-8.63-8.67-8.63-21.5 0-12.82 8.63-21.32 8.62-8.5 21.37-8.5h420q12.75 0 21.38 8.62Q714-742.75 714-730v420q0 12.75-8.68 21.37-8.67 8.63-21.5 8.63-12.82 0-21.32-8.63-8.5-8.62-8.5-21.37v-348Z" />
+    </Icon>
+  );
+}
+
+/** Ascending sort. Material Symbols: arrow_upward */
+export function ArrowUpwardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M450-686 223-459q-9 9-21 9t-21-9q-9-9-9-21t9-21l278-278q5-5 10-7t11-2q6 0 11 2t10 7l278 278q9 9 9 21t-9 21q-9 9-21 9t-21-9L510-686v496q0 13-8.5 21.5T480-160q-13 0-21.5-8.5T450-190v-496Z" />
+    </Icon>
+  );
+}
+
+/** Descending sort. Material Symbols: arrow_downward */
+export function ArrowDownwardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M450-274v-496q0-13 8.5-21.5T480-800q13 0 21.5 8.5T510-770v496l227-227q9-9 21-9t21 9q9 9 9 21t-9 21L501-181q-5 5-10 7t-11 2q-6 0-11-2t-10-7L181-459q-9-9-9-21t9-21q9-9 21-9t21 9l227 227Z" />
+    </Icon>
+  );
+}
+
+/** Sortable column, not sorted yet. Material Symbols: unfold_more */
+export function UnfoldMoreIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="m480-208 114-114q9.13-9 22.07-9 12.93 0 21.93 9.1 9 9.11 9 22 0 12.9-9 21.9L501-141q-5 5-10.13 7-5.14 2-11 2-5.87 0-10.87-2-5-2-10-7L322-278q-9-9.13-9-22.07 0-12.93 9.1-21.93 9.11-9 22-9 12.9 0 21.9 9l114 114Zm0-540L366-634q-9.13 9-22.07 9-12.93 0-21.93-9.1-9-9.11-9-22 0-12.9 9-21.9l137-137q5-5 10.13-7 5.14-2 11-2 5.87 0 10.87 2 5 2 10 7l137 137q9 9.13 9 22.07 0 12.93-9.1 21.93-9.11 9-22 9-12.9 0-21.9-9L480-748Z" />
+    </Icon>
+  );
+}
+
+/** Copy to clipboard. Material Symbols: content_copy */
+export function ContentCopyIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-590q0-12.75 8.68-21.38 8.67-8.62 21.5-8.62 12.82 0 21.32 8.62 8.5 8.63 8.5 21.38v590h470q12.75 0 21.38 8.68 8.62 8.67 8.62 21.5 0 12.82-8.62 21.32Q662.75-80 650-80H180Zm120-180v-560 560Z" />
+    </Icon>
+  );
+}

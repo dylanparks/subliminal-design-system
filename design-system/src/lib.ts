@@ -39,18 +39,24 @@ export * from './components/Inputs/Toggle/Toggle';
 
 // ─── Navigation ─────────────────────────────────────────────────────────────
 export * from './components/Navigation/Breadcrumbs/Breadcrumbs';
+export * from './components/Navigation/Link/Link';
 export * from './components/Navigation/Menu/Menu';
 export * from './components/Navigation/Pagination/Pagination';
+export * from './components/Navigation/SideNav/SideNav';
 export * from './components/Navigation/Tabs/Tabs';
 
 // ─── DataDisplay ────────────────────────────────────────────────────────────
 export * from './components/DataDisplay/Avatar/Avatar';
+export * from './components/DataDisplay/Code/Code';
+export * from './components/DataDisplay/CodeBlock/CodeBlock';
 export * from './components/DataDisplay/ProgressBar/ProgressBar';
 export * from './components/DataDisplay/ProgressCircle/ProgressCircle';
+export * from './components/DataDisplay/Table/Table';
 export * from './components/DataDisplay/Tag/Tag';
 
 // ─── Surfaces ───────────────────────────────────────────────────────────────
 export * from './components/Surfaces/Accordion/Accordion';
+export * from './components/Surfaces/Drawer/Drawer';
 export * from './components/Surfaces/Modal/Modal';
 export * from './components/Surfaces/Notification/Notification';
 export * from './components/Surfaces/Popover/Popover';

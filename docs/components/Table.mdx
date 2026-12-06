@@ -1,0 +1,162 @@
+---
+title: Table
+category: DataDisplay
+sourcePath: design-system/src/components/DataDisplay/Table/Table.tsx
+storiesPath: design-system/src/components/DataDisplay/Table/Table.stories.tsx
+status: stable
+---
+
+# Table
+
+Tabular data built from native table elements, including the props tables in these docs.
+Supports sortable headers, row selection, and text, code, media, status and action cells. It
+renders what you give it: sorting, selection and pagination state live in your code.
+
+## Anatomy
+
+```
+<Table>                        — scroll wrapper (focusable region when it overflows) > <table>
+  caption                      — visible, or screen reader only with hideCaption
+  <TableHead>                  — <thead>
+    <TableRow>
+      <TableSelectAllCell />   — 48px checkbox column
+      <TableHeaderCell />      — <th scope="col">; a button inside when sortable
+  <TableBody>                  — <tbody>
+    <TableRow selected>
+      <TableSelectCell />
+      <TableCell rowHeader />  — <th scope="row">
+      <TableCell type=… />     — <td>
+```
+
+## Props
+
+**`Table`**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | `TableHead` and `TableBody` |
+| `size` | `'medium' \| 'small'` | `'medium'` | Row density |
+| `caption` | `ReactNode` | — | Describes the table and names its scroll region |
+| `hideCaption` | `boolean` | `false` | Caption for screen readers only |
+| `aria-label` | `string` | — | Name when there's no caption |
+| `layout` | `'auto' \| 'fixed'` | `'auto'` | `fixed` sizes columns from header widths (needed for `truncate`) |
+| `className` | `string` | — | Extra class |
+
+**`TableHead` / `TableBody`** — `children`, `className`.
+
+**`TableRow`** — `selected?: boolean`, plus `<tr>` attributes.
+
+**`TableHeaderCell`**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | Column label |
+| `align` | `'start' \| 'end'` | `'start'` | `end` for numbers and actions |
+| `sortDirection` | `'none' \| 'ascending' \| 'descending'` | — | Makes the column sortable; omit for unsortable |
+| `onSort` | `() => void` | — | Activation of a sortable header. Compute the next direction yourself |
+| `width` | `number \| string` | — | Column width |
+| `className` | `string` | — | Extra class |
+
+**`TableCell`**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | Content |
+| `type` | `'text' \| 'code' \| 'media' \| 'status' \| 'actions'` | `'text'` | Cell layout and typography |
+| `align` | `'start' \| 'end'` | `'start'` | Alignment |
+| `meta` | `ReactNode` | — | Quieter second line (text cells) |
+| `icon` | `ReactNode` | — | Leading 20px icon, decorative |
+| `truncate` | `boolean` | `false` | One line with an ellipsis; string content also gets a `title` |
+| `rowHeader` | `boolean` | `false` | Render as `<th scope="row">` |
+| `className` | `string` | — | Extra class |
+
+**`TableSelectCell`** — `checked`, `onChange(checked)`, `label` (required, visually hidden),
+`disabled`.
+
+**`TableSelectAllCell`** — `checked`, `indeterminate`, `onChange(checked)`,
+`label` (default `'Select all rows'`), `disabled`.
+
+## Variants
+
+**Matrix examples:** `size` — `medium`, `small`; `TableCell.type` — 5 values.
+
+**Story-based examples:**
+
+| Story export | Demonstrates |
+|---|---|
+| `PropsTable` | Docs props table: code cells, row headers, column widths |
+| `SortAndSelect` | Sortable headers, row selection, status and action cells (play test) |
+| `WithMedia` | Avatar media cells with meta text |
+| `Truncation` | `layout="fixed"` with truncated cells |
+| `Overflow` | Narrow container: horizontal scroll, focusable region |
+| `RightToLeft` | Alignment and sort icon in right-to-left pages |
+
+## Token dependencies
+
+**Color** — header: `--sds-neutral-background-offset`, `--sds-neutral-content-secondary`
+(`--sds-neutral-content-primary` when sorted); body: `--sds-neutral-background-default`,
+`--sds-neutral-content-primary`, `--sds-neutral-content-tertiary` (meta);
+selected row: `--sds-interactive-secondary-hollow-background-active`;
+borders: `--sds-neutral-stroke-default`.
+
+**Effects** — `--sds-effect-interactive-element-focus-box-shadow` (sort button, scroll region).
+
+**Shape** — `--sds-radius-large` (container), `--sds-radius-xsmall`,
+`--sds-border-thickness-neutral-{surface,divider}`.
+
+**Typography** — `sds-text--subtitle-medium` (caption), `sds-text--subtitle-small` (headers), `sds-text--content-small` (cells),
+`sds-text--content-xsmall` (meta), `sds-text--code-medium` (code cells).
+
+**Motion** — sort colour 120ms ease, off with reduced motion.
+
+## Do / Don't
+
+- ✅ Do name every table with `caption` or `aria-label`.
+- ✅ Do mark the cell that names each row `rowHeader`.
+- ✅ Do give each `TableSelectCell` a specific label ("Select Marcus Lee").
+- ✅ Do use `align="end"` for numbers so digits line up.
+- 🚫 Don't use a Table for layout.
+- 🚫 Don't rely on the `selected` highlight alone — pair it with a select cell.
+
+## Accessibility
+
+- Native `<table>` semantics: screen readers move by row and column and read headers.
+- Sortable headers contain a button; the active column carries `aria-sort`
+  (`ascending`/`descending`). Unsorted sortable columns have no `aria-sort`, as the APG advises.
+- Selection checkboxes use `Checkbox` with hidden labels; select-all exposes the mixed state.
+- When the table overflows, its wrapper becomes a focusable, named `region` so keyboard users can
+  scroll it (WCAG 2.1.1); it isn't a tab stop otherwise.
+- `align` uses `start`/`end`, so columns mirror in right-to-left pages.
+- Target: WCAG 2.2 AA.
+
+## Usage in Figma
+
+`Table`, `Table Header Cell` and `Table Cell` in the Data Display section. Cell `Type` maps to
+`type`, `Size` to `size`, header `Sort` to `sortDirection`, row `Selected` to `selected`.
+Code Connect is not wired up yet.
+
+## Usage in code
+
+```tsx
+import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from 'subliminal-design-system';
+
+<Table caption="Button props" hideCaption>
+  <TableHead>
+    <TableRow>
+      <TableHeaderCell>Prop</TableHeaderCell>
+      <TableHeaderCell>Type</TableHeaderCell>
+    </TableRow>
+  </TableHead>
+  <TableBody>
+    <TableRow>
+      <TableCell type="code" rowHeader>size</TableCell>
+      <TableCell type="code">'small' | 'medium'</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+## Usage with Claude
+
+Invoke `subliminal-skill`. Tell Claude where sort and selection state lives; the Table only
+renders it.

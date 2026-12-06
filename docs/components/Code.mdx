@@ -1,0 +1,73 @@
+---
+title: Code
+category: DataDisplay
+sourcePath: design-system/src/components/DataDisplay/Code/Code.tsx
+storiesPath: design-system/src/components/DataDisplay/CodeBlock/CodeBlock.stories.tsx
+status: stable
+---
+
+# Code
+
+Inline code inside running text: a prop name, value, file name or short expression. For
+multi-line snippets use `CodeBlock`.
+
+## Anatomy
+
+```
+<code dir="ltr" class="sds-code sds-text--code-{size}">children</code>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | The code |
+| `size` | `'medium' \| 'small'` | `'medium'` | `medium` next to 16px copy, `small` next to 14px copy |
+| …rest | `HTMLAttributes<HTMLElement>` | — | Passed to `<code>` |
+
+## Variants
+
+**Matrix examples:** `size` — `medium`, `small` (2 cells).
+
+**Story-based examples:**
+
+| Story export | Demonstrates |
+|---|---|
+| `InlineCode` (in `CodeBlock.stories.tsx`) | `Code` at both sizes inside paragraphs |
+
+## Token dependencies
+
+**Color** — `--sds-neutral-background-offset`, `--sds-neutral-content-primary`,
+`--sds-neutral-stroke-default`.
+
+**Shape** — `--sds-radius-xsmall`, `--sds-border-thickness-neutral-surface`.
+
+**Typography** — `sds-text--code-{medium,small}` (Source Code Pro).
+
+## Do / Don't
+
+- ✅ Do match `size` to the surrounding text.
+- 🚫 Don't use it for multi-line code — use `CodeBlock`.
+- 🚫 Don't use it to style keyboard shortcuts; a `Kbd` component is planned.
+
+## Accessibility
+
+- Native `<code>`. Screen readers read it as text.
+- `dir="ltr"` keeps code left-to-right inside right-to-left pages, so punctuation doesn't flip.
+- Text and background meet WCAG AA contrast in both themes.
+
+## Usage in Figma
+
+`Code` in the Data Display section. `Size` maps to `size`. Code Connect is not wired up yet.
+
+## Usage in code
+
+```tsx
+import { Code } from 'subliminal-design-system';
+
+<p>Set <Code>fillStyle</Code> to <Code>'ghost'</Code>.</p>
+```
+
+## Usage with Claude
+
+Invoke `subliminal-skill`; ask for `Code` for any identifier inside prose in docs pages.

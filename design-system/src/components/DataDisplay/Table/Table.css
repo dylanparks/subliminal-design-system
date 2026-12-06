@@ -1,0 +1,234 @@
+/* Table — Subliminal Design System
+ * DataDisplay/Table
+ *
+ * Tokens: --sds-neutral-background-default/offset, --sds-neutral-stroke-default,
+ *         --sds-neutral-content-primary/secondary/tertiary,
+ *         --sds-interactive-secondary-hollow-background-active (selected row),
+ *         --sds-border-thickness-neutral-surface, --sds-border-thickness-neutral-divider,
+ *         --sds-effect-interactive-element-focus-box-shadow, --sds-radius-large,
+ *         --sds-radius-xsmall
+ * Typography: .sds-text--subtitle-small (header), .sds-text--content-small (cell),
+ *             .sds-text--content-xsmall (meta), .sds-text--code-medium (code cell),
+ *             .sds-text--subtitle-medium (caption)
+ *
+ * Structure:
+ *   .sds-table                  → rounded card and horizontal scroll area
+ *   .sds-table__table           → <table>; --fixed for table-layout: fixed
+ *   .sds-table__caption         → <caption>
+ *   .sds-table__row             → <tr>, divider below; --selected
+ *   .sds-table__header-cell     → <th scope="col">; --sorted
+ *   .sds-table__sort            → sort <button> inside a sortable header
+ *   .sds-table__cell            → <td> (or <th scope="row">); --{type}, --align-{start|end},
+ *                                 --truncate
+ *
+ * Sizes: medium → 12px 16px cell padding; small → 8px 12px.
+ * Motion: sort header colour 120ms ease, as other text-only state changes.
+ */
+
+/* ─── Container ──────────────────────────────────────────────────────────────── */
+
+.sds-table {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border: var(--sds-border-thickness-neutral-surface) solid var(--sds-neutral-stroke-default);
+  border-radius: var(--sds-radius-large);
+  background-color: var(--sds-neutral-background-default);
+  outline: none;
+}
+
+.sds-table:focus-visible {
+  box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
+}
+
+.sds-table__table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--sds-neutral-content-primary);
+}
+
+.sds-table__table--fixed {
+  table-layout: fixed;
+}
+
+.sds-table__caption {
+  padding: 1rem 1rem 0.75rem;
+  color: var(--sds-neutral-content-primary);
+  text-align: start;
+  caption-side: top;
+}
+
+/* ─── Rows ───────────────────────────────────────────────────────────────────── */
+
+/* The row draws the divider so cells of different heights stay aligned (as in Figma). */
+.sds-table__row > * {
+  border-bottom: var(--sds-border-thickness-neutral-divider) solid var(--sds-neutral-stroke-default);
+}
+
+.sds-table__body .sds-table__row:last-child > * {
+  border-bottom: none;
+}
+
+.sds-table__row--selected > * {
+  background-color: var(--sds-interactive-secondary-hollow-background-active);
+}
+
+/* ─── Cells (shared) ─────────────────────────────────────────────────────────── */
+
+.sds-table__header-cell,
+.sds-table__cell {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+  text-align: start;
+  font-weight: inherit;
+}
+
+.sds-table--small .sds-table__header-cell,
+.sds-table--small .sds-table__cell {
+  padding: 0.5rem 0.75rem;
+}
+
+.sds-table__cell--align-end {
+  text-align: end;
+}
+
+/* ─── Header cell ────────────────────────────────────────────────────────────── */
+
+.sds-table__header-cell {
+  background-color: var(--sds-neutral-background-offset);
+  color: var(--sds-neutral-content-secondary);
+  white-space: nowrap;
+}
+
+.sds-table__header-cell--sorted {
+  color: var(--sds-neutral-content-primary);
+}
+
+.sds-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--sds-radius-xsmall);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: color 120ms ease;
+}
+
+.sds-table__sort:hover {
+  color: var(--sds-neutral-content-primary);
+}
+
+.sds-table__sort:focus-visible {
+  box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
+}
+
+.sds-table__sort-icon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* ─── Body cell ──────────────────────────────────────────────────────────────── */
+
+.sds-table__cell-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.sds-table__cell--align-end .sds-table__cell-content {
+  justify-content: flex-end;
+}
+
+.sds-table__cell-icon {
+  display: flex;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.sds-table__cell-icon > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sds-table__cell-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sds-table__cell-primary {
+  color: var(--sds-neutral-content-primary);
+  overflow-wrap: anywhere;
+}
+
+.sds-table__cell--code .sds-table__cell-primary {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.sds-table__cell-meta {
+  color: var(--sds-neutral-content-tertiary);
+}
+
+.sds-table__cell--truncate .sds-table__cell-text {
+  overflow: hidden;
+}
+
+.sds-table__cell--truncate .sds-table__cell-primary,
+.sds-table__cell--truncate .sds-table__cell-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sds-table__cell--actions,
+.sds-table__cell--status {
+  white-space: nowrap;
+}
+
+/* Fixed-width columns from Figma: Selection 48px, Media 64px (including padding). */
+.sds-table__cell--selection {
+  box-sizing: border-box;
+  inline-size: 3rem;
+}
+
+/* The checkbox's label is screen-reader-only, so drop the gap reserved for it. */
+.sds-table__cell--selection .sds-checkbox {
+  gap: 0;
+}
+
+.sds-table__cell--selection .sds-checkbox__indicator-wrap {
+  height: auto;
+}
+
+.sds-table__cell--media {
+  box-sizing: border-box;
+  inline-size: 4rem;
+}
+
+/* ─── Screen-reader-only text ────────────────────────────────────────────────── */
+
+.sds-table__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sds-table__sort {
+    transition: none;
+  }
+}
