@@ -359,6 +359,7 @@ export function Combobox({
       )}
 
       {/* ── Input wrapper (the visible field box) ─────────────────────────── */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut: clicking the field's padding focuses the input, which keyboard users reach directly */}
       <div
         ref={wrapperRef}
         className="sds-combobox__wrapper"
@@ -448,6 +449,7 @@ export function Combobox({
             </div>
           ) : (
             filteredOptions.map((option, index) => (
+              // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- active-descendant listbox: focus stays on the input, which handles the arrow keys and Enter
               <div
                 key={option.value}
                 id={`${listboxId}-${option.value}`}

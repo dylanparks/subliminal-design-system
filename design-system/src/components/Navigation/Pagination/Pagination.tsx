@@ -166,6 +166,7 @@ export function Pagination({
 
       {/* ── Default: numbered tabs ──────────────────────────────────── */}
       {variant === 'default' && (
+        // eslint-disable-next-line jsx-a11y/no-redundant-roles -- restores the list semantics Safari drops from lists styled with list-style: none
         <ol ref={listRef} className="sds-pagination__list" role="list">
           <span className="sds-pagination__indicator" aria-hidden="true" />
           {getPageItems(count, currentPage, siblingCount, boundaryCount).map((item, idx) => {

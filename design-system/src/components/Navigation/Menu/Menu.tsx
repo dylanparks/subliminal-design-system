@@ -56,6 +56,11 @@ export interface MenuProps {
   /** ID of a visible element that names this menu */
   'aria-labelledby'?: string;
   /**
+   * ID for the menu list, so the control that opens it can point at it with `aria-controls`.
+   * Generated when omitted.
+   */
+  id?: string;
+  /**
    * Maximum height in px before the list becomes scrollable.
    * @default 360
    */
@@ -193,6 +198,7 @@ export function Menu({
   className,
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
+  id,
   maxHeight = 360,
   width,
 }: MenuProps) {
@@ -200,7 +206,8 @@ export function Menu({
   // listRef → inner <ul> (used for scroll tracking and focus queries)
   const menuRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const menuId  = useId();
+  const generatedId = useId();
+  const menuId  = id ?? generatedId;
 
   const [coords,    setCoords]    = useState<MenuCoords>({ top: 0, left: 0 });
   const [ready,     setReady]     = useState(false);
@@ -527,6 +534,7 @@ export function MenuItem({
   }
 
   return (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- role is menuitem, menuitemradio or menuitemcheckbox (set at runtime), all interactive
     <li
       role={role}
       // aria-checked communicates selection to screen readers for radio/checkbox roles

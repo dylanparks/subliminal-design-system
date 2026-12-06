@@ -103,6 +103,7 @@ export function Modal({
   ].filter(Boolean).join(' ');
 
   return (
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- clicks on the ::backdrop land on the <dialog> and close it; Escape closes it through onCancel
     <dialog
       ref={dialogRef}
       id={id}

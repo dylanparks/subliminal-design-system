@@ -77,6 +77,7 @@ export function SelectField({
   // ── IDs ────────────────────────────────────────────────────────────────────
   const fieldId   = useId();
   const supportId = `${fieldId}-support`;
+  const menuId    = `${fieldId}-menu`;
 
   // ── Refs ───────────────────────────────────────────────────────────────────
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -183,6 +184,7 @@ export function SelectField({
         role="combobox"
         aria-expanded={isMenuOpen}
         aria-haspopup="menu"
+        aria-controls={isMenuOpen ? menuId : undefined}
         aria-label={ariaLabel ?? label}
         aria-invalid={showError ? true : undefined}
         aria-describedby={showSupport ? supportId : undefined}
@@ -212,6 +214,7 @@ export function SelectField({
 
       {/* ── Dropdown menu ─────────────────────────────────────────────────── */}
       <Menu
+        id={menuId}
         open={isMenuOpen}
         anchorEl={triggerRef.current}
         onClose={handleMenuClose}

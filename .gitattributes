@@ -1,0 +1,10 @@
+# Check out text files with LF on every OS, matching .editorconfig and Prettier.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.zip binary

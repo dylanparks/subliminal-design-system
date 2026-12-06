@@ -386,6 +386,7 @@ export function PhoneField({
 
       {/* ── Country menu ─────────────────────────────────────────────────── */}
       <Menu
+        id={`${fieldId}-menu`}
         open={isMenuOpen}
         anchorEl={wrapperRef.current}
         onClose={handleMenuClose}

@@ -6,6 +6,19 @@
     "site"
   ],
   "scripts": {
-    "build:site": "npm run build:lib --workspace=design-system && npm run build --workspace=site"
+    "build:site": "npm run build:lib --workspace=design-system && npm run build --workspace=site",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript-eslint": "^8.74.0"
   }
 }

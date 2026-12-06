@@ -403,7 +403,8 @@ export function TimePicker({
   // ── Save + restore focus on close ─────────────────────────────────────────
   useEffect(() => {
     if (!isOpen) return;
-    return () => { triggerRef.current?.focus(); };
+    const trigger = triggerRef.current;
+    return () => { trigger?.focus(); };
   }, [isOpen]);
 
   // ── Announcement helper ───────────────────────────────────────────────────
@@ -468,7 +469,7 @@ export function TimePicker({
         return;
       }
 
-      let direction: 1 | -1 | null = null;
+      let direction: 1 | -1;
       if      (e.key === 'ArrowDown') { e.preventDefault(); direction =  1; }
       else if (e.key === 'ArrowUp')   { e.preventDefault(); direction = -1; }
       else return;
@@ -573,6 +574,7 @@ export function TimePicker({
 
       {/* ── Wrapper + trigger ──────────────────────────────────────────────── */}
       <div ref={wrapperRef} className="sds-timepicker__wrapper">
+        {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props -- the trigger is the field's only control, so it carries the error state; the message is also linked through aria-describedby */}
         <button
           ref={triggerRef}
           type="button"
@@ -614,7 +616,11 @@ export function TimePicker({
         <span
           className="sds-timepicker__icon"
           aria-hidden="true"
-          onClick={() => { if (!disabled) isOpen ? closePopover() : openPopover(); }}
+          onClick={() => {
+            if (disabled) return;
+            if (isOpen) closePopover();
+            else openPopover();
+          }}
         >
           <ClockIcon size={20} />
         </span>
@@ -630,6 +636,7 @@ export function TimePicker({
             aria-hidden="true"
           />
 
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the dialog handles Escape and keeps Tab inside its own controls */}
           <div
             ref={popoverRef}
             role="dialog"
@@ -661,6 +668,7 @@ export function TimePicker({
                 </div>
               )}
               <div className="sds-timepicker__column-body">
+                {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabindex: the selected option is the tab stop, not the listbox */}
                 <div
                   ref={hourListRef}
                   className="sds-timepicker__column-list"
@@ -738,6 +746,7 @@ export function TimePicker({
                     </div>
                   )}
                   <div className="sds-timepicker__column-body">
+                    {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabindex: the selected option is the tab stop, not the listbox */}
                     <div
                       ref={minuteListRef}
                       className="sds-timepicker__column-list"
@@ -817,6 +826,7 @@ export function TimePicker({
                     </div>
                   )}
                   <div className="sds-timepicker__column-body">
+                    {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabindex: the selected option is the tab stop, not the listbox */}
                     <div
                       ref={secondListRef}
                       className="sds-timepicker__column-list"
@@ -899,6 +909,7 @@ export function TimePicker({
                     </div>
                   )}
                   <div className="sds-timepicker__column-body">
+                    {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabindex: the selected option is the tab stop, not the listbox */}
                     <div
                       ref={periodListRef}
                       className="sds-timepicker__column-list"

@@ -142,6 +142,7 @@ export function TabList({
   }
 
   return (
+    // eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabindex: the selected tab is the tab stop, not the tablist
     <div
       ref={ref}
       role="tablist"
