@@ -33,7 +33,7 @@ export function readTextStyles(dir) {
   let json;
   try { json = JSON.parse(readFileSync(file, 'utf8')); } catch (err) {
     if (err.code === 'ENOENT') return null;
-    throw new Error(`${TEXT_STYLES_FILE} isn't valid JSON: ${err.message}`);
+    throw new Error(`${TEXT_STYLES_FILE} isn't valid JSON: ${err.message}`, { cause: err });
   }
   const styles = new Map();
   for (const { path, token } of leaves(json)) {

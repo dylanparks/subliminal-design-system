@@ -126,11 +126,8 @@ export const Action: StoryObj<ActionArgs> = {
     },
   },
   render: ({ showIcons, suffixType, showDisabled, ...menuArgs }) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [open, setOpen] = useState(false);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [last, setLast] = useState<string | null>(null);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const anchorRef       = useRef<HTMLButtonElement>(null);
 
     return (
@@ -189,11 +186,8 @@ export const SingleSelect: StoryObj<DefaultArgs> = {
   },
   parameters: { chromatic: { delay: 300 } },
   render: ({ showIcons, suffixType, showDisabled, ...menuArgs }) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [open, setOpen]     = useState(false);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [active, setActive] = useState<string | null>(null);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const anchorRef           = useRef<HTMLButtonElement>(null);
 
     return (
@@ -258,17 +252,15 @@ export const MultiSelect: StoryObj<MultiSelectArgs> = {
   },
   parameters: { chromatic: { delay: 300 } },
   render: ({ showIcons, suffixType, showDisabled, ...menuArgs }) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [open, setOpen]         = useState(false);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [selected, setSelected] = useState<Set<string>>(new Set(['favourites']));
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const anchorRef               = useRef<HTMLButtonElement>(null);
 
     function toggle(id: string) {
       setSelected(prev => {
         const next = new Set(prev);
-        next.has(id) ? next.delete(id) : next.add(id);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
         return next;
       });
     }
@@ -338,11 +330,8 @@ export const Configure: StoryObj<ConfigureArgs> = {
   },
   parameters: { chromatic: { delay: 300 } },
   render: ({ showIcons, suffixType, showDisabled, showToggles, ...menuArgs }) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [open, setOpen] = useState(false);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const anchorRef       = useRef<HTMLButtonElement>(null);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [items, setItems] = useState([
       { id: 'diamonds',   label: 'Diamonds',   icon: <CircleIcon />,  enabled: true  },
       { id: 'favourites', label: 'Favourites', icon: <CircleIcon />,     enabled: true  },
@@ -350,7 +339,6 @@ export const Configure: StoryObj<ConfigureArgs> = {
       { id: 'messages',   label: 'Messages',   icon: <CircleIcon />,  enabled: true  },
     ]);
 
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const dragId = useRef<string | null>(null);
 
     function toggleItem(id: string) {
@@ -432,13 +420,9 @@ export const ConfigureNoToggles: StoryObj<typeof Menu> = {
   },
   parameters: { chromatic: { delay: 300 } },
   render: (args) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [open, setOpen] = useState(false);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const anchorRef       = useRef<HTMLButtonElement>(null);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [items, setItems] = useState(['First column', 'Second column', 'Third column']);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const dragLabel = useRef<string | null>(null);
 
     function handleDrop(targetLabel: string, e: React.DragEvent<HTMLLIElement>) {
@@ -499,11 +483,8 @@ export const LongList: StoryObj<typeof Menu> = {
   },
   parameters: { chromatic: { delay: 300 } },
   render: (args) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [open, setOpen]     = useState(false);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [active, setActive] = useState<string | null>(null);
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const anchorRef           = useRef<HTMLButtonElement>(null);
 
     const items = Array.from({ length: 16 }, (_, i) => `Option ${i + 1}`);

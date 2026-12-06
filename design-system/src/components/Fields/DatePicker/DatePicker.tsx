@@ -428,7 +428,6 @@ export function DatePicker({
     popoverRef.current.querySelector<HTMLElement>(
       '.sds-datepicker__day-btn[tabindex="0"], .sds-datepicker__grid-btn[tabindex="0"]'
     )?.focus();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusedDate, isOpen]);
 
   // ── Close on outside pointerdown / resize ────────────────────────────────
@@ -445,7 +444,6 @@ export function DatePicker({
     return () => {
       document.removeEventListener('pointerdown', onPointerDown);
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   // ── Selection handlers ────────────────────────────────────────────────────
@@ -797,7 +795,11 @@ export function DatePicker({
         <span
           className="sds-datepicker__icon"
           aria-hidden="true"
-          onClick={() => { if (!disabled) isOpen ? closePopover() : openPopover(); }}
+          onClick={() => {
+            if (disabled) return;
+            if (isOpen) closePopover();
+            else openPopover();
+          }}
         >
           <CalendarIcon size={20} />
         </span>
@@ -806,6 +808,7 @@ export function DatePicker({
       {isOpen && createPortal(
         <>
           <div className="sds-datepicker__backdrop" onClick={closePopover} aria-hidden="true" />
+          {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the dialog handles Escape and keeps Tab inside its own controls */}
           <div
             ref={popoverRef}
             role="dialog"

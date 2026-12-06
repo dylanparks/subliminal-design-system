@@ -99,6 +99,7 @@ export function RatingInput({
         </span>
       )}
 
+      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- the native radio inputs inside the group are the focus targets */}
       <div
         className={[
           'sds-rating-input__stars',
@@ -116,6 +117,7 @@ export function RatingInput({
           const inputId  = `${uid}-star-${star}`;
 
           return (
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- mousedown only marks a pointer click so :focus-visible stays off; the radio inside handles the keyboard
             <label
               key={star}
               htmlFor={inputId}

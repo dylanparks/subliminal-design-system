@@ -175,6 +175,7 @@ export function FileUpload({
 
   return (
     <div className={['sds-file-upload', `sds-file-upload--${size}`, disabled && 'sds-file-upload--disabled'].filter(Boolean).join(' ')}>
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut: the zone's Upload button is the keyboard path to the same file picker */}
       <div
         className={zoneClasses}
         aria-disabled={disabled}

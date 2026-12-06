@@ -174,7 +174,7 @@ export function buildColorLayer(dir) {
       const alias = composed ? composed.colorArg.alias : ext['com.figma.aliasData'];
 
       // Resolve the variable this token is built on.
-      let base = null;
+      let base;
       if (alias && alias.targetVariableSetName === BRAND_COLLECTION) {
         const b = brand.get(alias.targetVariableName);
         if (!b) { errors.push(`${where}: points at ${BRAND_COLLECTION}/${alias.targetVariableName}, which isn't an opaque Brand colour in this export`); continue; }

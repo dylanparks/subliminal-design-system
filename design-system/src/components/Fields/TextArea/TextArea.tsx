@@ -213,7 +213,7 @@ export function TextArea({
   return (
     <div className={rootClasses}>
 
-      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events -- mouse shortcut: clicking the field's padding focuses the input, which keyboard users reach directly */}
       <div
         className="sds-text-area__wrapper"
         onClick={!disabled ? () => textareaRef.current?.focus() : undefined}

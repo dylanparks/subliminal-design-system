@@ -318,7 +318,7 @@ export function SearchField({
       */}
       <div className="sds-search-field__anchor">
 
-        {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+        {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events -- mouse shortcut: clicking the field's padding focuses the input, which keyboard users reach directly */}
         <div
           className="sds-search-field__wrapper"
           onClick={!disabled ? () => inputRef.current?.focus() : undefined}
@@ -419,6 +419,7 @@ export function SearchField({
             hidden={!isListOpen}
           >
             {isListOpen && suggestions.map((suggestion, index) => (
+              // eslint-disable-next-line jsx-a11y/click-events-have-key-events -- active-descendant listbox: focus stays on the input, which handles the arrow keys and Enter
               <li
                 key={suggestion}
                 id={`${listboxId}-option-${index}`}

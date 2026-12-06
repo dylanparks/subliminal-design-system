@@ -154,6 +154,7 @@ export function Radio({
     .join(' ');
 
   return (
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- mousedown only marks a pointer click so :focus-visible stays off; the input inside handles the keyboard
     <label
       ref={labelRef}
       className={rootClasses}

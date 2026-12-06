@@ -85,7 +85,6 @@ export const Standard: Story = {};
 
 export const Autocomplete: Story = {
   render: (args) => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const [value, setValue] = useState('');
 
     const suggestions = value.length > 0

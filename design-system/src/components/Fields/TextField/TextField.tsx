@@ -239,7 +239,7 @@ export function TextField({
       {/* Visible box — onClick focuses the input when clicking the empty area of the
           wrapper (i.e. not directly on the label or the input itself). This is the
           safety net for the max-height:0 hidden-input state used on huge/large. */}
-      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events -- mouse shortcut: clicking the field's padding focuses the input, which keyboard users reach directly */}
       <div
         className="sds-text-field__wrapper"
         onClick={!disabled ? () => inputRef.current?.focus() : undefined}
