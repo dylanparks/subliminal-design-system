@@ -2,11 +2,11 @@
 # Minor and patch updates are grouped; major updates come one at a time.
 version: 2
 updates:
+  # npm workspaces: the root package-lock.json covers design-system/ and site/, so only the root
+  # is listed. Listing the workspace folders too makes Dependabot open a second, lockfile-less copy
+  # of every bump.
   - package-ecosystem: npm
-    directories:
-      - '/'
-      - '/design-system'
-      - '/site'
+    directory: '/'
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
