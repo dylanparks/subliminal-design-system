@@ -15,8 +15,7 @@ All notable changes to the Subliminal Design System are documented here.
   20×15px slot; return `null` to show no flag for a country. `renderFlag` receives
   `{ country, flagpackCode, size, width, height }`. New exports: the `Country`,
   `PhoneFieldFlagProps` and `PhoneFieldFlagSize` types.
-- The package drops from ~1,050 files (1.5 MB) to a handful, and `react-flagpack/dist/style.css`
-  is no longer in `style.css`.
+- `react-flagpack/dist/style.css` is no longer in `style.css`.
 
 #### npm package
 - Ready to publish: no longer `private`, with its own README and LICENSE, `homepage`, `bugs`,
@@ -34,6 +33,16 @@ All notable changes to the Subliminal Design System are documented here.
   the app's own React. Subpaths of every dependency are now external.
 - The bundle starts with `'use client'`, so the components can be imported from React Server
   Components (Next.js App Router).
+- Typings are one bundled `dist/index.d.ts`. vite-plugin-dts 5 renamed `rollupTypes` to
+  `bundleTypes` and ignored the old name, so `dist` shipped one `.d.ts` per source file, re-exported
+  through extensionless relative paths that `moduleResolution: "node16"`/`"nodenext"` can't
+  resolve. API Extractor (which bundling needs) is now a devDependency.
+- The package drops from 1,055 files (1.5 MB) to 14 (263 kB).
+
+### Added
+
+- **CI workflow** (`.github/workflows/ci.yml`) on every pull request and push to `main`: typechecks
+  the Vite configs, runs the unit tests, builds the library and checks the package contents.
 
 #### Disabled cursor on FileUpload, ButtonGroup, Tabs, Accordion and Menu
 - Disabled FileUpload zones, ButtonGroup items, Tabs, Accordion triggers and Menu items now show the

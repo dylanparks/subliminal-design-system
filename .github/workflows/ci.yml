@@ -1,0 +1,66 @@
+name: CI
+
+# Least privilege: this workflow only reads the repository.
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - main
+  # Every pull request, whatever its base branch (stacked PRs included).
+  pull_request:
+
+# A new push to a pull request cancels the run still going for its previous commit.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: design-system
+
+jobs:
+  test-and-build:
+    name: Unit tests and library build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          # npm workspaces: the root package-lock.json is the only lockfile.
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        working-directory: .
+        run: npm ci --legacy-peer-deps
+
+      # The Vite configs (dev server and library build). Catches plugin options that no longer
+      # exist, which Vite plugins otherwise ignore silently.
+      - name: Typecheck build config
+        run: npx tsc -p tsconfig.node.json --noEmit
+
+      - name: Unit tests
+        run: npx vitest run --project unit
+
+      - name: Build library
+        run: npm run build:lib
+
+      # Fails if the files the package exports are missing from dist, or the build regresses on
+      # the things consumers depend on: a single bundled index.d.ts, 'use client', and React's
+      # JSX runtime coming from the app instead of being bundled.
+      - name: Check package contents
+        run: |
+          for f in dist/index.js dist/index.d.ts dist/style.css dist/tokens.css dist/typography.css dist/fonts.css README.md LICENSE; do
+            test -f "$f" || { echo "::error::missing $f"; exit 1; }
+          done
+          head -c 20 dist/index.js | grep -q "use client" || { echo "::error::dist/index.js does not start with 'use client'"; exit 1; }
+          grep -q 'from "react/jsx-runtime"' dist/index.js || { echo "::error::react/jsx-runtime is bundled instead of imported"; exit 1; }
+          if grep -qE "from ['\"]\./" dist/index.d.ts; then echo "::error::dist/index.d.ts is not bundled (relative imports)"; exit 1; fi
+          npm pack --dry-run

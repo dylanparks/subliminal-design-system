@@ -30,7 +30,9 @@ export default defineConfig({
         'src/tokens/generated/tokens.ts',
       ],
       exclude: ['**/*.stories.tsx', '**/*.test.tsx'],
-      rollupTypes: true,
+      // One self-contained dist/index.d.ts (needs @microsoft/api-extractor). v5 renamed this from
+      // rollupTypes, which it now ignores without a warning.
+      bundleTypes: true,
       insertTypesEntry: true,
     }),
   ],
