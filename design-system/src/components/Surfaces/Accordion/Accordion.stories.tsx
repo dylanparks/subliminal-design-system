@@ -26,24 +26,26 @@ export const Default: Story = {
   name: 'Default / Small',
   args: { size: 'small', multiple: false },
   render: (args) => (
-    <Accordion {...args} defaultValue="item-1" style={{ maxWidth: 540 }}>
-      <AccordionItem value="item-1">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-2">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-3">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-4" disabled>
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-    </Accordion>
+    <div style={{ maxWidth: 540 }}>
+      <Accordion {...args} defaultValue="item-1">
+        <AccordionItem value="item-1">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-2">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-3">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-4" disabled>
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+      </Accordion>
+    </div>
   ),
 };
 
@@ -53,24 +55,26 @@ export const Large: Story = {
   name: 'Default / Large',
   args: { size: 'medium', multiple: false },
   render: (args) => (
-    <Accordion {...args} defaultValue="item-1" style={{ maxWidth: 682 }}>
-      <AccordionItem value="item-1">
-        <AccordionTrigger icon={<CircleIcon size={20} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-2">
-        <AccordionTrigger icon={<CircleIcon size={20} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-3">
-        <AccordionTrigger icon={<CircleIcon size={20} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-4" disabled>
-        <AccordionTrigger icon={<CircleIcon size={20} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-    </Accordion>
+    <div style={{ maxWidth: 682 }}>
+      <Accordion {...args} defaultValue="item-1">
+        <AccordionItem value="item-1">
+          <AccordionTrigger icon={<CircleIcon size={20} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-2">
+          <AccordionTrigger icon={<CircleIcon size={20} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-3">
+          <AccordionTrigger icon={<CircleIcon size={20} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-4" disabled>
+          <AccordionTrigger icon={<CircleIcon size={20} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+      </Accordion>
+    </div>
   ),
 };
 
@@ -79,20 +83,22 @@ export const Large: Story = {
 export const Multiple: Story = {
   name: 'Multiple open',
   render: () => (
-    <Accordion multiple defaultValue={['item-1', 'item-2']} style={{ maxWidth: 540 }}>
-      <AccordionItem value="item-1">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Shipping policy</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-2">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Return policy</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-3">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Payment methods</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-    </Accordion>
+    <div style={{ maxWidth: 540 }}>
+      <Accordion multiple defaultValue={['item-1', 'item-2']}>
+        <AccordionItem value="item-1">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Shipping policy</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-2">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Return policy</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-3">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Payment methods</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+      </Accordion>
+    </div>
   ),
 };
 
@@ -101,20 +107,22 @@ export const Multiple: Story = {
 export const NoIcon: Story = {
   name: 'No icon',
   render: () => (
-    <Accordion style={{ maxWidth: 540 }}>
-      <AccordionItem value="item-1">
-        <AccordionTrigger>What is a design system?</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-2">
-        <AccordionTrigger>How do I get started?</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-3">
-        <AccordionTrigger>Can I customise the components?</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-    </Accordion>
+    <div style={{ maxWidth: 540 }}>
+      <Accordion>
+        <AccordionItem value="item-1">
+          <AccordionTrigger>What is a design system?</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-2">
+          <AccordionTrigger>How do I get started?</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-3">
+          <AccordionTrigger>Can I customise the components?</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+      </Accordion>
+    </div>
   ),
 };
 
@@ -129,20 +137,22 @@ export const Controlled: Story = {
         <p style={{ fontSize: 13, color: 'var(--sds-neutral-content-secondary)', margin: 0 }}>
           Open: {open.join(', ') || '(none)'}
         </p>
-        <Accordion value={open} onChange={setOpen} style={{ maxWidth: 540 }}>
-          <AccordionItem value="item-1">
-            <AccordionTrigger icon={<CircleIcon size={16} />}>First item</AccordionTrigger>
-            <AccordionPanel>{BODY}</AccordionPanel>
-          </AccordionItem>
-          <AccordionItem value="item-2">
-            <AccordionTrigger icon={<CircleIcon size={16} />}>Second item</AccordionTrigger>
-            <AccordionPanel>{BODY}</AccordionPanel>
-          </AccordionItem>
-          <AccordionItem value="item-3">
-            <AccordionTrigger icon={<CircleIcon size={16} />}>Third item</AccordionTrigger>
-            <AccordionPanel>{BODY}</AccordionPanel>
-          </AccordionItem>
-        </Accordion>
+        <div style={{ maxWidth: 540 }}>
+          <Accordion value={open} onChange={setOpen}>
+            <AccordionItem value="item-1">
+              <AccordionTrigger icon={<CircleIcon size={16} />}>First item</AccordionTrigger>
+              <AccordionPanel>{BODY}</AccordionPanel>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+              <AccordionTrigger icon={<CircleIcon size={16} />}>Second item</AccordionTrigger>
+              <AccordionPanel>{BODY}</AccordionPanel>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+              <AccordionTrigger icon={<CircleIcon size={16} />}>Third item</AccordionTrigger>
+              <AccordionPanel>{BODY}</AccordionPanel>
+            </AccordionItem>
+          </Accordion>
+        </div>
       </div>
     );
   },
@@ -153,33 +163,35 @@ export const Controlled: Story = {
 export const RichTitle: Story = {
   name: 'Rich title content',
   render: () => (
-    <Accordion style={{ maxWidth: 540 }}>
-      <AccordionItem value="item-1">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>
-          Billing{' '}
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              padding: '1px 6px',
-              borderRadius: 99,
-              fontSize: 11,
-              fontWeight: 600,
-              background: 'var(--sds-interactive-secondary-hollow-background-inactive-hover)',
-              color: 'var(--sds-interactive-secondary-hollow-content-default)',
-              marginInlineStart: 6,
-            }}
-          >
-            New
-          </span>
-        </AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-2">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Account settings</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-    </Accordion>
+    <div style={{ maxWidth: 540 }}>
+      <Accordion>
+        <AccordionItem value="item-1">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>
+            Billing{' '}
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '1px 6px',
+                borderRadius: 99,
+                fontSize: 11,
+                fontWeight: 600,
+                background: 'var(--sds-interactive-secondary-hollow-background-inactive-hover)',
+                color: 'var(--sds-interactive-secondary-hollow-content-default)',
+                marginInlineStart: 6,
+              }}
+            >
+              New
+            </span>
+          </AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-2">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Account settings</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+      </Accordion>
+    </div>
   ),
 };
 
@@ -189,19 +201,21 @@ export const Playground: Story = {
   name: 'Playground',
   args: { size: 'small', multiple: false },
   render: (args) => (
-    <Accordion {...args} defaultValue="item-1" style={{ maxWidth: 540 }}>
-      <AccordionItem value="item-1">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-2">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-      <AccordionItem value="item-3">
-        <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
-        <AccordionPanel>{BODY}</AccordionPanel>
-      </AccordionItem>
-    </Accordion>
+    <div style={{ maxWidth: 540 }}>
+      <Accordion {...args} defaultValue="item-1">
+        <AccordionItem value="item-1">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-2">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+        <AccordionItem value="item-3">
+          <AccordionTrigger icon={<CircleIcon size={16} />}>Accordion Title</AccordionTrigger>
+          <AccordionPanel>{BODY}</AccordionPanel>
+        </AccordionItem>
+      </Accordion>
+    </div>
   ),
 };

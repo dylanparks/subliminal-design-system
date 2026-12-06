@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { FileUpload } from './FileUpload';
 import { FileUploadItem } from './FileUploadItem';
+import type { FileUploadProps } from './FileUpload';
 import type { FileStatus } from './FileUpload.types';
 
 const meta: Meta<typeof FileUpload> = {
@@ -187,7 +188,7 @@ export const FullFlow: Story = {
     };
 
     const handleDropRejected = (
-      rejections: Parameters<NonNullable<typeof meta.args.onDropRejected>>[0],
+      rejections: Parameters<NonNullable<FileUploadProps['onDropRejected']>>[0],
     ) => {
       const rejected: ManagedFile[] = rejections.map(({ file, errors }) => ({
         file,

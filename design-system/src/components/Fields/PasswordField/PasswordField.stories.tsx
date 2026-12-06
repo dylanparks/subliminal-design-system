@@ -38,12 +38,6 @@ type Story = StoryObj<typeof PasswordField>;
 
 export const Default: Story = {};
 
-export const CharacterLimit: Story = {
-  args: {
-    maxLength: 50,
-  },
-};
-
 export const Error: Story = {
   args: {
     defaultValue: 'wrongpassword',

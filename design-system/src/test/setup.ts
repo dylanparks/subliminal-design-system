@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 
 // jsdom does not implement Element.prototype.scrollIntoView (it does no layout),
 // but SearchField, Combobox and TimePicker call it to keep the active option
