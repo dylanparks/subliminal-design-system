@@ -76,8 +76,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--sds-size-custom-rating-star);
-  height: var(--sds-size-custom-rating-star);
+  width: var(--sds-component-ratings-input-size-star);
+  height: var(--sds-component-ratings-input-size-star);
   border-radius: var(--sds-radius-round, 999px);
   color: var(--sds-interactive-secondary-hollow-stroke-inactive-default);
   transition:

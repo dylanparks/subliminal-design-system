@@ -36,8 +36,8 @@
   border-radius: var(--sds-radius-xxsmall);
 
   /* Large size (default) */
-  width: var(--sds-size-custom-checkbox-large);
-  height: var(--sds-size-custom-checkbox-large);
+  width: var(--sds-component-checkbox-size-indicator-large);
+  height: var(--sds-component-checkbox-size-indicator-large);
 
   /* Unchecked: hollow — white fill, subtle stroke */
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-default);
@@ -63,8 +63,8 @@
 /* ─── Medium size ────────────────────────────────────────────────────────────── */
 
 .sds-checkbox-indicator--medium {
-  width: var(--sds-size-custom-checkbox-medium);
-  height: var(--sds-size-custom-checkbox-medium);
+  width: var(--sds-component-checkbox-size-indicator-medium);
+  height: var(--sds-component-checkbox-size-indicator-medium);
 }
 
 /* ─── Checked ────────────────────────────────────────────────────────────────── */

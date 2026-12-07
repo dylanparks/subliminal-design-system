@@ -1,9 +1,12 @@
 /* Table — Subliminal Design System
  * DataDisplay/Table
  *
- * Tokens: --sds-neutral-background-default/offset, --sds-neutral-stroke-default,
- *         --sds-neutral-content-primary/secondary/tertiary,
- *         --sds-interactive-secondary-hollow-background-active (selected row),
+ * Tokens: the Table component tokens, as Figma binds them —
+ *           --sds-component-table-background, -divider, -header-background, -header-foreground,
+ *           -header-foreground-active (sorted column), -header-sort-indicator-subtle (unsorted
+ *           icon), -selected-background, -selected-foreground
+ *         (a theme restyles tables alone with --sds-brand-component-table-<light|dark>-*);
+ *         --sds-neutral-stroke-default (card border), --sds-neutral-content-primary/tertiary,
  *         --sds-border-thickness-neutral-surface, --sds-border-thickness-neutral-divider,
  *         --sds-effect-interactive-element-focus-box-shadow, --sds-radius-large,
  *         --sds-radius-xsmall
@@ -34,7 +37,7 @@
   overflow: hidden;
   border: var(--sds-border-thickness-neutral-surface) solid var(--sds-neutral-stroke-default);
   border-radius: var(--sds-radius-large);
-  background-color: var(--sds-neutral-background-default);
+  background-color: var(--sds-component-table-background);
 }
 
 .sds-table__table {
@@ -59,7 +62,8 @@
 
 /* The row draws the divider so cells of different heights stay aligned (as in Figma). */
 .sds-table__row > * {
-  border-bottom: var(--sds-border-thickness-neutral-divider) solid var(--sds-neutral-stroke-default);
+  border-bottom: var(--sds-border-thickness-neutral-divider) solid
+    var(--sds-component-table-divider);
 }
 
 .sds-table__body .sds-table__row:last-child > * {
@@ -67,7 +71,11 @@
 }
 
 .sds-table__row--selected > * {
-  background-color: var(--sds-interactive-secondary-hollow-background-active);
+  background-color: var(--sds-component-table-selected-background);
+}
+
+.sds-table__row--selected .sds-table__cell-primary {
+  color: var(--sds-component-table-selected-foreground);
 }
 
 /* ─── Cells (shared) ─────────────────────────────────────────────────────────── */
@@ -92,13 +100,13 @@
 /* ─── Header cell ────────────────────────────────────────────────────────────── */
 
 .sds-table__header-cell {
-  background-color: var(--sds-neutral-background-offset);
-  color: var(--sds-neutral-content-secondary);
+  background-color: var(--sds-component-table-header-background);
+  color: var(--sds-component-table-header-foreground);
   white-space: nowrap;
 }
 
 .sds-table__header-cell--sorted {
-  color: var(--sds-neutral-content-primary);
+  color: var(--sds-component-table-header-foreground-active);
 }
 
 .sds-table__sort {
@@ -117,7 +125,7 @@
 }
 
 .sds-table__sort:hover {
-  color: var(--sds-neutral-content-primary);
+  color: var(--sds-component-table-header-foreground-active);
 }
 
 .sds-table__sort:focus-visible {
@@ -127,6 +135,11 @@
 .sds-table__sort-icon {
   display: flex;
   flex-shrink: 0;
+}
+
+/* A sortable column that isn't sorted shows a subtler icon. */
+.sds-table__header-cell:not(.sds-table__header-cell--sorted) .sds-table__sort-icon {
+  color: var(--sds-component-table-header-sort-indicator-subtle);
 }
 
 /* ─── Body cell ──────────────────────────────────────────────────────────────── */

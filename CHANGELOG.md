@@ -8,6 +8,21 @@ All notable changes to the Subliminal Design System are documented here.
 
 ### Added
 
+#### Component tokens: SideNav and Table
+- New Figma `Component/*` tokens style larger components directly. SideNav reads
+  `--sds-component-sidebar-*` (background, stroke, group title, and inactive and selected item
+  colours with their hover states), and Table reads `--sds-component-table-*` (background,
+  dividers, header background and text, sorted header, unsorted sort icon, selected row). The
+  selected SideNav item now has its own hover state, as in Figma.
+- Each follows the Brand palette, and a theme can restyle one component alone through its Brand
+  hooks, `--sds-brand-component-<name>-<light|dark>-*` (also in `brandTokens.component`). They're
+  unset by default; unset, each falls back to Figma's formula.
+- The token build reads Brand `Component/<Name>/Colors/<Light|Dark>/…`: each must come from the same
+  palette, alone or with an opacity, and have its counterpart in the other palette, or the build
+  fails.
+- Table's background is now `--sds-component-table-background`, transparent in Figma, so a table
+  shows the surface it sits on (it was `--sds-neutral-background-default`).
+
 #### ScrollArea: one scrollbar for the whole system
 - New `ScrollArea` (Enhancers) is the system scrollbar: the native one is hidden and a 12px track
   with a 6px thumb (at least 24px long) appears per axis while there's more to scroll. Pointer
@@ -54,6 +69,16 @@ reduced-motion handling.
   `ContentCopyIcon`.
 
 ### Changed
+
+#### Component size tokens renamed
+- Figma's `Size/Custom/*` moved to `Component/<Name>/Size/*`, so the CSS variables are renamed.
+  Update any override: `--sds-size-custom-checkbox-{large,medium}` →
+  `--sds-component-checkbox-size-indicator-{large,medium}`, `-radio-*` →
+  `--sds-component-radio-size-indicator-*`, `-toggle-*` → `--sds-component-toggle-size-indicator-*`,
+  `-slider-indicator` / `-slider-bar` → `--sds-component-slider-size-{indicator,bar}`,
+  `-progress-bar` → `--sds-component-progress-bar-size-bar`, `-rating-star` →
+  `--sds-component-ratings-input-size-star`. In TypeScript they moved from `sizeTokens.custom` to
+  `componentTokens`.
 
 #### Opacity tokens
 - Brand's `Opacity/*` variables are now CSS custom properties, `--sds-opacity-*` (52, as

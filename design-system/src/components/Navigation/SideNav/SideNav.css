@@ -1,12 +1,13 @@
 /* SideNav — Subliminal Design System
  * Navigation/SideNav
  *
- * Tokens: --sds-neutral-background-default, --sds-neutral-stroke-default,
- *         --sds-border-thickness-neutral-divider,
- *         --sds-interactive-secondary-hollow-content-default/hover/inactive-default/inactive-hover,
- *         --sds-interactive-secondary-hollow-background-active/inactive-hover,
- *         --sds-effect-interactive-element-focus-box-shadow, --sds-radius-medium,
- *         --sds-radius-xsmall
+ * Tokens: the SideNav component tokens, as Figma binds them —
+ *           --sds-component-sidebar-background, -stroke, -group-title,
+ *           -inactive-{foreground|background}[-hover], -selected-{foreground|background}[-hover]
+ *         (a theme restyles the nav alone with --sds-brand-component-sidebar-<light|dark>-*);
+ *         --sds-interactive-secondary-hollow-content-hover (collapsible group title on hover),
+ *         --sds-border-thickness-neutral-divider, --sds-effect-interactive-element-focus-box-shadow,
+ *         --sds-radius-medium, --sds-radius-xsmall
  * Typography: .sds-text--subtitle-medium (group title), .sds-text--content-small (item),
  *             .sds-text--subtitle-small (selected item)
  *
@@ -35,9 +36,9 @@
   display: flex;
   flex-direction: column;
   max-block-size: 100%;
-  background-color: var(--sds-neutral-background-default);
+  background-color: var(--sds-component-sidebar-background);
   border-inline-end: var(--sds-border-thickness-neutral-divider) solid
-    var(--sds-neutral-stroke-default);
+    var(--sds-component-sidebar-stroke);
 }
 
 /* Inside a Drawer the panel provides the surface, edge and width. */
@@ -79,7 +80,7 @@
   gap: 0.5rem;
   padding-block: 0.5rem;
   padding-inline: 0.75rem 0.5rem;
-  color: var(--sds-interactive-secondary-hollow-content-default);
+  color: var(--sds-component-sidebar-group-title);
 }
 
 .sds-side-nav-group__header--button {
@@ -161,8 +162,8 @@
   padding: 0.5rem 0.75rem;
   border: none;
   border-radius: var(--sds-radius-medium);
-  background-color: transparent;
-  color: var(--sds-interactive-secondary-hollow-content-inactive-default);
+  background-color: var(--sds-component-sidebar-inactive-background);
+  color: var(--sds-component-sidebar-inactive-foreground);
   text-align: start;
   text-decoration: none;
   cursor: pointer;
@@ -177,14 +178,18 @@
 }
 
 .sds-side-nav-item:hover {
-  background-color: var(--sds-interactive-secondary-hollow-background-inactive-hover);
-  color: var(--sds-interactive-secondary-hollow-content-inactive-hover);
+  background-color: var(--sds-component-sidebar-inactive-background-hover);
+  color: var(--sds-component-sidebar-inactive-foreground-hover);
 }
 
-.sds-side-nav-item--selected,
+.sds-side-nav-item--selected {
+  background-color: var(--sds-component-sidebar-selected-background);
+  color: var(--sds-component-sidebar-selected-foreground);
+}
+
 .sds-side-nav-item--selected:hover {
-  background-color: var(--sds-interactive-secondary-hollow-background-active);
-  color: var(--sds-interactive-secondary-hollow-content-default);
+  background-color: var(--sds-component-sidebar-selected-background-hover);
+  color: var(--sds-component-sidebar-selected-foreground-hover);
 }
 
 .sds-side-nav-item:focus-visible {

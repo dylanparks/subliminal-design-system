@@ -27,8 +27,8 @@
   box-sizing: border-box;
   border-radius: 50%;
 
-  width: var(--sds-size-custom-radio-large);
-  height: var(--sds-size-custom-radio-large);
+  width: var(--sds-component-radio-size-indicator-large);
+  height: var(--sds-component-radio-size-indicator-large);
 
   background-color: var(--sds-interactive-secondary-hollow-background-inactive-default);
   border: var(--sds-border-thickness-interactive-secondary-inactive) solid
@@ -54,8 +54,8 @@
 /* ─── Medium size ────────────────────────────────────────────────────────────── */
 
 .sds-radio-indicator--medium {
-  width: var(--sds-size-custom-radio-medium);
-  height: var(--sds-size-custom-radio-medium);
+  width: var(--sds-component-radio-size-indicator-medium);
+  height: var(--sds-component-radio-size-indicator-medium);
 }
 
 .sds-radio-indicator--medium.sds-radio-indicator--selected::after {
@@ -105,13 +105,13 @@
 /* ─── On Media ───────────────────────────────────────────────────────────────── */
 
 .sds-radio-indicator--on-media {
-  width: var(--sds-size-custom-radio-large);
-  height: var(--sds-size-custom-radio-large);
+  width: var(--sds-component-radio-size-indicator-large);
+  height: var(--sds-component-radio-size-indicator-large);
 }
 
 .sds-radio-indicator--medium.sds-radio-indicator--on-media {
-  width: var(--sds-size-custom-radio-medium);
-  height: var(--sds-size-custom-radio-medium);
+  width: var(--sds-component-radio-size-indicator-medium);
+  height: var(--sds-component-radio-size-indicator-medium);
 }
 
 .sds-radio-indicator--on-media:not(.sds-radio-indicator--selected) {
