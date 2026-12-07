@@ -24,7 +24,10 @@ export interface ProgressBarProps {
   message?: string;
   /** @deprecated Use `message`. */
   validationMessage?: string;
-  /** Accessible name for the progressbar — does not render visually */
+  /**
+   * Accessible name for the progressbar — does not render visually. Required when there is no
+   * `label`; otherwise screen readers announce an unnamed progress bar.
+   */
   'aria-label'?: string;
   /** Additional className forwarded to the root element */
   className?: string;

@@ -7,9 +7,6 @@ const meta: Meta<typeof StatusLight> = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
-    // Known a11y violation, reported but not yet fixed: the xsmall captions fail color contrast (#979faf on #ffffff, 2.66:1).
-    // 'todo' keeps it out of the CI gate; remove this once fixed.
-    a11y: { test: 'todo' },
   },
   argTypes: {
     variant: { table: { disable: true } },
@@ -98,7 +95,7 @@ export const AllVariants: Story = {
           </StatusLight>
           <span
             className="sds-text--content-xsmall"
-            style={{ color: 'var(--sds-neutral-content-subtle)', textTransform: 'capitalize' }}
+            style={{ color: 'var(--sds-neutral-content-tertiary)', textTransform: 'capitalize' }}
           >
             {v}
           </span>
@@ -126,7 +123,7 @@ export const AllPositions: Story = {
           </StatusLight>
           <span
             className="sds-text--content-xsmall"
-            style={{ color: 'var(--sds-neutral-content-subtle)' }}
+            style={{ color: 'var(--sds-neutral-content-tertiary)' }}
           >
             {p}
           </span>

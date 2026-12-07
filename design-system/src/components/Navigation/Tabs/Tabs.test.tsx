@@ -60,6 +60,31 @@ describe('Tabs — rendering', () => {
     expect(document.getElementById(panelId)).toBeInTheDocument();
     expect(document.getElementById(panelId)).toHaveAttribute('aria-labelledby', tab.id);
   });
+
+  it('omits aria-controls when the tab has no rendered panel', () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabList aria-label="Sections">
+          <Tab value="a">Alpha</Tab>
+          <Tab value="b">Beta</Tab>
+        </TabList>
+        <TabPanel value="a">Alpha content</TabPanel>
+      </Tabs>,
+    );
+    expect(screen.getByRole('tab', { name: 'Alpha' })).toHaveAttribute('aria-controls');
+    expect(screen.getByRole('tab', { name: 'Beta' })).not.toHaveAttribute('aria-controls');
+  });
+
+  it('names an icon-only tab with aria-label', () => {
+    render(
+      <Tabs defaultValue="a">
+        <TabList aria-label="Sections">
+          <Tab value="a" icon={<svg />} aria-label="Overview" />
+        </TabList>
+      </Tabs>,
+    );
+    expect(screen.getByRole('tab', { name: 'Overview' })).toBeInTheDocument();
+  });
 });
 
 // ─── Interaction ──────────────────────────────────────────────────────────────
