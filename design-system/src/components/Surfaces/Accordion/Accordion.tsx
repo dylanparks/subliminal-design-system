@@ -10,7 +10,7 @@ interface AccordionContextValue {
   size: 'small' | 'medium';
 }
 
-const AccordionContext = createContext<AccordionContextValue | null>(null);
+const AccordionContext = /* @__PURE__ */ createContext<AccordionContextValue | null>(null);
 
 function useAccordionContext() {
   const ctx = useContext(AccordionContext);
@@ -26,7 +26,7 @@ interface AccordionItemContextValue {
   panelId: string;
 }
 
-const AccordionItemContext = createContext<AccordionItemContextValue | null>(null);
+const AccordionItemContext = /* @__PURE__ */ createContext<AccordionItemContextValue | null>(null);
 
 function useAccordionItemContext() {
   const ctx = useContext(AccordionItemContext);

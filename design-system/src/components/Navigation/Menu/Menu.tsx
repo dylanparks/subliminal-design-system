@@ -115,7 +115,7 @@ interface MenuContextValue {
   onClose: () => void;
 }
 
-const MenuContext = createContext<MenuContextValue>({
+const MenuContext = /* @__PURE__ */ createContext<MenuContextValue>({
   menuType: 'single-select',
   onClose: () => {},
 });

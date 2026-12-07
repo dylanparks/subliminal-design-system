@@ -19,7 +19,7 @@ export interface RadioGroupContextValue {
   labelId: string | undefined;
 }
 
-export const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
+export const RadioGroupContext = /* @__PURE__ */ createContext<RadioGroupContextValue | null>(null);
 
 export function useRadioGroup(): RadioGroupContextValue | null {
   return useContext(RadioGroupContext);

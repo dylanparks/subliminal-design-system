@@ -70,7 +70,7 @@ const ENTER_OFFSET = 8;
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 
-const ToastContext = createContext<ToastContextValue | null>(null);
+const ToastContext = /* @__PURE__ */ createContext<ToastContextValue | null>(null);
 
 function generateId(): string {
   return typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
