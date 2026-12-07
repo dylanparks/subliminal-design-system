@@ -70,6 +70,11 @@ reduced-motion handling.
 
 ### Changed
 
+#### Storybook 11
+- `storybook` and every `@storybook/*` addon (a11y, docs, links, mcp, themes, vitest, react-vite) move
+  to 11.0.2 together. Storybook's automigration check finds nothing to change; every story renders
+  and passes its smoke and a11y test as before.
+
 #### `sds-build-tokens` opens ZIPs itself; `adm-zip` removed
 - The package no longer depends on `adm-zip`, so apps that install Subliminal no longer install it.
   `sds-build-tokens` reads Relay's "Download All (.zip)" with a small built-in reader
