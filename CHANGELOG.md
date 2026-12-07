@@ -134,6 +134,13 @@ reduced-motion handling.
   place. Reduced motion turns the transitions off.
 - Cards behind the front one are `inert` and hidden from screen readers until the stack expands,
   as before. Only the front toast counts down, and hovering or focusing the stack pauses it.
+- Keyboard and screen readers: the toasts are a list in a "Notifications (Alt+T)" landmark, and
+  Alt+T (`hotkey` on `ToastProvider`; `[]` turns it off) jumps to the newest. Each toast is a
+  tab stop, so one with no buttons can be reached too; Tab moves on to the next toast. Escape
+  dismisses the focused toast. A focused toast that leaves (Escape, its close button or an
+  action) hands focus to the next toast, or back to where it was before, instead of dropping it
+  on the page. The region is the only live region, so each toast is announced once (each card
+  was a live region inside it, which some screen readers read twice).
 
 #### Popups inside a Modal or Drawer
 - Tooltip, Popover, Menu (and SelectField, PhoneField and Breadcrumbs), Combobox, DatePicker and

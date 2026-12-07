@@ -28,6 +28,14 @@ status: stub
 |---|---|---|---|
 | `children` | `ReactNode` | — | App content the provider wraps |
 | `position` | `'bottom-end' \| 'bottom-center' \| 'bottom-start' \| 'top-end' \| 'top-center' \| 'top-start'` | `'bottom-end'` | Screen corner/edge where toasts appear |
+| `hotkey` | `string[]` | `['altKey', 'KeyT']` | Keys that move focus to the newest toast: modifiers (`altKey`, `ctrlKey`, `metaKey`, `shiftKey`) and one `KeyboardEvent.code`. `[]` turns it off |
+
+**Keyboard and screen readers:** the toasts sit in a polite live landmark named
+"Notifications (Alt+T)", which announces each toast once as it arrives. Alt+T jumps to the
+newest toast from anywhere. Each toast is a tab stop; Tab moves on to the one above it (below,
+for a top stack). Escape dismisses the focused toast. When a focused toast leaves, focus moves to
+the next one, or back to where it was before the jump. Toasts don't time out while the stack is
+focused or hovered.
 
 ### ToastOptions (passed to `useToast().add(...)`)
 

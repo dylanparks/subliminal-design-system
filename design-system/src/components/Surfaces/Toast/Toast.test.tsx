@@ -47,14 +47,14 @@ function renderWithProvider(ui: React.ReactElement) {
 describe('Toast — rendering', () => {
   it('renders no toasts initially', () => {
     renderWithProvider(<Trigger />);
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByRole('listitem')).not.toBeInTheDocument();
   });
 
   it('renders a toast on trigger click', async () => {
     const user = userEvent.setup();
     renderWithProvider(<Trigger />);
     await user.click(screen.getByRole('button', { name: 'Show' }));
-    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.getByRole('listitem')).toBeInTheDocument();
     expect(screen.getByText('Toast title')).toBeInTheDocument();
   });
 
@@ -93,11 +93,11 @@ describe('Toast — rendering', () => {
     await user.click(screen.getByRole('button', { name: 'Show' }));
     await user.click(screen.getByRole('button', { name: 'Show' }));
     await user.click(screen.getByRole('button', { name: 'Show' }));
-    // Peek cards are aria-hidden; only the front card has role="status"
-    expect(screen.getAllByRole('status')).toHaveLength(1);
+    // Peek cards are aria-hidden; only the front card is in the accessibility tree
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
     // Use fireEvent to dismiss without triggering hover→expand
     fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
-    await waitFor(() => expect(screen.getAllByRole('status')).toHaveLength(1), { timeout: 500 });
+    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(1), { timeout: 500 });
   });
 });
 
@@ -115,11 +115,11 @@ describe('Toast — auto-dismiss', () => {
   it('auto-dismisses after default duration (5000ms)', () => {
     renderWithProvider(<Trigger />);
     fireEvent.click(screen.getByRole('button', { name: 'Show' }));
-    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.getByRole('listitem')).toBeInTheDocument();
     act(() => {
       vi.advanceTimersByTime(5000 + 200);
     });
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByRole('listitem')).not.toBeInTheDocument();
   });
 
   it('auto-dismisses after custom duration', () => {
@@ -128,7 +128,7 @@ describe('Toast — auto-dismiss', () => {
     act(() => {
       vi.advanceTimersByTime(1000 + 200);
     });
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.queryByRole('listitem')).not.toBeInTheDocument();
   });
 
   it('does NOT auto-dismiss when duration=0', () => {
@@ -137,7 +137,7 @@ describe('Toast — auto-dismiss', () => {
     act(() => {
       vi.advanceTimersByTime(30_000);
     });
-    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.getByRole('listitem')).toBeInTheDocument();
   });
 });
 
@@ -149,7 +149,7 @@ describe('Toast — manual dismiss', () => {
     renderWithProvider(<Trigger duration={0} />);
     await user.click(screen.getByRole('button', { name: 'Show' }));
     await user.click(screen.getByRole('button', { name: 'Dismiss' }));
-    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument(), {
+    await waitFor(() => expect(screen.queryByRole('listitem')).not.toBeInTheDocument(), {
       timeout: 500,
     });
   });
@@ -159,7 +159,7 @@ describe('Toast — manual dismiss', () => {
     renderWithProvider(<Trigger duration={0} actions={[{ label: 'Undo' }]} />);
     await user.click(screen.getByRole('button', { name: 'Show' }));
     await user.click(screen.getByRole('button', { name: 'Undo' }));
-    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument(), {
+    await waitFor(() => expect(screen.queryByRole('listitem')).not.toBeInTheDocument(), {
       timeout: 500,
     });
   });
@@ -183,10 +183,71 @@ describe('Toast — manual dismiss', () => {
     );
     await user.click(screen.getByRole('button', { name: 'Show' }));
     await user.click(screen.getByRole('button', { name: 'Show' }));
-    // Only the front card has role="status"
-    expect(screen.getAllByRole('status')).toHaveLength(1);
+    // Only the front card is in the accessibility tree
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
     await user.click(screen.getByRole('button', { name: 'Dismiss all' }));
-    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByRole('listitem')).not.toBeInTheDocument());
+  });
+});
+
+// ─── Keyboard and screen readers ──────────────────────────────────────────────
+
+describe('Toast — keyboard and screen readers', () => {
+  it('is a live landmark named with the hotkey; the toasts are a list', async () => {
+    const user = userEvent.setup();
+    renderWithProvider(<Trigger />);
+    const region = screen.getByRole('region', { name: 'Notifications (Alt+T)' });
+    expect(region).toHaveAttribute('aria-live', 'polite');
+    await user.click(screen.getByRole('button', { name: 'Show' }));
+    expect(screen.getByRole('list')).toContainElement(screen.getByRole('listitem'));
+  });
+
+  it('Alt+T focuses the newest toast, which stays until focus leaves', async () => {
+    vi.useFakeTimers();
+    renderWithProvider(<Trigger />);
+    fireEvent.click(screen.getByRole('button', { name: 'Show' }));
+    fireEvent.keyDown(document, { altKey: true, code: 'KeyT', key: 't' });
+    expect(screen.getByRole('listitem')).toHaveFocus();
+    act(() => vi.advanceTimersByTime(10000));
+    expect(screen.getByRole('listitem')).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it('hotkey={[]} turns the shortcut off', () => {
+    render(
+      <ToastProvider hotkey={[]}>
+        <Trigger duration={0} />
+      </ToastProvider>,
+    );
+    expect(screen.getByRole('region', { name: 'Notifications' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Show' }));
+    fireEvent.keyDown(document, { altKey: true, code: 'KeyT', key: 't' });
+    expect(screen.getByRole('listitem')).not.toHaveFocus();
+  });
+
+  it('Escape dismisses the focused toast and moves focus to the next one', async () => {
+    const user = userEvent.setup();
+    renderWithProvider(<Trigger duration={0} />);
+    await user.click(screen.getByRole('button', { name: 'Show' }));
+    await user.click(screen.getByRole('button', { name: 'Show' }));
+    await user.keyboard('{Alt>}t{/Alt}');
+    const [front] = screen.getAllByRole('listitem');
+    expect(front).toHaveFocus();
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(1));
+    expect(screen.getByRole('listitem')).toHaveFocus();
+  });
+
+  it('returns focus to where it was when the last focused toast leaves', async () => {
+    const user = userEvent.setup();
+    renderWithProvider(<Trigger duration={0} />);
+    const show = screen.getByRole('button', { name: 'Show' });
+    await user.click(show);
+    expect(show).toHaveFocus();
+    await user.keyboard('{Alt>}t{/Alt}');
+    await user.keyboard('{Escape}');
+    expect(show).toHaveFocus();
+    await waitFor(() => expect(screen.queryByRole('listitem')).not.toBeInTheDocument());
   });
 });
 

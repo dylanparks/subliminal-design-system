@@ -4,11 +4,11 @@
  * Structure:
  *   .sds-toast-region                  → fixed viewport anchor
  *   .sds-toast-region--{position}      → 6 placement variants
- *   .sds-toast-stack                   → relative box; its height (inline) is the front card's,
+ *   .sds-toast-stack                   → <ol>, relative box; its height (inline) is the front card's,
  *                                        or the whole column's while expanded
  *   .sds-toast-stack--top / --bottom   → which screen edge the cards are pinned to
  *   .sds-toast-stack--expanded         → hovered or focused with two or more toasts
- *   .sds-toast                         → one card, absolutely placed. Its transform (inline)
+ *   .sds-toast                         → <li>, one card (a tab stop), absolutely placed. Its transform (inline)
  *                                        places it: stacked behind the front card or in the
  *                                        expanded column
  *   .sds-toast--peek                   → a card behind the front one: only its edge shows
@@ -67,6 +67,9 @@
 /* ─── Stack ──────────────────────────────────────────────────────────────────── */
 
 .sds-toast-stack {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   --_sds-toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --_sds-toast-duration: 300ms;
 
@@ -101,6 +104,17 @@
 
 .sds-toast--peek {
   pointer-events: none;
+}
+
+/* Each toast is a tab stop: the ring goes on the card. */
+.sds-toast:focus-visible {
+  outline: none;
+}
+
+.sds-toast:focus-visible .sds-toast__card {
+  box-shadow:
+    var(--sds-effect-interactive-element-focus-box-shadow),
+    var(--sds-effect-static-element-elevated-box-shadow);
 }
 
 /* ─── Card motion ──────────────────────────────────────────────────────────── */

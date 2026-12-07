@@ -99,6 +99,8 @@ interface ToastCardProps {
   running: boolean;
   zIndex: number;
   onHeight: (id: string, height: number) => void;
+  /** Called as the card starts to leave: moves focus out of it first. */
+  onLeave: (id: string) => void;
   onDismiss: () => void;
 }
 
@@ -110,9 +112,11 @@ function ToastCard({
   running,
   zIndex,
   onHeight,
+  onLeave,
   onDismiss,
 }: ToastCardProps) {
   const [visible, setVisible] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const remainingRef = useRef(toast.duration ?? DEFAULT_DURATION);
@@ -138,6 +142,8 @@ function ToastCard({
     if (dismissedRef.current) return;
     dismissedRef.current = true;
     clearTimeout(timerRef.current);
+    onLeave(toast.id);
+    setLeaving(true);
     setVisible(false);
     setTimeout(onDismiss, EXIT_MS);
   }
@@ -184,13 +190,30 @@ function ToastCard({
   // Toward the screen edge: down for a bottom stack, up for a top one.
   const enter = visible ? 0 : isTop ? -ENTER_OFFSET : ENTER_OFFSET;
 
+  // A card behind the front one is a stack edge only, and a leaving card is on its way out:
+  // both are out of reach (focus, screen readers) until the stack expands.
+  const unreachable = layout.peek || leaving;
+
   return (
-    <div
+    // Each toast is a tab stop, so one with no buttons can still be reached, read and paused,
+    // and Escape can dismiss it.
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape dismisses the focused toast
+    <li
       className={['sds-toast', layout.peek && 'sds-toast--peek'].filter(Boolean).join(' ')}
       data-index={index}
-      // A card behind the front one is a stack edge only: out of reach until the stack expands.
-      aria-hidden={layout.peek || undefined}
-      inert={layout.peek || undefined}
+      data-toast-id={toast.id}
+      data-leaving={leaving || undefined}
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a toast is a tab stop, see above
+      tabIndex={0}
+      aria-hidden={unreachable || undefined}
+      inert={unreachable || undefined}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          handleDismiss();
+        }
+      }}
       style={{
         zIndex,
         opacity: visible && !layout.hidden ? 1 : 0,
@@ -199,8 +222,6 @@ function ToastCard({
     >
       <div
         className="sds-toast__card"
-        role="status"
-        aria-live="polite"
         style={layout.height !== undefined ? { height: layout.height } : undefined}
       >
         <div className="sds-toast__body" ref={bodyRef}>
@@ -245,7 +266,7 @@ function ToastCard({
           )}
         </div>
       </div>
-    </div>
+    </li>
   );
 }
 
@@ -258,15 +279,66 @@ export interface ToastProviderProps {
    * @default 'bottom-end'
    */
   position?: ToastPosition;
+  /**
+   * Keys that move focus to the newest toast, as `KeyboardEvent` properties: modifiers
+   * (`altKey`, `ctrlKey`, `metaKey`, `shiftKey`) and one `code`. Pass `[]` to turn it off.
+   * @default ['altKey', 'KeyT']
+   */
+  hotkey?: string[];
 }
 
-export function ToastProvider({ children, position = 'bottom-end' }: ToastProviderProps) {
+const MODIFIERS = ['altKey', 'ctrlKey', 'metaKey', 'shiftKey'] as const;
+const MODIFIER_LABELS: Record<string, string> = {
+  altKey: 'Alt',
+  ctrlKey: 'Ctrl',
+  metaKey: 'Meta',
+  shiftKey: 'Shift',
+};
+
+const matchesHotkey = (e: KeyboardEvent, hotkey: string[]) =>
+  hotkey.length > 0 &&
+  MODIFIERS.every((m) => e[m] === hotkey.includes(m)) &&
+  hotkey.every((k) => (MODIFIERS as readonly string[]).includes(k) || e.code === k);
+
+const hotkeyLabel = (hotkey: string[]) =>
+  hotkey.map((k) => MODIFIER_LABELS[k] ?? k.replace(/^(Key|Digit)/, '')).join('+');
+
+const DEFAULT_HOTKEY = ['altKey', 'KeyT'];
+
+export function ToastProvider({
+  children,
+  position = 'bottom-end',
+  hotkey = DEFAULT_HOTKEY,
+}: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   // Inside the open modal dialog, if any: a body portal would sit under its backdrop.
   const portalTarget = useTopLayerContainer();
   // Hovered or focused: the stack expands (with two or more toasts) and timers pause.
   const [isActive, setIsActive] = useState(false);
   const [heights, setHeights] = useState<Record<string, number>>({});
+  const stackRef = useRef<HTMLOListElement>(null);
+  // Where focus was before it entered the toasts, to go back to when the last one leaves.
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
+  /** Before a toast leaves, move focus out of it: to the next toast (the one above in a bottom
+      stack), else the previous one, else back to where it was before entering the toasts. */
+  const releaseFocus = useCallback((id: string) => {
+    const stack = stackRef.current;
+    const card = stack?.querySelector<HTMLElement>(`[data-toast-id="${CSS.escape(id)}"]`);
+    if (!stack || !card || !card.contains(document.activeElement)) return;
+    const cards = Array.from(stack.querySelectorAll<HTMLElement>('.sds-toast:not([data-leaving])'));
+    const at = cards.indexOf(card);
+    const next = cards[at + 1] ?? cards[at - 1];
+    if (next) {
+      // The card may still be inert as a collapsed peek: reachable once the stack re-renders.
+      next.removeAttribute('inert');
+      next.focus();
+      return;
+    }
+    const back = returnFocusRef.current;
+    returnFocusRef.current = null;
+    if (back?.isConnected) back.focus();
+  }, []);
 
   const onHeight = useCallback((id: string, height: number) => {
     setHeights((prev) => (prev[id] === height ? prev : { ...prev, [id]: height }));
@@ -278,12 +350,19 @@ export function ToastProvider({ children, position = 'bottom-end' }: ToastProvid
     return id;
   }, []);
 
-  const dismiss = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-    setHeights(({ [id]: _gone, ...rest }) => rest);
-  }, []);
+  const dismiss = useCallback(
+    (id: string) => {
+      releaseFocus(id);
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+      setHeights(({ [id]: _gone, ...rest }) => rest);
+    },
+    [releaseFocus],
+  );
 
   const dismissAll = useCallback(() => {
+    const back = returnFocusRef.current;
+    if (back?.isConnected && stackRef.current?.contains(document.activeElement)) back.focus();
+    returnFocusRef.current = null;
     setToasts([]);
     setHeights({});
   }, []);
@@ -317,7 +396,28 @@ export function ToastProvider({ children, position = 'bottom-end' }: ToastProvid
   const last = reversed.length - 1;
   const stackHeight = isExpanded ? starts[last] + (heights[reversed[last].id] ?? 0) : frontHeight;
 
-  function handleBlur(e: FocusEvent<HTMLDivElement>) {
+  // The hotkey jumps to the newest toast from anywhere on the page.
+  const hotkeyId = hotkey.join('+');
+  useEffect(() => {
+    const keys = hotkeyId ? hotkeyId.split('+') : [];
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!matchesHotkey(e, keys)) return;
+      const front = stackRef.current?.querySelector<HTMLElement>('.sds-toast:not([data-leaving])');
+      if (!front) return;
+      e.preventDefault();
+      front.focus();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [hotkeyId]);
+
+  function handleFocus(e: FocusEvent<HTMLOListElement>) {
+    const from = e.relatedTarget as HTMLElement | null;
+    if (!e.currentTarget.contains(from)) returnFocusRef.current = from;
+    setIsActive(true);
+  }
+
+  function handleBlur(e: FocusEvent<HTMLOListElement>) {
     if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsActive(false);
   }
 
@@ -326,15 +426,19 @@ export function ToastProvider({ children, position = 'bottom-end' }: ToastProvid
       {children}
       {portalTarget &&
         createPortal(
-          <div
+          // One persistent live region announces each toast as it's added; the cards themselves
+          // aren't live regions, so nothing is read twice. It's also a landmark, named with the
+          // hotkey, so screen reader users can find the toasts and learn how to jump to them.
+          <section
             className={`sds-toast-region sds-toast-region--${position}`}
-            aria-label="Notifications"
+            aria-label={hotkey.length ? `Notifications (${hotkeyLabel(hotkey)})` : 'Notifications'}
             aria-live="polite"
             aria-relevant="additions"
             aria-atomic="false"
           >
             {reversed.length > 0 && (
-              <div
+              <ol
+                ref={stackRef}
                 className={[
                   'sds-toast-stack',
                   `sds-toast-stack--${isTop ? 'top' : 'bottom'}`,
@@ -345,7 +449,7 @@ export function ToastProvider({ children, position = 'bottom-end' }: ToastProvid
                 style={stackHeight !== undefined ? { height: stackHeight } : undefined}
                 onMouseEnter={() => setIsActive(true)}
                 onMouseLeave={() => setIsActive(false)}
-                onFocus={() => setIsActive(true)}
+                onFocus={handleFocus}
                 onBlur={handleBlur}
               >
                 {reversed.map((toast, i) => (
@@ -358,12 +462,13 @@ export function ToastProvider({ children, position = 'bottom-end' }: ToastProvid
                     running={i === 0 && !isActive}
                     zIndex={reversed.length - i}
                     onHeight={onHeight}
+                    onLeave={releaseFocus}
                     onDismiss={() => dismiss(toast.id)}
                   />
                 ))}
-              </div>
+              </ol>
             )}
-          </div>,
+          </section>,
           portalTarget,
         )}
     </ToastContext.Provider>
