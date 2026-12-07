@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { portalContainer, usePortalContainer, useTopLayerContainer } from './usePortalContainer';
 
 function Anchored() {
@@ -42,6 +42,14 @@ function Unanchored() {
 
 describe('useTopLayerContainer', () => {
   it('follows the open dialog on top, and returns to document.body when it closes', async () => {
+    // jsdom has no showModal(), so no dialog is ever :modal there. Treat open dialogs as modal,
+    // as showModal() would make them in a browser.
+    const qsa = document.querySelectorAll.bind(document);
+    const spy = vi
+      .spyOn(document, 'querySelectorAll')
+      .mockImplementation((selector: string) =>
+        qsa(selector === 'dialog:modal' ? 'dialog[open]' : selector),
+      );
     render(<Unanchored />);
     expect(screen.getByRole('status').parentElement).toBe(document.body);
 
@@ -53,5 +61,6 @@ describe('useTopLayerContainer', () => {
     dialog.removeAttribute('open');
     await waitFor(() => expect(screen.getByRole('status').parentElement).toBe(document.body));
     dialog.remove();
+    spy.mockRestore();
   });
 });
