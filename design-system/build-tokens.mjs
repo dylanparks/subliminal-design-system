@@ -40,7 +40,7 @@ import { readFileSync, mkdirSync, writeFileSync, rmSync, existsSync, readdirSync
 import { join, dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { parseArgs } from 'util';
-import AdmZip from 'adm-zip';
+import { extractZip as unzipTo } from './unzip.mjs';
 import { buildColorLayer } from './build-color-layer.mjs';
 import { buildScaleLayer } from './build-scale-layer.mjs';
 import {
@@ -346,8 +346,12 @@ function extractZip(zipPath) {
   const extractTo = join(outputDir, '.tokens-zip');
   if (existsSync(extractTo)) rmSync(extractTo, { recursive: true, force: true });
   mkdirSync(extractTo, { recursive: true });
-  const zip = new AdmZip(zipPath);
-  zip.extractAllTo(extractTo, true);
+  try {
+    unzipTo(zipPath, extractTo);
+  } catch (err) {
+    console.error(`✖ sds-build-tokens: couldn't read the ZIP. ${err.message}`);
+    process.exit(1);
+  }
   // Relay's "Download All (.zip)" puts the files at the root; a hand-made ZIP may wrap them in one
   // top-level folder. Use whichever holds the export.
   if (hasBrandLayerExport(extractTo)) return extractTo;
