@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Modal } from './Modal';
+import { startOpenDecorator, useStartOpen } from '../../../storybook/startOpen';
 
 const noop = () => {};
 
@@ -9,6 +10,8 @@ const meta: Meta<typeof Modal> = {
   component: Modal,
   parameters: { layout: 'fullscreen' },
   tags: ['autodocs'],
+  // Open on the story's canvas, closed on the Docs page (one button per story there).
+  decorators: [startOpenDecorator],
   argTypes: {
     dismissable: { table: { disable: true } },
     size: {
@@ -21,9 +24,9 @@ const meta: Meta<typeof Modal> = {
 export default meta;
 type Story = StoryObj<typeof Modal>;
 
-// Wraps the story so the modal starts open and re-opens on trigger click.
+// Wraps the story so the modal starts open (on its canvas) and re-opens on trigger click.
 function ModalDemo(props: React.ComponentProps<typeof Modal>) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(useStartOpen());
   return (
     <div style={{ padding: 24 }}>
       <button onClick={() => setOpen(true)} style={{ marginBottom: 12 }}>

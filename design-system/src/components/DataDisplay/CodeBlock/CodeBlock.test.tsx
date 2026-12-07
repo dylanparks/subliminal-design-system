@@ -117,6 +117,19 @@ describe('CodeBlock', () => {
     expect(writeText).toHaveBeenCalledWith('pnpm add sds');
   });
 
+  it('tabs: Tab stops once on the code, not on its panel too', () => {
+    render(
+      <CodeBlock
+        tabs={[
+          { value: 'npm', label: 'npm', code: 'npm i sds' },
+          { value: 'pnpm', label: 'pnpm', code: 'pnpm add sds' },
+        ]}
+      />,
+    );
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('tabindex', '-1');
+    expect(screen.getByRole('region', { name: 'npm' })).toHaveAttribute('tabindex', '0');
+  });
+
   describe('variants', () => {
     const diff = [' const a = 1;', '-const b = 2;', '+const b = 3;', ''].join('\n');
 

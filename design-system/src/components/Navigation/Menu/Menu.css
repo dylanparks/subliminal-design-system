@@ -68,62 +68,18 @@
 /* ─── Menu list ──────────────────────────────────────────────────────────────── */
 
 /*
- * Inner scrollable list. The native scrollbar is hidden so it doesn't poke
- * outside the outer container's rounded corners — the custom scrollbar track
- * in .sds-menu__scrollbar takes its place.
+ * The list scrolls in a ScrollArea: the native scrollbar is hidden and the system track sits
+ * beside the list, inside the container's rounded corners.
  */
-.sds-menu__list {
+.sds-menu__scroll-area {
   flex: 1 1 0;
-  min-width: 0;
+}
+
+.sds-menu__list {
   list-style: none;
   margin: 0;
   padding: 0.5rem 0;
-  overflow-y: scroll;
-  overflow-x: hidden;
-  outline: none;
   box-sizing: border-box;
-  /* Hide native scrollbar — Chrome/Safari/Edge */
-  scrollbar-width: none;
-}
-
-.sds-menu__list::-webkit-scrollbar {
-  display: none;
-}
-
-/* ─── Custom scrollbar ───────────────────────────────────────────────────────── */
-
-/* Track — 12px wide flex sibling, stretches to the full menu height.
-   cursor: pointer signals that clicking scrolls to that position. */
-.sds-menu__scrollbar {
-  flex-shrink: 0;
-  width: 0.75rem;
-  align-self: stretch;
-  position: relative;
-  cursor: pointer;
-}
-
-/* Indicator — 6px pill centred within the track, positioned via JS.
-   Min height of 24px satisfies WCAG 2.5.8 minimum target size.
-   grab/grabbing cursors communicate draggability. */
-.sds-menu__scrollbar-indicator {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0.375rem;
-  min-height: 1.5rem;
-  border-radius: var(--sds-radius-round, 999px);
-  background-color: var(--sds-neutral-content-subtle);
-  cursor: grab;
-  transition: background-color 120ms ease;
-}
-
-.sds-menu__scrollbar-indicator:hover {
-  background-color: var(--sds-neutral-content-secondary);
-}
-
-.sds-menu__scrollbar-indicator:active {
-  cursor: grabbing;
-  background-color: var(--sds-neutral-content-secondary);
 }
 
 /* ─── Menu item ─────────────────────────────────────────────────────────────── */

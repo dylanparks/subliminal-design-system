@@ -1,5 +1,6 @@
 import { ChangeEvent, KeyboardEvent, MouseEvent, useEffect, useId, useRef, useState } from 'react';
 import { SearchIcon, CloseIcon, ErrorIcon, SuccessIcon, CheckIcon } from '../../../icons';
+import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
 import './SearchField.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -395,52 +396,56 @@ export function SearchField({
           when there are no suggestions or the field is not open.
         */}
         {isAutocomplete && (
-          <ul
-            ref={listboxRef}
-            id={listboxId}
-            role="listbox"
-            aria-label={ariaLabel ?? label}
-            className="sds-search-field__listbox"
-            hidden={!isListOpen}
-          >
-            {isListOpen &&
-              suggestions.map((suggestion, index) => (
-                // eslint-disable-next-line jsx-a11y/click-events-have-key-events -- active-descendant listbox: focus stays on the input, which handles the arrow keys and Enter
-                <li
-                  key={suggestion}
-                  id={`${listboxId}-option-${index}`}
-                  role="option"
-                  // aria-selected follows the active descendant (WAI-ARIA APG
-                  // list-autocomplete; GOV.UK accessible-autocomplete), so AT
-                  // announces the option under the keyboard as "selected". The
-                  // committed value is already exposed as the input's value; its
-                  // checkmark below is a visual-only (aria-hidden) affordance.
-                  aria-selected={activeIndex === index}
-                  className={[
-                    'sds-menu-item',
-                    suggestion === currentValue && 'sds-menu-item--selected',
-                    activeIndex === index && 'sds-menu-item--active',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => selectSuggestion(suggestion)}
-                >
-                  <span
+          // The dropdown surface: the listbox scrolls inside it, beside the system scrollbar.
+          <div className="sds-search-field__popover" hidden={!isListOpen}>
+            <ScrollArea
+              viewportAs="ul"
+              viewportRef={listboxRef}
+              viewportClassName="sds-search-field__listbox"
+              id={listboxId}
+              role="listbox"
+              aria-label={ariaLabel ?? label}
+              hidden={!isListOpen}
+            >
+              {isListOpen &&
+                suggestions.map((suggestion, index) => (
+                  // eslint-disable-next-line jsx-a11y/click-events-have-key-events -- active-descendant listbox: focus stays on the input, which handles the arrow keys and Enter
+                  <li
+                    key={suggestion}
+                    id={`${listboxId}-option-${index}`}
+                    role="option"
+                    // aria-selected follows the active descendant (WAI-ARIA APG
+                    // list-autocomplete; GOV.UK accessible-autocomplete), so AT
+                    // announces the option under the keyboard as "selected". The
+                    // committed value is already exposed as the input's value; its
+                    // checkmark below is a visual-only (aria-hidden) affordance.
+                    aria-selected={activeIndex === index}
                     className={[
-                      'sds-menu-item__checkmark',
-                      suggestion === currentValue && 'sds-menu-item__checkmark--selected',
+                      'sds-menu-item',
+                      suggestion === currentValue && 'sds-menu-item--selected',
+                      activeIndex === index && 'sds-menu-item--active',
                     ]
                       .filter(Boolean)
                       .join(' ')}
-                    aria-hidden="true"
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => selectSuggestion(suggestion)}
                   >
-                    <CheckIcon size={16} />
-                  </span>
-                  {suggestion}
-                </li>
-              ))}
-          </ul>
+                    <span
+                      className={[
+                        'sds-menu-item__checkmark',
+                        suggestion === currentValue && 'sds-menu-item__checkmark--selected',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      aria-hidden="true"
+                    >
+                      <CheckIcon size={16} />
+                    </span>
+                    {suggestion}
+                  </li>
+                ))}
+            </ScrollArea>
+          </div>
         )}
       </div>
 

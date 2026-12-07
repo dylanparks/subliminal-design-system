@@ -16,7 +16,7 @@
  *   .sds-drawer                    → panel; --medium 400px, --small 320px
  *   .sds-drawer__handle            → bottom-sheet drag handle (XS–SM only, aria-hidden)
  *   .sds-drawer__header / __heading / __title / __description / __dismiss
- *   .sds-drawer__content           → scrolling content slot
+ *   .sds-drawer__content           → content slot, a ScrollArea (system scrollbar)
  *   .sds-drawer__actions           → action buttons
  *
  * Motion: the panel and backdrop enter and leave over 250ms ease — the system's timing for
@@ -151,12 +151,16 @@
 
 /* ─── Content and actions ────────────────────────────────────────────────────── */
 
+/* A ScrollArea: the content scrolls with the system scrollbar beside it, and fades into the
+   panel at the top and bottom while there's more to scroll, as Modal's does. */
 .sds-drawer__content {
-  display: flex;
   flex: 1;
+  --sds-scroll-area-fade-color: var(--sds-neutral-background-elevated);
+}
+
+.sds-drawer__content-viewport {
+  display: flex;
   flex-direction: column;
-  min-height: 0;
-  overflow-y: auto;
 }
 
 .sds-drawer__actions {

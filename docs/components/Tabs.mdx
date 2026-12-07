@@ -56,3 +56,4 @@ status: stub
 | `value` | `string` | — | Must match the `value` of the corresponding `Tab` |
 | `children` | `ReactNode` | — | Panel content |
 | `className` | `string` | — | Additional className forwarded to the panel element |
+| `tabIndex` | `0 \| -1` | `0` | The panel is a tab stop so content with nothing focusable can be reached. Pass `-1` when the content has its own first tab stop (CodeBlock's code region does), so Tab doesn't stop twice |

@@ -19,10 +19,10 @@
  *   .sds-modal__heading           → title + description column
  *   .sds-modal__title             → title text (sds-text--title-xsmall)
  *   .sds-modal__description       → support text (sds-text--content-medium)
- *   .sds-modal__content           → children slot
+ *   .sds-modal__content           → children slot, a ScrollArea (system scrollbar)
  *   .sds-modal__actions           → action buttons row
  *   .sds-modal__dismiss           → X icon close button
- *   .sds-modal__dismiss--on-image → round static close button overlaid on image
+ *   .sds-modal__dismiss--on-image → static filled xsmall icon-only Button pinned over the image
  */
 
 /* ─── Backdrop ──────────────────────────────────────────────────────────────── */
@@ -89,6 +89,9 @@
 .sds-modal__inner {
   display: flex;
   flex-direction: column;
+  /* Shrinks to fit the card in short windows, so the content scrolls and the actions stay
+     in view. */
+  min-height: 0;
   gap: 1rem;
   padding: 1rem;
 }
@@ -126,12 +129,16 @@
 
 /* ─── Content slot ──────────────────────────────────────────────────────────── */
 
+/* A ScrollArea: the content scrolls with the system scrollbar beside it, and fades into the
+   card at the top and bottom while there's more to scroll (above the actions, as in Figma). */
 .sds-modal__content {
-  display: flex;
   flex: 1;
+  --sds-scroll-area-fade-color: var(--sds-neutral-background-elevated);
+}
+
+.sds-modal__content-viewport {
+  display: flex;
   flex-direction: column;
-  overflow-y: auto;
-  min-height: 0;
 }
 
 /* ─── Actions ───────────────────────────────────────────────────────────────── */
@@ -171,20 +178,14 @@
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
-/* Round dismiss overlaid on image */
-.sds-modal__dismiss--on-image {
+/* Close button over the image: a static filled xsmall Button, which brings its own colours and
+   states. This pins it 8px from the image's top end corner and makes it round (Radius/Round, as
+   the Figma instance overrides it). */
+.sds-modal__image-wrapper .sds-modal__dismiss--on-image {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  width: 2.25rem;
-  height: 2.25rem;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
   border-radius: var(--sds-radius-round);
-  background-color: var(--sds-interactive-static-filled-background-default);
-  color: var(--sds-interactive-static-filled-content-default);
-}
-
-.sds-modal__dismiss--on-image:hover {
-  background-color: var(--sds-interactive-static-filled-background-hover);
 }
 
 /* ─── Mobile — bottom sheet ───────────────────────────────────────────────────

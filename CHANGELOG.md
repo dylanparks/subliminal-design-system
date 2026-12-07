@@ -8,6 +8,20 @@ All notable changes to the Subliminal Design System are documented here.
 
 ### Added
 
+#### ScrollArea: one scrollbar for the whole system
+- New `ScrollArea` (Enhancers) is the system scrollbar: the native one is hidden and a 12px track
+  with a 6px thumb (at least 24px long) appears per axis while there's more to scroll. Pointer
+  cursor on the track (click to jump), grab / grabbing on the thumb (drag), thumb subtle →
+  secondary on hover over 120ms. Options: vertical, horizontal or both; `maxHeight`; edge fades;
+  a horizontal track inset; a `ul` viewport for lists. Right-to-left aware; track clicks scroll
+  smoothly unless reduced motion is on. Pressing a track doesn't move focus.
+- Every scrolling surface now uses it. Menu (with SelectField, PhoneField and Breadcrumbs),
+  TimePicker and CodeBlock had their own copies of this scrollbar; Combobox and SearchField hid
+  the native scrollbar with nothing in its place; Table, SideNav, Drawer and Modal showed the
+  browser's own.
+- Modal and Drawer content fades into the card (16px, `--sds-neutral-background-elevated`) at the
+  top and bottom while there's more to scroll, as in the Modal design in Figma.
+
 #### Documentation components: Link, Code, CodeBlock, SideNav, Table, Drawer
 From the Figma section for the docs site (node 528:10924). All are exported from the package,
 documented in `docs/components/`, and have unit tests, stories (including right-to-left) and
@@ -104,6 +118,79 @@ reduced-motion handling.
 - TurboSnap (`onlyChanged`) is now set in the workflow as well as `chromatic.config.json`.
 
 ### Fixed
+
+#### Scrolling
+- Modal: in a short window the content now shrinks and scrolls, so the actions stay in view.
+- TimePicker: loads Menu's item styles itself; on a page with no Menu its options were unstyled.
+- SideNav in a Drawer no longer scrolls by 4px (the last group's focus-ring room overflowed).
+- Menu and TimePicker: clicking the scrollbar track no longer scrolls smoothly with reduced
+  motion on.
+
+#### Modal Docs page
+- The Modal Docs page opened every story's modal at once, stacked on top of each other. Overlay
+  demos (Modal, Drawer) now start open only on a story's own canvas; on a Docs page each opens
+  from its button.
+
+#### Accessibility QA (WCAG 2.2 AA)
+- Storybook's axe checks now include the WCAG 2.1 A and 2.2 AA rules (target size, among
+  others), not just 2.0 A/AA and 2.1 AA. Toast's stories are checked again (their known violation
+  is fixed).
+- DatePicker and TimePicker: clearing the field worked by mouse only. The clear button is now a
+  tab stop while it shows, with the focus ring, and `Delete` / `Backspace` on the field clear it.
+- DatePicker: Tab inside the open calendar closed it, so its previous and next buttons couldn't be
+  reached by keyboard. Tab and Shift+Tab now cycle through the calendar's controls.
+- Tooltip: Escape dismisses a tooltip from anywhere, so one opened by hover can be closed without
+  moving the pointer (WCAG 1.4.13).
+- ScrollArea: content that scrolls with nothing focusable inside (long text in a Drawer or Modal)
+  makes itself a tab stop, so it can be scrolled by keyboard in Safari too (WCAG 2.1.1).
+- CodeBlock with tabs: Tab stopped twice on the same code (the tab panel, then the code region).
+  `TabPanel` takes `tabIndex={-1}` for content with its own tab stop, and CodeBlock uses it.
+- Table: a cut-off (`truncate`) cell showed its full text only in a native `title`, out of reach
+  by keyboard. While it's cut off it's now a tab stop that shows the full text in a Tooltip on
+  hover and focus. Tooltip's new `describe={false}` keeps screen readers from reading it twice,
+  and Tooltip keeps its child's own `ref` working.
+  A long path in that tooltip wraps after its slashes ("design-system/src/components/" …)
+  instead of inside a word. Tooltip text also wraps a word too long for it (a URL, an ID) rather
+  than running out of the box.
+- TimePicker: Tab past the last column closed the picker. Tab and Shift+Tab now cycle inside it,
+  and `Home` / `End` pick a column's first / last item.
+- DatePicker: `Home` / `End` (start / end of the week, or first / last month or year) and
+  `PageUp` / `PageDown` (a month, with Shift a year; a year in the month grid; 12 in the year grid).
+
+#### Toast stack: smooth expand and collapse
+- Hovering or focusing a stack of toasts swapped the stacked cards for the expanded column in
+  one frame. Every toast is now rendered all the time and placed by one transform, so the cards
+  glide between stacked and expanded (position, scale, height, 300ms decelerating ease), the
+  content of the cards behind fades in and out, and a dismissed card's neighbours slide into its
+  place. Reduced motion turns the transitions off.
+- Cards behind the front one are `inert` and hidden from screen readers until the stack expands,
+  as before. Only the front toast counts down, and hovering or focusing the stack pauses it.
+- Keyboard and screen readers: the toasts are a list in a "Notifications (Alt+T)" landmark, and
+  Alt+T (`hotkey` on `ToastProvider`; `[]` turns it off) jumps to the newest. Each toast is a
+  tab stop, so one with no buttons can be reached too; Tab moves on to the next toast. Escape
+  dismisses the focused toast. A focused toast that leaves (Escape, its close button or an
+  action) hands focus to the next toast, or back to where it was before, instead of dropping it
+  on the page. The region is the only live region, so each toast is announced once (each card
+  was a live region inside it, which some screen readers read twice).
+
+#### Popups inside a Modal or Drawer
+- Tooltip, Popover, Menu (and SelectField, PhoneField and Breadcrumbs), Combobox, DatePicker and
+  TimePicker rendered behind the dialog's backdrop when opened from inside a Modal or Drawer: they
+  portalled to `document.body`, and a modal `<dialog>` sits in the browser's top layer above it.
+  They now portal into the `<dialog>` holding their anchor, and to `document.body` everywhere
+  else. The new `usePortalContainer` hook and `portalContainer` helper do this.
+- Toasts did the same while a Modal or Drawer was open. The toast region now moves into the open
+  modal dialog on top (`useTopLayerContainer`), so toasts show above the backdrop and their
+  buttons stay usable, and moves back to `document.body` when it closes.
+
+#### Modal close button on the image, and Button focus
+- The close button over a Modal's image is now the static filled xsmall `Button` (round, icon
+  only, with its tooltip), as in Figma. Its hand-made copy took Neutral/Content/Primary for the
+  icon on hover (a white icon on the white button in dark mode) and had no pressed state. It now
+  sits at the inline end, so it moves to the left in right-to-left pages.
+- `Button`: focus adds only the focus ring. Each variant's `:focus-visible` rule also reset the
+  colours to default, so a focused button (such as a dialog's first button, focused on open)
+  showed no hover or pressed state.
 
 #### Type errors in stories and tests
 - Under Vitest 5, jest-dom's matchers (`toBeInTheDocument` and the rest) had no types. The test

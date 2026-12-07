@@ -27,7 +27,7 @@ status: stub
 | `minuteStep` | `1 \| 5 \| 10 \| 15 \| 30` | `5` | Minute column step |
 | `secondStep` | `1 \| 5 \| 10 \| 15 \| 30` | falls back to `minuteStep` | Second column step |
 | `disabledTime` | `(value: TimeValue \| null) => DisabledTime` | — | Returns sets of disabled hours/minutes/seconds given the current value |
-| `allowClear` | `boolean` | `true` | Show a clear button when the field has a value |
+| `allowClear` | `boolean` | `true` | Show a clear button when the field has a value. The button is a tab stop while it shows, and `Delete` / `Backspace` on the field clear it too |
 | `onOpenChange` | `(open: boolean) => void` | — | Called when the popover opens or closes |
 | `size` | `'large' \| 'medium'` | `'large'` | Visual height: large = 64px · medium = 56px |
 | `showLabels` | `boolean` | `true` | Show column header labels (Hour / Minute / Second / AM·PM) |
@@ -40,3 +40,9 @@ status: stub
 | `className` | `string` | — | Additional className forwarded to the root element |
 | `name` | `string` | — | Hidden input name for form submission (value is HH:MM or HH:MM:SS in 24h) |
 | `aria-label` | `string` | — | Accessible label override (falls back to label prop) |
+
+**Keyboard:** `Enter`, `Space`, `ArrowDown` or `ArrowUp` on the field opens the picker; `Delete` /
+`Backspace` clear it. In the picker, each column is a listbox: `ArrowUp` / `ArrowDown` pick the
+previous / next item, `Home` / `End` the first / last, skipping disabled items. `Tab` /
+`Shift+Tab` move between columns and stay inside the picker. `Escape` closes it and returns focus
+to the field.

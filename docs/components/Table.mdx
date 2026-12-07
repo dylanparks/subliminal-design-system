@@ -66,7 +66,7 @@ renders what you give it: sorting, selection and pagination state live in your c
 | `align` | `'start' \| 'end'` | `'start'` | Alignment |
 | `meta` | `ReactNode` | — | Quieter second line (text cells) |
 | `icon` | `ReactNode` | — | Leading 20px icon, decorative |
-| `truncate` | `boolean` | `false` | One line with an ellipsis; string content also gets a `title` |
+| `truncate` | `boolean` | `false` | One line with an ellipsis. While text is cut off it's a tab stop that shows the full text in a tooltip on hover and focus |
 | `rowHeader` | `boolean` | `false` | Render as `<th scope="row">` |
 | `className` | `string` | — | Extra class |
 
@@ -126,6 +126,9 @@ borders: `--sds-neutral-stroke-default`.
 - Selection checkboxes use `Checkbox` with hidden labels; select-all exposes the mixed state.
 - When the table overflows, its wrapper becomes a focusable, named `region` so keyboard users can
   scroll it (WCAG 2.1.1); it isn't a tab stop otherwise.
+- A cut-off (`truncate`) cell is a tab stop with a focus ring while its text doesn't fit, and shows the
+  full text in a tooltip on hover and focus, so sighted keyboard users can read it. Screen readers
+  already read the full text, so the tooltip isn't announced again.
 - `align` uses `start`/`end`, so columns mirror in right-to-left pages.
 - Target: WCAG 2.2 AA.
 

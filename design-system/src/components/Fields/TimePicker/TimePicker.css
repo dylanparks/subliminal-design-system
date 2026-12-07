@@ -266,6 +266,12 @@
   color: var(--sds-interactive-secondary-hollow-content-hover);
 }
 
+.sds-timepicker__clear:focus-visible {
+  outline: none;
+  border-radius: var(--sds-radius-xxsmall);
+  box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
+}
+
 /* Reveal when filled — scoped so disabled fields never show it */
 .sds-timepicker--clearable.sds-timepicker--filled .sds-timepicker__clear {
   opacity: 1;
@@ -347,65 +353,14 @@
   white-space: nowrap;
 }
 
-/* ─── Column body (list + scrollbar row) ─────────────────────── */
+/* ─── Column body (ScrollArea) ──────────────────────────────── */
 
 /*
- * Wraps the scrollable list and its custom scrollbar track as a flex row,
- * identical to the .sds-menu / .sds-menu__list / .sds-menu__scrollbar pattern.
- * max-height caps height at ~7 items; overflow:hidden clips both children.
+ * Each column scrolls in a ScrollArea, as Menu's list does: the native scrollbar is hidden and
+ * the system track sits beside the list. The list is capped at ~7 items.
  */
-.sds-timepicker__column-body {
-  display: flex;
-  flex-direction: row;
-  max-height: 19.25rem;
-  overflow: hidden;
-}
-
-/* ─── Column list (scrollable) ───────────────────────────────── */
-
 .sds-timepicker__column-list {
-  flex: 1 1 0;
-  overflow-y: scroll;
-  /* Hide native scrollbar — custom track takes its place */
-  scrollbar-width: none;
-}
-
-.sds-timepicker__column-list::-webkit-scrollbar {
-  display: none;
-}
-
-/* ─── Custom scrollbar ───────────────────────────────────────── */
-
-/* Track — 12px wide flex sibling, stretches to the full column height. */
-.sds-timepicker__scrollbar {
-  flex-shrink: 0;
-  width: 0.75rem;
-  align-self: stretch;
-  position: relative;
-  cursor: pointer;
-}
-
-/* Indicator — 6px pill centred within the track, positioned via JS.
-   Min height of 24px satisfies WCAG 2.5.8 minimum target size. */
-.sds-timepicker__scrollbar-indicator {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0.375rem;
-  min-height: 1.5rem;
-  border-radius: var(--sds-radius-round, 999px);
-  background-color: var(--sds-neutral-content-subtle);
-  cursor: grab;
-  transition: background-color 120ms ease;
-}
-
-.sds-timepicker__scrollbar-indicator:hover {
-  background-color: var(--sds-neutral-content-secondary);
-}
-
-.sds-timepicker__scrollbar-indicator:active {
-  cursor: grabbing;
-  background-color: var(--sds-neutral-content-secondary);
+  max-height: 19.25rem;
 }
 
 /* ─── List item ───────────────────────────────────────────────── */

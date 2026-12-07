@@ -1,7 +1,9 @@
 import { ChangeEvent, KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import { usePortalContainer } from '../../../utilities/usePortalContainer';
 import { createPortal } from 'react-dom';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { KeyboardArrowDownIcon, CloseIcon, SuccessIcon, ErrorIcon } from '../../../icons';
+import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
 import './Combobox.css';
 import '../../Navigation/Menu/Menu.css';
 
@@ -110,8 +112,11 @@ export function Combobox({
 
   // ── Refs ──────────────────────────────────────────────────────────────────
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const [wrapperCallbackRef, portalTarget] = usePortalContainer(wrapperRef);
   const inputRef = useRef<HTMLInputElement>(null);
   const listboxRef = useRef<HTMLDivElement>(null);
+  // The dropdown surface: the listbox scrolls inside it, beside its scrollbar track.
+  const popoverRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLSpanElement>(null);
 
   // ── Listbox positioning ───────────────────────────────────────────────────
@@ -251,7 +256,7 @@ export function Combobox({
     function handlePointerDown(e: PointerEvent) {
       if (
         wrapperRef.current?.contains(e.target as Node) ||
-        listboxRef.current?.contains(e.target as Node)
+        popoverRef.current?.contains(e.target as Node)
       )
         return;
       setIsOpen(false);
@@ -266,9 +271,9 @@ export function Combobox({
   // Keeps the listbox anchored to the wrapper as the page scrolls or resizes.
   // Width is matched to the wrapper so the listbox aligns flush with the field.
   useEffect(() => {
-    if (!isOpen || !wrapperRef.current || !listboxRef.current) return;
+    if (!isOpen || !wrapperRef.current || !popoverRef.current) return;
     const anchor = wrapperRef.current;
-    const floatingEl = listboxRef.current;
+    const floatingEl = popoverRef.current;
 
     const cleanup = autoUpdate(anchor, floatingEl, () => {
       computePosition(anchor, floatingEl, {
@@ -365,7 +370,7 @@ export function Combobox({
       {/* ── Input wrapper (the visible field box) ─────────────────────────── */}
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut: clicking the field's padding focuses the input, which keyboard users reach directly */}
       <div
-        ref={wrapperRef}
+        ref={wrapperCallbackRef}
         className="sds-combobox__wrapper"
         onClick={(e) => {
           // Only act on clicks that land on the wrapper itself (padding areas,
@@ -433,71 +438,75 @@ export function Combobox({
       {/* ── Listbox dropdown (portal-rendered for z-index isolation) ──────── */}
       {isOpen &&
         createPortal(
-          <div
-            ref={listboxRef}
-            id={listboxId}
-            role="listbox"
-            aria-label={ariaLabel ?? label}
-            className="sds-combobox__listbox"
-            style={listboxStyle}
-          >
-            {filteredOptions.length === 0 ? (
-              /*
-               * aria-live="polite" ensures screen readers announce when the
-               * filter produces no results (WCAG SC 4.1.3).
-               */
-              <div className="sds-combobox__no-options sds-text--content-medium" aria-live="polite">
-                No options found
-              </div>
-            ) : (
-              filteredOptions.map((option, index) => (
-                // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- active-descendant listbox: focus stays on the input, which handles the arrow keys and Enter
+          <div ref={popoverRef} className="sds-combobox__popover" style={listboxStyle}>
+            <ScrollArea
+              viewportRef={listboxRef}
+              viewportClassName="sds-combobox__listbox"
+              id={listboxId}
+              role="listbox"
+              aria-label={ariaLabel ?? label}
+            >
+              {filteredOptions.length === 0 ? (
+                /*
+                 * aria-live="polite" ensures screen readers announce when the
+                 * filter produces no results (WCAG SC 4.1.3).
+                 */
                 <div
-                  key={option.value}
-                  id={`${listboxId}-${option.value}`}
-                  role="option"
-                  // aria-selected follows the active descendant (WAI-ARIA APG
-                  // editable combobox with list autocomplete), so AT announces
-                  // the highlighted option as "selected". The committed value is
-                  // exposed as the input's value; its checkmark below is a
-                  // visual-only (aria-hidden) affordance.
-                  aria-selected={index === activeIndex}
-                  className={[
-                    'sds-menu-item',
-                    option.value === currentValue && 'sds-menu-item--selected',
-                    index === activeIndex && 'sds-menu-item--active',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
-                  // Prevent the input from losing focus when clicking an option.
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => handleSelect(option)}
-                  onMouseEnter={() => setActiveIndex(index)}
+                  className="sds-combobox__no-options sds-text--content-medium"
+                  aria-live="polite"
                 >
-                  {/*
+                  No options found
+                </div>
+              ) : (
+                filteredOptions.map((option, index) => (
+                  // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- active-descendant listbox: focus stays on the input, which handles the arrow keys and Enter
+                  <div
+                    key={option.value}
+                    id={`${listboxId}-${option.value}`}
+                    role="option"
+                    // aria-selected follows the active descendant (WAI-ARIA APG
+                    // editable combobox with list autocomplete), so AT announces
+                    // the highlighted option as "selected". The committed value is
+                    // exposed as the input's value; its checkmark below is a
+                    // visual-only (aria-hidden) affordance.
+                    aria-selected={index === activeIndex}
+                    className={[
+                      'sds-menu-item',
+                      option.value === currentValue && 'sds-menu-item--selected',
+                      index === activeIndex && 'sds-menu-item--active',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    // Prevent the input from losing focus when clicking an option.
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => handleSelect(option)}
+                    onMouseEnter={() => setActiveIndex(index)}
+                  >
+                    {/*
                   Checkmark slot — always occupies a 20×20 space so label text
                   stays horizontally aligned regardless of selection state,
                   mirroring the Menu component's checkmark pattern.
                 */}
-                  <span
-                    className={[
-                      'sds-menu-item__checkmark',
-                      option.value === currentValue && 'sds-menu-item__checkmark--selected',
-                    ]
-                      .filter(Boolean)
-                      .join(' ')}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 -960 960 960" width="20" height="20" fill="currentColor">
-                      <path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z" />
-                    </svg>
-                  </span>
-                  <span className="sds-menu-item__content">{option.label}</span>
-                </div>
-              ))
-            )}
+                    <span
+                      className={[
+                        'sds-menu-item__checkmark',
+                        option.value === currentValue && 'sds-menu-item__checkmark--selected',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      aria-hidden="true"
+                    >
+                      <svg viewBox="0 -960 960 960" width="20" height="20" fill="currentColor">
+                        <path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z" />
+                      </svg>
+                    </span>
+                    <span className="sds-menu-item__content">{option.label}</span>
+                  </div>
+                ))
+              )}
+            </ScrollArea>
           </div>,
-          document.body,
+          portalTarget,
         )}
 
       {/* ── Support group — status icon + message ─────────────────────────── */}

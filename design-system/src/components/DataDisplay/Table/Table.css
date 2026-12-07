@@ -27,17 +27,14 @@
 
 /* ─── Container ──────────────────────────────────────────────────────────────── */
 
+/* A ScrollArea: the table scrolls sideways in its viewport (.sds-table__scroller), and the
+   system scrollbar, focus ring included, sits inside the border. */
 .sds-table {
   max-inline-size: 100%;
-  overflow-x: auto;
+  overflow: hidden;
   border: var(--sds-border-thickness-neutral-surface) solid var(--sds-neutral-stroke-default);
   border-radius: var(--sds-radius-large);
   background-color: var(--sds-neutral-background-default);
-  outline: none;
-}
-
-.sds-table:focus-visible {
-  box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
 .sds-table__table {
@@ -231,4 +228,11 @@
   .sds-table__sort {
     transition: none;
   }
+}
+
+/* A cut-off cell is a tab stop that shows its full text in a tooltip. */
+.sds-table__cell-primary:focus-visible {
+  outline: none;
+  border-radius: var(--sds-radius-xxsmall);
+  box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }

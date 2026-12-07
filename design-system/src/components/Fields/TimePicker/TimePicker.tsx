@@ -1,8 +1,12 @@
 import React, { type RefObject, KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import { usePortalContainer } from '../../../utilities/usePortalContainer';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { createPortal } from 'react-dom';
 import { ClockIcon, CloseIcon, CheckIcon, SuccessIcon, ErrorIcon } from '../../../icons';
+import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
 import './TimePicker.css';
+// Items use Menu's item styles (sds-menu-item), so load them with the picker.
+import '../../Navigation/Menu/Menu.css';
 
 // ─── Types ─────────────────────────────────────────────────────────────────
 
@@ -132,70 +136,6 @@ function snapToInterval(minute: number, interval: MinuteInterval): number {
   return (Math.round(minute / interval) * interval) % 60;
 }
 
-// ─── Custom scrollbar hook ─────────────────────────────────────────────────
-
-interface ScrollbarState {
-  visible: boolean;
-  height: number;
-  top: number;
-}
-
-function useColumnScrollbar(listRef: RefObject<HTMLDivElement | null>) {
-  const [sb, setSb] = useState<ScrollbarState>({ visible: false, height: 0, top: 0 });
-
-  function updateScrollbar() {
-    const el = listRef.current;
-    if (!el) return;
-    const { scrollTop, scrollHeight, clientHeight } = el;
-    if (scrollHeight <= clientHeight) {
-      setSb((s) => (s.visible ? { visible: false, height: 0, top: 0 } : s));
-      return;
-    }
-    const ratio = clientHeight / scrollHeight;
-    const indicatorHeight = Math.max(ratio * clientHeight, 24);
-    const indicatorRange = clientHeight - 8 - indicatorHeight;
-    const scrollRange = scrollHeight - clientHeight;
-    const indicatorTop = 4 + (scrollTop / scrollRange) * indicatorRange;
-    setSb({ visible: true, height: indicatorHeight, top: indicatorTop });
-  }
-
-  function handleIndicatorPointerDown(e: React.PointerEvent<HTMLDivElement>) {
-    e.preventDefault();
-    e.stopPropagation();
-    const el = listRef.current;
-    if (!el) return;
-    const startY = e.clientY;
-    const startScrollTop = el.scrollTop;
-    (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
-    function onPointerMove(ev: PointerEvent) {
-      const { scrollHeight, clientHeight } = el!;
-      const indicatorHeight = Math.max((clientHeight / scrollHeight) * clientHeight, 24);
-      const indicatorRange = clientHeight - 8 - indicatorHeight;
-      const scrollRange = scrollHeight - clientHeight;
-      if (indicatorRange <= 0) return;
-      el!.scrollTop = startScrollTop + (ev.clientY - startY) * (scrollRange / indicatorRange);
-    }
-    function onPointerUp(ev: PointerEvent) {
-      (e.currentTarget as HTMLDivElement)?.releasePointerCapture(ev.pointerId);
-      document.removeEventListener('pointermove', onPointerMove);
-      document.removeEventListener('pointerup', onPointerUp);
-    }
-    document.addEventListener('pointermove', onPointerMove);
-    document.addEventListener('pointerup', onPointerUp);
-  }
-
-  function handleTrackPointerDown(e: React.PointerEvent<HTMLDivElement>) {
-    if ((e.target as HTMLElement).classList.contains('sds-timepicker__scrollbar-indicator')) return;
-    const el = listRef.current;
-    if (!el) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const clickRatio = (e.clientY - rect.top) / rect.height;
-    el.scrollTo({ top: clickRatio * (el.scrollHeight - el.clientHeight), behavior: 'smooth' });
-  }
-
-  return { sb, updateScrollbar, handleIndicatorPointerDown, handleTrackPointerDown };
-}
-
 // ─── Component ─────────────────────────────────────────────────────────────
 
 export function TimePicker({
@@ -247,6 +187,7 @@ export function TimePicker({
 
   // ── Refs ──────────────────────────────────────────────────────────────────
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const [wrapperCallbackRef, portalTarget] = usePortalContainer(wrapperRef);
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const statusRef = useRef<HTMLSpanElement>(null);
@@ -254,19 +195,6 @@ export function TimePicker({
   const minuteColRef = useRef<HTMLDivElement>(null);
   const secondColRef = useRef<HTMLDivElement>(null);
   const periodColRef = useRef<HTMLDivElement>(null);
-
-  // Scrollable list refs (for scroll tracking — separate from column refs which
-  // are used for option focus/scroll-into-view queries)
-  const hourListRef = useRef<HTMLDivElement>(null);
-  const minuteListRef = useRef<HTMLDivElement>(null);
-  const secondListRef = useRef<HTMLDivElement>(null);
-  const periodListRef = useRef<HTMLDivElement>(null);
-
-  // Per-column custom scrollbar
-  const hourSb = useColumnScrollbar(hourListRef);
-  const minuteSb = useColumnScrollbar(minuteListRef);
-  const secondSb = useColumnScrollbar(secondListRef);
-  const periodSb = useColumnScrollbar(periodListRef);
 
   // ── Column data ───────────────────────────────────────────────────────────
   const hours = buildHours(format, hourStep);
@@ -356,16 +284,6 @@ export function TimePicker({
     hourColRef.current.querySelector<HTMLElement>('[aria-selected="true"]')?.focus();
   }, [ready]);
 
-  // ── Initialise scrollbar states once the popover is positioned ────────────
-  useEffect(() => {
-    if (!ready) return;
-    hourSb.updateScrollbar();
-    if (showMinutes) minuteSb.updateScrollbar();
-    if (showSeconds) secondSb.updateScrollbar();
-    if (format === '12h') periodSb.updateScrollbar();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready]);
-
   // ── Scroll selected items into view on open ───────────────────────────────
   useEffect(() => {
     if (!ready) return;
@@ -419,8 +337,8 @@ export function TimePicker({
   }
 
   // ── Clear handler ─────────────────────────────────────────────────────────
-  function handleClear(e: React.MouseEvent) {
-    e.stopPropagation();
+  function handleClear(e?: React.SyntheticEvent) {
+    e?.stopPropagation();
     if (!isControlled) setInternalValue(null);
     onChange?.(null);
     closePopover();
@@ -471,21 +389,23 @@ export function TimePicker({
         return;
       }
 
-      let direction: 1 | -1;
-      if (e.key === 'ArrowDown') {
+      let newIdx: number;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        direction = 1;
-      } else if (e.key === 'ArrowUp') {
+        const direction = e.key === 'ArrowDown' ? 1 : -1;
+        // Walk in `direction`, skipping disabled items; bail if we wrap all the way around
+        newIdx = selectedIdx;
+        for (let i = 0; i < items.length; i++) {
+          newIdx = (newIdx + direction + items.length) % items.length;
+          if (!isDisabled?.(items[newIdx])) break;
+        }
+      } else if (e.key === 'Home' || e.key === 'End') {
+        // First or last item that isn't disabled
         e.preventDefault();
-        direction = -1;
+        const order = items.map((_, i) => i);
+        if (e.key === 'End') order.reverse();
+        newIdx = order.find((i) => !isDisabled?.(items[i])) ?? selectedIdx;
       } else return;
-
-      // Walk in `direction`, skipping disabled items; bail if we wrap all the way around
-      let newIdx = selectedIdx;
-      for (let i = 0; i < items.length; i++) {
-        newIdx = (newIdx + direction + items.length) % items.length;
-        if (!isDisabled?.(items[newIdx])) break;
-      }
 
       // Don't commit if the resolved item is still disabled
       if (isDisabled?.(items[newIdx])) return;
@@ -505,6 +425,12 @@ export function TimePicker({
 
   // ── Trigger keyboard ──────────────────────────────────────────────────────
   function handleTriggerKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
+    // Delete or Backspace on the field clears it, as the clear button does.
+    if (!isOpen && allowClear && isFilled && (e.key === 'Delete' || e.key === 'Backspace')) {
+      e.preventDefault();
+      handleClear(e);
+      return;
+    }
     if (!isOpen && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
       e.preventDefault();
       openPopover();
@@ -585,7 +511,7 @@ export function TimePicker({
       )}
 
       {/* ── Wrapper + trigger ──────────────────────────────────────────────── */}
-      <div ref={wrapperRef} className="sds-timepicker__wrapper">
+      <div ref={wrapperCallbackRef} className="sds-timepicker__wrapper">
         {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props -- the trigger is the field's only control, so it carries the error state; the message is also linked through aria-describedby */}
         <button
           ref={triggerRef}
@@ -621,7 +547,9 @@ export function TimePicker({
             type="button"
             className="sds-timepicker__clear"
             aria-label="Clear time"
-            tabIndex={-1}
+            // A tab stop while it shows (the field has a value); hidden and out of reach otherwise.
+            tabIndex={isFilled ? undefined : -1}
+            aria-hidden={isFilled ? undefined : true}
             onClick={handleClear}
           >
             <CloseIcon />
@@ -663,8 +591,24 @@ export function TimePicker({
                   e.preventDefault();
                   closePopover();
                 }
+                // A modal dialog keeps Tab inside: it cycles through the columns' selected
+                // items, from the last column back to the first.
+                if (e.key === 'Tab' && popoverRef.current) {
+                  const stops = Array.from(
+                    popoverRef.current.querySelectorAll<HTMLElement>('button:not([disabled])'),
+                  ).filter((el) => el.tabIndex >= 0);
+                  const first = stops[0];
+                  const last = stops[stops.length - 1];
+                  if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last?.focus();
+                  } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first?.focus();
+                  }
+                }
               }}
-              // Close when focus leaves the dialog (e.g. Tab past the last item)
+              // Close when focus leaves the dialog some other way (a click elsewhere)
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
                   closePopover();
@@ -682,78 +626,61 @@ export function TimePicker({
                     Hour
                   </div>
                 )}
-                <div className="sds-timepicker__column-body">
-                  {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabindex: the selected option is the tab stop, not the listbox */}
-                  <div
-                    ref={hourListRef}
-                    className="sds-timepicker__column-list"
-                    role="listbox"
-                    aria-label="Hour"
-                    aria-labelledby={showLabels ? `${fieldId}-hour-label` : undefined}
-                    aria-orientation="vertical"
-                    onScroll={hourSb.updateScrollbar}
-                    onKeyDown={hourKeyDown}
-                  >
-                    {hours.map((h, idx) => {
-                      const isSelected = h === selectedHour;
-                      const isHourDisabled = disabledHoursDisplay.has(h);
-                      return (
-                        <button
-                          key={h}
-                          type="button"
-                          role="option"
-                          tabIndex={isSelected ? 0 : -1}
-                          aria-selected={isSelected}
-                          disabled={isHourDisabled}
+                <ScrollArea
+                  className="sds-timepicker__column-body"
+                  viewportClassName="sds-timepicker__column-list"
+                  role="listbox"
+                  aria-label="Hour"
+                  aria-labelledby={showLabels ? `${fieldId}-hour-label` : undefined}
+                  aria-orientation="vertical"
+                  onKeyDown={hourKeyDown}
+                >
+                  {hours.map((h, idx) => {
+                    const isSelected = h === selectedHour;
+                    const isHourDisabled = disabledHoursDisplay.has(h);
+                    return (
+                      <button
+                        key={h}
+                        type="button"
+                        role="option"
+                        tabIndex={isSelected ? 0 : -1}
+                        aria-selected={isSelected}
+                        disabled={isHourDisabled}
+                        className={[
+                          'sds-timepicker__item sds-menu-item',
+                          isSelected && 'sds-menu-item--selected',
+                          isHourDisabled && 'sds-timepicker__item--disabled',
+                        ]
+                          .filter(Boolean)
+                          .join(' ')}
+                        onClick={() => {
+                          if (isHourDisabled) return;
+                          commit({ hour: h });
+                          requestAnimationFrame(() => {
+                            hourColRef.current
+                              ?.querySelectorAll<HTMLElement>('[role="option"]')
+                              [idx]?.focus();
+                          });
+                        }}
+                      >
+                        <span
                           className={[
-                            'sds-timepicker__item sds-menu-item',
-                            isSelected && 'sds-menu-item--selected',
-                            isHourDisabled && 'sds-timepicker__item--disabled',
+                            'sds-menu-item__checkmark',
+                            isSelected && 'sds-menu-item__checkmark--selected',
                           ]
                             .filter(Boolean)
                             .join(' ')}
-                          onClick={() => {
-                            if (isHourDisabled) return;
-                            commit({ hour: h });
-                            requestAnimationFrame(() => {
-                              hourColRef.current
-                                ?.querySelectorAll<HTMLElement>('[role="option"]')
-                                [idx]?.focus();
-                            });
-                          }}
+                          aria-hidden="true"
                         >
-                          <span
-                            className={[
-                              'sds-menu-item__checkmark',
-                              isSelected && 'sds-menu-item__checkmark--selected',
-                            ]
-                              .filter(Boolean)
-                              .join(' ')}
-                            aria-hidden="true"
-                          >
-                            <CheckIcon size={20} />
-                          </span>
-                          <span className="sds-menu-item__content">
-                            {format === '24h' ? String(h).padStart(2, '0') : h}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  {hourSb.sb.visible && (
-                    <div
-                      className="sds-timepicker__scrollbar"
-                      aria-hidden="true"
-                      onPointerDown={hourSb.handleTrackPointerDown}
-                    >
-                      <div
-                        className="sds-timepicker__scrollbar-indicator"
-                        style={{ height: hourSb.sb.height, top: hourSb.sb.top }}
-                        onPointerDown={hourSb.handleIndicatorPointerDown}
-                      />
-                    </div>
-                  )}
-                </div>
+                          <CheckIcon size={20} />
+                        </span>
+                        <span className="sds-menu-item__content">
+                          {format === '24h' ? String(h).padStart(2, '0') : h}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </ScrollArea>
               </div>
 
               {/* ── Minute column ───────────────────────────────── */}
@@ -770,78 +697,61 @@ export function TimePicker({
                         Minute
                       </div>
                     )}
-                    <div className="sds-timepicker__column-body">
-                      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabindex: the selected option is the tab stop, not the listbox */}
-                      <div
-                        ref={minuteListRef}
-                        className="sds-timepicker__column-list"
-                        role="listbox"
-                        aria-label="Minute"
-                        aria-labelledby={showLabels ? `${fieldId}-minute-label` : undefined}
-                        aria-orientation="vertical"
-                        onScroll={minuteSb.updateScrollbar}
-                        onKeyDown={minuteKeyDown}
-                      >
-                        {minutes.map((m, idx) => {
-                          const isSelected = m === selectedMinute;
-                          const isMinuteDisabled = disabledMinutesSet.has(m);
-                          return (
-                            <button
-                              key={m}
-                              type="button"
-                              role="option"
-                              tabIndex={isSelected ? 0 : -1}
-                              aria-selected={isSelected}
-                              disabled={isMinuteDisabled}
+                    <ScrollArea
+                      className="sds-timepicker__column-body"
+                      viewportClassName="sds-timepicker__column-list"
+                      role="listbox"
+                      aria-label="Minute"
+                      aria-labelledby={showLabels ? `${fieldId}-minute-label` : undefined}
+                      aria-orientation="vertical"
+                      onKeyDown={minuteKeyDown}
+                    >
+                      {minutes.map((m, idx) => {
+                        const isSelected = m === selectedMinute;
+                        const isMinuteDisabled = disabledMinutesSet.has(m);
+                        return (
+                          <button
+                            key={m}
+                            type="button"
+                            role="option"
+                            tabIndex={isSelected ? 0 : -1}
+                            aria-selected={isSelected}
+                            disabled={isMinuteDisabled}
+                            className={[
+                              'sds-timepicker__item sds-menu-item',
+                              isSelected && 'sds-menu-item--selected',
+                              isMinuteDisabled && 'sds-timepicker__item--disabled',
+                            ]
+                              .filter(Boolean)
+                              .join(' ')}
+                            onClick={() => {
+                              if (isMinuteDisabled) return;
+                              commit({ minute: m });
+                              requestAnimationFrame(() => {
+                                minuteColRef.current
+                                  ?.querySelectorAll<HTMLElement>('[role="option"]')
+                                  [idx]?.focus();
+                              });
+                            }}
+                          >
+                            <span
                               className={[
-                                'sds-timepicker__item sds-menu-item',
-                                isSelected && 'sds-menu-item--selected',
-                                isMinuteDisabled && 'sds-timepicker__item--disabled',
+                                'sds-menu-item__checkmark',
+                                isSelected && 'sds-menu-item__checkmark--selected',
                               ]
                                 .filter(Boolean)
                                 .join(' ')}
-                              onClick={() => {
-                                if (isMinuteDisabled) return;
-                                commit({ minute: m });
-                                requestAnimationFrame(() => {
-                                  minuteColRef.current
-                                    ?.querySelectorAll<HTMLElement>('[role="option"]')
-                                    [idx]?.focus();
-                                });
-                              }}
+                              aria-hidden="true"
                             >
-                              <span
-                                className={[
-                                  'sds-menu-item__checkmark',
-                                  isSelected && 'sds-menu-item__checkmark--selected',
-                                ]
-                                  .filter(Boolean)
-                                  .join(' ')}
-                                aria-hidden="true"
-                              >
-                                <CheckIcon size={20} />
-                              </span>
-                              <span className="sds-menu-item__content">
-                                {String(m).padStart(2, '0')}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                      {minuteSb.sb.visible && (
-                        <div
-                          className="sds-timepicker__scrollbar"
-                          aria-hidden="true"
-                          onPointerDown={minuteSb.handleTrackPointerDown}
-                        >
-                          <div
-                            className="sds-timepicker__scrollbar-indicator"
-                            style={{ height: minuteSb.sb.height, top: minuteSb.sb.top }}
-                            onPointerDown={minuteSb.handleIndicatorPointerDown}
-                          />
-                        </div>
-                      )}
-                    </div>
+                              <CheckIcon size={20} />
+                            </span>
+                            <span className="sds-menu-item__content">
+                              {String(m).padStart(2, '0')}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </ScrollArea>
                   </div>
                 </>
               )}
@@ -860,78 +770,61 @@ export function TimePicker({
                         Second
                       </div>
                     )}
-                    <div className="sds-timepicker__column-body">
-                      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabindex: the selected option is the tab stop, not the listbox */}
-                      <div
-                        ref={secondListRef}
-                        className="sds-timepicker__column-list"
-                        role="listbox"
-                        aria-label="Second"
-                        aria-labelledby={showLabels ? `${fieldId}-second-label` : undefined}
-                        aria-orientation="vertical"
-                        onScroll={secondSb.updateScrollbar}
-                        onKeyDown={secondKeyDown}
-                      >
-                        {seconds.map((s, idx) => {
-                          const isSelected = s === selectedSecond;
-                          const isSecondDisabled = disabledSecondsSet.has(s);
-                          return (
-                            <button
-                              key={s}
-                              type="button"
-                              role="option"
-                              tabIndex={isSelected ? 0 : -1}
-                              aria-selected={isSelected}
-                              disabled={isSecondDisabled}
+                    <ScrollArea
+                      className="sds-timepicker__column-body"
+                      viewportClassName="sds-timepicker__column-list"
+                      role="listbox"
+                      aria-label="Second"
+                      aria-labelledby={showLabels ? `${fieldId}-second-label` : undefined}
+                      aria-orientation="vertical"
+                      onKeyDown={secondKeyDown}
+                    >
+                      {seconds.map((s, idx) => {
+                        const isSelected = s === selectedSecond;
+                        const isSecondDisabled = disabledSecondsSet.has(s);
+                        return (
+                          <button
+                            key={s}
+                            type="button"
+                            role="option"
+                            tabIndex={isSelected ? 0 : -1}
+                            aria-selected={isSelected}
+                            disabled={isSecondDisabled}
+                            className={[
+                              'sds-timepicker__item sds-menu-item',
+                              isSelected && 'sds-menu-item--selected',
+                              isSecondDisabled && 'sds-timepicker__item--disabled',
+                            ]
+                              .filter(Boolean)
+                              .join(' ')}
+                            onClick={() => {
+                              if (isSecondDisabled) return;
+                              commit({ second: s });
+                              requestAnimationFrame(() => {
+                                secondColRef.current
+                                  ?.querySelectorAll<HTMLElement>('[role="option"]')
+                                  [idx]?.focus();
+                              });
+                            }}
+                          >
+                            <span
                               className={[
-                                'sds-timepicker__item sds-menu-item',
-                                isSelected && 'sds-menu-item--selected',
-                                isSecondDisabled && 'sds-timepicker__item--disabled',
+                                'sds-menu-item__checkmark',
+                                isSelected && 'sds-menu-item__checkmark--selected',
                               ]
                                 .filter(Boolean)
                                 .join(' ')}
-                              onClick={() => {
-                                if (isSecondDisabled) return;
-                                commit({ second: s });
-                                requestAnimationFrame(() => {
-                                  secondColRef.current
-                                    ?.querySelectorAll<HTMLElement>('[role="option"]')
-                                    [idx]?.focus();
-                                });
-                              }}
+                              aria-hidden="true"
                             >
-                              <span
-                                className={[
-                                  'sds-menu-item__checkmark',
-                                  isSelected && 'sds-menu-item__checkmark--selected',
-                                ]
-                                  .filter(Boolean)
-                                  .join(' ')}
-                                aria-hidden="true"
-                              >
-                                <CheckIcon size={20} />
-                              </span>
-                              <span className="sds-menu-item__content">
-                                {String(s).padStart(2, '0')}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                      {secondSb.sb.visible && (
-                        <div
-                          className="sds-timepicker__scrollbar"
-                          aria-hidden="true"
-                          onPointerDown={secondSb.handleTrackPointerDown}
-                        >
-                          <div
-                            className="sds-timepicker__scrollbar-indicator"
-                            style={{ height: secondSb.sb.height, top: secondSb.sb.top }}
-                            onPointerDown={secondSb.handleIndicatorPointerDown}
-                          />
-                        </div>
-                      )}
-                    </div>
+                              <CheckIcon size={20} />
+                            </span>
+                            <span className="sds-menu-item__content">
+                              {String(s).padStart(2, '0')}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </ScrollArea>
                   </div>
                 </>
               )}
@@ -953,78 +846,61 @@ export function TimePicker({
                         AM/PM
                       </div>
                     )}
-                    <div className="sds-timepicker__column-body">
-                      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- roving tabindex: the selected option is the tab stop, not the listbox */}
-                      <div
-                        ref={periodListRef}
-                        className="sds-timepicker__column-list"
-                        role="listbox"
-                        aria-label="AM/PM"
-                        aria-labelledby={showLabels ? `${fieldId}-period-label` : undefined}
-                        aria-orientation="vertical"
-                        onScroll={periodSb.updateScrollbar}
-                        onKeyDown={periodKeyDown}
-                      >
-                        {(['AM', 'PM'] as const).map((p, idx) => {
-                          const isSelected = p === selectedPeriod;
-                          return (
-                            <button
-                              key={p}
-                              type="button"
-                              role="option"
-                              tabIndex={isSelected ? 0 : -1}
-                              aria-selected={isSelected}
+                    <ScrollArea
+                      className="sds-timepicker__column-body"
+                      viewportClassName="sds-timepicker__column-list"
+                      role="listbox"
+                      aria-label="AM/PM"
+                      aria-labelledby={showLabels ? `${fieldId}-period-label` : undefined}
+                      aria-orientation="vertical"
+                      onKeyDown={periodKeyDown}
+                    >
+                      {(['AM', 'PM'] as const).map((p, idx) => {
+                        const isSelected = p === selectedPeriod;
+                        return (
+                          <button
+                            key={p}
+                            type="button"
+                            role="option"
+                            tabIndex={isSelected ? 0 : -1}
+                            aria-selected={isSelected}
+                            className={[
+                              'sds-timepicker__item sds-menu-item',
+                              isSelected && 'sds-menu-item--selected',
+                            ]
+                              .filter(Boolean)
+                              .join(' ')}
+                            onClick={() => {
+                              commit({ period: p });
+                              requestAnimationFrame(() => {
+                                periodColRef.current
+                                  ?.querySelectorAll<HTMLElement>('[role="option"]')
+                                  [idx]?.focus();
+                              });
+                            }}
+                          >
+                            <span
                               className={[
-                                'sds-timepicker__item sds-menu-item',
-                                isSelected && 'sds-menu-item--selected',
+                                'sds-menu-item__checkmark',
+                                isSelected && 'sds-menu-item__checkmark--selected',
                               ]
                                 .filter(Boolean)
                                 .join(' ')}
-                              onClick={() => {
-                                commit({ period: p });
-                                requestAnimationFrame(() => {
-                                  periodColRef.current
-                                    ?.querySelectorAll<HTMLElement>('[role="option"]')
-                                    [idx]?.focus();
-                                });
-                              }}
+                              aria-hidden="true"
                             >
-                              <span
-                                className={[
-                                  'sds-menu-item__checkmark',
-                                  isSelected && 'sds-menu-item__checkmark--selected',
-                                ]
-                                  .filter(Boolean)
-                                  .join(' ')}
-                                aria-hidden="true"
-                              >
-                                <CheckIcon size={20} />
-                              </span>
-                              <span className="sds-menu-item__content">{p}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                      {periodSb.sb.visible && (
-                        <div
-                          className="sds-timepicker__scrollbar"
-                          aria-hidden="true"
-                          onPointerDown={periodSb.handleTrackPointerDown}
-                        >
-                          <div
-                            className="sds-timepicker__scrollbar-indicator"
-                            style={{ height: periodSb.sb.height, top: periodSb.sb.top }}
-                            onPointerDown={periodSb.handleIndicatorPointerDown}
-                          />
-                        </div>
-                      )}
-                    </div>
+                              <CheckIcon size={20} />
+                            </span>
+                            <span className="sds-menu-item__content">{p}</span>
+                          </button>
+                        );
+                      })}
+                    </ScrollArea>
                   </div>
                 </>
               )}
             </div>
           </>,
-          document.body,
+          portalTarget,
         )}
 
       {/* ── Support group — message ───────────────────────────────────────── */}

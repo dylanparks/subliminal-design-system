@@ -129,9 +129,8 @@
   color: var(--sds-interactive-primary-filled-content-active);
 }
 
+/* Focus adds only the ring (every variant): a focused button still shows hover and pressed. */
 .sds-button--primary-filled:focus-visible {
-  background-color: var(--sds-interactive-primary-filled-background-default);
-  color: var(--sds-interactive-primary-filled-content-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -162,9 +161,6 @@
 }
 
 .sds-button--primary-hollow:focus-visible {
-  background-color: var(--sds-interactive-primary-hollow-background-default);
-  color: var(--sds-interactive-primary-hollow-content-default);
-  border-color: var(--sds-interactive-primary-hollow-stroke-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -189,7 +185,6 @@
 }
 
 .sds-button--primary-ghost:focus-visible {
-  color: var(--sds-interactive-primary-hollow-content-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -215,8 +210,6 @@
 }
 
 .sds-button--secondary-filled:focus-visible {
-  background-color: var(--sds-interactive-secondary-filled-background-default);
-  color: var(--sds-interactive-secondary-filled-content-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -247,9 +240,6 @@
 }
 
 .sds-button--secondary-hollow:focus-visible {
-  background-color: var(--sds-interactive-secondary-hollow-background-default);
-  color: var(--sds-interactive-secondary-hollow-content-default);
-  border-color: var(--sds-interactive-secondary-hollow-stroke-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -274,7 +264,6 @@
 }
 
 .sds-button--secondary-ghost:focus-visible {
-  color: var(--sds-interactive-secondary-hollow-content-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -300,8 +289,6 @@
 }
 
 .sds-button--static-filled:focus-visible {
-  background-color: var(--sds-interactive-static-filled-background-default);
-  color: var(--sds-interactive-static-filled-content-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -332,9 +319,6 @@
 }
 
 .sds-button--static-hollow:focus-visible {
-  background-color: var(--sds-interactive-static-hollow-background-default);
-  color: var(--sds-interactive-static-hollow-content-default);
-  border-color: var(--sds-interactive-static-hollow-stroke-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -359,7 +343,6 @@
 }
 
 .sds-button--static-ghost:focus-visible {
-  color: var(--sds-interactive-static-hollow-content-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -385,8 +368,6 @@
 }
 
 .sds-button--negative-filled:focus-visible {
-  background-color: var(--sds-interactive-negative-filled-background-default);
-  color: var(--sds-interactive-negative-filled-content-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -417,9 +398,6 @@
 }
 
 .sds-button--negative-hollow:focus-visible {
-  background-color: var(--sds-interactive-negative-hollow-background-default);
-  color: var(--sds-interactive-negative-hollow-content-default);
-  border-color: var(--sds-interactive-negative-hollow-stroke-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 
@@ -444,7 +422,6 @@
 }
 
 .sds-button--negative-ghost:focus-visible {
-  color: var(--sds-interactive-negative-hollow-content-default);
   box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
 }
 

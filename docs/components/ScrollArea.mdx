@@ -1,0 +1,125 @@
+---
+title: ScrollArea
+category: Enhancers
+sourcePath: design-system/src/components/Enhancers/ScrollArea/ScrollArea.tsx
+storiesPath: design-system/src/components/Enhancers/ScrollArea/ScrollArea.stories.tsx
+status: stable
+---
+
+# ScrollArea
+
+The system scrollbar. Wrap any content that can overflow its box: the native scrollbar is hidden
+and the system track takes its place, per axis, only while there's more to scroll. Every
+scrolling surface in the library uses it: Menu (and SelectField, PhoneField and Breadcrumbs),
+TimePicker, Combobox, SearchField, CodeBlock, Table, SideNav, Drawer and Modal.
+
+## Anatomy
+
+```
+<div class="sds-scroll-area">            — grid; data-overflow-{top,bottom,left,right} while there's more past that edge
+  viewport (div or ul)                   — scrolls; gets role, aria-*, id, tabIndex, handlers
+  fades (aria-hidden, optional)          — 16px gradient at each edge with more beyond it
+  track y (aria-hidden)                  — 12px wide, beside the content (end edge)
+    thumb                                — 6px round pill, at least 24px long
+  track x (aria-hidden)                  — 12px tall, below the content
+    thumb
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | Content |
+| `orientation` | `'vertical' \| 'horizontal' \| 'both'` | `'vertical'` | Which way the content scrolls |
+| `maxHeight` | `CSSProperties['maxHeight']` | — | Caps the scrolling area's height |
+| `fades` | `boolean` | `false` | Fade content out at each edge with more beyond it |
+| `horizontalTrackInset` | `number` | `0` | Insets the horizontal track from both ends (px), e.g. to clear rounded corners |
+| `viewportAs` | `'div' \| 'ul'` | `'div'` | Element that scrolls; `ul` for a list such as a menu |
+| `viewportRef` | `Ref<HTMLElement>` | — | Ref to the scrolling element |
+| `viewportClassName` | `string` | — | Class on the scrolling element |
+| `viewportStyle` | `CSSProperties` | — | Style on the scrolling element |
+| `className` | `string` | — | Class on the outer box |
+| `style` | `CSSProperties` | — | Style on the outer box |
+| `dir` | `'ltr' \| 'rtl' \| 'auto'` | — | Direction of the outer box; tracks and fades follow it |
+| …rest | `HTMLAttributes` | — | `role`, `aria-*`, `id`, `tabIndex`, `onScroll`, `onKeyDown` and so on go on the scrolling element |
+
+**Custom property:** `--sds-scroll-area-fade-color` sets the colour the fades blend into
+(default `--sds-neutral-background-default`). Set it to the surface colour.
+
+## Variants
+
+**Story-based examples:**
+
+| Story export | Demonstrates |
+|---|---|
+| `Vertical` | A focusable, named region capped by `maxHeight` (play test) |
+| `Horizontal` | A row wider than its box, track inset 16px |
+| `WithFades` | Edge fades on |
+| `RightToLeft` | Vertical track on the left; the horizontal thumb starts on the right |
+
+## Token dependencies
+
+**Color** — `--sds-neutral-content-subtle` (thumb), `--sds-neutral-content-secondary` (thumb on
+hover and while dragging), `--sds-neutral-background-default` (default fade colour),
+`--sds-effects-focus-ring` (focused viewport).
+
+**Shape** — `--sds-radius-round` (thumb), `--sds-radius-xsmall` (focus ring),
+`--sds-border-thickness-focus-ring`.
+
+**Motion** — thumb colour and fade opacity 120ms ease, the system's timing for colour changes.
+Clicking a track scrolls smoothly. With reduced motion, all three are instant.
+
+## Do / Don't
+
+- ✅ Do give a scrolling region with no focusable content `tabIndex={0}`, a `role="region"` and a
+  name, so keyboard users can scroll it.
+- ✅ Do set `--sds-scroll-area-fade-color` to the surface colour when using `fades`.
+- ✅ Do put rounded corners, borders and shadows on a wrapper (or the outer box with
+  `className`), not on the viewport.
+- 🚫 Don't nest two ScrollAreas that scroll the same way unless the inner one has its own height
+  limit (SideNav in a Drawer does).
+- 🚫 Don't hide the native scrollbar anywhere without a ScrollArea; the content would show no
+  sign that it scrolls.
+
+## Accessibility
+
+- Wheel, touch, trackpad and keyboard scrolling stay native.
+- The tracks are pointer-only and `aria-hidden`: they add nothing for screen readers, which read
+  the content as usual.
+- Pressing a track doesn't move focus, so a combobox keeps focus in its field and a menu keeps it
+  on the item.
+- The thumb is at least 24px long (WCAG 2.5.8 target size).
+- `scrollable-region-focusable` (WCAG 2.1.1): content that scrolls with nothing focusable inside
+  makes the viewport a tab stop by itself (Chrome and Firefox do this natively; Safari doesn't),
+  unless you set `tabIndex` or a `role`. Name it with `role="region"` and a label when it's a
+  meaningful section, as above. A focused viewport shows the system focus ring inset over the
+  content.
+- Right-to-left: the vertical track sits on the end edge (left) and the horizontal thumb starts on
+  the right.
+- Target: WCAG 2.2 AA.
+
+## Usage in Figma
+
+`ScrollArea` in the Enhancers section: the track and thumb, vertical and horizontal, at rest and on
+hover. Use it as a reference for overflow in other components' frames. Code Connect is not wired
+up yet.
+
+## Usage in code
+
+```tsx
+import { ScrollArea } from 'subliminal-design-system';
+
+<ScrollArea maxHeight={240} role="region" aria-label="Release notes" tabIndex={0}>
+  …
+</ScrollArea>
+
+// A list that scrolls: the props go on the <ul>
+<ScrollArea viewportAs="ul" viewportRef={listRef} role="listbox" aria-label="Fruit" maxHeight={300}>
+  …
+</ScrollArea>
+```
+
+## Usage with Claude
+
+Invoke `subliminal-skill`. Ask for a `ScrollArea` around anything that can overflow instead of
+`overflow: auto`, so it gets the system scrollbar.

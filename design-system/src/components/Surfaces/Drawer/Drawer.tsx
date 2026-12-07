@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactNode, SyntheticEvent } from 'react';
 import { Button } from '../../Actions/Button/Button';
 import { CloseIcon } from '../../../icons';
+import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
 import './Drawer.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -246,7 +247,15 @@ export function Drawer({
           )}
         </div>
 
-        {children && <div className="sds-drawer__content">{children}</div>}
+        {children && (
+          <ScrollArea
+            fades
+            className="sds-drawer__content"
+            viewportClassName="sds-drawer__content-viewport"
+          >
+            {children}
+          </ScrollArea>
+        )}
 
         {hasActions && (
           <div className="sds-drawer__actions">

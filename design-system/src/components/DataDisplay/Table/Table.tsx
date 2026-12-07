@@ -2,6 +2,8 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { Checkbox } from '../../Inputs/Checkbox/Checkbox';
 import { ArrowDownwardIcon, ArrowUpwardIcon, UnfoldMoreIcon } from '../../../icons';
+import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
+import { Tooltip } from '../../Enhancers/Tooltip/Tooltip';
 import './Table.css';
 
 export type TableSize = 'medium' | 'small';
@@ -63,9 +65,13 @@ export function Table({
   }, []);
 
   return (
-    <div
-      ref={scrollRef}
+    // Scrolls sideways in a ScrollArea, with the system scrollbar inset from the corners.
+    <ScrollArea
+      orientation="horizontal"
+      horizontalTrackInset={16}
       className={['sds-table', `sds-table--${size}`, className].filter(Boolean).join(' ')}
+      viewportRef={scrollRef}
+      viewportClassName="sds-table__scroller"
       // Only a table that overflows needs a tab stop and a region to scroll (WCAG 2.1.1).
       tabIndex={scrollable ? 0 : undefined}
       role={scrollable ? 'region' : undefined}
@@ -94,7 +100,7 @@ export function Table({
         )}
         {children}
       </table>
-    </div>
+    </ScrollArea>
   );
 }
 
@@ -237,6 +243,54 @@ export interface TableCellProps {
   className?: string;
 }
 
+/**
+ * Lets a long path or URL in a tooltip wrap after each `/` or backslash, so its lines end at the
+ * separators ("design-system/src/" … ) rather than inside a word ("design-"). Zero-width spaces
+ * change nothing visible, and this tooltip is hidden from screen readers.
+ */
+const breakAtSeparators = (text: string) => text.replace(/([/\\])(?=\S)/g, '$1\u200B');
+
+/**
+ * A cell's main line. Cut off with an ellipsis, it shows its full text in a tooltip on hover
+ * and on focus, and becomes a tab stop so keyboard users can reach it. Screen readers already
+ * get the full text, so the tooltip isn't announced again.
+ */
+function CellPrimary({
+  className,
+  truncate,
+  children,
+}: {
+  className: string;
+  truncate: boolean;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  // The full text while it's cut off, else ''.
+  const [clippedText, setClippedText] = useState('');
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!truncate || !el) return;
+    const check = () =>
+      setClippedText(el.scrollWidth > el.clientWidth + 1 ? (el.textContent ?? '') : '');
+    check();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [truncate, children]);
+
+  // Always wrapped, so the cell isn't remounted when it starts or stops being cut off.
+  return (
+    <Tooltip content={breakAtSeparators(clippedText)} describe={false} disabled={!clippedText}>
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- cut-off text is a tab stop so keyboard users can open its tooltip */}
+      <div ref={ref} className={className} tabIndex={clippedText ? 0 : undefined}>
+        {children}
+      </div>
+    </Tooltip>
+  );
+}
+
 export function TableCell({
   children,
   type = 'text',
@@ -257,7 +311,6 @@ export function TableCell({
     .filter(Boolean)
     .join(' ');
 
-  const tooltip = truncate && typeof children === 'string' ? children : undefined;
   const isText = type === 'text' || type === 'code';
 
   const content = isText ? (
@@ -268,12 +321,12 @@ export function TableCell({
         </span>
       )}
       <div className="sds-table__cell-text">
-        <div
+        <CellPrimary
           className={`sds-table__cell-primary ${type === 'code' ? 'sds-text--code-medium' : 'sds-text--content-small'}`}
-          title={tooltip}
+          truncate={truncate}
         >
           {children}
-        </div>
+        </CellPrimary>
         {meta && type === 'text' && (
           <div className="sds-table__cell-meta sds-text--content-xsmall">{meta}</div>
         )}

@@ -1,4 +1,5 @@
 import React, { KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { usePortalContainer } from '../../../utilities/usePortalContainer';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { createPortal } from 'react-dom';
 import {
@@ -167,7 +168,12 @@ interface GridNav {
   down: () => void;
   up: () => void;
   select: () => void;
-  close: () => void;
+  /** Start / end of the row (week, or the first / last month or year). */
+  home: () => void;
+  end: () => void;
+  /** Previous / next page: a month (with Shift, a year), a year, or a block of years. */
+  pageUp: (shift: boolean) => void;
+  pageDown: (shift: boolean) => void;
 }
 
 function makeGridKeyDown(nav: GridNav) {
@@ -194,8 +200,21 @@ function makeGridKeyDown(nav: GridNav) {
         e.preventDefault();
         nav.select();
         break;
-      case 'Tab':
-        nav.close();
+      case 'Home':
+        e.preventDefault();
+        nav.home();
+        break;
+      case 'End':
+        e.preventDefault();
+        nav.end();
+        break;
+      case 'PageUp':
+        e.preventDefault();
+        nav.pageUp(e.shiftKey);
+        break;
+      case 'PageDown':
+        e.preventDefault();
+        nav.pageDown(e.shiftKey);
         break;
     }
   };
@@ -407,6 +426,7 @@ export function DatePicker({
 
   // ── Refs ──────────────────────────────────────────────────────────────────
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const [wrapperCallbackRef, portalTarget] = usePortalContainer(wrapperRef);
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const statusRef = useRef<HTMLSpanElement>(null);
@@ -561,8 +581,8 @@ export function DatePicker({
     });
   }
 
-  function handleClear(e: React.MouseEvent) {
-    e.stopPropagation();
+  function handleClear(e?: React.SyntheticEvent) {
+    e?.stopPropagation();
     if (mode === 'range') {
       if (!isRangeControlled) {
         setInternalStart(null);
@@ -608,6 +628,25 @@ export function DatePicker({
     }
   }
 
+  /** Same day `delta` months away, clamped to that month's length (Jan 31 → Feb 28). */
+  function shiftFocusedDayByMonths(delta: number) {
+    if (!focusedDate) return;
+    const total = focusedDate.month - 1 + delta;
+    const month = (((total % 12) + 12) % 12) + 1;
+    const year = focusedDate.year + Math.floor(total / 12);
+    const day = Math.min(focusedDate.day, daysInMonth(year, month));
+    shiftFocusedDay(
+      Math.round(
+        (new Date(year, month - 1, day).getTime() -
+          new Date(focusedDate.year, focusedDate.month - 1, focusedDate.day).getTime()) /
+          86_400_000,
+      ),
+    );
+  }
+
+  const focusedDow = () =>
+    focusedDate ? new Date(focusedDate.year, focusedDate.month - 1, focusedDate.day).getDay() : 0;
+
   function shiftFocusedMonth(delta: number) {
     if (!focusedDate) return;
     const total = focusedDate.month - 1 + delta;
@@ -636,7 +675,11 @@ export function DatePicker({
     select: () =>
       focusedDate &&
       (mode === 'range' ? handleRangeSelect(focusedDate) : handleDateSelect(focusedDate)),
-    close: closePopover,
+    // Weeks start on Sunday.
+    home: () => shiftFocusedDay(-focusedDow()),
+    end: () => shiftFocusedDay(6 - focusedDow()),
+    pageUp: (shift) => shiftFocusedDayByMonths(shift ? -12 : -1),
+    pageDown: (shift) => shiftFocusedDayByMonths(shift ? 12 : 1),
   });
 
   const monthGridKeyDown = makeGridKeyDown({
@@ -645,7 +688,10 @@ export function DatePicker({
     down: () => shiftFocusedMonth(3),
     up: () => shiftFocusedMonth(-3),
     select: () => focusedDate && handleMonthSelect(focusedDate.month),
-    close: closePopover,
+    home: () => focusedDate && shiftFocusedMonth(1 - focusedDate.month),
+    end: () => focusedDate && shiftFocusedMonth(12 - focusedDate.month),
+    pageUp: () => shiftFocusedMonth(-12),
+    pageDown: () => shiftFocusedMonth(12),
   });
 
   const yearGridKeyDown = makeGridKeyDown({
@@ -654,11 +700,20 @@ export function DatePicker({
     down: () => shiftFocusedYear(3),
     up: () => shiftFocusedYear(-3),
     select: () => focusedDate && handleYearSelect(focusedDate.year),
-    close: closePopover,
+    home: () => focusedDate && shiftFocusedYear(yearBlockStart - focusedDate.year),
+    end: () => focusedDate && shiftFocusedYear(yearBlockStart + 11 - focusedDate.year),
+    pageUp: () => shiftFocusedYear(-12),
+    pageDown: () => shiftFocusedYear(12),
   });
 
   // ── Trigger keyboard ──────────────────────────────────────────────────────
   function handleTriggerKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
+    // Delete or Backspace on the field clears it, as the clear button does.
+    if (!isOpen && allowClear && isFilled && (e.key === 'Delete' || e.key === 'Backspace')) {
+      e.preventDefault();
+      handleClear(e);
+      return;
+    }
     if (!isOpen && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
       e.preventDefault();
       openPopover();
@@ -858,7 +913,7 @@ export function DatePicker({
 
   return (
     <div className={rootClasses}>
-      <div ref={wrapperRef} className="sds-datepicker__wrapper">
+      <div ref={wrapperCallbackRef} className="sds-datepicker__wrapper">
         <button
           ref={triggerRef}
           type="button"
@@ -903,7 +958,9 @@ export function DatePicker({
             type="button"
             className="sds-datepicker__clear"
             aria-label="Clear date"
-            tabIndex={-1}
+            // A tab stop while it shows (the field has a value); hidden and out of reach otherwise.
+            tabIndex={isFilled ? undefined : -1}
+            aria-hidden={isFilled ? undefined : true}
             onClick={handleClear}
           >
             <CloseIcon />
@@ -946,12 +1003,28 @@ export function DatePicker({
                   e.preventDefault();
                   closePopover();
                 }
+                // A modal dialog keeps Tab inside: it cycles through the header buttons and the
+                // grid's focused cell, so every control is reachable by keyboard.
+                if (e.key === 'Tab' && popoverRef.current) {
+                  const stops = Array.from(
+                    popoverRef.current.querySelectorAll<HTMLElement>('button:not([disabled])'),
+                  ).filter((el) => el.tabIndex >= 0);
+                  const first = stops[0];
+                  const last = stops[stops.length - 1];
+                  if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last?.focus();
+                  } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first?.focus();
+                  }
+                }
               }}
             >
               {renderCalendarPanel()}
             </div>
           </>,
-          document.body,
+          portalTarget,
         )}
 
       {showSupport && (

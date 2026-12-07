@@ -9,6 +9,7 @@ import {
   ReactNode,
   DragEvent,
 } from 'react';
+import { portalContainer } from '../../../utilities/usePortalContainer';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { createPortal } from 'react-dom';
 import './Menu.css';
@@ -16,6 +17,7 @@ import { CheckIcon, ChevronRightIcon, DragHandleIcon } from '../../../icons';
 import { CheckboxIndicator } from '../../Inputs/InputIndicators/CheckboxIndicator';
 import { ToggleIndicator } from '../../Inputs/InputIndicators/ToggleIndicator';
 import { Tag } from '../../DataDisplay/Tag/Tag';
+import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -183,14 +185,6 @@ function getFocusableItems(container: HTMLElement): HTMLElement[] {
   );
 }
 
-// ─── Scrollbar state ──────────────────────────────────────────────────────────
-
-interface ScrollbarState {
-  visible: boolean;
-  height: number;
-  top: number;
-}
-
 // ─── Menu ─────────────────────────────────────────────────────────────────────
 
 export function Menu({
@@ -215,66 +209,6 @@ export function Menu({
 
   const [coords, setCoords] = useState<MenuCoords>({ top: 0, left: 0 });
   const [ready, setReady] = useState(false);
-  const [scrollbar, setScrollbar] = useState<ScrollbarState>({ visible: false, height: 0, top: 0 });
-
-  // ── Custom scrollbar ────────────────────────────────────────────────────────
-  function updateScrollbar() {
-    const el = listRef.current;
-    if (!el) return;
-    const { scrollTop, scrollHeight, clientHeight } = el;
-    if (scrollHeight <= clientHeight) {
-      setScrollbar((s) => (s.visible ? { visible: false, height: 0, top: 0 } : s));
-      return;
-    }
-    const ratio = clientHeight / scrollHeight;
-    const indicatorHeight = Math.max(ratio * clientHeight, 24);
-    const trackPadding = 8;
-    const trackHeight = clientHeight - trackPadding;
-    const indicatorRange = trackHeight - indicatorHeight;
-    const scrollRange = scrollHeight - clientHeight;
-    const indicatorTop = 4 + (scrollTop / scrollRange) * indicatorRange;
-    setScrollbar({ visible: true, height: indicatorHeight, top: indicatorTop });
-  }
-
-  function handleIndicatorPointerDown(e: React.PointerEvent<HTMLDivElement>) {
-    e.preventDefault();
-    e.stopPropagation();
-
-    const el = listRef.current;
-    if (!el) return;
-
-    const startY = e.clientY;
-    const startScrollTop = el.scrollTop;
-
-    (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
-
-    function onPointerMove(ev: PointerEvent) {
-      const { scrollHeight, clientHeight } = el!;
-      const indicatorHeight = Math.max((clientHeight / scrollHeight) * clientHeight, 24);
-      const indicatorRange = clientHeight - 8 - indicatorHeight;
-      const scrollRange = scrollHeight - clientHeight;
-      if (indicatorRange <= 0) return;
-      el!.scrollTop = startScrollTop + (ev.clientY - startY) * (scrollRange / indicatorRange);
-    }
-
-    function onPointerUp(ev: PointerEvent) {
-      (e.currentTarget as HTMLDivElement)?.releasePointerCapture(ev.pointerId);
-      document.removeEventListener('pointermove', onPointerMove);
-      document.removeEventListener('pointerup', onPointerUp);
-    }
-
-    document.addEventListener('pointermove', onPointerMove);
-    document.addEventListener('pointerup', onPointerUp);
-  }
-
-  function handleTrackPointerDown(e: React.PointerEvent<HTMLDivElement>) {
-    if ((e.target as HTMLElement).classList.contains('sds-menu__scrollbar-indicator')) return;
-    const el = listRef.current;
-    if (!el) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const clickRatio = (e.clientY - rect.top) / rect.height;
-    el.scrollTo({ top: clickRatio * (el.scrollHeight - el.clientHeight), behavior: 'smooth' });
-  }
 
   // ── Focus management ────────────────────────────────────────────────────────
   useEffect(() => {
@@ -307,7 +241,6 @@ export function Menu({
       getFocusableItems(listEl)[0]?.focus();
     }
 
-    updateScrollbar();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready]);
 
@@ -404,37 +337,24 @@ export function Menu({
           ...(width !== undefined && { width }),
         }}
       >
-        <ul
-          ref={listRef}
+        <ScrollArea
+          className="sds-menu__scroll-area"
+          viewportAs="ul"
+          viewportRef={listRef}
+          viewportClassName="sds-menu__list"
+          maxHeight={maxHeight}
           id={menuId}
           role="menu"
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
-          className="sds-menu__list"
-          style={{ maxHeight }}
           onKeyDown={handleKeyDown}
-          onScroll={updateScrollbar}
           tabIndex={0}
         >
           {children}
-        </ul>
-
-        {scrollbar.visible && (
-          <div
-            className="sds-menu__scrollbar"
-            aria-hidden="true"
-            onPointerDown={handleTrackPointerDown}
-          >
-            <div
-              className="sds-menu__scrollbar-indicator"
-              style={{ height: scrollbar.height, top: scrollbar.top }}
-              onPointerDown={handleIndicatorPointerDown}
-            />
-          </div>
-        )}
+        </ScrollArea>
       </div>
     </MenuContext.Provider>,
-    document.body,
+    portalContainer(anchorEl),
   );
 }
 

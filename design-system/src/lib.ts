@@ -64,6 +64,7 @@ export * from './components/Surfaces/Toast/Toast';
 
 // ─── Enhancers ──────────────────────────────────────────────────────────────
 export * from './components/Enhancers/Divider/Divider';
+export * from './components/Enhancers/ScrollArea/ScrollArea';
 export * from './components/Enhancers/StatusLight/StatusLight';
 export * from './components/Enhancers/Tooltip/Tooltip';
 

@@ -77,6 +77,8 @@
   display: block;
   max-width: 15.625rem;
   white-space: normal;
+  /* A word longer than the tooltip (a URL, an ID) wraps instead of running out of it. */
+  overflow-wrap: anywhere;
   color: var(--sds-neutral-content-primary);
 }
 

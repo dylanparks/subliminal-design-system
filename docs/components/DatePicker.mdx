@@ -120,19 +120,17 @@ panel today, not a named export).
 
 - ✅ Do pin `defaultValue`/`defaultStartValue` in demos and tests that need deterministic output — the component itself defaults the calendar view to "today" when no value exists.
 - ✅ Do use `range` mode's `onRangeChange` to read both dates on every call — it fires once with `(start, null)` after the first click and again with `(start, end)` after the second, so a consumer that only reads `end` will miss the in-progress state.
-- 🚫 Don't expect `Tab` to cycle focus within the open popover — it's a custom `<div role="dialog">`, not the native `<dialog>` element `Modal` uses, and its keydown handler treats `Tab` as **close**, not as a focus-trap boundary.
-- 🚫 Don't rely on the clear button being keyboard-reachable via `Tab` — see Accessibility below.
 
 ## Accessibility
 
 - Trigger: native `<button>`, `aria-haspopup="dialog"`, `aria-expanded`, `aria-label` set to `"{label}: {formatted value}"` when filled or just `{label}` when empty; `aria-describedby` points at the support message when one is shown.
-- Trigger keyboard: `Enter` / `Space` / `ArrowDown` / `ArrowUp` open the popover when closed; `Escape` closes it when open.
+- Trigger keyboard: `Enter` / `Space` / `ArrowDown` / `ArrowUp` open the popover when closed; `Escape` closes it when open; `Delete` / `Backspace` clear the value.
 - Popover: `role="dialog"` `aria-modal="true"` `aria-label={label}`, positioned via Floating UI (`flip`/`shift`, `autoUpdate` on scroll/resize).
-- Calendar grids use `role="grid"` with a descriptive `aria-label` (e.g. `"April 2026"`, `"Months of 2026"`, `"Years 2020 to 2031"`) and a **roving tabindex** pattern: only the currently focused cell has `tabIndex={0}`, every other cell is `-1`. `ArrowUp/Down/Left/Right` move the roving focus (day grid: ±1 day horizontally, ±7 vertically; month/year grids: ±1/±3 for a 4-column layout), `Enter`/`Space` selects the focused cell, `Tab` closes the popover. **No `Home`/`End`/`PageUp`/`PageDown`** support, unlike `Slider`'s or `Accordion`'s keyboard sets.
+- Calendar grids use `role="grid"` with a descriptive `aria-label` (e.g. `"April 2026"`, `"Months of 2026"`, `"Years 2020 to 2031"`) and a **roving tabindex** pattern: only the currently focused cell has `tabIndex={0}`, every other cell is `-1`. `ArrowUp/Down/Left/Right` move the roving focus (day grid: ±1 day horizontally, ±7 vertically; month/year grids: ±1/±3 for a 4-column layout), `Enter`/`Space` selects the focused cell. `Tab` / `Shift+Tab` cycle through the popover's controls (previous, next, the grid's focused cell) and stay inside it, as a modal dialog should. `Home` / `End` go to the start / end of the week (day grid) or the first / last month or year; `PageUp` / `PageDown` move a month (with `Shift`, a year), a year in the month grid, or a block of 12 in the year grid.
 - Selections are announced to assistive tech via a visually-hidden `role="status" aria-live="polite"` element (e.g. *"Apr 11, 2026 selected."*, *"Mar 10, 2026 to Mar 22, 2026 selected."*) — necessary because the popover closes immediately on selection, before a screen reader could otherwise inspect the trigger's updated value.
-- **Clear button gap:** `.sds-datepicker__clear` has `tabIndex={-1}`, same as `TextField`'s clear button — but `TextField` documents `Escape` as "a keyboard-accessible alternative to the clear button" (see `TextField.tsx`). DatePicker has no equivalent: `Escape` only closes the popover, it never clears the value. As implemented, clearing a `DatePicker` is **mouse/pointer-only**.
-- **No Vitest test file** — unlike every other component in this batch, `DatePicker` has no `DatePicker.test.tsx`. Its only automated coverage is the Storybook `play` functions listed under Variants (interaction smoke tests + Chromatic visual snapshots), which don't assert ARIA attributes or keyboard behavior the way a Testing Library suite would.
-- Target: WCAG AA (aspirational for this component given the two gaps above — flagging rather than asserting).
+- Clear button: a tab stop with the system focus ring while it shows (the field has a value), hidden from assistive tech otherwise. `Delete` / `Backspace` on the field do the same.
+- `DatePicker.test.tsx` covers clearing by keyboard and the popover's Tab loop; the Storybook `play` functions cover the rest.
+- Target: WCAG 2.2 AA.
 
 ## Usage in Figma
 
@@ -177,7 +175,4 @@ manually before relying on it (flagged here rather than assumed).
 ## Usage with Claude
 
 Invoke the `subliminal-skill` skill when asking Claude to build or modify UI involving
-`DatePicker`. Given the gaps noted above (no test file, clear button has no keyboard path, RTL
-unverified), if you ask Claude to extend this component, explicitly ask it to check those areas
-rather than assuming they're already solid — this doc reflects the code as it exists today, not
-a fully-hardened target state.
+`DatePicker`. RTL is unverified, so ask Claude to check it if you extend this component.

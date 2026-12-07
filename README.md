@@ -152,6 +152,7 @@ to another variable in Figma changes the class.
 |---|---|---|
 | `Tooltip` | ✓ | Portal-rendered floating label — hover (600ms delay) + focus triggers, Escape to dismiss, Floating UI auto-flip/shift, SVG caret with seamless popup junction, WCAG 1.4.13 hoverable zone, `showTooltip={false}` on icon-only `Button`, WCAG AA |
 | `Divider` | ✓ | Horizontal + vertical 1px separator — `role="separator"` with `aria-orientation`, static variant, WCAG AA |
+| `ScrollArea` | ✓ | The system scrollbar — native one hidden, a 12px track with a 6px thumb per overflowing axis (click to jump, drag the thumb), optional edge fades, RTL, reduced motion; used by every scrolling component |
 | `StatusLight` | ✓ | Anchors a 16×16 colored dot to a corner of any element — 6 statuses (default, error, success, warning, informational, disabled), 4 logical positions (top/bottom × start/end), white ring separator, accessible `aria-label` |
 | `HintDot` | Planned | |
 
@@ -266,7 +267,8 @@ design-system/
     │   │   └── Toast/
     │   └── Enhancers/
     │       ├── Tooltip/
-    │       └── Divider/
+    │       ├── Divider/
+    │       └── ScrollArea/
     ├── mode/
     │   ├── ModeProvider.tsx       ← light/dark/system mode + DOM sync
     │   └── useMode.ts             ← hook for reading/setting the mode
