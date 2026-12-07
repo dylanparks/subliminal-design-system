@@ -168,7 +168,6 @@ interface GridNav {
   down: () => void;
   up: () => void;
   select: () => void;
-  close: () => void;
 }
 
 function makeGridKeyDown(nav: GridNav) {
@@ -194,9 +193,6 @@ function makeGridKeyDown(nav: GridNav) {
       case ' ':
         e.preventDefault();
         nav.select();
-        break;
-      case 'Tab':
-        nav.close();
         break;
     }
   };
@@ -563,8 +559,8 @@ export function DatePicker({
     });
   }
 
-  function handleClear(e: React.MouseEvent) {
-    e.stopPropagation();
+  function handleClear(e?: React.SyntheticEvent) {
+    e?.stopPropagation();
     if (mode === 'range') {
       if (!isRangeControlled) {
         setInternalStart(null);
@@ -638,7 +634,6 @@ export function DatePicker({
     select: () =>
       focusedDate &&
       (mode === 'range' ? handleRangeSelect(focusedDate) : handleDateSelect(focusedDate)),
-    close: closePopover,
   });
 
   const monthGridKeyDown = makeGridKeyDown({
@@ -647,7 +642,6 @@ export function DatePicker({
     down: () => shiftFocusedMonth(3),
     up: () => shiftFocusedMonth(-3),
     select: () => focusedDate && handleMonthSelect(focusedDate.month),
-    close: closePopover,
   });
 
   const yearGridKeyDown = makeGridKeyDown({
@@ -656,11 +650,16 @@ export function DatePicker({
     down: () => shiftFocusedYear(3),
     up: () => shiftFocusedYear(-3),
     select: () => focusedDate && handleYearSelect(focusedDate.year),
-    close: closePopover,
   });
 
   // ── Trigger keyboard ──────────────────────────────────────────────────────
   function handleTriggerKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
+    // Delete or Backspace on the field clears it, as the clear button does.
+    if (!isOpen && allowClear && isFilled && (e.key === 'Delete' || e.key === 'Backspace')) {
+      e.preventDefault();
+      handleClear(e);
+      return;
+    }
     if (!isOpen && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
       e.preventDefault();
       openPopover();
@@ -905,7 +904,9 @@ export function DatePicker({
             type="button"
             className="sds-datepicker__clear"
             aria-label="Clear date"
-            tabIndex={-1}
+            // A tab stop while it shows (the field has a value); hidden and out of reach otherwise.
+            tabIndex={isFilled ? undefined : -1}
+            aria-hidden={isFilled ? undefined : true}
             onClick={handleClear}
           >
             <CloseIcon />
@@ -947,6 +948,22 @@ export function DatePicker({
                 if (e.key === 'Escape') {
                   e.preventDefault();
                   closePopover();
+                }
+                // A modal dialog keeps Tab inside: it cycles through the header buttons and the
+                // grid's focused cell, so every control is reachable by keyboard.
+                if (e.key === 'Tab' && popoverRef.current) {
+                  const stops = Array.from(
+                    popoverRef.current.querySelectorAll<HTMLElement>('button:not([disabled])'),
+                  ).filter((el) => el.tabIndex >= 0);
+                  const first = stops[0];
+                  const last = stops[stops.length - 1];
+                  if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last?.focus();
+                  } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first?.focus();
+                  }
                 }
               }}
             >

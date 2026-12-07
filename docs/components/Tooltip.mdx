@@ -23,4 +23,4 @@ status: stub
 | `side` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | Preferred side relative to the trigger; `start`/`end` follow the reading direction. Flips automatically when there is insufficient space on the preferred side |
 | `delay` | `number` | `600` | Milliseconds to wait before opening on hover. Focus always opens immediately |
 | `disabled` | `boolean` | — | Suppress the tooltip entirely |
-| `open` | `boolean` | — | Hold the tooltip open regardless of hover and focus, e.g. to confirm an action ("Copied") on touch screens. Escape still dismisses it. Back to `undefined`: closes unless the trigger is hovered or focused. `false`: closes |
+| `open` | `boolean` | — | Hold the tooltip open regardless of hover and focus, e.g. to confirm an action ("Copied") on touch screens. Escape still dismisses it (from anywhere, also when opened by hover). Back to `undefined`: closes unless the trigger is hovered or focused. `false`: closes |

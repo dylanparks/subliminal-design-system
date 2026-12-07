@@ -126,6 +126,21 @@ reduced-motion handling.
 - Menu and TimePicker: clicking the scrollbar track no longer scrolls smoothly with reduced
   motion on.
 
+#### Accessibility QA (WCAG 2.2 AA)
+- Storybook's axe checks now include the WCAG 2.1 A and 2.2 AA rules (target size, among
+  others), not just 2.0 A/AA and 2.1 AA. Toast's stories are checked again (their known violation
+  is fixed).
+- DatePicker and TimePicker: clearing the field worked by mouse only. The clear button is now a
+  tab stop while it shows, with the focus ring, and `Delete` / `Backspace` on the field clear it.
+- DatePicker: Tab inside the open calendar closed it, so its previous and next buttons couldn't be
+  reached by keyboard. Tab and Shift+Tab now cycle through the calendar's controls.
+- Tooltip: Escape dismisses a tooltip from anywhere, so one opened by hover can be closed without
+  moving the pointer (WCAG 1.4.13).
+- ScrollArea: content that scrolls with nothing focusable inside (long text in a Drawer or Modal)
+  makes itself a tab stop, so it can be scrolled by keyboard in Safari too (WCAG 2.1.1).
+- CodeBlock with tabs: Tab stopped twice on the same code (the tab panel, then the code region).
+  `TabPanel` takes `tabIndex={-1}` for content with its own tab stop, and CodeBlock uses it.
+
 #### Toast stack: smooth expand and collapse
 - Hovering or focusing a stack of toasts swapped the stacked cards for the expanded column in
   one frame. Every toast is now rendered all the time and placed by one transform, so the cards

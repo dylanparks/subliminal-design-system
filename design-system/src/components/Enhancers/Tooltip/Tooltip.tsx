@@ -4,6 +4,7 @@ import {
   useState,
   useRef,
   useEffect,
+  useEffectEvent,
   useCallback,
   useId,
   type ReactElement,
@@ -218,6 +219,19 @@ export function Tooltip({
     setVisible(false);
     closeTimer.current = setTimeout(() => setMounted(false), EXIT_MS);
   }
+
+  // Escape dismisses the tooltip wherever focus is, so one opened by hover can be closed
+  // without moving the pointer (WCAG 1.4.13). It doesn't stop the key: a Modal behind still
+  // closes on the same press.
+  const dismissOnEscape = useEffectEvent((e: globalThis.KeyboardEvent) => {
+    if (e.key === 'Escape') closeTooltip(true);
+  });
+  useEffect(() => {
+    if (!mounted) return;
+    const onKeyDown = (e: globalThis.KeyboardEvent) => dismissOnEscape(e);
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [mounted]);
 
   function handleMouseEnter() {
     if (disabled) return;

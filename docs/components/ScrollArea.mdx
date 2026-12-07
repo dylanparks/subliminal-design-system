@@ -89,8 +89,11 @@ Clicking a track scrolls smoothly. With reduced motion, all three are instant.
 - Pressing a track doesn't move focus, so a combobox keeps focus in its field and a menu keeps it
   on the item.
 - The thumb is at least 24px long (WCAG 2.5.8 target size).
-- `scrollable-region-focusable` (WCAG 2.1.1): make a region with no focusable content focusable,
-  as above. A focused viewport shows the system focus ring inset over the content.
+- `scrollable-region-focusable` (WCAG 2.1.1): content that scrolls with nothing focusable inside
+  makes the viewport a tab stop by itself (Chrome and Firefox do this natively; Safari doesn't),
+  unless you set `tabIndex` or a `role`. Name it with `role="region"` and a label when it's a
+  meaningful section, as above. A focused viewport shows the system focus ring inset over the
+  content.
 - Right-to-left: the vertical track sits on the end edge (left) and the horizontal thumb starts on
   the right.
 - Target: WCAG 2.2 AA.

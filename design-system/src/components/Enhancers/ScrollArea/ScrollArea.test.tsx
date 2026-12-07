@@ -121,4 +121,32 @@ describe('ScrollArea', () => {
     const track = container.querySelector('.sds-scroll-area__scrollbar')!;
     expect(fireEvent.mouseDown(track)).toBe(false);
   });
+
+  it('becomes a tab stop when it scrolls with nothing focusable inside', () => {
+    render(<ScrollArea aria-label="Notes">long text</ScrollArea>);
+    const viewport = screen.getByLabelText('Notes');
+    expect(viewport).not.toHaveAttribute('tabindex');
+    size(viewport, { client: 100, scroll: 400 });
+    fireEvent.scroll(viewport);
+    expect(viewport).toHaveAttribute('tabindex', '0');
+  });
+
+  it("isn't a tab stop when its content is focusable, or it has a role", () => {
+    const { unmount } = render(
+      <ScrollArea aria-label="Links">
+        <a href="#a">A link</a>
+      </ScrollArea>,
+    );
+    const links = screen.getByLabelText('Links');
+    size(links, { client: 100, scroll: 400 });
+    fireEvent.scroll(links);
+    expect(links).not.toHaveAttribute('tabindex');
+    unmount();
+
+    render(<ScrollArea role="listbox" aria-label="Fruit" />);
+    const list = screen.getByRole('listbox');
+    size(list, { client: 100, scroll: 400 });
+    fireEvent.scroll(list);
+    expect(list).not.toHaveAttribute('tabindex');
+  });
 });

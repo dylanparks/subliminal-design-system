@@ -352,7 +352,8 @@ export function CodeBlock({
             {copyFor(activeSnippet?.code ?? '')}
           </div>
           {tabs.map((t) => (
-            <TabPanel key={t.value} value={t.value}>
+            // The code region inside is the panel's tab stop; the panel itself isn't one too.
+            <TabPanel key={t.value} value={t.value} tabIndex={-1}>
               <CodeBody
                 code={t.code}
                 language={t.language}

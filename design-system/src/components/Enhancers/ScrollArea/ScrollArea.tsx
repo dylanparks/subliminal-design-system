@@ -69,6 +69,21 @@ const TRACK_INSET = 4;
 
 const NO_OVERFLOW: Overflow = { top: false, bottom: false, left: false, right: false };
 
+/** Anything a keyboard user can Tab to. */
+const FOCUSABLE = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+  '[contenteditable="true"]',
+  'summary',
+  'iframe',
+  'audio[controls]',
+  'video[controls]',
+].join(',');
+
 const sameThumb = (a: Thumb | null, b: Thumb | null) =>
   a === b || (!!a && !!b && Math.abs(a.size - b.size) < 0.5 && Math.abs(a.offset - b.offset) < 0.5);
 
@@ -129,6 +144,8 @@ export function ScrollArea({
   const ref = useRef<HTMLElement | null>(null);
   const [bars, setBars] = useState<{ x: Thumb | null; y: Thumb | null }>({ x: null, y: null });
   const [overflow, setOverflow] = useState<Overflow>(NO_OVERFLOW);
+  // Content that scrolls with nothing focusable inside: the viewport becomes the tab stop.
+  const [needsTabStop, setNeedsTabStop] = useState(false);
   const scrollsX = orientation !== 'vertical';
   const scrollsY = orientation !== 'horizontal';
 
@@ -152,6 +169,7 @@ export function ScrollArea({
     const next = { x: scrollsX ? thumbFor(el, 'x') : null, y: scrollsY ? thumbFor(el, 'y') : null };
     // Skip re-rendering when nothing moved (re-measures fire often while content loads).
     setBars((prev) => (sameThumb(prev.x, next.x) && sameThumb(prev.y, next.y) ? prev : next));
+    setNeedsTabStop(Boolean(next.x || next.y) && !el.querySelector(FOCUSABLE));
     const x = scrollPosition(el, 'x');
     const atStart = x > 0;
     const atEnd = x + el.clientWidth < el.scrollWidth - 1;
@@ -282,6 +300,14 @@ export function ScrollArea({
     >
       <Viewport
         {...viewportProps}
+        // Keyboard users scroll by focusing the scroller (WCAG 2.1.1). Chrome and Firefox make a
+        // scroller with nothing focusable inside a tab stop themselves; Safari doesn't, so it's
+        // done here. Left alone when the caller sets tabIndex or a role (a listbox or menu owns
+        // its own focus).
+        tabIndex={
+          viewportProps.tabIndex ??
+          (needsTabStop && viewportProps.role === undefined ? 0 : undefined)
+        }
         ref={(el: HTMLElement | null) => {
           ref.current = el;
           setRef(viewportRef, el);

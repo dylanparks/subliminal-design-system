@@ -8,9 +8,6 @@ const meta: Meta<typeof ToastProvider> = {
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
-    // Known a11y violation, reported but not yet fixed: the toast region is a div with aria-label and no role (aria-prohibited-attr).
-    // 'todo' keeps it out of the CI gate; remove this once fixed.
-    a11y: { test: 'todo' },
   },
   decorators: [
     (Story) => (

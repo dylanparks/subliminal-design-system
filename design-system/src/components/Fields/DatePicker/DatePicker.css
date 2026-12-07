@@ -269,6 +269,12 @@
   color: var(--sds-interactive-secondary-hollow-content-hover);
 }
 
+.sds-datepicker__clear:focus-visible {
+  outline: none;
+  border-radius: var(--sds-radius-xxsmall);
+  box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
+}
+
 /* Reveal when filled — scoped so disabled fields never show it */
 .sds-datepicker--clearable.sds-datepicker--filled .sds-datepicker__clear {
   opacity: 1;

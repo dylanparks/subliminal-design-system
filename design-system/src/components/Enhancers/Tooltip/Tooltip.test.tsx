@@ -287,4 +287,21 @@ describe('Tooltip', () => {
       expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
     });
   });
+
+  // ─── WCAG 1.4.13 ───────────────────────────────────────────────────────────
+
+  it('Escape dismisses a hover-opened tooltip wherever focus is', async () => {
+    render(
+      <Tooltip content="Save document" delay={0}>
+        <button type="button">Save</button>
+      </Tooltip>,
+    );
+    fireEvent.mouseEnter(trigger());
+    act(() => vi.advanceTimersByTime(0));
+    await act(async () => {});
+    expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    fireEvent.keyDown(document.body, { key: 'Escape' });
+    act(() => vi.advanceTimersByTime(500));
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+  });
 });

@@ -64,6 +64,13 @@ export interface TabPanelProps {
   value: string;
   children: React.ReactNode;
   className?: string;
+  /**
+   * The panel is a tab stop by default, so keyboard users can reach content with nothing
+   * focusable in it. Pass `-1` when the panel's content has its own first tab stop, so Tab
+   * doesn't stop twice on the same content.
+   * @default 0
+   */
+  tabIndex?: 0 | -1;
 }
 
 // ─── Tabs ─────────────────────────────────────────────────────────────────────
@@ -206,7 +213,7 @@ export function Tab({ value, children, icon, disabled, className }: TabProps) {
 
 // ─── TabPanel ─────────────────────────────────────────────────────────────────
 
-export function TabPanel({ value, children, className }: TabPanelProps) {
+export function TabPanel({ value, children, className, tabIndex = 0 }: TabPanelProps) {
   const { activeValue, instanceId } = useTabsContext();
   const isActive = activeValue === value;
 
@@ -215,7 +222,7 @@ export function TabPanel({ value, children, className }: TabPanelProps) {
       role="tabpanel"
       id={`${instanceId}panel-${value}`}
       aria-labelledby={`${instanceId}tab-${value}`}
-      tabIndex={0}
+      tabIndex={tabIndex}
       hidden={!isActive}
       className={['sds-tab-panel', className].filter(Boolean).join(' ')}
     >

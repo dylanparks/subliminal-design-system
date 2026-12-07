@@ -337,8 +337,8 @@ export function TimePicker({
   }
 
   // ── Clear handler ─────────────────────────────────────────────────────────
-  function handleClear(e: React.MouseEvent) {
-    e.stopPropagation();
+  function handleClear(e?: React.SyntheticEvent) {
+    e?.stopPropagation();
     if (!isControlled) setInternalValue(null);
     onChange?.(null);
     closePopover();
@@ -423,6 +423,12 @@ export function TimePicker({
 
   // ── Trigger keyboard ──────────────────────────────────────────────────────
   function handleTriggerKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
+    // Delete or Backspace on the field clears it, as the clear button does.
+    if (!isOpen && allowClear && isFilled && (e.key === 'Delete' || e.key === 'Backspace')) {
+      e.preventDefault();
+      handleClear(e);
+      return;
+    }
     if (!isOpen && ['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) {
       e.preventDefault();
       openPopover();
@@ -539,7 +545,9 @@ export function TimePicker({
             type="button"
             className="sds-timepicker__clear"
             aria-label="Clear time"
-            tabIndex={-1}
+            // A tab stop while it shows (the field has a value); hidden and out of reach otherwise.
+            tabIndex={isFilled ? undefined : -1}
+            aria-hidden={isFilled ? undefined : true}
             onClick={handleClear}
           >
             <CloseIcon />
