@@ -102,7 +102,7 @@
 .sds-slider__track {
   position: relative;
   width: 100%;
-  height: var(--sds-size-custom-slider-bar);
+  height: var(--sds-component-slider-size-bar);
   border-radius: 0.125rem;
   background-color: var(--sds-interactive-secondary-hollow-stroke-inactive-default);
   overflow: visible;
@@ -128,8 +128,8 @@
   transform: translate(-50%, -50%);
   /* left set by JS via inline style */
 
-  width: var(--sds-size-custom-slider-indicator);
-  height: var(--sds-size-custom-slider-indicator);
+  width: var(--sds-component-slider-size-indicator);
+  height: var(--sds-component-slider-size-indicator);
   border-radius: 50%;
   background-color: var(--sds-interactive-primary-filled-background-default);
   border: var(--sds-border-thickness-interactive-primary) solid

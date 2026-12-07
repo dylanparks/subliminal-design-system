@@ -74,12 +74,14 @@ collapsible, with a highlighted current page. On small screens, put it inside a 
 
 ## Token dependencies
 
-**Color** — items: `--sds-interactive-secondary-hollow-content-inactive-{default,hover}`,
-`--sds-interactive-secondary-hollow-background-inactive-hover`; selected:
-`--sds-interactive-secondary-hollow-content-default`,
-`--sds-interactive-secondary-hollow-background-active`; group title:
-`--sds-interactive-secondary-hollow-content-{default,hover}`; container:
-`--sds-neutral-background-default`, `--sds-neutral-stroke-default`.
+**Color** — SideNav's component tokens, as Figma binds them: `--sds-component-sidebar-background`
+and `-stroke` (container), `-group-title`, `-inactive-{foreground,background}[-hover]` (items) and
+`-selected-{foreground,background}[-hover]` (selected item). A collapsible group title takes
+`--sds-interactive-secondary-hollow-content-hover` on hover.
+
+To restyle navigation alone, set the Brand hooks on `:root` or a `[data-sds-theme]` element, per
+palette: `--sds-brand-component-sidebar-light-background`, `--sds-brand-component-sidebar-dark-background`
+and so on. Unset, they follow the Brand palette.
 
 **Effects** — `--sds-effect-interactive-element-focus-box-shadow`.
 

@@ -7,8 +7,8 @@ hand — change Figma and re-export.
 | File | Role |
 | --- | --- |
 | `Globals.Value.tokens.json` | Primitives: colour ramps, font weights. Not emitted; Brand aliases into it. |
-| `Brand.<mode>.tokens.json` | **The theme**: `Colors/Light/*` and `Colors/Dark/*`, `Opacity/*`, radius, size, border thickness, font family / weight / letter-spacing. One mode (currently `Subliminal`). |
-| `Color mode.{Lightmode,Darkmode}.tokens.json` | Intent colours — each a Brand colour, alone or with an opacity (usually a Brand `Opacity/*` variable). |
+| `Brand.<mode>.tokens.json` | **The theme**: `Colors/Light/*` and `Colors/Dark/*`, `Opacity/*`, radius, size, border thickness, font family / weight / letter-spacing, and `Component/<Name>/…` (component colours per palette, and component sizes). One mode (currently `Subliminal`). |
+| `Color mode.{Lightmode,Darkmode}.tokens.json` | Intent colours — each a Brand colour, alone or with an opacity (usually a Brand `Opacity/*` variable) — and `Component/<Name>/*` colours, each pointing at its Brand component colour. |
 | `Breakpoint.{XL,LG,MD,SM,XS}.tokens.json` | Font sizes, line heights, viewport. Numbers only; typeface is a Brand decision. |
 | `effect-styles.json` | Figma effect styles as CSS (`boxShadow`, …). Linked values become variable references. |
 | `text-styles.json` | Figma text styles, each with the variable bound to every field. The `.sds-text--*` classes are built from these bindings. |
@@ -26,7 +26,7 @@ hand — change Figma and re-export.
 
 ## What the build relies on
 
-- **Every intent colour derives from Brand** (174 of 176 per mode). Otherwise rebranding would miss
+- **Every intent colour derives from Brand** (193 of 195 per mode). Otherwise rebranding would miss
   it, and the build fails. The two exceptions, `Accents/Gradient/Primary-start` and `Primary-end`, are
   fixed by decision (`FIXED_TO_GLOBALS` in `build-color-layer.mjs`).
 - **Brand colours are opaque.** Opacity belongs in Color mode; a translucent Brand colour would
@@ -34,6 +34,13 @@ hand — change Figma and re-export.
 - **A bound opacity is a Brand `Opacity/*` number** (0–100). An opacity bound to any other variable
   fails the build. A literal opacity is allowed too: the build emits it as a fixed percentage.
 - **Each mode uses its own palette**: Lightmode uses `Colors/Light/*`, and Darkmode uses `Colors/Dark/*`.
+- **Brand component colours live under `Component/<Name>/Colors/<Light|Dark>/…`**, each a colour from
+  the same palette, alone or with an opacity (so they follow a rebrand, and can be translucent only
+  through an explicit opacity). Every one needs its counterpart in the other palette. In CSS they're
+  hooks a theme can set, `--sds-brand-component-<name>-<light|dark>-*`; unset, they fall back to
+  Figma's formula. Color mode's `Component/*` tokens point at them, per mode.
+- **Component sizes live under `Component/<Name>/Size/*`** and become
+  `--sds-component-<name>-size-*` (e.g. `--sds-component-checkbox-size-indicator-large`).
 - **Every type style has all five properties**: family, weight, letter-spacing (Brand), and size and
   line height (Breakpoint).
 - **Type classes follow the Figma text styles** (when `text-styles.json` is present): each style's

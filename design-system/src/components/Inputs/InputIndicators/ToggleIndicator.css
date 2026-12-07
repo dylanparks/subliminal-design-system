@@ -29,7 +29,7 @@
   overflow: hidden;
 
   width: 2.75rem;
-  height: var(--sds-size-custom-toggle-large);
+  height: var(--sds-component-toggle-size-indicator-large);
   padding: 0.125rem;
 
   border: var(--sds-border-thickness-interactive-secondary-inactive) solid
@@ -75,7 +75,7 @@
 
 .sds-toggle-indicator--medium {
   width: 2.25rem;
-  height: var(--sds-size-custom-toggle-medium);
+  height: var(--sds-component-toggle-size-indicator-medium);
 }
 
 .sds-toggle-indicator--medium .sds-toggle-indicator__thumb {

@@ -93,11 +93,16 @@ renders what you give it: sorting, selection and pagination state live in your c
 
 ## Token dependencies
 
-**Color** — header: `--sds-neutral-background-offset`, `--sds-neutral-content-secondary`
-(`--sds-neutral-content-primary` when sorted); body: `--sds-neutral-background-default`,
-`--sds-neutral-content-primary`, `--sds-neutral-content-tertiary` (meta);
-selected row: `--sds-interactive-secondary-hollow-background-active`;
-borders: `--sds-neutral-stroke-default`.
+**Color** — Table's component tokens, as Figma binds them: `--sds-component-table-background`,
+`-divider` (row dividers), `-header-background`, `-header-foreground`, `-header-foreground-active`
+(sorted column, and sortable headers on hover), `-header-sort-indicator-subtle` (unsorted sort
+icon), `-selected-background` and `-selected-foreground` (selected row). Body text:
+`--sds-neutral-content-primary`, `--sds-neutral-content-tertiary` (meta). Card border:
+`--sds-neutral-stroke-default`.
+
+To restyle tables alone, set the Brand hooks on `:root` or a `[data-sds-theme]` element, per
+palette: `--sds-brand-component-table-light-header-background` and so on. Unset, they follow the
+Brand palette.
 
 **Effects** — `--sds-effect-interactive-element-focus-box-shadow` (sort button, scroll region).
 

@@ -19,8 +19,8 @@ Tokens live in Figma as four variable collections, exported with the **Sublimina
 | Collection | Modes | What it holds |
 |---|---|---|
 | **Globals** | one | Primitives — colour ramps, font weights. Not emitted; Brand aliases into it. |
-| **Brand** | one | **The theme.** Light and dark colour palettes, radii, sizes, border thickness, font family / weight / letter-spacing. |
-| **Color mode** | Lightmode, Darkmode | Intent colours (`--sds-interactive-primary-filled-background-hover`, …), each defined as a Brand colour plus an opacity. |
+| **Brand** | one | **The theme.** Light and dark colour palettes, radii, sizes, border thickness, font family / weight / letter-spacing, and component-level colours and sizes (`Component/<Name>/…`). |
+| **Color mode** | Lightmode, Darkmode | Intent colours (`--sds-interactive-primary-filled-background-hover`, …), each defined as a Brand colour plus an opacity, and component colours (`--sds-component-sidebar-background`, …) for larger components like SideNav and Table. |
 | **Breakpoint** | XL, LG, MD, SM, XS | Font sizes, line heights, viewport — one mode per screen size. |
 
 `npm run build:tokens` reads `design-system/src/tokens/relay-export/` and writes
@@ -43,6 +43,9 @@ changing one Brand colour restyles every state built on it, with no rebuild.
 - A **theme** is a whole Brand — every `--sds-brand-*` colour, plus radius, size, border and
   typography values — with a name you choose. Override them on `:root`, or on any element with
   `data-sds-theme="<name>"` to theme just that section.
+- A theme can also restyle one component without touching the palette, through its Brand component
+  hooks: `--sds-brand-component-<name>-<light|dark>-*` (e.g.
+  `--sds-brand-component-sidebar-dark-background`). They're unset by default and follow the palette.
 - A **mode** is a fixed axis every theme supports: light/dark. Set it with `data-sds-mode="light|dark"`
   on any element, or with `ModeProvider` (which toggles `.dark` on `<html>`).
 

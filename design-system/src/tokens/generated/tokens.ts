@@ -333,6 +333,37 @@ export const tokens = {
       x: "var(--sds-effects-elevated-shadow-x)",
     },
   },
+  component: {
+    sidebar: {
+      background: "var(--sds-component-sidebar-background)",
+      stroke: "var(--sds-component-sidebar-stroke)",
+      selected: {
+        foreground: "var(--sds-component-sidebar-selected-foreground)",
+        background: "var(--sds-component-sidebar-selected-background)",
+        "foreground-hover": "var(--sds-component-sidebar-selected-foreground-hover)",
+        "background-hover": "var(--sds-component-sidebar-selected-background-hover)",
+      },
+      inactive: {
+        foreground: "var(--sds-component-sidebar-inactive-foreground)",
+        background: "var(--sds-component-sidebar-inactive-background)",
+        "foreground-hover": "var(--sds-component-sidebar-inactive-foreground-hover)",
+        "background-hover": "var(--sds-component-sidebar-inactive-background-hover)",
+      },
+      "group-title": "var(--sds-component-sidebar-group-title)",
+    },
+    table: {
+      "header-background": "var(--sds-component-table-header-background)",
+      "header-foreground": "var(--sds-component-table-header-foreground)",
+      background: "var(--sds-component-table-background)",
+      divider: "var(--sds-component-table-divider)",
+      selected: {
+        background: "var(--sds-component-table-selected-background)",
+        foreground: "var(--sds-component-table-selected-foreground)",
+      },
+      "header-foreground-active": "var(--sds-component-table-header-foreground-active)",
+      "header-sort-indicator-subtle": "var(--sds-component-table-header-sort-indicator-subtle)",
+    },
+  },
 } as const;
 
 export type Tokens = typeof tokens;
@@ -395,6 +426,70 @@ export const brandTokens = {
     "informative-background": "var(--sds-brand-dark-informative-background)",
     shadow: "var(--sds-brand-dark-shadow)",
     "focus-ring": "var(--sds-brand-dark-focus-ring)",
+  },
+  component: {
+    sidebar: {
+      light: {
+        background: "var(--sds-brand-component-sidebar-light-background)",
+        stroke: "var(--sds-brand-component-sidebar-light-stroke)",
+        "group-title": "var(--sds-brand-component-sidebar-light-group-title)",
+        selected: {
+          foreground: "var(--sds-brand-component-sidebar-light-selected-foreground)",
+          background: "var(--sds-brand-component-sidebar-light-selected-background)",
+          "foreground-hover": "var(--sds-brand-component-sidebar-light-selected-foreground-hover)",
+          "background-hover": "var(--sds-brand-component-sidebar-light-selected-background-hover)",
+        },
+        inactive: {
+          foreground: "var(--sds-brand-component-sidebar-light-inactive-foreground)",
+          background: "var(--sds-brand-component-sidebar-light-inactive-background)",
+          "foreground-hover": "var(--sds-brand-component-sidebar-light-inactive-foreground-hover)",
+          "background-hover": "var(--sds-brand-component-sidebar-light-inactive-background-hover)",
+        },
+      },
+      dark: {
+        background: "var(--sds-brand-component-sidebar-dark-background)",
+        stroke: "var(--sds-brand-component-sidebar-dark-stroke)",
+        "group-title": "var(--sds-brand-component-sidebar-dark-group-title)",
+        selected: {
+          foreground: "var(--sds-brand-component-sidebar-dark-selected-foreground)",
+          background: "var(--sds-brand-component-sidebar-dark-selected-background)",
+          "foreground-hover": "var(--sds-brand-component-sidebar-dark-selected-foreground-hover)",
+          "background-hover": "var(--sds-brand-component-sidebar-dark-selected-background-hover)",
+        },
+        inactive: {
+          foreground: "var(--sds-brand-component-sidebar-dark-inactive-foreground)",
+          background: "var(--sds-brand-component-sidebar-dark-inactive-background)",
+          "foreground-hover": "var(--sds-brand-component-sidebar-dark-inactive-foreground-hover)",
+          "background-hover": "var(--sds-brand-component-sidebar-dark-inactive-background-hover)",
+        },
+      },
+    },
+    table: {
+      light: {
+        background: "var(--sds-brand-component-table-light-background)",
+        divider: "var(--sds-brand-component-table-light-divider)",
+        "header-background": "var(--sds-brand-component-table-light-header-background)",
+        "header-foreground": "var(--sds-brand-component-table-light-header-foreground)",
+        "header-foreground-active": "var(--sds-brand-component-table-light-header-foreground-active)",
+        "header-sort-indicator-subtle": "var(--sds-brand-component-table-light-header-sort-indicator-subtle)",
+        selected: {
+          background: "var(--sds-brand-component-table-light-selected-background)",
+          foreground: "var(--sds-brand-component-table-light-selected-foreground)",
+        },
+      },
+      dark: {
+        "header-background": "var(--sds-brand-component-table-dark-header-background)",
+        "header-foreground": "var(--sds-brand-component-table-dark-header-foreground)",
+        background: "var(--sds-brand-component-table-dark-background)",
+        divider: "var(--sds-brand-component-table-dark-divider)",
+        "header-foreground-active": "var(--sds-brand-component-table-dark-header-foreground-active)",
+        "header-sort-indicator-subtle": "var(--sds-brand-component-table-dark-header-sort-indicator-subtle)",
+        selected: {
+          background: "var(--sds-brand-component-table-dark-selected-background)",
+          foreground: "var(--sds-brand-component-table-dark-selected-foreground)",
+        },
+      },
+    },
   },
 } as const;
 
@@ -646,18 +741,6 @@ export const radiusTokens = {
 } as const;
 
 export const sizeTokens = {
-  custom: {
-    "slider-indicator": "var(--sds-size-custom-slider-indicator)",
-    "slider-bar": "var(--sds-size-custom-slider-bar)",
-    "checkbox-large": "var(--sds-size-custom-checkbox-large)",
-    "checkbox-medium": "var(--sds-size-custom-checkbox-medium)",
-    "toggle-large": "var(--sds-size-custom-toggle-large)",
-    "toggle-medium": "var(--sds-size-custom-toggle-medium)",
-    "radio-large": "var(--sds-size-custom-radio-large)",
-    "radio-medium": "var(--sds-size-custom-radio-medium)",
-    "progress-bar": "var(--sds-size-custom-progress-bar)",
-    "rating-star": "var(--sds-size-custom-rating-star)",
-  },
   xsmall: "var(--sds-size-xsmall)",
   small: "var(--sds-size-small)",
   medium: "var(--sds-size-medium)",
@@ -687,6 +770,43 @@ export const borderThicknessTokens = {
   data: {
     badge: "var(--sds-border-thickness-data-badge)",
     avatar: "var(--sds-border-thickness-data-avatar)",
+  },
+} as const;
+
+export const componentTokens = {
+  checkbox: {
+    size: {
+      "indicator-large": "var(--sds-component-checkbox-size-indicator-large)",
+      "indicator-medium": "var(--sds-component-checkbox-size-indicator-medium)",
+    },
+  },
+  "progress-bar": {
+    size: {
+      bar: "var(--sds-component-progress-bar-size-bar)",
+    },
+  },
+  radio: {
+    size: {
+      "indicator-large": "var(--sds-component-radio-size-indicator-large)",
+      "indicator-medium": "var(--sds-component-radio-size-indicator-medium)",
+    },
+  },
+  "ratings-input": {
+    size: {
+      star: "var(--sds-component-ratings-input-size-star)",
+    },
+  },
+  slider: {
+    size: {
+      indicator: "var(--sds-component-slider-size-indicator)",
+      bar: "var(--sds-component-slider-size-bar)",
+    },
+  },
+  toggle: {
+    size: {
+      "indicator-large": "var(--sds-component-toggle-size-indicator-large)",
+      "indicator-medium": "var(--sds-component-toggle-size-indicator-medium)",
+    },
   },
 } as const;
 

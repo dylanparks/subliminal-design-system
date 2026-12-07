@@ -52,7 +52,7 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  height: var(--sds-size-custom-progress-bar);
+  height: var(--sds-component-progress-bar-size-bar);
   border-radius: 9999px;
   background-color: var(--sds-neutral-background-subtle);
 }

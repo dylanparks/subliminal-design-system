@@ -429,6 +429,7 @@ try {
   const colorNames = [
     ...colorLayer.intentPaths.map((p) => toCssVarName('sds', p)),
     ...colorLayer.brandPaths.map((p) => toCssVarName('sds-brand', p)),
+    ...colorLayer.brandComponentPaths.map((p) => toCssVarName('sds-brand', p)),
     ...colorLayer.opacityPaths.map((p) => toCssVarName('sds', p)),
   ];
   const clashes = scaleLayer.varNames.filter((n) => colorNames.includes(n));
@@ -541,10 +542,15 @@ const colorNested = buildNestedObject(colorLayer.intentPaths, (path) => {
   return `var(${toCssVarName(sdCssPrefix, path)})`;
 });
 
-// …and themes write these (the Brand layer): brandTokens.light.primary → var(--sds-brand-light-primary)
-const brandNested = buildNestedObject(colorLayer.brandPaths, (path) => {
-  return `var(${toCssVarName(`${sdCssPrefix}-brand`, path)})`;
-});
+// …and themes write these (the Brand layer): brandTokens.light.primary → var(--sds-brand-light-primary),
+// plus the per-component hooks: brandTokens.component.sidebar.light.background →
+// var(--sds-brand-component-sidebar-light-background), unset unless a theme sets it.
+const brandNested = buildNestedObject(
+  [...colorLayer.brandPaths, ...colorLayer.brandComponentPaths],
+  (path) => {
+    return `var(${toCssVarName(`${sdCssPrefix}-brand`, path)})`;
+  },
+);
 
 // …and Brand's shared opacities: opacityTokens.status.content.subtle → var(--sds-opacity-status-content-subtle)
 const opacityNested =
@@ -634,7 +640,7 @@ if (zipExtractDir) rmSync(zipExtractDir, { recursive: true, force: true });
 {
   const s = colorLayer.summary;
   console.log(
-    `✓ colour layer — ${s.brandColors} Brand colours, ${s.brandOpacities} Brand opacities; ` +
+    `✓ colour layer — ${s.brandColors} Brand colours, ${s.brandComponentColors} Brand component colours, ${s.brandOpacities} Brand opacities; ` +
       `${s.composed} composed (${s.composedOnBrandOpacity} on a Brand opacity) + ${s.aliases} aliased intent colours` +
       `${s.fixed ? `, ${s.fixed} fixed to Globals` : ''}, ${s.numbers} numbers` +
       `${s.skippedBooleans ? ` (${s.skippedBooleans} boolean flag not emitted)` : ''}`,
