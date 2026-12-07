@@ -192,6 +192,26 @@ reduced-motion handling.
   colours to default, so a focused button (such as a dialog's first button, focused on open)
   showed no hover or pressed state.
 
+#### Informative text passes contrast
+- Brand `Colors/Light/Informative` now aliases Globals `Sky/700` (`#005b6f`) instead of `Sky/600`
+  (`#008caa`). Informative text was 3.62:1 on its background and 3.94:1 on white; it is now 7.09:1
+  and 7.70:1, which passes WCAG AA. This changes `--sds-status-informative-content-default`, and the
+  `content-subtle` and `stroke-default` colours mixed from it, in light mode. Dark mode is
+  unchanged.
+- Tag and Notification stories no longer opt out of the a11y test.
+
+#### Modal closes cleanly when the browser closes it
+- Chrome ignores `preventDefault()` on a second Escape press with no click or key press in
+  between, so the native `<dialog>` could close without `onClose`. The page stayed scroll-locked,
+  focus didn't return to the trigger, and the parent still thought the modal was open. Modal now
+  handles the dialog's `close` event: it cleans up and calls `onClose`, or reopens a modal that
+  isn't `dismissible`.
+- New `closeLabel` prop (default `'Close modal'`) for the close button, so it can be translated.
+
+#### Closed Accordion panels can't be focused
+- A closed `AccordionPanel` stays in the DOM for its height animation, so links and buttons in it
+  stayed in the tab order. Closed panels are now `inert`.
+
 #### Type errors in stories and tests
 - Under Vitest 5, jest-dom's matchers (`toBeInTheDocument` and the rest) had no types. The test
   setup now imports `@testing-library/jest-dom/vitest`.

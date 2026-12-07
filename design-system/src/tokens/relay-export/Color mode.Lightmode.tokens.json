@@ -5870,11 +5870,11 @@
             "colorSpace": "srgb",
             "components": [
               0,
-              0.5490196347236633,
-              0.6666666865348816
+              0.35686275362968445,
+              0.43529412150382996
             ],
             "alpha": 1,
-            "hex": "#008CAA"
+            "hex": "#005B6F"
           },
           "$description": "Used for text or icon content that represents an informational state.",
           "$extensions": {
@@ -5897,11 +5897,11 @@
             "colorSpace": "srgb",
             "components": [
               0,
-              0.5490196347236633,
-              0.6666666865348816
+              0.35686275362968445,
+              0.43529412150382996
             ],
             "alpha": 0.699999988079071,
-            "hex": "#008CAA"
+            "hex": "#005B6F"
           },
           "$extensions": {
             "com.figma.variableId": "VariableID:409:15658",
@@ -5939,11 +5939,11 @@
             "colorSpace": "srgb",
             "components": [
               0,
-              0.5490196347236633,
-              0.6666666865348816
+              0.35686275362968445,
+              0.43529412150382996
             ],
             "alpha": 0.30000001192092896,
-            "hex": "#008CAA"
+            "hex": "#005B6F"
           },
           "$description": "An informative-state border color used for elements that employ status/informative/content tokens. Suitable for outlining UI elements conveying non-critical information (e.g., info tooltips or note frames).",
           "$extensions": {

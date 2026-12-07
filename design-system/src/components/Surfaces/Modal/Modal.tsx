@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useId } from 'react';
+import { type ReactNode, type SyntheticEvent, useEffect, useRef, useId } from 'react';
 import { Button } from '../../Actions/Button/Button';
 import { CloseIcon } from '../../../icons';
 import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
@@ -35,6 +35,8 @@ export interface ModalProps {
   dismissible?: boolean;
   /** @deprecated Use `dismissible`. */
   dismissable?: boolean;
+  /** Close button label. Translate it with the rest of your UI. @default 'Close modal' */
+  closeLabel?: string;
   className?: string;
   id?: string;
 }
@@ -56,29 +58,40 @@ export function Modal({
   size = 'medium',
   dismissible: dismissibleProp,
   dismissable,
+  closeLabel = 'Close modal',
   className,
   id,
 }: ModalProps) {
   const dismissible = dismissibleProp ?? dismissable ?? true;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  /** Mirrors `open` for the native close handler. */
+  const openRef = useRef(open);
   const uid = useId();
   const titleId = `${uid}title`;
   const descId = `${uid}desc`;
 
+  /** Undo everything opening did: release the scroll lock and return focus. */
+  const restore = () => {
+    document.body.style.overflow = '';
+    returnFocus.current?.focus();
+    returnFocus.current = null;
+  };
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    openRef.current = open;
 
     if (open) {
-      returnFocus.current = document.activeElement as HTMLElement;
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        returnFocus.current = document.activeElement as HTMLElement | null;
+        dialog.showModal();
+      }
       document.body.style.overflow = 'hidden';
     } else {
       if (dialog.open) dialog.close();
-      document.body.style.overflow = '';
-      returnFocus.current?.focus();
-      returnFocus.current = null;
+      restore();
     }
 
     return () => {
@@ -86,9 +99,22 @@ export function Modal({
     };
   }, [open]);
 
-  const handleCancel = (e: React.SyntheticEvent) => {
+  const handleCancel = (e: SyntheticEvent) => {
     e.preventDefault();
     if (dismissible) onClose();
+  };
+
+  // The browser can close the dialog itself: Chrome ignores preventDefault() on a repeated
+  // Escape with no user activation in between. Clean up and tell the parent, or reopen a
+  // modal that isn't dismissible.
+  const handleNativeClose = () => {
+    if (!openRef.current) return;
+    if (!dismissible) {
+      dialogRef.current?.showModal();
+      return;
+    }
+    restore();
+    onClose();
   };
 
   const handleDialogClick = (e: React.MouseEvent<HTMLDialogElement>) => {
@@ -115,6 +141,7 @@ export function Modal({
       className="sds-modal-dialog"
       aria-modal="true"
       onCancel={handleCancel}
+      onClose={handleNativeClose}
       onClick={handleDialogClick}
       aria-labelledby={titleId}
       aria-describedby={description ? descId : undefined}
@@ -135,7 +162,7 @@ export function Modal({
                 variant="static"
                 fillStyle="filled"
                 size="xsmall"
-                label="Close modal"
+                label={closeLabel}
                 showLabel={false}
                 icon={<CloseIcon size={20} />}
                 className="sds-modal__dismiss--on-image"
@@ -161,7 +188,7 @@ export function Modal({
               <button
                 type="button"
                 className="sds-modal__dismiss"
-                aria-label="Close modal"
+                aria-label={closeLabel}
                 onClick={onClose}
               >
                 <CloseIcon size={24} />

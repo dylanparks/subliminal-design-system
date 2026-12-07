@@ -136,6 +136,25 @@ describe('Accordion — disabled', () => {
 // ─── Accessibility ────────────────────────────────────────────────────────────
 
 describe('Accordion — accessibility', () => {
+  it('makes closed panels inert so their content cannot be focused', async () => {
+    render(
+      <Accordion>
+        <AccordionItem value="a">
+          <AccordionTrigger>Alpha</AccordionTrigger>
+          <AccordionPanel>
+            <a href="#docs">Read the docs</a>
+          </AccordionPanel>
+        </AccordionItem>
+      </Accordion>,
+    );
+    const link = screen.getByText('Read the docs');
+    expect(link.closest('[inert]')).not.toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Alpha' }));
+    expect(link.closest('[inert]')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Alpha' }));
+    expect(link.closest('[inert]')).not.toBeNull();
+  });
+
   it('connects trigger to panel via aria-controls', () => {
     render(<BasicAccordion />);
     const trigger = screen.getByRole('button', { name: 'Alpha' });

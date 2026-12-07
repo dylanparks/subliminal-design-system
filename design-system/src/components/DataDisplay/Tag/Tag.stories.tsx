@@ -9,9 +9,6 @@ const meta: Meta<typeof Tag> = {
   component: Tag,
   title: 'DataDisplay/Tag',
   parameters: {
-    // Known a11y violation, reported but not yet fixed: informational tag text fails color contrast (#008caa: 3.62:1 on #e1faff filled, 3.93:1 on #ffffff hollow).
-    // 'todo' keeps it out of the CI gate; remove this once fixed.
-    a11y: { test: 'todo' },
     layout: 'padded',
     docs: {
       description: {

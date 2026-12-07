@@ -223,6 +223,9 @@ export function AccordionPanel({ children, className }: AccordionPanelProps) {
       id={panelId}
       role="region"
       aria-labelledby={triggerId}
+      // A closed panel stays in the DOM for the height animation; inert takes its content out
+      // of the tab order and the accessibility tree.
+      inert={!isOpen}
       className={['sds-accordion-panel', isOpen && 'sds-accordion-panel--open', className]
         .filter(Boolean)
         .join(' ')}

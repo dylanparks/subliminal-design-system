@@ -119,13 +119,14 @@ size) and `sds-text--content-{small,medium}` (panel content, small/medium size).
 - ✅ Do use `multiple` for independent, unrelated panels (e.g. FAQ lists); leave it `false` (default) when only one panel should be visible at a time (e.g. a single-answer wizard).
 - ✅ Do keep `AccordionTrigger` content non-interactive — it's rendered as the label of a `<button>`; nesting another button/link inside it produces invalid, inaccessible markup.
 - 🚫 Don't render `AccordionTrigger`/`AccordionPanel` outside `AccordionItem`, or `AccordionItem` outside `Accordion` — every sub-component throws immediately if its required context is missing.
-- 🚫 Don't rely on panel content being unmounted while closed — `AccordionPanel`'s children stay in the DOM (animated via `grid-template-rows`, not `display:none`), so don't put expensive mount-only side effects inside it expecting them to pause on close.
+- 🚫 Don't rely on panel content being unmounted while closed — `AccordionPanel`'s children stay in the DOM (animated via `grid-template-rows`, not `display:none`), so don't put expensive mount-only side effects inside it expecting them to pause on close. (A closed panel is `inert`, so its content can't be focused.)
 
 ## Accessibility
 
 - `AccordionTrigger` is a native `<button>` with `aria-expanded` and `aria-controls` pointing at its `AccordionPanel`'s `id`.
 - `AccordionPanel` has `role="region"` and `aria-labelledby` pointing back at its trigger's `id` — verified in `Accordion.test.tsx` (`getByRole('region', { name: 'Alpha' })`).
 - Arrow-key navigation across all triggers in one `Accordion`: `ArrowDown`/`ArrowUp` move focus to the next/previous **enabled** trigger (wrapping at the ends), `Home`/`End` jump to the first/last enabled trigger. Disabled items are excluded from this cycle.
+- A closed `AccordionPanel` is `inert`: its content stays in the DOM for the height animation but leaves the tab order and the accessibility tree, so links and buttons in a closed panel can't be reached by Tab.
 - Disabled items get the native `disabled` attribute on their trigger (removed from tab order, `pointer-events: none` in CSS as a second guard).
 - `focus-visible` renders a 4px `box-shadow` ring via `--sds-effects-focus-ring`.
 - Target: WCAG AA.

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
 import { Modal } from './Modal';
@@ -14,6 +14,7 @@ beforeAll(() => {
 });
 
 const noop = () => {};
+const dialogOf = () => document.querySelector('dialog')!;
 
 describe('Modal', () => {
   // ─── Visibility ──────────────────────────────────────────────────────────────
@@ -114,6 +115,59 @@ describe('Modal', () => {
     render(<Modal open title="Title" onClose={onClose} dismissible />);
     await userEvent.click(screen.getByRole('button', { name: 'Close modal' }));
     expect(onClose).toHaveBeenCalledOnce();
+  });
+
+  it('uses closeLabel for the dismiss button', () => {
+    render(<Modal open title="Title" onClose={noop} closeLabel="Fermer" />);
+    expect(screen.getByRole('button', { name: 'Fermer' })).toBeInTheDocument();
+  });
+
+  it('uses closeLabel for the dismiss button over the image', () => {
+    render(
+      <Modal
+        open
+        title="Title"
+        onClose={noop}
+        closeLabel="Fermer"
+        imageSrc="https://example.com/img.jpg"
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Fermer' })).toBeInTheDocument();
+  });
+
+  // ─── Native close ─────────────────────────────────────────────────────────────
+
+  it('cleans up and reports a close the browser made on its own', () => {
+    const onClose = vi.fn();
+    const trigger = document.createElement('button');
+    document.body.appendChild(trigger);
+    trigger.focus();
+    render(<Modal open onClose={onClose} title="Title" />);
+    expect(document.body.style.overflow).toBe('hidden');
+    dialogOf().removeAttribute('open');
+    fireEvent(dialogOf(), new Event('close'));
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(document.body.style.overflow).toBe('');
+    expect(trigger).toHaveFocus();
+    trigger.remove();
+  });
+
+  it('reopens a modal that is not dismissible if the browser closes it', () => {
+    const onClose = vi.fn();
+    render(<Modal open onClose={onClose} title="Required" dismissible={false} />);
+    vi.mocked(HTMLDialogElement.prototype.showModal).mockClear();
+    dialogOf().removeAttribute('open');
+    fireEvent(dialogOf(), new Event('close'));
+    expect(HTMLDialogElement.prototype.showModal).toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('ignores the close event that follows closing through the open prop', () => {
+    const onClose = vi.fn();
+    const { rerender } = render(<Modal open onClose={onClose} title="Title" />);
+    rerender(<Modal open={false} onClose={onClose} title="Title" />);
+    fireEvent(dialogOf(), new Event('close'));
+    expect(onClose).not.toHaveBeenCalled();
   });
 
   // ─── Image variant ────────────────────────────────────────────────────────────

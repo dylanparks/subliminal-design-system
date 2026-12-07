@@ -97,6 +97,29 @@ export const ImageSmall: Story = {
   },
 };
 
+// ─── Right-to-left ────────────────────────────────────────────────────────────
+
+/** In right-to-left text the close button over the image sits on the left (`inset-inline-end`). */
+export const RightToLeft: Story = {
+  name: 'Right-to-left',
+  render: (args) => (
+    <div dir="rtl">
+      <ModalDemo {...args} />
+    </div>
+  ),
+  args: {
+    size: 'medium',
+    title: 'ترقية خطتك',
+    description: 'احصل على الميزات المميزة ومساحة تخزين غير محدودة مع خطة Pro.',
+    dismissible: true,
+    closeLabel: 'إغلاق',
+    imageSrc: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=207&fit=crop',
+    imageAlt: 'منظر جبلي عند الغروب',
+    primaryAction: { label: 'الترقية إلى Pro', onClick: noop },
+    secondaryAction: { label: 'لاحقًا', onClick: noop },
+  },
+};
+
 // ─── Variants ─────────────────────────────────────────────────────────────────
 
 export const NoDescription: Story = {
