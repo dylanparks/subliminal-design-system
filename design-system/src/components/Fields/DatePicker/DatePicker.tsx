@@ -1,4 +1,5 @@
 import React, { KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { usePortalContainer } from '../../../utilities/usePortalContainer';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { createPortal } from 'react-dom';
 import {
@@ -407,6 +408,7 @@ export function DatePicker({
 
   // ── Refs ──────────────────────────────────────────────────────────────────
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const [wrapperCallbackRef, portalTarget] = usePortalContainer(wrapperRef);
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const statusRef = useRef<HTMLSpanElement>(null);
@@ -858,7 +860,7 @@ export function DatePicker({
 
   return (
     <div className={rootClasses}>
-      <div ref={wrapperRef} className="sds-datepicker__wrapper">
+      <div ref={wrapperCallbackRef} className="sds-datepicker__wrapper">
         <button
           ref={triggerRef}
           type="button"
@@ -951,7 +953,7 @@ export function DatePicker({
               {renderCalendarPanel()}
             </div>
           </>,
-          document.body,
+          portalTarget,
         )}
 
       {showSupport && (

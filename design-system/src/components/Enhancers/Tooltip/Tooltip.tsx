@@ -23,6 +23,7 @@ import {
 } from '@floating-ui/dom';
 import { createPortal } from 'react-dom';
 import { useDirection } from '../../../utilities/useDirection';
+import { usePortalContainer } from '../../../utilities/usePortalContainer';
 import './Tooltip.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -142,6 +143,7 @@ export function Tooltip({
         : side;
   const id = useId();
   const triggerRef = useRef<HTMLElement>(null);
+  const [triggerCallbackRef, portalTarget] = usePortalContainer(triggerRef);
   const popupRef = useRef<HTMLDivElement>(null);
   const caretRef = useRef<SVGSVGElement>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
@@ -288,7 +290,7 @@ export function Tooltip({
   }
 
   const trigger = cloneElement(child as ReactElement<Record<string, unknown>>, {
-    ref: triggerRef,
+    ref: triggerCallbackRef,
     'aria-describedby': mounted ? id : (existingProps['aria-describedby'] ?? undefined),
     onMouseEnter: compose<MouseEvent<HTMLElement>>(handleMouseEnter, existingProps.onMouseEnter),
     onMouseLeave: compose<MouseEvent<HTMLElement>>(handleMouseLeave, existingProps.onMouseLeave),
@@ -338,7 +340,7 @@ export function Tooltip({
               <path className="sds-tooltip__caret-stroke" d={stroke} />
             </svg>
           </div>,
-          document.body,
+          portalTarget,
         )}
     </>
   );

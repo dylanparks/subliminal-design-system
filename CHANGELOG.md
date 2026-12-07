@@ -126,6 +126,13 @@ reduced-motion handling.
 - Menu and TimePicker: clicking the scrollbar track no longer scrolls smoothly with reduced
   motion on.
 
+#### Popups inside a Modal or Drawer
+- Tooltip, Popover, Menu (and SelectField, PhoneField and Breadcrumbs), Combobox, DatePicker and
+  TimePicker rendered behind the dialog's backdrop when opened from inside a Modal or Drawer: they
+  portalled to `document.body`, and a modal `<dialog>` sits in the browser's top layer above it.
+  They now portal into the `<dialog>` holding their anchor, and to `document.body` everywhere
+  else. The new `usePortalContainer` hook and `portalContainer` helper do this.
+
 #### Modal close button on the image, and Button focus
 - The close button over a Modal's image is now the static filled xsmall `Button` (round, icon
   only, with its tooltip), as in Figma. Its hand-made copy took Neutral/Content/Primary for the

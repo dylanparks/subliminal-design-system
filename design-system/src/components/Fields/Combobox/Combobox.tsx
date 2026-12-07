@@ -1,4 +1,5 @@
 import { ChangeEvent, KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import { usePortalContainer } from '../../../utilities/usePortalContainer';
 import { createPortal } from 'react-dom';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { KeyboardArrowDownIcon, CloseIcon, SuccessIcon, ErrorIcon } from '../../../icons';
@@ -111,6 +112,7 @@ export function Combobox({
 
   // ── Refs ──────────────────────────────────────────────────────────────────
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const [wrapperCallbackRef, portalTarget] = usePortalContainer(wrapperRef);
   const inputRef = useRef<HTMLInputElement>(null);
   const listboxRef = useRef<HTMLDivElement>(null);
   // The dropdown surface: the listbox scrolls inside it, beside its scrollbar track.
@@ -368,7 +370,7 @@ export function Combobox({
       {/* ── Input wrapper (the visible field box) ─────────────────────────── */}
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- mouse shortcut: clicking the field's padding focuses the input, which keyboard users reach directly */}
       <div
-        ref={wrapperRef}
+        ref={wrapperCallbackRef}
         className="sds-combobox__wrapper"
         onClick={(e) => {
           // Only act on clicks that land on the wrapper itself (padding areas,
@@ -504,7 +506,7 @@ export function Combobox({
               )}
             </ScrollArea>
           </div>,
-          document.body,
+          portalTarget,
         )}
 
       {/* ── Support group — status icon + message ─────────────────────────── */}

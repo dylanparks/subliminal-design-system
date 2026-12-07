@@ -1,4 +1,5 @@
 import React, { type RefObject, KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import { usePortalContainer } from '../../../utilities/usePortalContainer';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { createPortal } from 'react-dom';
 import { ClockIcon, CloseIcon, CheckIcon, SuccessIcon, ErrorIcon } from '../../../icons';
@@ -186,6 +187,7 @@ export function TimePicker({
 
   // ── Refs ──────────────────────────────────────────────────────────────────
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const [wrapperCallbackRef, portalTarget] = usePortalContainer(wrapperRef);
   const popoverRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const statusRef = useRef<HTMLSpanElement>(null);
@@ -501,7 +503,7 @@ export function TimePicker({
       )}
 
       {/* ── Wrapper + trigger ──────────────────────────────────────────────── */}
-      <div ref={wrapperRef} className="sds-timepicker__wrapper">
+      <div ref={wrapperCallbackRef} className="sds-timepicker__wrapper">
         {/* eslint-disable-next-line jsx-a11y/role-supports-aria-props -- the trigger is the field's only control, so it carries the error state; the message is also linked through aria-describedby */}
         <button
           ref={triggerRef}
@@ -872,7 +874,7 @@ export function TimePicker({
               )}
             </div>
           </>,
-          document.body,
+          portalTarget,
         )}
 
       {/* ── Support group — message ───────────────────────────────────────── */}

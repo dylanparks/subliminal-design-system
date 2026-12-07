@@ -23,6 +23,7 @@ import {
 import { createPortal } from 'react-dom';
 import { CloseIcon } from '../../../icons';
 import { useDirection } from '../../../utilities/useDirection';
+import { usePortalContainer } from '../../../utilities/usePortalContainer';
 import './Popover.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -143,6 +144,7 @@ export function Popover({
   const descId = useId();
 
   const triggerRef = useRef<HTMLElement>(null);
+  const [triggerCallbackRef, portalTarget] = usePortalContainer(triggerRef);
   const popupRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<SVGSVGElement>(null);
   const cleanupRef = useRef<(() => void) | null>(null);
@@ -312,7 +314,7 @@ export function Popover({
   }
 
   const trigger = cloneElement(child as ReactElement<Record<string, unknown>>, {
-    ref: triggerRef,
+    ref: triggerCallbackRef,
     'aria-expanded': isOpen,
     'aria-controls': mounted ? popupId : undefined,
     'aria-haspopup': 'dialog',
@@ -404,7 +406,7 @@ export function Popover({
               <path className="sds-popover__caret-stroke" d={stroke} />
             </svg>
           </div>,
-          document.body,
+          portalTarget,
         )}
     </>
   );

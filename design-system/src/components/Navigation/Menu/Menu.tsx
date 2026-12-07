@@ -9,6 +9,7 @@ import {
   ReactNode,
   DragEvent,
 } from 'react';
+import { portalContainer } from '../../../utilities/usePortalContainer';
 import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
 import { createPortal } from 'react-dom';
 import './Menu.css';
@@ -353,7 +354,7 @@ export function Menu({
         </ScrollArea>
       </div>
     </MenuContext.Provider>,
-    document.body,
+    portalContainer(anchorEl),
   );
 }
 
