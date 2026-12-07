@@ -90,7 +90,7 @@
     "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "^10.3.5",
     "@storybook/addon-docs": "^10.3.5",
-    "@storybook/addon-links": "^10.3.5",
+    "@storybook/addon-links": "^11.0.2",
     "@storybook/addon-mcp": "^0.5.0",
     "@storybook/addon-themes": "^10.3.5",
     "@storybook/addon-vitest": "^10.3.5",
