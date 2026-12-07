@@ -119,6 +119,17 @@ reduced-motion handling.
 
 ### Fixed
 
+#### Bundle size: libphonenumber-js tree-shakes again
+- An app that doesn't use PhoneField no longer downloads libphonenumber-js and its metadata.
+  PhoneField's country list was built when the module loaded (`getCountries().map(...)` and
+  `new Intl.DisplayNames(...)` at the top level), which a bundler can't prove side-effect free, so
+  it kept them in every app that imported anything from the package. The list is now built on
+  first use by `getCountryList()` (internal; `COUNTRIES` was never exported from the package).
+- The context objects (Menu, Tabs, Accordion, Toast, CheckboxGroup, RadioGroup, Mode, Direction)
+  are marked `/* @__PURE__ */`, so unused ones are dropped too.
+- One Button, in a production Vite build (React excluded, gzip): JS 32.2 kB → 8.5 kB, JS + CSS
+  54.7 kB → 31.1 kB. Select alone: 37.3 → 13.7 kB JS; Modal alone: 34.8 → 11.0 kB JS.
+
 #### Scrolling
 - Modal: in a short window the content now shrinks and scrolls, so the actions stay in view.
 - TimePicker: loads Menu's item styles itself; on a page with no Menu its options were unstyled.

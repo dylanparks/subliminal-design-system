@@ -36,27 +36,39 @@ const FLAGPACK_CODE_OVERRIDES: Record<string, string> = {
 
 /**
  * Countries with no Flagpack representation and no appropriate parent mapping.
- * Filtered from COUNTRIES at build time to avoid broken flag icons.
+ * Left out of getCountryList() to avoid broken flag icons.
  */
 const FLAGPACK_UNSUPPORTED = new Set(['XK']); // Kosovo — unofficial ISO code, no Flagpack entry
 
 // ─── Country data ─────────────────────────────────────────────────────────────
 
-const _displayNames = new Intl.DisplayNames(['en'], { type: 'region' });
+let _countryList: readonly Country[] | undefined;
 
-export const COUNTRIES: Country[] = getCountries()
-  .map((code): Country | null => {
-    if (FLAGPACK_UNSUPPORTED.has(code)) return null;
-    const name = _displayNames.of(code);
-    if (!name) return null;
-    return {
-      code,
-      name,
-      dialCode: `+${getCountryCallingCode(code)}`,
-    };
-  })
-  .filter((c): c is Country => c !== null)
-  .sort((a, b) => a.name.localeCompare(b.name));
+/**
+ * Every country PhoneField offers, sorted by English name. Built on first call and cached.
+ *
+ * Built lazily, not at module load: a top-level `getCountries().map(...)` is code a bundler can't
+ * prove side-effect free, so it would keep libphonenumber-js and its metadata (~24 kB gzipped) in
+ * every app that imports anything from the package, even one that never renders PhoneField.
+ */
+export function getCountryList(): readonly Country[] {
+  if (_countryList) return _countryList;
+  const displayNames = new Intl.DisplayNames(['en'], { type: 'region' });
+  _countryList = getCountries()
+    .map((code): Country | null => {
+      if (FLAGPACK_UNSUPPORTED.has(code)) return null;
+      const name = displayNames.of(code);
+      if (!name) return null;
+      return {
+        code,
+        name,
+        dialCode: `+${getCountryCallingCode(code)}`,
+      };
+    })
+    .filter((c): c is Country => c !== null)
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return _countryList;
+}
 
 // ─── Timezone → country map ───────────────────────────────────────────────────
 // Used by detectCountryCodeFromTimezone() for the default country selection.
@@ -454,7 +466,7 @@ export function detectCountryCodeFromTimezone(): string {
 /** Finds a Country by its ISO 3166-1 alpha-2 code (case-insensitive). */
 export function findCountryByCode(code: string): Country | undefined {
   const upper = code.toUpperCase();
-  return COUNTRIES.find((c) => c.code === upper);
+  return getCountryList().find((c) => c.code === upper);
 }
 
 export function getFlagCode(isoCode: string): string {

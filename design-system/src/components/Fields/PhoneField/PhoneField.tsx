@@ -11,7 +11,6 @@ import {
 import { Menu, MenuItem } from '../../Navigation/Menu/Menu';
 import { KeyboardArrowDownIcon, CloseIcon, SuccessIcon, ErrorIcon } from '../../../icons';
 import {
-  COUNTRIES,
   Country,
   detectCountryCodeFromTimezone,
   extractDigits,
@@ -20,6 +19,7 @@ import {
   getE164,
   getMaxNationalDigits,
   getFlagCode,
+  getCountryList,
 } from './countries';
 import './PhoneField.css';
 
@@ -145,7 +145,7 @@ export function PhoneField({
       if (found) return found;
     }
     const detected = detectCountryCodeFromTimezone();
-    return findCountryByCode(detected) ?? COUNTRIES.find((c) => c.code === 'US')!;
+    return findCountryByCode(detected) ?? getCountryList().find((c) => c.code === 'US')!;
   }
 
   const [selectedCountry, setSelectedCountry] = useState<Country>(resolveInitialCountry);
@@ -400,7 +400,7 @@ export function PhoneField({
         aria-labelledby={labelId}
         maxHeight={360}
       >
-        {COUNTRIES.map((country) => (
+        {getCountryList().map((country) => (
           <MenuItem
             key={country.code}
             selected={country.code === selectedCountry.code}

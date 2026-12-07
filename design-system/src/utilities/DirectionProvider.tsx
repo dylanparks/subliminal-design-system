@@ -12,7 +12,9 @@ export interface DirectionContextValue {
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 
-export const DirectionContext = createContext<DirectionContextValue>({ dir: 'ltr' });
+export const DirectionContext = /* @__PURE__ */ createContext<DirectionContextValue>({
+  dir: 'ltr',
+});
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
 

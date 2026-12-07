@@ -28,7 +28,7 @@ export interface ModeContextValue {
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 
-export const ModeContext = createContext<ModeContextValue | null>(null);
+export const ModeContext = /* @__PURE__ */ createContext<ModeContextValue | null>(null);
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 

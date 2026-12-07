@@ -19,7 +19,9 @@ export interface CheckboxGroupContextValue {
   labelId: string | undefined;
 }
 
-export const CheckboxGroupContext = createContext<CheckboxGroupContextValue | null>(null);
+export const CheckboxGroupContext = /* @__PURE__ */ createContext<CheckboxGroupContextValue | null>(
+  null,
+);
 
 export function useCheckboxGroup(): CheckboxGroupContextValue | null {
   return useContext(CheckboxGroupContext);

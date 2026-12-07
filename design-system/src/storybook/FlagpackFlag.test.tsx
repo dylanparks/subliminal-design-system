@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, it, expect } from 'vitest';
 import { FlagImage, hasFlag, loadFlagUrl, renderFlagpackFlag } from './FlagpackFlag';
 import { PhoneField } from '../components/Fields/PhoneField/PhoneField';
-import { COUNTRIES, getFlagCode } from '../components/Fields/PhoneField/countries';
+import { getCountryList, getFlagCode } from '../components/Fields/PhoneField/countries';
 
 // The src format depends on the environment (dev-server URL, inlined data: URI in Vitest and
 // the library build), so compare against importing the same file directly.
@@ -12,7 +12,7 @@ const expectedSrc = (size: 'l' | 'm', code: string) =>
 
 describe('FlagImage — bundled flags', () => {
   it('bundles a flag for every country PhoneField can show, in both sizes', () => {
-    const missing = COUNTRIES.flatMap((c) =>
+    const missing = getCountryList().flatMap((c) =>
       (['l', 'm'] as const)
         .filter((size) => !hasFlag(getFlagCode(c.code), size))
         .map((size) => `${size}/${getFlagCode(c.code)}`),
@@ -93,7 +93,9 @@ describe('PhoneField — flags', () => {
 
     await user.click(screen.getByRole('combobox'));
     const menu = screen.getByRole('menu');
-    expect(menu.querySelectorAll('.sds-phone-field__flag--medium')).toHaveLength(COUNTRIES.length);
+    expect(menu.querySelectorAll('.sds-phone-field__flag--medium')).toHaveLength(
+      getCountryList().length,
+    );
     expect(calls).toContainEqual({
       code: 'US',
       flagpackCode: 'US',
@@ -133,7 +135,7 @@ describe('PhoneField — flags', () => {
     await user.click(screen.getByRole('combobox'));
     const menu = screen.getByRole('menu');
     await waitFor(() => {
-      expect(menu.querySelectorAll('.flag.size-m img')).toHaveLength(COUNTRIES.length);
+      expect(menu.querySelectorAll('.flag.size-m img')).toHaveLength(getCountryList().length);
     });
     const gb = screen.getByRole('menuitemradio', { name: /United Kingdom/ });
     expect(gb.querySelector('.flag img')!.getAttribute('src')).toBe(
