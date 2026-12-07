@@ -70,6 +70,16 @@ reduced-motion handling.
 
 ### Changed
 
+#### Dependencies: minor and patch updates
+- React 19.3, Astro 7.4.14, libphonenumber-js 1.13.18, Playwright 1.65, Testing Library, vite-plugin-dts
+  5.1.2 and others (replaces Dependabot's grouped PR). The library's `react`/`react-dom` peer range
+  stays `^19.1.0`: only the dev and site versions move, so apps on React 19.1 and 19.2 still install
+  cleanly.
+- Astro 7.4.14 changes an inline script on every page, so the site's CSP hash in
+  `site/public/_headers` is updated; without it browsers would block the script.
+- `site/scripts/check-csp.mjs` found no pages on Windows (`URL.pathname` gives `/C:/…`); it now
+  uses `fileURLToPath`, so `npm run build:site` works locally on Windows.
+
 #### Component size tokens renamed
 - Figma's `Size/Custom/*` moved to `Component/<Name>/Size/*`, so the CSS variables are renamed.
   Update any override: `--sds-size-custom-checkbox-{large,medium}` →

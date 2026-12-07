@@ -11,6 +11,7 @@
 // When it fails, run `npm run csp-hashes -w site` and copy the hashes into public/_headers.
 import { createHash } from 'node:crypto';
 import { readFile, glob } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 const sha = (text) => `'sha256-${createHash('sha256').update(text, 'utf8').digest('base64')}'`;
@@ -31,7 +32,8 @@ const errors = [];
 const used = { script: new Set(), style: new Set() };
 let pages = 0;
 
-for await (const file of glob('dist/**/*.html', { cwd: root.pathname })) {
+// fileURLToPath, not .pathname: on Windows .pathname is "/C:/…", which isn't a valid cwd.
+for await (const file of glob('dist/**/*.html', { cwd: fileURLToPath(root) })) {
   pages++;
   const html = await readFile(new URL(file, root), 'utf8');
   const check = (kind, body) => {
