@@ -81,6 +81,16 @@ reduced-motion handling.
   (never a symlink), refuses paths that leave the extract folder, and won't inflate an entry past its
   declared size or 64 MB.
 
+#### Dependencies: minor and patch updates
+- React 19.3, Astro 7.4.14, libphonenumber-js 1.13.18, Playwright 1.65, Testing Library, vite-plugin-dts
+  5.1.2 and others (replaces Dependabot's grouped PR). The library's `react`/`react-dom` peer range
+  stays `^19.1.0`: only the dev and site versions move, so apps on React 19.1 and 19.2 still install
+  cleanly.
+- Astro 7.4.14 changes an inline script on every page, so the site's CSP hash in
+  `site/public/_headers` is updated; without it browsers would block the script.
+- `site/scripts/check-csp.mjs` found no pages on Windows (`URL.pathname` gives `/C:/…`); it now
+  uses `fileURLToPath`, so `npm run build:site` works locally on Windows.
+
 #### Component size tokens renamed
 - Figma's `Size/Custom/*` moved to `Component/<Name>/Size/*`, so the CSS variables are renamed.
   Update any override: `--sds-size-custom-checkbox-{large,medium}` →
@@ -154,6 +164,20 @@ reduced-motion handling.
 - TurboSnap (`onlyChanged`) is now set in the workflow as well as `chromatic.config.json`.
 
 ### Fixed
+
+#### Accessibility: every story now passes the a11y gate
+The last five stories that skipped the CI axe check ('todo') now run it, and pass:
+- **Tabs:** `Tab` accepts `aria-label`, so icon-only tabs can be named (the docs already said to
+  pass it, but the prop was dropped). A tab now sets `aria-controls` only while its `TabPanel` is
+  mounted, so a tab list without panels no longer points at missing IDs.
+- **Slider:** the root is a `role="group"` named by the label, with `aria-disabled` when disabled.
+  This groups the label, value inputs and thumbs for screen readers and marks the dimmed label as
+  part of an inactive control (exempt from contrast under WCAG 1.4.3).
+- **ProgressBar:** `aria-label` is documented as required when there is no `label`; the No Label
+  story passes one.
+- **SelectField:** already fixed; the stale opt-out was removed.
+- **StatusLight:** story captions used `neutral-content-subtle` (2.66:1); they now use
+  `neutral-content-tertiary`. The component itself was not affected.
 
 #### Bundle size: libphonenumber-js tree-shakes again
 - An app that doesn't use PhoneField no longer downloads libphonenumber-js and its metadata.

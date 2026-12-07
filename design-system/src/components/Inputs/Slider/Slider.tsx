@@ -338,6 +338,11 @@ export function Slider(props: SliderProps) {
         .filter(Boolean)
         .join(' ')}
       id={id}
+      // A labelled group ties the label, value inputs and thumbs together, and aria-disabled
+      // marks the whole control inactive (its dimmed label is exempt from WCAG 1.4.3).
+      role="group"
+      aria-labelledby={label ? labelId : undefined}
+      aria-disabled={disabled || undefined}
     >
       {/* ── Header ─────────────────────────────────────────────────────────── */}
       <div className="sds-slider__header">

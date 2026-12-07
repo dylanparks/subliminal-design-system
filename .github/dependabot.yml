@@ -13,6 +13,12 @@ updates:
     groups:
       minor-and-patch:
         update-types: ['minor', 'patch']
+    ignore:
+      # TypeScript 7 drops the JavaScript compiler API that typescript-eslint and vite-plugin-dts
+      # need (lint and the library build fail). Minor and patch updates still come; remove this
+      # once both tools support TS 7.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: '/'
     schedule:

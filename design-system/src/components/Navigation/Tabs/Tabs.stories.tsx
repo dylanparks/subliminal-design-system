@@ -10,9 +10,6 @@ const meta: Meta<typeof Tabs> = {
   component: Tabs,
   title: 'Navigation/Tabs',
   parameters: {
-    // Known a11y violation, reported but not yet fixed: icon-only tabs have no accessible name (button-name), and tabs point aria-controls at panels that are not rendered (aria-valid-attr-value).
-    // 'todo' keeps it out of the CI gate; remove this once fixed.
-    a11y: { test: 'todo' },
     layout: 'padded',
     docs: {
       description: {
@@ -162,10 +159,10 @@ export const IconOnly: Story = {
   render: () => (
     <Tabs defaultValue="overview">
       <TabList aria-label="Product sections">
-        <Tab value="overview" icon={<CircleIcon size={24} />} />
-        <Tab value="specs" icon={<CircleIcon size={24} />} />
-        <Tab value="reviews" icon={<CircleIcon size={24} />} />
-        <Tab value="support" icon={<CircleIcon size={24} />} />
+        <Tab value="overview" icon={<CircleIcon size={24} />} aria-label="Overview" />
+        <Tab value="specs" icon={<CircleIcon size={24} />} aria-label="Specs" />
+        <Tab value="reviews" icon={<CircleIcon size={24} />} aria-label="Reviews" />
+        <Tab value="support" icon={<CircleIcon size={24} />} aria-label="Support" />
       </TabList>
       <TabPanel value="overview">
         <p style={{ marginTop: 16, color: 'var(--sds-neutral-content-primary)' }}>
@@ -193,7 +190,7 @@ export const IconOnly: Story = {
     docs: {
       description: {
         story:
-          'Icon-only tabs render at 24 px. Ensure `aria-label` on each `<Tab>` if the icon alone may not be self-describing. (These placeholder icons are identifiable by context — in production, pass `aria-label` or ensure icon meaning is clear.)',
+          'Icon-only tabs render at 24 px. An icon-only `<Tab>` has no text, so always pass `aria-label`: without it, screen readers announce an unnamed tab.',
       },
     },
   },
@@ -446,10 +443,10 @@ export const AllVariants: Story = {
           <p style={labelStyle}>Icon only</p>
           <Tabs defaultValue="a">
             <TabList aria-label="Icon only">
-              <Tab value="a" icon={<CircleIcon size={24} />} />
-              <Tab value="b" icon={<CircleIcon size={24} />} />
-              <Tab value="c" icon={<CircleIcon size={24} />} />
-              <Tab value="d" icon={<CircleIcon size={24} />} disabled />
+              <Tab value="a" icon={<CircleIcon size={24} />} aria-label="Tab a" />
+              <Tab value="b" icon={<CircleIcon size={24} />} aria-label="Tab b" />
+              <Tab value="c" icon={<CircleIcon size={24} />} aria-label="Tab c" />
+              <Tab value="d" icon={<CircleIcon size={24} />} aria-label="Tab d" disabled />
             </TabList>
           </Tabs>
         </div>
