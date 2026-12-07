@@ -1,0 +1,360 @@
+/* CodeBlock — Subliminal Design System
+ * DataDisplay/CodeBlock
+ *
+ * Tokens: --sds-neutral-background-offset, --sds-neutral-stroke-default,
+ *         --sds-neutral-content-primary/secondary/tertiary (line numbers),
+ *         --sds-status-error-background/content/stroke-default (error variant, removed lines), --sds-status-success-background/content-default
+ *         (added lines), --sds-border-thickness-neutral-surface,
+ *         --sds-radius-cards-small, --sds-radius-xsmall,
+ *         --sds-effect-interactive-element-focus-box-shadow
+ * Typography: .sds-text--code-medium (code, line numbers), .sds-text--code-small (title)
+ *
+ * Structure:
+ *   .sds-code-block                  → card
+ *   .sds-code-block--header-{none|title|tabs}
+ *   .sds-code-block--error           → error tint (errors, failed output)
+ *   .sds-code-block--diff            → code read as a unified diff
+ *   .sds-code-block__header          → title or Tabs + copy button (no divider)
+ *   .sds-code-block__title           → file name
+ *   .sds-code-block__body            → row in the page direction: code + copy (no header)
+ *   .sds-code-block__scroller        → dir="ltr" grid: code region + custom scrollbar tracks
+ *   .sds-code-block__code            → focusable scroll region: gutter + pre, never
+ *                                      mirrored; maxHeight caps it
+ *   .sds-code-block__gutter          → line numbers (aria-hidden), pinned while scrolling sideways
+ *   .sds-code-block__pre             → the code
+ *   .sds-code-block__line--{added|removed|context} → diff lines; __marker is +/− (aria-hidden)
+ *   .sds-code-block__copy            → secondary ghost xsmall icon-only Button
+ *
+ * Motion: none of its own; the copy Button and Tabs carry their standard transitions.
+ */
+
+.sds-code-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* The surface colour, reused by the pinned line numbers. */
+  --_sds-code-block-bg: var(--sds-neutral-background-offset);
+  --_sds-code-block-stroke: var(--sds-neutral-stroke-default);
+  --_sds-code-block-color: var(--sds-neutral-content-primary);
+  /* Line numbers: tertiary, not subtle, so they meet AA contrast (4.5:1). */
+  --_sds-code-block-muted: var(--sds-neutral-content-tertiary);
+
+  border: var(--sds-border-thickness-neutral-surface) solid var(--_sds-code-block-stroke);
+  border-radius: var(--sds-radius-cards-small);
+  background-color: var(--_sds-code-block-bg);
+  overflow: hidden;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+
+.sds-code-block__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sds-code-block--header-title .sds-code-block__header {
+  padding: 0.75rem 1rem 0.5rem;
+}
+
+.sds-code-block--header-tabs .sds-code-block__header {
+  padding: 0.25rem 1rem 0;
+}
+
+/* No divider under the header, as in Figma: the tab list drops its own too. */
+.sds-code-block__header .sds-tab-list {
+  border-bottom: none;
+}
+
+.sds-code-block__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sds-neutral-content-secondary);
+  /* Follows the page: right-aligned in right-to-left pages, like the rest of the header. */
+  text-align: start;
+}
+
+.sds-code-block__spacer {
+  flex: 1;
+}
+
+/* ─── Body ───────────────────────────────────────────────────────────────────── */
+
+/* No padding of its own: the code area runs to the block's edges and pads itself, so code
+   scrolls into the padding (and fades there). */
+.sds-code-block__body {
+  display: flex;
+  align-items: flex-start;
+}
+
+.sds-code-block__code {
+  display: flex;
+  grid-column: 1;
+  grid-row: 1;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1rem;
+  overflow: auto;
+  outline: none;
+}
+
+/* Focus ring drawn inset over the code area (as in Menu), above the pinned line numbers and
+   fades, so the block's rounded edge doesn't clip it. */
+.sds-code-block__scroller::after {
+  content: '';
+  z-index: 3;
+  grid-column: 1;
+  grid-row: 1;
+  border-radius: var(--sds-radius-xsmall);
+  pointer-events: none;
+}
+
+.sds-code-block__scroller:has(> .sds-code-block__code:focus-visible)::after {
+  box-shadow: inset 0 0 0 var(--sds-border-thickness-focus-ring) var(--sds-effects-focus-ring);
+}
+
+/* ─── Edge fades ──────────────────────────────────────────────────────────────
+ * Like shadcn's scroll-fade: over the 16px padding, the block's own background goes from
+ * 100% at the edge to 0%, on each edge with more code beyond it.
+ */
+
+.sds-code-block__fade {
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+.sds-code-block__fade--visible {
+  opacity: 1;
+}
+
+.sds-code-block__fade--top {
+  align-self: start;
+  height: 1rem;
+  background: linear-gradient(to bottom, var(--_sds-code-block-bg), transparent);
+}
+
+.sds-code-block__fade--bottom {
+  align-self: end;
+  height: 1rem;
+  background: linear-gradient(to top, var(--_sds-code-block-bg), transparent);
+}
+
+.sds-code-block__fade--left {
+  justify-self: start;
+  width: 1rem;
+  background: linear-gradient(to right, var(--_sds-code-block-bg), transparent);
+}
+
+.sds-code-block__fade--right {
+  justify-self: end;
+  width: 1rem;
+  background: linear-gradient(to left, var(--_sds-code-block-bg), transparent);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────────
+ * Same as Menu and TimePicker: the native scrollbar is hidden and a 12px track with a 6px
+ * round thumb takes its place — pointer cursor on the track (click to jump), grab / grabbing
+ * on the thumb (drag), --sds-neutral-content-subtle turning secondary on hover over 120ms.
+ * A track appears per axis that overflows; the grid keeps it beside the code, not over it.
+ */
+
+.sds-code-block__scroller {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  min-width: 0;
+}
+
+.sds-code-block__code {
+  scrollbar-width: none;
+}
+
+.sds-code-block__code::-webkit-scrollbar {
+  display: none;
+}
+
+.sds-code-block__scrollbar {
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.sds-code-block__scrollbar--y {
+  grid-column: 2;
+  grid-row: 1;
+  width: 0.75rem;
+}
+
+/* Inset by the code area's padding (X_TRACK_MARGIN in CodeBlock.tsx), clear of the corners. */
+.sds-code-block__scrollbar--x {
+  grid-column: 1;
+  grid-row: 2;
+  height: 0.75rem;
+  margin-inline: 1rem;
+}
+
+.sds-code-block__scrollbar-indicator {
+  position: absolute;
+  border-radius: var(--sds-radius-round, 999px);
+  background-color: var(--sds-neutral-content-subtle);
+  cursor: grab;
+  transition: background-color 120ms ease;
+}
+
+.sds-code-block__scrollbar--y .sds-code-block__scrollbar-indicator {
+  left: 50%;
+  width: 0.375rem;
+  transform: translateX(-50%);
+}
+
+.sds-code-block__scrollbar--x .sds-code-block__scrollbar-indicator {
+  top: 50%;
+  height: 0.375rem;
+  transform: translateY(-50%);
+}
+
+.sds-code-block__scrollbar-indicator:hover {
+  background-color: var(--sds-neutral-content-secondary);
+}
+
+.sds-code-block__scrollbar-indicator:active {
+  cursor: grabbing;
+  background-color: var(--sds-neutral-content-secondary);
+}
+
+.sds-code-block__gutter {
+  /* Pinned to the left while long lines scroll; covers the code passing under it. */
+  position: sticky;
+  /* Sticky offsets count from the code area's content edge, so -1rem pins it to the outer edge. */
+  inset-inline-start: -1rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  /* Reaches back over the code area's start padding, so code never shows beside it. */
+  margin-inline-start: -1rem;
+  background-color: var(--_sds-code-block-bg);
+  text-align: end;
+  color: var(--_sds-code-block-muted);
+  user-select: none;
+}
+
+/* Scrolled along: the gutter's end padding fades out, as the block's edges do, so code
+   passing under the line numbers fades in rather than being cut off. */
+.sds-code-block__code--scrolled .sds-code-block__gutter {
+  /* A mask, not a gradient fill, so diff-tinted rows fade too. Only the padding is masked. */
+  mask-image: linear-gradient(to right, #000 calc(100% - 1rem), transparent);
+}
+
+/* Spacing sits on each number, so a diff tint runs unbroken from number to code. */
+/* The end padding is 1.5rem: 0.5rem stays solid after the numbers, and the 1rem fade
+   (--scrolled, above) sits beyond it, so code fading in never reaches the numbers. */
+.sds-code-block__gutter > span {
+  padding-inline: 1rem 1.5rem;
+}
+
+/* Sized to its longest line (no shrinking), so the scroll area ends past it plus the code
+   area's end padding, and the last character isn't left under the end fade. */
+.sds-code-block__pre {
+  flex: 1 0 auto;
+  margin: 0;
+  white-space: pre;
+  tab-size: 2;
+  color: var(--_sds-code-block-color);
+}
+
+.sds-code-block__pre code {
+  font: inherit;
+}
+
+/* ─── Error variant ──────────────────────────────────────────────────────────── */
+
+.sds-code-block--error {
+  --_sds-code-block-bg: var(--sds-status-error-background-default);
+  --_sds-code-block-stroke: var(--sds-status-error-stroke-default);
+  --_sds-code-block-color: var(--sds-status-error-content-default);
+}
+
+.sds-code-block--error .sds-code-block__title {
+  color: var(--sds-status-error-content-default);
+}
+
+/* ─── Diff ───────────────────────────────────────────────────────────────────── */
+
+/* Lines stretch to the widest one, so a tint spans the whole scrolled row. */
+.sds-code-block--diff .sds-code-block__pre code {
+  display: inline-block;
+  min-width: 100%;
+}
+
+.sds-code-block__line {
+  display: block;
+}
+
+.sds-code-block__marker {
+  display: inline-block;
+  width: 1.5ch;
+  user-select: none;
+}
+
+.sds-code-block__line--added {
+  background-color: var(--sds-status-success-background-default);
+}
+
+.sds-code-block__line--added .sds-code-block__marker,
+.sds-code-block__gutter .sds-code-block__line--added {
+  color: var(--sds-status-success-content-default);
+}
+
+.sds-code-block__line--removed {
+  background-color: var(--sds-status-error-background-default);
+}
+
+.sds-code-block__line--removed .sds-code-block__marker,
+.sds-code-block__gutter .sds-code-block__line--removed {
+  color: var(--sds-status-error-content-default);
+}
+
+/* Screen reader labels inside a line ("Added: ") stay out of a text selection. */
+.sds-code-block__line .sds-code-block__sr-only {
+  user-select: none;
+}
+
+.sds-code-block__copy {
+  flex-shrink: 0;
+}
+
+/* Without a header the copy button sits beside the code, 16px from the top and end. */
+.sds-code-block__body > .sds-code-block__copy {
+  margin-block-start: 1rem;
+  margin-inline-end: 1rem;
+}
+
+/* ─── Screen-reader-only status ──────────────────────────────────────────────── */
+
+.sds-code-block__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sds-code-block__fade,
+  .sds-code-block__scrollbar-indicator {
+    transition: none;
+  }
+}

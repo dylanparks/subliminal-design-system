@@ -6,6 +6,39 @@ All notable changes to the Subliminal Design System are documented here.
 
 ## [Unreleased]
 
+### Added
+
+#### Documentation components: Link, Code, CodeBlock, SideNav, Table, Drawer
+From the Figma section for the docs site (node 528:10924). All are exported from the package,
+documented in `docs/components/`, and have unit tests, stories (including right-to-left) and
+reduced-motion handling.
+- **Link** — standalone or inline (always underlined), 4 sizes, `external` (new tab,
+  `rel="noopener noreferrer"`, translatable announcement, arrow mirrored in RTL), static palette,
+  `render` for router links.
+- **Code** — inline code chip, medium/small, always left-to-right.
+- **CodeBlock** — title or tabs header, optional line numbers, copy button with a live status
+  announcement, keyboard-scrollable region, `renderCode` hook for syntax highlighting.
+- **SideNav** — `SideNav`, `SideNavGroup` (collapsible, closed groups are `inert`), `SideNavItem`
+  (`aria-current="page"`, two levels, icons, `render` for router links).
+- **Table** — native table primitives with medium/small density, captions, sortable headers
+  (`aria-sort`), row selection, text/code/media/status/actions cells, truncation, and a scroll
+  region that is focusable only when it overflows. Replaces the planned entry.
+- **Drawer** — native `<dialog>` side panel from the `start` or `end` edge, 400px/320px, bottom
+  sheet with swipe-to-close below MD, 250ms enter/exit.
+- **CodeBlock variants:** `variant="error"` for failed output, `diff` for unified diffs
+  (tinted rows, `+`/`−` markers kept out of copies, translatable "Added"/"Removed" labels for
+  screen readers) and `maxHeight` for long output. The header divider is gone (as in Figma),
+  line numbers use the tertiary colour for AA contrast and stay pinned while scrolling
+  sideways. Code scrolls into the block's padding and fades out at any edge with more beyond it
+  (the block's background, 100% → 0%, as shadcn does). The native scrollbar is replaced by
+  Menu's custom one on both axes, with its cursors (`pointer` track, `grab`/`grabbing` thumb).
+- **Copy feedback:** CodeBlock's copy button confirms the result in its tooltip ("Copied" /
+  "Copy failed") for 2 seconds, on touch screens too. Built on two new props: Tooltip `open`
+  (hold it open regardless of hover and focus; Escape still dismisses) and Button
+  `tooltipOpen` (passes it to an icon-only button's tooltip).
+- New icons: `ArrowOutwardIcon`, `ArrowUpwardIcon`, `ArrowDownwardIcon`, `UnfoldMoreIcon`,
+  `ContentCopyIcon`.
+
 ### Changed
 
 #### Opacity tokens

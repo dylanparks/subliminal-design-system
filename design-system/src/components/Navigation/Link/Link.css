@@ -1,0 +1,124 @@
+/* Link — Subliminal Design System
+ * Navigation/Link
+ *
+ * Tokens: --sds-interactive-primary-hollow-content-default/hover,
+ *         --sds-neutral-content-static-primary/secondary (static),
+ *         --sds-effect-interactive-element-focus-box-shadow, --sds-radius-xsmall
+ * Typography: .sds-text--content-{large|medium|small|xsmall} (set by size; inline links without a
+ *             size inherit the surrounding text)
+ *
+ * Structure:
+ *   .sds-link              → <a> (or the element `render` returns)
+ *   .sds-link__icon        → external arrow (aria-hidden), mirrored in RTL
+ *   .sds-link__sr-only     → "(opens in a new tab)" for screen readers
+ *
+ * Modifiers:
+ *   .sds-link--standalone  → underline on hover/focus only (Figma Inline=False)
+ *   .sds-link--inline      → underline in every state (Figma Inline=True, WCAG 1.4.1)
+ *   .sds-link--{size}      → icon size
+ *   .sds-link--static      → white palette for dark/brand/image backgrounds
+ *
+ * Motion: color 120ms ease, the system's timing for text-only state changes.
+ */
+
+/* ─── Root ───────────────────────────────────────────────────────────────────── */
+
+.sds-link {
+  color: var(--sds-interactive-primary-hollow-content-default);
+  border-radius: var(--sds-radius-xsmall);
+  text-decoration-line: none;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+  outline: none;
+  transition:
+    color 120ms ease,
+    text-decoration-color 120ms ease;
+}
+
+.sds-link:hover {
+  color: var(--sds-interactive-primary-hollow-content-hover);
+}
+
+.sds-link:hover,
+.sds-link:focus-visible,
+.sds-link--inline {
+  text-decoration-line: underline;
+}
+
+.sds-link:focus-visible {
+  box-shadow: var(--sds-effect-interactive-element-focus-box-shadow);
+}
+
+/* ─── Standalone ─────────────────────────────────────────────────────────────── */
+
+.sds-link--standalone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding-inline: 0.125rem;
+}
+
+/* ─── Inline: flows and wraps with the sentence ──────────────────────────────── */
+
+.sds-link--inline {
+  display: inline;
+  /* A link that wraps onto two lines keeps its focus ring on both. */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ─── External icon ──────────────────────────────────────────────────────────── */
+
+.sds-link__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.sds-link--inline .sds-link__icon {
+  margin-inline-start: 0.125em;
+  vertical-align: -0.125em;
+}
+
+/* Inline links without a size scale the icon with the text. */
+.sds-link--inline:not(.sds-link--large, .sds-link--medium, .sds-link--small, .sds-link--xsmall)
+  .sds-link__icon
+  svg {
+  width: 0.875em;
+  height: 0.875em;
+}
+
+/* The arrow points toward the end of the line, so it mirrors in right-to-left text. */
+[dir='rtl'] .sds-link__icon svg {
+  transform: scaleX(-1);
+}
+
+/* ─── Static ─────────────────────────────────────────────────────────────────── */
+
+.sds-link--static {
+  color: var(--sds-neutral-content-static-primary);
+}
+
+.sds-link--static:hover {
+  color: var(--sds-neutral-content-static-secondary);
+}
+
+/* ─── Screen-reader-only text ────────────────────────────────────────────────── */
+
+.sds-link__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sds-link {
+    transition: none;
+  }
+}

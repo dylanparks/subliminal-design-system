@@ -1,0 +1,116 @@
+---
+title: Link
+category: Navigation
+sourcePath: design-system/src/components/Navigation/Link/Link.tsx
+storiesPath: design-system/src/components/Navigation/Link/Link.stories.tsx
+status: stable
+---
+
+# Link
+
+A text link to another page or site. Use it standalone (navigation, footers, lists of
+resources) or inline inside a sentence. For an action that doesn't navigate, use `Button`.
+
+## Anatomy
+
+```
+<a class="sds-link">                  — the anchor (or your router's link, via render)
+  label                               — children
+  <span class="sds-link__icon">       — external links only: outward arrow, aria-hidden
+  <span class="sds-link__sr-only">    — external links only: "(opens in a new tab)", screen readers only
+</a>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | Link text. Make it meaningful out of context |
+| `href` | `string` | — | Destination |
+| `size` | `'large' \| 'medium' \| 'small' \| 'xsmall'` | `'medium'` standalone; inherited inline | Text size. Inline links inherit the surrounding text unless set |
+| `inline` | `boolean` | `false` | Link inside running text: always underlined |
+| `external` | `boolean` | `false` | Outward arrow, opens in a new tab, adds `rel="noopener noreferrer"` |
+| `externalLabel` | `string` | `'(opens in a new tab)'` | Announced after external link text. Translate it |
+| `isStatic` | `boolean` | `false` | White palette for dark, brand or image backgrounds |
+| `render` | `(props: LinkRenderProps) => ReactElement` | — | Render your router's link with the Link's props and class |
+| `ref` | `Ref<HTMLAnchorElement>` | — | Forwarded to the anchor |
+| …rest | `AnchorHTMLAttributes` | — | Passed to the anchor (`target`, `rel` merge with the external defaults) |
+
+## Variants
+
+**Matrix examples:**
+- `size` — `large`, `medium`, `small`, `xsmall` (4 cells), standalone.
+- `inline` × `isStatic` — 4 cells, medium.
+
+**Story-based examples:**
+
+| Story export | Demonstrates |
+|---|---|
+| `Default` | Standalone medium link |
+| `Sizes` | All four sizes |
+| `Inline` | Links inside a paragraph, underlined in every state |
+| `External` | Arrow icon, new tab, `rel`, screen reader text (play test) |
+| `Static` | White palette on a dark surface |
+| `RightToLeft` | Arrow mirrored in right-to-left pages |
+
+**States:** default, hover (darker colour, standalone gains an underline), focus-visible
+(focus ring + underline), visited is not styled separately.
+
+## Token dependencies
+
+**Color** — `--sds-interactive-primary-hollow-content-{default,hover}`;
+static: `--sds-neutral-content-static-{primary,secondary}`.
+
+**Effects** — `--sds-effect-interactive-element-focus-box-shadow`.
+
+**Shape** — `--sds-radius-xsmall` (focus ring corners).
+
+**Typography** — `sds-text--content-{large,medium,small,xsmall}` when `size` is set.
+
+**Motion** — colour and underline colour 120ms ease, off with reduced motion.
+
+## Do / Don't
+
+- ✅ Do write link text that makes sense alone ("Read the Button docs").
+- ✅ Do use `inline` for any link inside a sentence, so it isn't identified by colour alone.
+- ✅ Do use `render` with your router's link component instead of wrapping one link in another.
+- 🚫 Don't use a Link for an action such as "Delete" or "Open dialog" — use `Button`.
+- 🚫 Don't set `target="_blank"` without `external`: users get no warning that a tab opens.
+
+## Accessibility
+
+- Native `<a>`: Enter activates, it's in the tab order, screen readers announce "link".
+- Inline links are always underlined (WCAG 1.4.1 Use of Color).
+- External links: the arrow is `aria-hidden`; `externalLabel` is read after the text, so users
+  know a new tab opens (WCAG 3.2.5). `rel="noopener noreferrer"` is merged with any `rel` you pass.
+- Focus-visible shows the system focus ring.
+- In right-to-left pages the arrow is mirrored so it points outward.
+- Target: WCAG 2.2 AA.
+
+## Usage in Figma
+
+`Link` in the Navigation section of the Subliminal library. Figma `Size` maps to `size`,
+`Inline` to `inline`, `External` to `external` and `Static` to `isStatic`. Code Connect is not
+wired up yet.
+
+## Usage in code
+
+```tsx
+import { Link } from 'subliminal-design-system';
+import NextLink from 'next/link';
+
+<Link href="/docs/button">Button docs</Link>
+
+<p>
+  Tokens come from <Link inline href="/tokens">the token pipeline</Link>.
+</p>
+
+<Link external href="https://github.com/…">GitHub</Link>
+
+<Link render={(props) => <NextLink {...props} href="/docs" />}>Docs</Link>
+```
+
+## Usage with Claude
+
+Invoke `subliminal-skill` when building UI with links. Ask for `inline` whenever the link sits
+in body text, and pass a translated `externalLabel` in localised apps.

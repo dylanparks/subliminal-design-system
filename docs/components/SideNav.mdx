@@ -1,0 +1,138 @@
+---
+title: SideNav
+category: Navigation
+sourcePath: design-system/src/components/Navigation/SideNav/SideNav.tsx
+storiesPath: design-system/src/components/Navigation/SideNav/SideNav.stories.tsx
+status: stable
+---
+
+# SideNav
+
+Vertical navigation for an app or documentation site: titled groups of links, optionally
+collapsible, with a highlighted current page. On small screens, put it inside a `Drawer`.
+
+## Anatomy
+
+```
+<SideNav>                       — <nav aria-label>, 280px, end-edge border
+  <SideNavGroup title=…>        — group title (a button when collapsible) + <ul> of items
+    <SideNavItem href=… />      — <li><a>; a <button> when there's no href
+    <SideNavItem level={2} />   — indented child item
+  </SideNavGroup>
+</SideNav>
+```
+
+## Props
+
+**`SideNav`**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | `SideNavGroup`s |
+| `aria-label` | `string` | `'Side navigation'` | Landmark name. Each `nav` on a page needs a different one |
+| `aria-labelledby` | `string` | — | Alternative to `aria-label` |
+| `className` | `string` | — | Extra class |
+
+**`SideNavGroup`**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | `SideNavItem`s |
+| `title` | `string` | — | Group title. Omit for an untitled group |
+| `collapsible` | `boolean` | `false` | Title opens and closes the group. Needs `title` |
+| `open` | `boolean` | — | Controlled open state |
+| `defaultOpen` | `boolean` | `true` | Initial open state |
+| `onOpenChange` | `(open: boolean) => void` | — | Fires on toggle |
+| `className` | `string` | — | Extra class |
+
+**`SideNavItem`**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | Label |
+| `href` | `string` | — | Destination. Without it (and `render`) the item is a `<button>` |
+| `onClick` | `MouseEventHandler` | — | Activation handler |
+| `selected` | `boolean` | `false` | Current page: `aria-current="page"` and the selected style |
+| `icon` | `ReactNode` | — | Leading 20px icon, decorative |
+| `level` | `1 \| 2` | `1` | `2` indents under the item above |
+| `render` | `(props: SideNavItemRenderProps) => ReactElement` | — | Your router's link |
+| `className` | `string` | — | Extra class |
+
+## Variants
+
+**Story-based examples:**
+
+| Story export | Demonstrates |
+|---|---|
+| `Default` | Icons, a collapsible group, level 2 items, a selected item (play test: collapse/expand) |
+| `WithoutIcons` | Text-only items, as in a docs site |
+| `RightToLeft` | Border and indent move to the other side |
+
+`Drawer`'s `Navigation` story shows SideNav inside a Drawer.
+
+**States:** item default / hover / focus-visible / selected; group open / closed.
+
+## Token dependencies
+
+**Color** — items: `--sds-interactive-secondary-hollow-content-inactive-{default,hover}`,
+`--sds-interactive-secondary-hollow-background-inactive-hover`; selected:
+`--sds-interactive-secondary-hollow-content-default`,
+`--sds-interactive-secondary-hollow-background-active`; group title:
+`--sds-interactive-secondary-hollow-content-{default,hover}`; container:
+`--sds-neutral-background-default`, `--sds-neutral-stroke-default`.
+
+**Effects** — `--sds-effect-interactive-element-focus-box-shadow`.
+
+**Shape** — `--sds-radius-medium` (items), `--sds-radius-xsmall`,
+`--sds-border-thickness-neutral-divider`.
+
+**Typography** — `sds-text--content-small` (items), `sds-text--subtitle-small` (selected item),
+`sds-text--subtitle-medium` (group title).
+
+**Motion** — colours 120ms ease; group collapse and chevron 250ms ease (same as Accordion);
+off with reduced motion.
+
+## Do / Don't
+
+- ✅ Do mark exactly one item `selected` — the page the user is on.
+- ✅ Do give each navigation landmark on a page its own `aria-label`.
+- ✅ Do use `render` for client-side routing.
+- 🚫 Don't nest deeper than level 2; split into groups instead.
+- 🚫 Don't use items without `href` for navigation — buttons don't open in new tabs or show a URL.
+
+## Accessibility
+
+- `<nav>` landmark with a name; groups are `<ul>` lists named by their title, so screen readers
+  announce "Components, list, 8 items".
+- `selected` sets `aria-current="page"`; the weight change backs up the colour change.
+- Collapsible titles are buttons with `aria-expanded` and `aria-controls`; a closed group is
+  `inert`, so its links leave the tab order and the accessibility tree.
+- Icons are `aria-hidden`.
+- Layout uses logical properties: in right-to-left pages the border, indent and chevron follow.
+- Target: WCAG 2.2 AA.
+
+## Usage in Figma
+
+`Side Nav`, `Side Nav Group` and `Side Nav Item` in the Navigation section. Item `State=Selected`
+maps to `selected`, `Level` to `level`, the icon slot to `icon`. Code Connect is not wired up yet.
+
+## Usage in code
+
+```tsx
+import { SideNav, SideNavGroup, SideNavItem } from 'subliminal-design-system';
+
+<SideNav aria-label="Documentation">
+  <SideNavGroup title="Getting started">
+    <SideNavItem href="/docs" selected>Introduction</SideNavItem>
+    <SideNavItem href="/docs/install">Installation</SideNavItem>
+  </SideNavGroup>
+  <SideNavGroup title="Components" collapsible>
+    <SideNavItem href="/docs/button">Button</SideNavItem>
+  </SideNavGroup>
+</SideNav>
+```
+
+## Usage with Claude
+
+Invoke `subliminal-skill`. For a responsive layout ask for SideNav in the page at MD and up and
+inside a `Drawer` (side `start`) below it.

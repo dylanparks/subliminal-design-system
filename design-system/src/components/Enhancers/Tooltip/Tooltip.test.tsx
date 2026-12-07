@@ -228,4 +228,63 @@ describe('Tooltip', () => {
     fireEvent.mouseLeave(trigger());
     expect(onMouseLeave).toHaveBeenCalledOnce();
   });
+
+  // ─── Controlled open ──────────────────────────────────────────────────────
+
+  describe('open prop', () => {
+    const Demo = ({ open }: { open?: boolean }) => (
+      <Tooltip content="Copied" open={open}>
+        <button type="button">Copy</button>
+      </Tooltip>
+    );
+
+    it('shows without hover or focus while open is true', async () => {
+      render(<Demo open />);
+      await act(async () => {});
+      expect(screen.getByRole('tooltip')).toHaveTextContent('Copied');
+      expect(trigger()).toHaveAttribute('aria-describedby', screen.getByRole('tooltip').id);
+    });
+
+    it('stays open when the pointer leaves', async () => {
+      render(<Demo open />);
+      await act(async () => {});
+      fireEvent.mouseEnter(trigger());
+      fireEvent.mouseLeave(trigger());
+      act(() => vi.advanceTimersByTime(120));
+      expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    });
+
+    it('still closes on Escape', async () => {
+      render(<Demo open />);
+      await act(async () => {});
+      fireEvent.keyDown(trigger(), { key: 'Escape' });
+      act(() => vi.advanceTimersByTime(120));
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('closes when released and the trigger is neither hovered nor focused', async () => {
+      const { rerender } = render(<Demo open />);
+      await act(async () => {});
+      rerender(<Demo />);
+      act(() => vi.advanceTimersByTime(120));
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('stays open when released while the trigger has focus', async () => {
+      const { rerender } = render(<Demo open />);
+      await act(async () => {});
+      trigger().focus();
+      rerender(<Demo />);
+      act(() => vi.advanceTimersByTime(120));
+      expect(screen.getByRole('tooltip')).toBeInTheDocument();
+    });
+
+    it('closes when open is false', async () => {
+      const { rerender } = render(<Demo open />);
+      await act(async () => {});
+      rerender(<Demo open={false} />);
+      act(() => vi.advanceTimersByTime(120));
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+  });
 });
