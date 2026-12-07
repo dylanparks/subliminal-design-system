@@ -352,19 +352,19 @@
   }
 }
 
-.sds-search-field__listbox {
+/* The dropdown surface. The listbox scrolls inside it in a ScrollArea, with the system
+   scrollbar beside it, clipped to the rounded corners. */
+.sds-search-field__popover {
   position: absolute;
   top: calc(100% + 0.25rem);
   left: 0;
   right: 0;
   z-index: 1300;
+  display: flex;
+  min-width: 13.75rem;
+  overflow: hidden;
   transform-origin: top center;
   animation: sds-search-field-listbox-enter 140ms cubic-bezier(0.4, 0, 0.2, 1) both;
-  list-style: none;
-  margin: 0;
-  padding: 0.5rem 0;
-  min-width: 13.75rem;
-  max-height: 18.75rem;
   background-color: var(--sds-neutral-background-elevated);
   border: var(--sds-border-thickness-neutral-elevated) solid
     var(--sds-interactive-fields-stroke-default);
@@ -374,14 +374,23 @@
     calc(var(--sds-effects-elevated-shadow-blur) * 1px)
     calc(var(--sds-effects-elevated-shadow-spread) * 1px) var(--sds-effects-dropshadow-elevated);
   box-sizing: border-box;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  /* Hide native scrollbar — matches Menu and Combobox */
-  scrollbar-width: none;
 }
 
-.sds-search-field__listbox::-webkit-scrollbar {
+.sds-search-field__popover[hidden] {
   display: none;
+}
+
+.sds-search-field__popover > .sds-scroll-area {
+  flex: 1;
+}
+
+.sds-search-field__listbox {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0;
+  max-height: 18.75rem;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
 }
 
 /* ─── Suggestion option ─────────────────────────────────────────────────────── */

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { Checkbox } from '../../Inputs/Checkbox/Checkbox';
 import { ArrowDownwardIcon, ArrowUpwardIcon, UnfoldMoreIcon } from '../../../icons';
+import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
 import './Table.css';
 
 export type TableSize = 'medium' | 'small';
@@ -63,9 +64,13 @@ export function Table({
   }, []);
 
   return (
-    <div
-      ref={scrollRef}
+    // Scrolls sideways in a ScrollArea, with the system scrollbar inset from the corners.
+    <ScrollArea
+      orientation="horizontal"
+      horizontalTrackInset={16}
       className={['sds-table', `sds-table--${size}`, className].filter(Boolean).join(' ')}
+      viewportRef={scrollRef}
+      viewportClassName="sds-table__scroller"
       // Only a table that overflows needs a tab stop and a region to scroll (WCAG 2.1.1).
       tabIndex={scrollable ? 0 : undefined}
       role={scrollable ? 'region' : undefined}
@@ -94,7 +99,7 @@ export function Table({
         )}
         {children}
       </table>
-    </div>
+    </ScrollArea>
   );
 }
 

@@ -22,7 +22,7 @@ status: stub
 | `onClose` | `() => void` | — | Called when the modal should close |
 | `title` | `string` | — | Modal heading |
 | `description` | `string` | — | Supporting text below the title |
-| `children` | `ReactNode` | — | Custom body content |
+| `children` | `ReactNode` | — | Custom body content. Scrolls in a ScrollArea when the modal is taller than the window: system scrollbar, and a 16px fade into the card above the actions (and below the header) while there is more to scroll |
 | `primaryAction` | `ModalAction` | — | Primary footer button (`label` + `onClick`) |
 | `secondaryAction` | `ModalAction` | — | Secondary footer button (`label` + `onClick`) |
 | `actions` | `ReactNode` | — | Override slot for the action buttons area. When provided, renders instead of the default primaryAction/secondaryAction buttons — use when you need custom button variants, sizes, counts, or layout |

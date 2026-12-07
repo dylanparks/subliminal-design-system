@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef, useId } from 'react';
 import { Button } from '../../Actions/Button/Button';
 import { CloseIcon } from '../../../icons';
+import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
 import './Modal.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -128,14 +129,18 @@ export function Modal({
               style={{ objectPosition: imagePosition }}
             />
             {dismissible && (
-              <button
-                type="button"
-                className="sds-modal__dismiss sds-modal__dismiss--on-image"
-                aria-label="Close modal"
+              // The static Button (filled, xsmall, icon only), as in Figma: white over the photo
+              // in both modes, with the static hover, pressed and focus states.
+              <Button
+                variant="static"
+                fillStyle="filled"
+                size="xsmall"
+                label="Close modal"
+                showLabel={false}
+                icon={<CloseIcon size={20} />}
+                className="sds-modal__dismiss--on-image"
                 onClick={onClose}
-              >
-                <CloseIcon size={20} />
-              </button>
+              />
             )}
           </div>
         )}
@@ -164,7 +169,15 @@ export function Modal({
             )}
           </div>
 
-          {children && <div className="sds-modal__content">{children}</div>}
+          {children && (
+            <ScrollArea
+              fades
+              className="sds-modal__content"
+              viewportClassName="sds-modal__content-viewport"
+            >
+              {children}
+            </ScrollArea>
+          )}
 
           {hasActions && (
             <div className="sds-modal__actions">

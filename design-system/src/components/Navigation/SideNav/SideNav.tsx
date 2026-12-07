@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import type { AnchorHTMLAttributes, MouseEventHandler, ReactElement, ReactNode, Ref } from 'react';
 import { KeyboardArrowDownIcon } from '../../../icons';
+import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
 import './SideNav.css';
 
 // ─── SideNav ──────────────────────────────────────────────────────────────────
@@ -34,7 +35,9 @@ export function SideNav({
       aria-label={ariaLabelledby ? undefined : (ariaLabel ?? 'Side navigation')}
       aria-labelledby={ariaLabelledby}
     >
-      <div className="sds-side-nav__groups">{children}</div>
+      <ScrollArea className="sds-side-nav__scroll-area" viewportClassName="sds-side-nav__groups">
+        {children}
+      </ScrollArea>
     </nav>
   );
 }

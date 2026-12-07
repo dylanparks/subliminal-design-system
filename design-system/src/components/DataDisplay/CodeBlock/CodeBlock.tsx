@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Button } from '../../Actions/Button/Button';
 import { Tabs, TabList, Tab, TabPanel } from '../../Navigation/Tabs/Tabs';
+import { ScrollArea } from '../../Enhancers/ScrollArea/ScrollArea';
 import { CheckIcon, ContentCopyIcon } from '../../../icons';
 import './CodeBlock.css';
 
@@ -230,7 +231,22 @@ function CodeBody({
     // The body follows the page, so the copy button sits at its end edge. The code (with its
     // line numbers) reads left to right in every language and never mirrors.
     <div className="sds-code-block__body">
-      <CodeScroller label={label} language={language} maxHeight={maxHeight}>
+      {/* One scroll area for line numbers and code, so they stay aligned; it scrolls into the
+          padding and fades there. Focusable so keyboard users can scroll it (WCAG 2.1.1). The
+          horizontal track is inset by the 16px padding, clear of the rounded corners. */}
+      <ScrollArea
+        orientation="both"
+        fades
+        horizontalTrackInset={16}
+        dir="ltr"
+        className="sds-code-block__scroller"
+        viewportClassName="sds-code-block__code"
+        maxHeight={maxHeight}
+        tabIndex={0}
+        role="region"
+        aria-label={label}
+        data-language={language}
+      >
         {showLineNumbers && (
           <div className="sds-code-block__gutter sds-text--code-medium" aria-hidden="true">
             {Array.from({ length: lineCount }, (_, i) => (
@@ -246,197 +262,11 @@ function CodeBody({
         <pre className="sds-code-block__pre sds-text--code-medium">
           <code>{content}</code>
         </pre>
-      </CodeScroller>
+      </ScrollArea>
       {copy}
     </div>
   );
 }
-
-// ─── Scroller ─────────────────────────────────────────────────────────────────
-// Same scrollbar as Menu and TimePicker: the native one is hidden and a 12px track with a
-// 6px pill takes its place, with Menu's cursors (pointer on the track, grab / grabbing on
-// the thumb). Native cursors can't be styled. Code scrolls on both axes, so there's a
-// track per axis. Keyboard (the region is focusable), wheel and touch scrolling stay native.
-
-interface Thumb {
-  size: number;
-  offset: number;
-}
-
-/** Menu's values: 24px minimum thumb (WCAG 2.5.8 target size), 4px inset at each end. */
-const MIN_THUMB = 24;
-const TRACK_INSET = 4;
-/** The horizontal track is inset by the code area's 16px padding, so it lines up with the
-    code rather than running into the block's rounded corners. Matches CodeBlock.css. */
-const X_TRACK_MARGIN = 16;
-
-type Axis = 'x' | 'y';
-
-/** Length of an axis's track: the visible size, less the horizontal track's margins. */
-const trackLength = (el: HTMLElement, axis: Axis) =>
-  axis === 'x' ? el.clientWidth - X_TRACK_MARGIN * 2 : el.clientHeight;
-
-function thumbFor(
-  scrollSize: number,
-  clientSize: number,
-  scrollPos: number,
-  trackSize: number,
-): Thumb | null {
-  if (scrollSize <= clientSize + 1) return null;
-  const track = trackSize - TRACK_INSET * 2;
-  const size = Math.max((clientSize / scrollSize) * track, MIN_THUMB);
-  const range = track - size;
-  return { size, offset: TRACK_INSET + (scrollPos / (scrollSize - clientSize)) * range };
-}
-
-function CodeScroller({
-  label,
-  language,
-  maxHeight,
-  children,
-}: {
-  label: string;
-  language?: string;
-  maxHeight?: CSSProperties['maxHeight'];
-  children: ReactNode;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [bars, setBars] = useState<{ x: Thumb | null; y: Thumb | null }>({ x: null, y: null });
-  // Edges with more code beyond them, which fade out.
-  const [fades, setFades] = useState({ top: false, bottom: false, left: false, right: false });
-
-  const update = () => {
-    const el = ref.current;
-    if (!el) return;
-    setBars({
-      x: thumbFor(el.scrollWidth, el.clientWidth, el.scrollLeft, trackLength(el, 'x')),
-      y: thumbFor(el.scrollHeight, el.clientHeight, el.scrollTop, trackLength(el, 'y')),
-    });
-    setFades({
-      top: el.scrollTop > 0,
-      bottom: el.scrollTop + el.clientHeight < el.scrollHeight - 1,
-      left: el.scrollLeft > 0,
-      right: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
-    });
-  };
-
-  // Re-measure when the block or its code changes size (fires once on observe, too).
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === 'undefined') return;
-    const ro = new ResizeObserver(() => update());
-    ro.observe(el);
-    if (el.firstElementChild) ro.observe(el.lastElementChild ?? el.firstElementChild);
-    return () => ro.disconnect();
-  }, []);
-
-  const scrollRange = (el: HTMLDivElement, axis: Axis) =>
-    axis === 'x' ? el.scrollWidth - el.clientWidth : el.scrollHeight - el.clientHeight;
-  const trackRange = (el: HTMLDivElement, axis: Axis, thumb: Thumb) =>
-    trackLength(el, axis) - TRACK_INSET * 2 - thumb.size;
-
-  // Drag the thumb: pointer capture keeps the drag going outside the track.
-  const onThumbPointerDown = (axis: Axis) => (e: ReactPointerEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    const thumb = bars[axis];
-    if (!el || !thumb) return;
-    e.preventDefault();
-    e.stopPropagation();
-    const start = axis === 'x' ? e.clientX : e.clientY;
-    const startScroll = axis === 'x' ? el.scrollLeft : el.scrollTop;
-    const ratio = scrollRange(el, axis) / Math.max(trackRange(el, axis, thumb), 1);
-    const target = e.currentTarget;
-    target.setPointerCapture(e.pointerId);
-    const move = (ev: PointerEvent) => {
-      const delta = ((axis === 'x' ? ev.clientX : ev.clientY) - start) * ratio;
-      if (axis === 'x') el.scrollLeft = startScroll + delta;
-      else el.scrollTop = startScroll + delta;
-    };
-    const up = () => {
-      target.removeEventListener('pointermove', move);
-      target.removeEventListener('pointerup', up);
-      target.removeEventListener('pointercancel', up);
-    };
-    target.addEventListener('pointermove', move);
-    target.addEventListener('pointerup', up);
-    target.addEventListener('pointercancel', up);
-  };
-
-  // Click the track: jump there, as Menu does.
-  const onTrackPointerDown = (axis: Axis) => (e: ReactPointerEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const ratio =
-      axis === 'x' ? (e.clientX - rect.left) / rect.width : (e.clientY - rect.top) / rect.height;
-    const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
-    if (axis === 'x') el.scrollTo({ left: ratio * scrollRange(el, axis), behavior });
-    else el.scrollTo({ top: ratio * scrollRange(el, axis), behavior });
-  };
-
-  const track = (axis: Axis, thumb: Thumb) => (
-    <div
-      className={`sds-code-block__scrollbar sds-code-block__scrollbar--${axis}`}
-      aria-hidden="true"
-      onPointerDown={onTrackPointerDown(axis)}
-    >
-      <div
-        className="sds-code-block__scrollbar-indicator"
-        style={
-          axis === 'x'
-            ? { width: thumb.size, left: thumb.offset }
-            : { height: thumb.size, top: thumb.offset }
-        }
-        onPointerDown={onThumbPointerDown(axis)}
-      />
-    </div>
-  );
-
-  return (
-    <div className="sds-code-block__scroller" dir="ltr">
-      {/* One scroll area for line numbers and code, so they stay aligned. Focusable so
-          keyboard users can scroll it (WCAG 2.1.1, axe scrollable-region-focusable). */}
-      <div
-        ref={ref}
-        className={
-          fades.left
-            ? 'sds-code-block__code sds-code-block__code--scrolled'
-            : 'sds-code-block__code'
-        }
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a named, scrollable region must be keyboard-reachable
-        tabIndex={0}
-        role="region"
-        aria-label={label}
-        data-language={language}
-        style={maxHeight !== undefined ? { maxHeight } : undefined}
-        onScroll={update}
-      >
-        {children}
-      </div>
-      {/* Code scrolls into the padding and fades out at any edge with more beyond it. */}
-      {(['top', 'bottom', 'left', 'right'] as const).map((edge) => (
-        <span
-          key={edge}
-          className={[
-            'sds-code-block__fade',
-            `sds-code-block__fade--${edge}`,
-            fades[edge] && 'sds-code-block__fade--visible',
-          ]
-            .filter(Boolean)
-            .join(' ')}
-          aria-hidden="true"
-        />
-      ))}
-      {bars.y && track('y', bars.y)}
-      {bars.x && track('x', bars.x)}
-    </div>
-  );
-}
-
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ─── CodeBlock ────────────────────────────────────────────────────────────────
 

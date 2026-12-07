@@ -12,7 +12,8 @@
  *
  * Structure:
  *   .sds-side-nav                     → <nav> landmark, 280px, end-edge divider
- *   .sds-side-nav__groups             → padded column of groups
+ *   .sds-side-nav__scroll-area        → ScrollArea: the system scrollbar when the nav overflows
+ *   .sds-side-nav__groups             → its viewport: padded column of groups
  *   .sds-side-nav-group               → one group
  *   .sds-side-nav-group__header       → title (div), or <button> when collapsible
  *   .sds-side-nav-group__chevron      → rotates when the group opens
@@ -31,8 +32,9 @@
 .sds-side-nav {
   box-sizing: border-box;
   inline-size: 17.5rem;
+  display: flex;
+  flex-direction: column;
   max-block-size: 100%;
-  overflow-y: auto;
   background-color: var(--sds-neutral-background-default);
   border-inline-end: var(--sds-border-thickness-neutral-divider) solid
     var(--sds-neutral-stroke-default);
@@ -46,7 +48,15 @@
 }
 
 .sds-drawer .sds-side-nav__groups {
-  padding: 0;
+  /* The last group's panel reaches 0.25rem past it (room for focus rings); this end padding
+     contains it, so the nav doesn't scroll by 4px. */
+  padding: 0 0 0.25rem;
+}
+
+/* The groups scroll in a ScrollArea, with the system scrollbar, when the nav is taller than
+   the space it has. */
+.sds-side-nav__scroll-area {
+  flex: 1 1 auto;
 }
 
 .sds-side-nav__groups {
