@@ -70,6 +70,17 @@ reduced-motion handling.
 
 ### Changed
 
+#### `sds-build-tokens` opens ZIPs itself; `adm-zip` removed
+- The package no longer depends on `adm-zip`, so apps that install Subliminal no longer install it.
+  `sds-build-tokens` reads Relay's "Download All (.zip)" with a small built-in reader
+  (`unzip.mjs`, Node's zlib), and `--input ./tokens.zip` and the `subliminal-tokens*.zip`
+  auto-detect work as before. Checked against a real Relay export: the 11 extracted files are
+  byte-identical and the generated CSS and TypeScript don't change.
+- It reads stored and deflated entries and fails with a clear message on anything else (ZIP64,
+  encryption, other compression, a corrupt or truncated file). It writes every entry as a plain file
+  (never a symlink), refuses paths that leave the extract folder, and won't inflate an entry past its
+  declared size or 64 MB.
+
 #### Component size tokens renamed
 - Figma's `Size/Custom/*` moved to `Component/<Name>/Size/*`, so the CSS variables are renamed.
   Update any override: `--sds-size-custom-checkbox-{large,medium}` →
