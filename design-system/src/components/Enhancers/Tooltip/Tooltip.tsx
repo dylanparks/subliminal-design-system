@@ -11,6 +11,7 @@ import {
   type MouseEvent,
   type FocusEvent,
   type KeyboardEvent,
+  type Ref,
 } from 'react';
 import {
   computePosition,
@@ -58,6 +59,13 @@ export interface TooltipProps {
    * trigger is still hovered or focused. `false` closes it.
    */
   open?: boolean;
+  /**
+   * Link the tooltip to its trigger as a description (`aria-describedby`). Set `false` when the
+   * tooltip only repeats text the trigger already contains, such as a truncated label, so
+   * screen readers don't read it twice. The tooltip is then hidden from assistive tech.
+   * @default true
+   */
+  describe?: boolean;
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -67,6 +75,12 @@ const CARET_H = 6; // triangle height
 const EXIT_MS = 120;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
+
+/** Sets a callback or object ref. */
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
+  if (typeof ref === 'function') ref(value);
+  else if (ref) (ref as { current: T | null }).current = value;
+}
 
 function parseSide(placement: Placement): Side {
   return placement.split('-')[0] as Side;
@@ -130,6 +144,7 @@ export function Tooltip({
   delay = 600,
   disabled = false,
   open,
+  describe = true,
 }: TooltipProps) {
   const dir = useDirection();
   const physicalSide: Side =
@@ -295,6 +310,12 @@ export function Tooltip({
 
   const child = Children.only(children);
   const existingProps = child.props as Record<string, unknown>;
+  // Keep the child's own ref working: the trigger takes this callback in its place.
+  const childRef = existingProps.ref as Ref<HTMLElement> | undefined;
+  const triggerRefs = (el: HTMLElement | null) => {
+    triggerCallbackRef(el);
+    assignRef(childRef, el);
+  };
 
   function compose<E>(handler: (e: E) => void, existing: unknown): (e: E) => void {
     return (e: E) => {
@@ -304,8 +325,8 @@ export function Tooltip({
   }
 
   const trigger = cloneElement(child as ReactElement<Record<string, unknown>>, {
-    ref: triggerCallbackRef,
-    'aria-describedby': mounted ? id : (existingProps['aria-describedby'] ?? undefined),
+    ref: triggerRefs,
+    'aria-describedby': mounted && describe ? id : (existingProps['aria-describedby'] ?? undefined),
     onMouseEnter: compose<MouseEvent<HTMLElement>>(handleMouseEnter, existingProps.onMouseEnter),
     onMouseLeave: compose<MouseEvent<HTMLElement>>(handleMouseLeave, existingProps.onMouseLeave),
     onFocus: compose<FocusEvent<HTMLElement>>(handleFocus, existingProps.onFocus),
@@ -324,7 +345,8 @@ export function Tooltip({
           <div
             ref={popupRef}
             id={id}
-            role="tooltip"
+            role={describe ? 'tooltip' : undefined}
+            aria-hidden={describe ? undefined : true}
             className={[
               'sds-tooltip',
               `sds-tooltip--${activeSide}`,

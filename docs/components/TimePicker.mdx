@@ -40,3 +40,9 @@ status: stub
 | `className` | `string` | — | Additional className forwarded to the root element |
 | `name` | `string` | — | Hidden input name for form submission (value is HH:MM or HH:MM:SS in 24h) |
 | `aria-label` | `string` | — | Accessible label override (falls back to label prop) |
+
+**Keyboard:** `Enter`, `Space`, `ArrowDown` or `ArrowUp` on the field opens the picker; `Delete` /
+`Backspace` clear it. In the picker, each column is a listbox: `ArrowUp` / `ArrowDown` pick the
+previous / next item, `Home` / `End` the first / last, skipping disabled items. `Tab` /
+`Shift+Tab` move between columns and stay inside the picker. `Escape` closes it and returns focus
+to the field.

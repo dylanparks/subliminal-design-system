@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
 import {
@@ -81,7 +81,8 @@ describe('Table', () => {
     expect(container.querySelector('tr')).toHaveClass('sds-table__row--selected');
     const cell = container.querySelector('td')!;
     expect(cell).toHaveClass('sds-table__cell--align-end', 'sds-table__cell--truncate');
-    expect(screen.getByText('A very long name')).toHaveAttribute('title', 'A very long name');
+    // Fits (jsdom has no layout): not a tab stop, no tooltip.
+    expect(screen.getByText('A very long name')).not.toHaveAttribute('tabindex');
     expect(screen.getByText('Admin')).toHaveClass('sds-table__cell-meta');
     expect(screen.getByTestId('i').parentElement).toHaveAttribute('aria-hidden', 'true');
   });
@@ -136,5 +137,32 @@ describe('Table', () => {
     expect(all).toBePartiallyChecked();
     await user.click(all);
     expect(onSelectAll).toHaveBeenCalled();
+  });
+
+  it('a cut-off cell is a tab stop that shows its full text, without announcing it twice', async () => {
+    const sw = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(300);
+    const cw = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(100);
+    render(
+      <Table aria-label="People">
+        <TableBody>
+          <TableRow>
+            <TableCell truncate>A very long name that does not fit</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    const text = screen.getByText('A very long name that does not fit');
+    expect(text).toHaveAttribute('tabindex', '0');
+    act(() => text.focus());
+    const tip = await waitFor(() => {
+      const el = document.querySelector('.sds-tooltip');
+      expect(el).toBeInTheDocument();
+      return el!;
+    });
+    expect(tip).toHaveTextContent('A very long name that does not fit');
+    expect(tip).toHaveAttribute('aria-hidden', 'true');
+    expect(text).not.toHaveAttribute('aria-describedby');
+    sw.mockRestore();
+    cw.mockRestore();
   });
 });

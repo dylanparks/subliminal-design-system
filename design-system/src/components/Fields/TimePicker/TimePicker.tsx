@@ -389,21 +389,23 @@ export function TimePicker({
         return;
       }
 
-      let direction: 1 | -1;
-      if (e.key === 'ArrowDown') {
+      let newIdx: number;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
         e.preventDefault();
-        direction = 1;
-      } else if (e.key === 'ArrowUp') {
+        const direction = e.key === 'ArrowDown' ? 1 : -1;
+        // Walk in `direction`, skipping disabled items; bail if we wrap all the way around
+        newIdx = selectedIdx;
+        for (let i = 0; i < items.length; i++) {
+          newIdx = (newIdx + direction + items.length) % items.length;
+          if (!isDisabled?.(items[newIdx])) break;
+        }
+      } else if (e.key === 'Home' || e.key === 'End') {
+        // First or last item that isn't disabled
         e.preventDefault();
-        direction = -1;
+        const order = items.map((_, i) => i);
+        if (e.key === 'End') order.reverse();
+        newIdx = order.find((i) => !isDisabled?.(items[i])) ?? selectedIdx;
       } else return;
-
-      // Walk in `direction`, skipping disabled items; bail if we wrap all the way around
-      let newIdx = selectedIdx;
-      for (let i = 0; i < items.length; i++) {
-        newIdx = (newIdx + direction + items.length) % items.length;
-        if (!isDisabled?.(items[newIdx])) break;
-      }
 
       // Don't commit if the resolved item is still disabled
       if (isDisabled?.(items[newIdx])) return;
@@ -589,8 +591,24 @@ export function TimePicker({
                   e.preventDefault();
                   closePopover();
                 }
+                // A modal dialog keeps Tab inside: it cycles through the columns' selected
+                // items, from the last column back to the first.
+                if (e.key === 'Tab' && popoverRef.current) {
+                  const stops = Array.from(
+                    popoverRef.current.querySelectorAll<HTMLElement>('button:not([disabled])'),
+                  ).filter((el) => el.tabIndex >= 0);
+                  const first = stops[0];
+                  const last = stops[stops.length - 1];
+                  if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last?.focus();
+                  } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first?.focus();
+                  }
+                }
               }}
-              // Close when focus leaves the dialog (e.g. Tab past the last item)
+              // Close when focus leaves the dialog some other way (a click elsewhere)
               onBlur={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
                   closePopover();

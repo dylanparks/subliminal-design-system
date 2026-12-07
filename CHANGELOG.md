@@ -140,6 +140,14 @@ reduced-motion handling.
   makes itself a tab stop, so it can be scrolled by keyboard in Safari too (WCAG 2.1.1).
 - CodeBlock with tabs: Tab stopped twice on the same code (the tab panel, then the code region).
   `TabPanel` takes `tabIndex={-1}` for content with its own tab stop, and CodeBlock uses it.
+- Table: a cut-off (`truncate`) cell showed its full text only in a native `title`, out of reach
+  by keyboard. While it's cut off it's now a tab stop that shows the full text in a Tooltip on
+  hover and focus. Tooltip's new `describe={false}` keeps screen readers from reading it twice,
+  and Tooltip keeps its child's own `ref` working.
+- TimePicker: Tab past the last column closed the picker. Tab and Shift+Tab now cycle inside it,
+  and `Home` / `End` pick a column's first / last item.
+- DatePicker: `Home` / `End` (start / end of the week, or first / last month or year) and
+  `PageUp` / `PageDown` (a month, with Shift a year; a year in the month grid; 12 in the year grid).
 
 #### Toast stack: smooth expand and collapse
 - Hovering or focusing a stack of toasts swapped the stacked cards for the expanded column in

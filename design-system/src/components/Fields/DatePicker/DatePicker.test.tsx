@@ -37,4 +37,22 @@ describe('DatePicker — clearing by keyboard', () => {
     expect(prev).toHaveFocus();
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
+
+  it("Home / End move to the week's start and end; Page Up / Down by month, with Shift by year", async () => {
+    const user = userEvent.setup();
+    // Wed 15 April 2026
+    render(<DatePicker label="Due" defaultValue={{ year: 2026, month: 4, day: 15 }} />);
+    await user.click(screen.getByRole('button', { name: /Due/ }));
+    const cell = await screen.findByRole('button', { name: '15 April 2026' });
+    cell.focus();
+    const focused = () => document.activeElement?.getAttribute('aria-label');
+    await user.keyboard('{Home}');
+    await waitFor(() => expect(focused()).toBe('12 April 2026'));
+    await user.keyboard('{End}');
+    await waitFor(() => expect(focused()).toBe('18 April 2026'));
+    await user.keyboard('{PageDown}');
+    await waitFor(() => expect(focused()).toBe('18 May 2026'));
+    await user.keyboard('{Shift>}{PageUp}{/Shift}');
+    await waitFor(() => expect(focused()).toBe('18 May 2025'));
+  });
 });

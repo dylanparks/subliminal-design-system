@@ -168,6 +168,12 @@ interface GridNav {
   down: () => void;
   up: () => void;
   select: () => void;
+  /** Start / end of the row (week, or the first / last month or year). */
+  home: () => void;
+  end: () => void;
+  /** Previous / next page: a month (with Shift, a year), a year, or a block of years. */
+  pageUp: (shift: boolean) => void;
+  pageDown: (shift: boolean) => void;
 }
 
 function makeGridKeyDown(nav: GridNav) {
@@ -193,6 +199,22 @@ function makeGridKeyDown(nav: GridNav) {
       case ' ':
         e.preventDefault();
         nav.select();
+        break;
+      case 'Home':
+        e.preventDefault();
+        nav.home();
+        break;
+      case 'End':
+        e.preventDefault();
+        nav.end();
+        break;
+      case 'PageUp':
+        e.preventDefault();
+        nav.pageUp(e.shiftKey);
+        break;
+      case 'PageDown':
+        e.preventDefault();
+        nav.pageDown(e.shiftKey);
         break;
     }
   };
@@ -606,6 +628,25 @@ export function DatePicker({
     }
   }
 
+  /** Same day `delta` months away, clamped to that month's length (Jan 31 → Feb 28). */
+  function shiftFocusedDayByMonths(delta: number) {
+    if (!focusedDate) return;
+    const total = focusedDate.month - 1 + delta;
+    const month = (((total % 12) + 12) % 12) + 1;
+    const year = focusedDate.year + Math.floor(total / 12);
+    const day = Math.min(focusedDate.day, daysInMonth(year, month));
+    shiftFocusedDay(
+      Math.round(
+        (new Date(year, month - 1, day).getTime() -
+          new Date(focusedDate.year, focusedDate.month - 1, focusedDate.day).getTime()) /
+          86_400_000,
+      ),
+    );
+  }
+
+  const focusedDow = () =>
+    focusedDate ? new Date(focusedDate.year, focusedDate.month - 1, focusedDate.day).getDay() : 0;
+
   function shiftFocusedMonth(delta: number) {
     if (!focusedDate) return;
     const total = focusedDate.month - 1 + delta;
@@ -634,6 +675,11 @@ export function DatePicker({
     select: () =>
       focusedDate &&
       (mode === 'range' ? handleRangeSelect(focusedDate) : handleDateSelect(focusedDate)),
+    // Weeks start on Sunday.
+    home: () => shiftFocusedDay(-focusedDow()),
+    end: () => shiftFocusedDay(6 - focusedDow()),
+    pageUp: (shift) => shiftFocusedDayByMonths(shift ? -12 : -1),
+    pageDown: (shift) => shiftFocusedDayByMonths(shift ? 12 : 1),
   });
 
   const monthGridKeyDown = makeGridKeyDown({
@@ -642,6 +688,10 @@ export function DatePicker({
     down: () => shiftFocusedMonth(3),
     up: () => shiftFocusedMonth(-3),
     select: () => focusedDate && handleMonthSelect(focusedDate.month),
+    home: () => focusedDate && shiftFocusedMonth(1 - focusedDate.month),
+    end: () => focusedDate && shiftFocusedMonth(12 - focusedDate.month),
+    pageUp: () => shiftFocusedMonth(-12),
+    pageDown: () => shiftFocusedMonth(12),
   });
 
   const yearGridKeyDown = makeGridKeyDown({
@@ -650,6 +700,10 @@ export function DatePicker({
     down: () => shiftFocusedYear(3),
     up: () => shiftFocusedYear(-3),
     select: () => focusedDate && handleYearSelect(focusedDate.year),
+    home: () => focusedDate && shiftFocusedYear(yearBlockStart - focusedDate.year),
+    end: () => focusedDate && shiftFocusedYear(yearBlockStart + 11 - focusedDate.year),
+    pageUp: () => shiftFocusedYear(-12),
+    pageDown: () => shiftFocusedYear(12),
   });
 
   // ── Trigger keyboard ──────────────────────────────────────────────────────
