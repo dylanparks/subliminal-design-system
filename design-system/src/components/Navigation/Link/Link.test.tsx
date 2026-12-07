@@ -38,7 +38,11 @@ describe('Link', () => {
         Example
       </Link>,
     );
-    const link = screen.getByRole('link', { name: 'Example (opens in a new tab)' });
+    // The accessible name ("Example (opens in a new tab)") is asserted in a real browser by the
+    // External story's play test. jsdom 31 drops the space that starts the visually hidden span
+    // when computing names, which Chrome keeps, so here the DOM text is checked instead.
+    const link = screen.getByRole('link');
+    expect(link).toHaveTextContent('Example (opens in a new tab)', { normalizeWhitespace: false });
     expect(link).toHaveAttribute('target', '_blank');
     expect(link.getAttribute('rel')!.split(' ').sort()).toEqual(['me', 'noopener', 'noreferrer']);
     expect(link.querySelector('.sds-link__icon')).toHaveAttribute('aria-hidden', 'true');
@@ -50,9 +54,9 @@ describe('Link', () => {
         Ejemplo
       </Link>,
     );
-    expect(
-      screen.getByRole('link', { name: 'Ejemplo (se abre en una pestaña nueva)' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('link')).toHaveTextContent('Ejemplo (se abre en una pestaña nueva)', {
+      normalizeWhitespace: false,
+    });
   });
 
   it('applies the static palette', () => {
