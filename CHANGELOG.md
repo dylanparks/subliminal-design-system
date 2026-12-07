@@ -149,6 +149,9 @@ reduced-motion handling.
   by keyboard. While it's cut off it's now a tab stop that shows the full text in a Tooltip on
   hover and focus. Tooltip's new `describe={false}` keeps screen readers from reading it twice,
   and Tooltip keeps its child's own `ref` working.
+  A long path in that tooltip wraps after its slashes ("design-system/src/components/" …)
+  instead of inside a word. Tooltip text also wraps a word too long for it (a URL, an ID) rather
+  than running out of the box.
 - TimePicker: Tab past the last column closed the picker. Tab and Shift+Tab now cycle inside it,
   and `Home` / `End` pick a column's first / last item.
 - DatePicker: `Home` / `End` (start / end of the week, or first / last month or year) and

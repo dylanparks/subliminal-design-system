@@ -244,6 +244,13 @@ export interface TableCellProps {
 }
 
 /**
+ * Lets a long path or URL in a tooltip wrap after each `/` or backslash, so its lines end at the
+ * separators ("design-system/src/" … ) rather than inside a word ("design-"). Zero-width spaces
+ * change nothing visible, and this tooltip is hidden from screen readers.
+ */
+const breakAtSeparators = (text: string) => text.replace(/([/\\])(?=\S)/g, '$1\u200B');
+
+/**
  * A cell's main line. Cut off with an ellipsis, it shows its full text in a tooltip on hover
  * and on focus, and becomes a tab stop so keyboard users can reach it. Screen readers already
  * get the full text, so the tooltip isn't announced again.
@@ -275,7 +282,7 @@ function CellPrimary({
 
   // Always wrapped, so the cell isn't remounted when it starts or stops being cut off.
   return (
-    <Tooltip content={clippedText} describe={false} disabled={!clippedText}>
+    <Tooltip content={breakAtSeparators(clippedText)} describe={false} disabled={!clippedText}>
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- cut-off text is a tab stop so keyboard users can open its tooltip */}
       <div ref={ref} className={className} tabIndex={clippedText ? 0 : undefined}>
         {children}

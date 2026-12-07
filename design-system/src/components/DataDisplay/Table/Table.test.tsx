@@ -165,4 +165,25 @@ describe('Table', () => {
     sw.mockRestore();
     cw.mockRestore();
   });
+
+  it('a cut-off path wraps in its tooltip after each slash', async () => {
+    const sw = vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(300);
+    const cw = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(100);
+    render(
+      <Table aria-label="Files">
+        <TableBody>
+          <TableRow>
+            <TableCell truncate>design-system/src/Table.tsx</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>,
+    );
+    act(() => screen.getByText('design-system/src/Table.tsx').focus());
+    await waitFor(() => expect(document.querySelector('.sds-tooltip')).toBeInTheDocument());
+    expect(document.querySelector('.sds-tooltip__text')!.textContent).toBe(
+      'design-system/​src/​Table.tsx',
+    );
+    sw.mockRestore();
+    cw.mockRestore();
+  });
 });
