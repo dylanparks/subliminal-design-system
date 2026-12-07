@@ -31,5 +31,16 @@ status: stub
 | `imagePosition` | `string` | `'center'` | CSS object-position for the header image (e.g. `'center top'`, `'50% 20%'`) |
 | `size` | `'medium' \| 'small'` | `'medium'` | Modal width |
 | `dismissible` | `boolean` | `true` | When false the X button, backdrop click, and ESC key are all disabled — use for forced confirmations |
+| `closeLabel` | `string` | `'Close modal'` | Accessible name of the close button. Translate it with the rest of your UI |
 | `className` | `string` | — | Additional className forwarded to the root element |
 | `id` | `string` | — | Forwarded to the root element |
+
+## Accessibility
+
+- Built on the native `<dialog>` opened with `showModal()`: focus moves in and is trapped, the rest
+  of the page is inert, and focus returns to the trigger on close.
+- If the browser closes the dialog on its own (Chrome does this on a repeated Escape with no user
+  activation in between), Modal releases the scroll lock, returns focus and calls `onClose`. A
+  modal with `dismissible={false}` reopens instead.
+- The close button over the header image is placed with `inset-inline-end`, so it sits on the left
+  in right-to-left text.

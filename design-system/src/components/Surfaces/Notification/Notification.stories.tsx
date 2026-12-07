@@ -8,9 +8,6 @@ const meta: Meta<typeof Notification> = {
   component: Notification,
   parameters: {
     layout: 'padded',
-    // Known a11y violation, reported but not yet fixed: informational title text fails color contrast (#008caa on #e1faff, 3.62:1).
-    // 'todo' keeps it out of the CI gate; remove this once fixed.
-    a11y: { test: 'todo' },
   },
   tags: ['autodocs'],
   args: {

@@ -490,18 +490,18 @@
           "colorSpace": "srgb",
           "components": [
             0,
-            0.5490196347236633,
-            0.6666666865348816
+            0.35686275362968445,
+            0.43529412150382996
           ],
           "alpha": 1,
-          "hex": "#008CAA"
+          "hex": "#005B6F"
         },
         "$description": "Light brand color for Informative.",
         "$extensions": {
           "com.figma.variableId": "VariableID:442:10936",
           "com.figma.aliasData": {
-            "targetVariableId": "VariableID:74:792",
-            "targetVariableName": "Colors/Sky/600",
+            "targetVariableId": "VariableID:74:793",
+            "targetVariableName": "Colors/Sky/700",
             "targetVariableSetId": "VariableCollectionId:1:28315",
             "targetVariableSetName": "Globals"
           }
