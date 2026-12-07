@@ -1,8 +1,8 @@
 import { useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { portalContainer, usePortalContainer } from './usePortalContainer';
+import { portalContainer, usePortalContainer, useTopLayerContainer } from './usePortalContainer';
 
 function Anchored() {
   const ref = useRef<HTMLButtonElement>(null);
@@ -32,5 +32,26 @@ describe('usePortalContainer', () => {
 
   it('falls back to document.body with no anchor', () => {
     expect(portalContainer(null)).toBe(document.body);
+  });
+});
+
+function Unanchored() {
+  const container = useTopLayerContainer();
+  return container && createPortal(<div role="status">Toast</div>, container);
+}
+
+describe('useTopLayerContainer', () => {
+  it('follows the open dialog on top, and returns to document.body when it closes', async () => {
+    render(<Unanchored />);
+    expect(screen.getByRole('status').parentElement).toBe(document.body);
+
+    const dialog = document.createElement('dialog');
+    document.body.append(dialog);
+    dialog.setAttribute('open', '');
+    await waitFor(() => expect(screen.getByRole('status').parentElement).toBe(dialog));
+
+    dialog.removeAttribute('open');
+    await waitFor(() => expect(screen.getByRole('status').parentElement).toBe(document.body));
+    dialog.remove();
   });
 });

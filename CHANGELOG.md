@@ -132,6 +132,9 @@ reduced-motion handling.
   portalled to `document.body`, and a modal `<dialog>` sits in the browser's top layer above it.
   They now portal into the `<dialog>` holding their anchor, and to `document.body` everywhere
   else. The new `usePortalContainer` hook and `portalContainer` helper do this.
+- Toasts did the same while a Modal or Drawer was open. The toast region now moves into the open
+  modal dialog on top (`useTopLayerContainer`), so toasts show above the backdrop and their
+  buttons stay usable, and moves back to `document.body` when it closes.
 
 #### Modal close button on the image, and Button focus
 - The close button over a Modal's image is now the static filled xsmall `Button` (round, icon

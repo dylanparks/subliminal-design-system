@@ -11,6 +11,7 @@ import {
 import { createPortal } from 'react-dom';
 import { CloseIcon } from '../../../icons';
 import { Button } from '../../Actions/Button/Button';
+import { useTopLayerContainer } from '../../../utilities/usePortalContainer';
 import './Toast.css';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -209,6 +210,8 @@ export interface ToastProviderProps {
 
 export function ToastProvider({ children, position = 'bottom-end' }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  // Inside the open modal dialog, if any: a body portal would sit under its backdrop.
+  const portalTarget = useTopLayerContainer();
   const [isExpanded, setIsExpanded] = useState(false);
   const [isCollapsing, setIsCollapsing] = useState(false);
   const collapseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -281,56 +284,57 @@ export function ToastProvider({ children, position = 'bottom-end' }: ToastProvid
   return (
     <ToastContext.Provider value={{ add, dismiss, dismissAll }}>
       {children}
-      {createPortal(
-        <div
-          className={`sds-toast-region sds-toast-region--${position}`}
-          aria-label="Notifications"
-          aria-live="polite"
-          aria-relevant="additions"
-          aria-atomic="false"
-        >
-          {reversed.length > 0 && (
-            <div
-              className={[
-                'sds-toast-stack',
-                `sds-toast-stack--${isTop ? 'top' : 'bottom'}`,
-                isExpanded && 'sds-toast-stack--expanded',
-                isCollapsing && 'sds-toast-stack--collapsing',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-              onFocus={handleFocus}
-              onBlur={handleBlur}
-            >
-              {isExpanded ? (
-                expandedOrder.map((toast) => (
-                  <FrontCard
-                    key={toast.id}
-                    toast={toast}
-                    isTop={isTop}
-                    onDismiss={() => dismiss(toast.id)}
-                  />
-                ))
-              ) : (
-                // Peek cards rendered first so the front card's z-index paints on top.
-                <>
-                  {reversed.length >= 3 && <PeekCard depth={2} />}
-                  {reversed.length >= 2 && <PeekCard depth={1} />}
-                  <FrontCard
-                    key={reversed[0].id}
-                    toast={reversed[0]}
-                    isTop={isTop}
-                    onDismiss={() => dismiss(reversed[0].id)}
-                  />
-                </>
-              )}
-            </div>
-          )}
-        </div>,
-        document.body,
-      )}
+      {portalTarget &&
+        createPortal(
+          <div
+            className={`sds-toast-region sds-toast-region--${position}`}
+            aria-label="Notifications"
+            aria-live="polite"
+            aria-relevant="additions"
+            aria-atomic="false"
+          >
+            {reversed.length > 0 && (
+              <div
+                className={[
+                  'sds-toast-stack',
+                  `sds-toast-stack--${isTop ? 'top' : 'bottom'}`,
+                  isExpanded && 'sds-toast-stack--expanded',
+                  isCollapsing && 'sds-toast-stack--collapsing',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+                onFocus={handleFocus}
+                onBlur={handleBlur}
+              >
+                {isExpanded ? (
+                  expandedOrder.map((toast) => (
+                    <FrontCard
+                      key={toast.id}
+                      toast={toast}
+                      isTop={isTop}
+                      onDismiss={() => dismiss(toast.id)}
+                    />
+                  ))
+                ) : (
+                  // Peek cards rendered first so the front card's z-index paints on top.
+                  <>
+                    {reversed.length >= 3 && <PeekCard depth={2} />}
+                    {reversed.length >= 2 && <PeekCard depth={1} />}
+                    <FrontCard
+                      key={reversed[0].id}
+                      toast={reversed[0]}
+                      isTop={isTop}
+                      onDismiss={() => dismiss(reversed[0].id)}
+                    />
+                  </>
+                )}
+              </div>
+            )}
+          </div>,
+          portalTarget,
+        )}
     </ToastContext.Provider>
   );
 }
