@@ -1,4 +1,10 @@
-import React, { createContext, useCallback, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useLayoutEffect,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 
 // ─── Terminology ──────────────────────────────────────────────────────────────
 //
@@ -41,14 +47,21 @@ const STORAGE_KEY = 'sds-mode';
  */
 const LEGACY_STORAGE_KEY = 'sds-theme';
 
-function getSystemMode(): ResolvedMode {
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+const DARK_QUERY = '(prefers-color-scheme: dark)';
+
+/** The OS light/dark preference as an external store, so React re-renders when it changes. */
+function subscribeSystemMode(onChange: () => void) {
+  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
+  const mq = window.matchMedia(DARK_QUERY);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
 }
 
-function resolveMode(mode: Mode): ResolvedMode {
-  return mode === 'system' ? getSystemMode() : mode;
-}
+const getSystemMode = (): ResolvedMode =>
+  typeof window !== 'undefined' && window.matchMedia?.(DARK_QUERY).matches ? 'dark' : 'light';
+
+/** The server can't know the OS preference, so it renders light; hydration then corrects it. */
+const getServerSystemMode = (): ResolvedMode => 'light';
 
 function applyMode(resolved: ResolvedMode) {
   document.documentElement.classList.toggle('dark', resolved === 'dark');
@@ -86,23 +99,27 @@ interface ModeProviderProps {
 }
 
 export function ModeProvider({ children, defaultMode }: ModeProviderProps) {
-  const [mode, setModeState] = useState<Mode>(() => defaultMode ?? readStoredMode());
+  // The first render must match the server's HTML (Next.js, Astro islands), so it doesn't read
+  // localStorage or the OS preference directly: the stored mode is read in a layout effect, and
+  // the OS preference comes from useSyncExternalStore with a server snapshot. Both settle before
+  // the browser paints, so there's no flash and no hydration mismatch.
+  const [mode, setModeState] = useState<Mode>(defaultMode ?? 'system');
+  const systemMode = useSyncExternalStore(subscribeSystemMode, getSystemMode, getServerSystemMode);
+  const resolvedMode: ResolvedMode = mode === 'system' ? systemMode : mode;
 
-  const resolvedMode = resolveMode(mode);
+  // Read the stored preference once, on mount. An explicit defaultMode wins over storage.
+  const [initialDefaultMode] = useState(defaultMode);
+  useLayoutEffect(() => {
+    // Deliberate: render the server's value first, then the stored one before paint, so
+    // hydration matches. React re-renders once, synchronously, on mount only.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (initialDefaultMode === undefined) setModeState(readStoredMode());
+  }, [initialDefaultMode]);
 
-  // Apply class whenever resolved mode changes
-  useEffect(() => {
+  // A layout effect, so the class changes before paint (it also follows OS changes in 'system').
+  useLayoutEffect(() => {
     applyMode(resolvedMode);
   }, [resolvedMode]);
-
-  // Re-resolve when OS preference changes (only relevant when mode === 'system')
-  useEffect(() => {
-    if (mode !== 'system') return;
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = () => applyMode(resolveMode('system'));
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, [mode]);
 
   const setMode = useCallback((next: Mode) => {
     setModeState(next);
@@ -114,8 +131,8 @@ export function ModeProvider({ children, defaultMode }: ModeProviderProps) {
   }, []);
 
   const toggleMode = useCallback(() => {
-    setMode(resolveMode(mode) === 'dark' ? 'light' : 'dark');
-  }, [mode, setMode]);
+    setMode(resolvedMode === 'dark' ? 'light' : 'dark');
+  }, [resolvedMode, setMode]);
 
   return (
     <ModeContext.Provider value={{ mode, resolvedMode, setMode, toggleMode }}>

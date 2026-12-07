@@ -170,6 +170,17 @@ reduced-motion handling.
 
 ### Fixed
 
+#### ModeProvider: no hydration mismatch with server rendering
+- `ModeProvider` read `localStorage` and `prefers-color-scheme` during its first render. A server
+  has neither, so it rendered light while a browser in dark mode rendered dark, and React threw a
+  hydration error (#418) and re-rendered the tree. Any server-rendered app (Next.js, Astro islands)
+  hit it; on the docs site the mode toggle logged it on every load.
+- The first render now matches the server: the stored mode is read in a layout effect and the OS
+  preference comes from `useSyncExternalStore` with a server snapshot. Both settle before paint, so
+  nothing flashes.
+- In `system` mode, an OS light/dark change now also updates `resolvedMode` (and anything showing
+  it, such as a toggle's label); before, only the page's `dark` class followed it.
+
 #### Accessibility: every story now passes the a11y gate
 The last five stories that skipped the CI axe check ('todo') now run it, and pass:
 - **Tabs:** `Tab` accepts `aria-label`, so icon-only tabs can be named (the docs already said to
