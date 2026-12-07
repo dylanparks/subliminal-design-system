@@ -1,4 +1,12 @@
-import { createContext, useContext, useId, useLayoutEffect, useRef, useState } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import './Tabs.css';
 
 // ─── Context ──────────────────────────────────────────────────────────────────
@@ -8,6 +16,9 @@ interface TabsContextValue {
   setActiveValue: (value: string) => void;
   isStatic: boolean;
   instanceId: string;
+  /** Values of the TabPanels currently mounted, so a Tab only points aria-controls at a real panel. */
+  panels: ReadonlySet<string>;
+  registerPanel: (value: string) => () => void;
 }
 
 const TabsContext = /* @__PURE__ */ createContext<TabsContextValue | null>(null);
@@ -57,6 +68,11 @@ export interface TabProps {
   icon?: React.ReactNode;
   disabled?: boolean;
   className?: string;
+  /**
+   * Accessible name for the tab. Required for icon-only tabs (no `children`), which otherwise
+   * have no name for screen readers.
+   */
+  'aria-label'?: string;
 }
 
 export interface TabPanelProps {
@@ -89,6 +105,18 @@ export function Tabs({
   const [internalValue, setInternalValue] = useState(defaultValue);
   const isControlled = controlledValue !== undefined;
   const activeValue = isControlled ? controlledValue : internalValue;
+  const [panels, setPanels] = useState<ReadonlySet<string>>(() => new Set());
+
+  const registerPanel = useCallback((value: string) => {
+    setPanels((prev) => (prev.has(value) ? prev : new Set(prev).add(value)));
+    return () =>
+      setPanels((prev) => {
+        if (!prev.has(value)) return prev;
+        const next = new Set(prev);
+        next.delete(value);
+        return next;
+      });
+  }, []);
 
   function setActiveValue(next: string) {
     if (!isControlled) setInternalValue(next);
@@ -96,7 +124,9 @@ export function Tabs({
   }
 
   return (
-    <TabsContext.Provider value={{ activeValue, setActiveValue, isStatic, instanceId }}>
+    <TabsContext.Provider
+      value={{ activeValue, setActiveValue, isStatic, instanceId, panels, registerPanel }}
+    >
       <div className={['sds-tabs', className].filter(Boolean).join(' ')}>{children}</div>
     </TabsContext.Provider>
   );
@@ -166,8 +196,15 @@ export function TabList({
 
 // ─── Tab ─────────────────────────────────────────────────────────────────────
 
-export function Tab({ value, children, icon, disabled, className }: TabProps) {
-  const { activeValue, setActiveValue, isStatic, instanceId } = useTabsContext();
+export function Tab({
+  value,
+  children,
+  icon,
+  disabled,
+  className,
+  'aria-label': ariaLabel,
+}: TabProps) {
+  const { activeValue, setActiveValue, isStatic, instanceId, panels } = useTabsContext();
   const isSelected = activeValue === value;
   const hasLabel = children != null;
   const hasIcon = icon != null;
@@ -183,7 +220,10 @@ export function Tab({ value, children, icon, disabled, className }: TabProps) {
       role="tab"
       id={tabId}
       aria-selected={isSelected}
-      aria-controls={panelId}
+      aria-label={ariaLabel}
+      // Only point at the panel once it exists: a tab list without panels (e.g. one that
+      // drives routing) must not reference missing IDs.
+      aria-controls={panels.has(value) ? panelId : undefined}
       tabIndex={isSelected ? 0 : -1}
       disabled={disabled}
       className={[
@@ -214,8 +254,10 @@ export function Tab({ value, children, icon, disabled, className }: TabProps) {
 // ─── TabPanel ─────────────────────────────────────────────────────────────────
 
 export function TabPanel({ value, children, className, tabIndex = 0 }: TabPanelProps) {
-  const { activeValue, instanceId } = useTabsContext();
+  const { activeValue, instanceId, registerPanel } = useTabsContext();
   const isActive = activeValue === value;
+
+  useLayoutEffect(() => registerPanel(value), [registerPanel, value]);
 
   return (
     <div

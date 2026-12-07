@@ -13,11 +13,6 @@ const OPTIONS = [
 ];
 
 const meta: Meta<typeof SelectField> = {
-  parameters: {
-    // Known a11y violation, reported but not yet fixed: the open trigger (role="combobox") has no aria-controls (aria-required-attr).
-    // 'todo' keeps it out of the CI gate; remove this once fixed.
-    a11y: { test: 'todo' },
-  },
   component: SelectField,
   title: 'Fields/SelectField',
   decorators: [

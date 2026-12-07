@@ -5,9 +5,6 @@ const meta: Meta<typeof ProgressBar> = {
   component: ProgressBar,
   title: 'DataDisplay/ProgressBar',
   parameters: {
-    // Known a11y violation, reported but not yet fixed: the No Label story renders a progressbar with no accessible name (aria-progressbar-name).
-    // 'todo' keeps it out of the CI gate; remove this once fixed.
-    a11y: { test: 'todo' },
     layout: 'padded',
     docs: {
       description: {
@@ -94,5 +91,13 @@ export const Success: Story = {
 };
 
 export const NoLabel: Story = {
-  args: { label: undefined, showValue: false },
+  args: { label: undefined, showValue: false, 'aria-label': 'Upload progress' },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Without a visible `label`, pass `aria-label` so screen readers can name the progress bar.',
+      },
+    },
+  },
 };

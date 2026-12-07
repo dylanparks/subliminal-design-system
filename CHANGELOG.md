@@ -144,6 +144,20 @@ reduced-motion handling.
 
 ### Fixed
 
+#### Accessibility: every story now passes the a11y gate
+The last five stories that skipped the CI axe check ('todo') now run it, and pass:
+- **Tabs:** `Tab` accepts `aria-label`, so icon-only tabs can be named (the docs already said to
+  pass it, but the prop was dropped). A tab now sets `aria-controls` only while its `TabPanel` is
+  mounted, so a tab list without panels no longer points at missing IDs.
+- **Slider:** the root is a `role="group"` named by the label, with `aria-disabled` when disabled.
+  This groups the label, value inputs and thumbs for screen readers and marks the dimmed label as
+  part of an inactive control (exempt from contrast under WCAG 1.4.3).
+- **ProgressBar:** `aria-label` is documented as required when there is no `label`; the No Label
+  story passes one.
+- **SelectField:** already fixed; the stale opt-out was removed.
+- **StatusLight:** story captions used `neutral-content-subtle` (2.66:1); they now use
+  `neutral-content-tertiary`. The component itself was not affected.
+
 #### Bundle size: libphonenumber-js tree-shakes again
 - An app that doesn't use PhoneField no longer downloads libphonenumber-js and its metadata.
   PhoneField's country list was built when the module loaded (`getCountries().map(...)` and
