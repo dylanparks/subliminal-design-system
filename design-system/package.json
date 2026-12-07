@@ -107,7 +107,7 @@
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "chromatic": "^16.0.0",
-    "jsdom": "^26",
+    "jsdom": "^31",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-flagpack": "^2.0.6",
