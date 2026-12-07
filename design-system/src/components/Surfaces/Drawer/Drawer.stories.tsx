@@ -3,6 +3,7 @@ import type { ComponentProps } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor } from 'storybook/test';
 import { Drawer } from './Drawer';
+import { startOpenDecorator, useStartOpen } from '../../../storybook/startOpen';
 import { Button } from '../../Actions/Button/Button';
 import { SideNav, SideNavGroup, SideNavItem } from '../../Navigation/SideNav/SideNav';
 
@@ -11,6 +12,8 @@ const noop = () => {};
 const meta: Meta<typeof Drawer> = {
   title: 'Surfaces/Drawer',
   component: Drawer,
+  // Open on the story's canvas, closed on the Docs page (one button per story there).
+  decorators: [startOpenDecorator],
   parameters: {
     layout: 'fullscreen',
     docs: {
@@ -64,10 +67,11 @@ export default meta;
 type Story = StoryObj<typeof Drawer>;
 
 function DrawerDemo({
-  startOpen = true,
+  startOpen,
   ...props
 }: ComponentProps<typeof Drawer> & { startOpen?: boolean }) {
-  const [open, setOpen] = useState(startOpen);
+  const onCanvas = useStartOpen();
+  const [open, setOpen] = useState(startOpen ?? onCanvas);
   return (
     <div style={{ padding: 24 }}>
       <Button label="Open drawer" onClick={() => setOpen(true)} />
@@ -134,7 +138,7 @@ export const NotDismissible: Story = {
   },
   render: (args) => {
     function Demo() {
-      const [open, setOpen] = useState(true);
+      const [open, setOpen] = useState(useStartOpen());
       return (
         <div style={{ padding: 24 }}>
           <Button label="Open drawer" onClick={() => setOpen(true)} />

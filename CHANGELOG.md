@@ -126,6 +126,11 @@ reduced-motion handling.
 - Menu and TimePicker: clicking the scrollbar track no longer scrolls smoothly with reduced
   motion on.
 
+#### Modal Docs page
+- The Modal Docs page opened every story's modal at once, stacked on top of each other. Overlay
+  demos (Modal, Drawer) now start open only on a story's own canvas; on a Docs page each opens
+  from its button.
+
 #### Accessibility QA (WCAG 2.2 AA)
 - Storybook's axe checks now include the WCAG 2.1 A and 2.2 AA rules (target size, among
   others), not just 2.0 A/AA and 2.1 AA. Toast's stories are checked again (their known violation
