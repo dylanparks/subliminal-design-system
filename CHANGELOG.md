@@ -126,6 +126,15 @@ reduced-motion handling.
 - Menu and TimePicker: clicking the scrollbar track no longer scrolls smoothly with reduced
   motion on.
 
+#### Toast stack: smooth expand and collapse
+- Hovering or focusing a stack of toasts swapped the stacked cards for the expanded column in
+  one frame. Every toast is now rendered all the time and placed by one transform, so the cards
+  glide between stacked and expanded (position, scale, height, 300ms decelerating ease), the
+  content of the cards behind fades in and out, and a dismissed card's neighbours slide into its
+  place. Reduced motion turns the transitions off.
+- Cards behind the front one are `inert` and hidden from screen readers until the stack expands,
+  as before. Only the front toast counts down, and hovering or focusing the stack pauses it.
+
 #### Popups inside a Modal or Drawer
 - Tooltip, Popover, Menu (and SelectField, PhoneField and Breadcrumbs), Combobox, DatePicker and
   TimePicker rendered behind the dialog's backdrop when opened from inside a Modal or Drawer: they

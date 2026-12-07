@@ -4,19 +4,25 @@
  * Structure:
  *   .sds-toast-region                  → fixed viewport anchor
  *   .sds-toast-region--{position}      → 6 placement variants
- *   .sds-toast-stack                   → relative container; sized by the front card
- *   .sds-toast-stack--top / --bottom   → controls peek card direction
- *   .sds-toast--front                  → the visible, interactive front card
- *   .sds-toast--top / --bottom         → directional enter offset
- *   .sds-toast--visible                → fully shown state (opacity + translate in)
- *   .sds-toast--peek                   → absolute, card-shell depth indicator
- *   .sds-toast--peek-1 / --peek-2      → stack levels 1 and 2
+ *   .sds-toast-stack                   → relative box; its height (inline) is the front card's,
+ *                                        or the whole column's while expanded
+ *   .sds-toast-stack--top / --bottom   → which screen edge the cards are pinned to
+ *   .sds-toast-stack--expanded         → hovered or focused with two or more toasts
+ *   .sds-toast                         → one card, absolutely placed. Its transform (inline)
+ *                                        places it: stacked behind the front card or in the
+ *                                        expanded column
+ *   .sds-toast--peek                   → a card behind the front one: only its edge shows
  *   .sds-toast__card                   → visible card (background, border, shadow)
+ *   .sds-toast__body                   → the card's content (measured for its height)
  *   .sds-toast__header                 → title + dismiss button row
  *   .sds-toast__title                  → sds-text--subtitle-medium
  *   .sds-toast__close                  → × icon button
  *   .sds-toast__description            → sds-text--content-small
  *   .sds-toast__actions                → row of action buttons (up to 2)
+ *
+ * Motion: stacked and expanded are the same cards in different places, so moving between them
+ * animates position, scale, height and opacity together: 300ms with a decelerating ease.
+ * Content inside a card behind the front one fades out. Reduced motion: no transitions.
  */
 
 /* ─── Region ─────────────────────────────────────────────────────────────────── */
@@ -58,130 +64,71 @@
   inset-inline-start: 0;
 }
 
-/* ─── Stack container ────────────────────────────────────────────────────────── */
-/*
- * position: relative lets peek cards (absolute) anchor to this box.
- * Sized by the in-flow FrontCard; padding reserves space for peek strips.
- */
+/* ─── Stack ──────────────────────────────────────────────────────────────────── */
 
 .sds-toast-stack {
+  --_sds-toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --_sds-toast-duration: 300ms;
+
   position: relative;
+  width: 17rem;
   pointer-events: auto; /* must receive mouseenter/mouseleave for expand */
-  overflow: visible;
+  transition: height var(--_sds-toast-duration) var(--_sds-toast-ease);
 }
 
-/* ─── Expanded stack ─────────────────────────────────────────────────────────── */
-/*
- * Hover or focus-within expands the stack into a full column.
- * bottom-positioned: column grows upward (newest nearest viewport bottom).
- * top-positioned:    column grows downward (newest nearest viewport top).
- */
+/* ─── Cards ──────────────────────────────────────────────────────────────────── */
 
-.sds-toast-stack--expanded {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-/* In expanded mode cards are in-flow flex items — remove collapsed z-index stacking */
-.sds-toast-stack--expanded .sds-toast--front {
-  position: relative;
-  z-index: auto;
-}
-
-/* ─── Collapse exit animations ───────────────────────────────────────────────── */
-/*
- * When collapsing, non-front cards slide toward the front card and fade out.
- * The CSS transition on .sds-toast--front (200ms) drives the animation.
- * After EXPAND_DURATION ms the expanded DOM is swapped for the collapsed DOM.
- *
- * Specificity here (0-4-0) beats .sds-toast--visible (0-1-0), so these
- * overrides apply without !important.
- *
- * bottom-positioned: front = :last-child; older cards slide DOWN (positive Y).
- * top-positioned:    front = :first-child; older cards slide UP (negative Y).
- */
-
-.sds-toast-stack--bottom.sds-toast-stack--collapsing .sds-toast--front:not(:last-child) {
-  opacity: 0;
-  transform: translateY(0.5rem);
-}
-
-.sds-toast-stack--top.sds-toast-stack--collapsing .sds-toast--front:not(:first-child) {
-  opacity: 0;
-  transform: translateY(-0.5rem);
-}
-
-/* ─── Front card ─────────────────────────────────────────────────────────────── */
-
-.sds-toast--front {
-  position: relative;
-  z-index: 3;
+.sds-toast {
+  position: absolute;
+  inset-inline: 0;
   pointer-events: auto;
-  opacity: 0;
   transition:
-    opacity 200ms ease,
-    transform 200ms ease;
+    transform var(--_sds-toast-duration) var(--_sds-toast-ease),
+    opacity 200ms ease;
 }
 
-.sds-toast--bottom {
-  transform: translateY(8px);
-}
-.sds-toast--top {
-  transform: translateY(-8px);
-}
-
-.sds-toast--visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Pinned to the screen edge; a card behind the front one shrinks toward the far edge, so its
+   own far edge peeks out past the front card. */
+.sds-toast-stack--bottom .sds-toast {
+  bottom: 0;
+  transform-origin: top center;
 }
 
-/* ─── Peek cards ─────────────────────────────────────────────────────────────── */
-/*
- * Rendered as absolute siblings inside .sds-toast-stack.
- * Each peek card spans the full height of the stack (= front card height)
- * and is shifted so only the far edge strip peeks out from beneath the front card.
- */
+.sds-toast-stack--top .sds-toast {
+  top: 0;
+  transform-origin: bottom center;
+}
 
 .sds-toast--peek {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100%;
   pointer-events: none;
 }
 
-/* -- Bottom stack (peek strips show ABOVE the front card, toward top of viewport) -- */
+/* ─── Card motion ──────────────────────────────────────────────────────────── */
 
-.sds-toast-stack--bottom .sds-toast--peek-1 {
-  left: 0.5rem;
-  right: 0.5rem;
-  z-index: 2;
-  transform: translateY(-0.375rem);
+.sds-toast__card {
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: height var(--_sds-toast-duration) var(--_sds-toast-ease);
 }
 
-.sds-toast-stack--bottom .sds-toast--peek-2 {
-  left: 1rem;
-  right: 1rem;
-  z-index: 1;
-  transform: translateY(-0.75rem);
+.sds-toast__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: opacity 200ms ease;
 }
 
-/* -- Top stack (peek strips show BELOW the front card, toward bottom of viewport) -- */
-
-.sds-toast-stack--top .sds-toast--peek-1 {
-  left: 0.5rem;
-  right: 0.5rem;
-  z-index: 2;
-  transform: translateY(0.375rem);
+.sds-toast--peek .sds-toast__body {
+  opacity: 0;
 }
 
-.sds-toast-stack--top .sds-toast--peek-2 {
-  left: 1rem;
-  right: 1rem;
-  z-index: 1;
-  transform: translateY(0.75rem);
+@media (prefers-reduced-motion: reduce) {
+  .sds-toast-stack,
+  .sds-toast,
+  .sds-toast__card,
+  .sds-toast__body {
+    transition: none;
+  }
 }
 
 /* ─── Card ────────────────────────────────────────────────────────────────────── */
@@ -190,24 +137,10 @@
   width: 17rem;
   max-width: 20rem;
   padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
   background: var(--sds-neutral-background-elevated);
   outline: var(--sds-border-thickness-neutral-elevated) solid var(--sds-neutral-stroke-elevated);
   border-radius: var(--sds-radius-medium);
   box-shadow: var(--sds-effect-static-element-elevated-box-shadow);
-}
-
-/*
- * Peek card shell: fill the narrower wrapper (overrides the fixed 272px width),
- * match the front card height exactly so only the translateY offset strip peeks out.
- */
-.sds-toast--peek .sds-toast__card {
-  width: auto;
-  max-width: none;
-  height: 100%;
-  padding: 0;
 }
 
 /* ─── Header (title + close button) ──────────────────────────────────────────── */
